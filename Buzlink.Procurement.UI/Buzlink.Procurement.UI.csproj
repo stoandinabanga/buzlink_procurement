@@ -188,24 +188,24 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\buzlinkHR\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
-      <Project>{3530AA65-5DB9-4D97-BAB5-A52E3273C744}</Project>
-      <Name>Buzlink.Common.Domain</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\buzlinkHR\Buzlink.HR.Business\Buzlink.HR.Business.csproj">
       <Project>{B5467541-0181-4DF2-94DA-67B0DC4003D5}</Project>
       <Name>Buzlink.HR.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\buzlinkHR\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj">
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
+      <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
+      <Name>Buzlink.Common.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj">
       <Project>{23bc6cb7-d630-426c-8704-bd68b8b3761b}</Project>
       <Name>Buzlink.InfrastructureJDAO</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\buzlinkHR\JDAO2\JDAO2.csproj">
+    <ProjectReference Include="..\..\buzlink_common\JDAO2\JDAO2.csproj">
       <Project>{691ce717-c47a-40df-a241-6961d80ab705}</Project>
       <Name>JDAO2</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\buzlinkHR\Repository\Repository.csproj">
-      <Project>{324BD5ED-3377-45FD-AD99-32B5014A3B75}</Project>
+    <ProjectReference Include="..\..\buzlink_common\Repository\Repository.csproj">
+      <Project>{324bd5ed-3377-45fd-ad99-32b5014a3b75}</Project>
       <Name>Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\Buzlink.Procurement.Business\Buzlink.Procurement.Business.csproj">

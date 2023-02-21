@@ -48,12 +48,12 @@
     <Folder Include="ObjectValidators\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\buzlinkHR\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
       <Name>Buzlink.Common.Domain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\buzlinkHR\Repository\Repository.csproj">
-      <Project>{324BD5ED-3377-45FD-AD99-32B5014A3B75}</Project>
+    <ProjectReference Include="..\..\buzlink_common\Repository\Repository.csproj">
+      <Project>{324bd5ed-3377-45fd-ad99-32b5014a3b75}</Project>
       <Name>Repository</Name>
     </ProjectReference>
   </ItemGroup>
