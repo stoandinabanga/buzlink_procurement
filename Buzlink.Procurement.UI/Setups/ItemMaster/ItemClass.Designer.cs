@@ -48,10 +48,13 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.xtraTabControl2 = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage3 = new DevExpress.XtraTab.XtraTabPage();
             this.treeList1 = new DevExpress.XtraTreeList.TreeList();
+            this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.repositoryItemButtonEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn5 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn6 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
@@ -136,6 +139,10 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // 
             // treeListLookUpEdit1TreeList
             // 
+            this.treeListLookUpEdit1TreeList.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
+            this.treeListColumn4,
+            this.treeListColumn5,
+            this.treeListColumn6});
             this.treeListLookUpEdit1TreeList.KeyFieldName = "Id";
             this.treeListLookUpEdit1TreeList.Location = new System.Drawing.Point(0, 0);
             this.treeListLookUpEdit1TreeList.Name = "treeListLookUpEdit1TreeList";
@@ -263,13 +270,21 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeList1.Size = new System.Drawing.Size(582, 266);
             this.treeList1.TabIndex = 0;
             // 
+            // treeListColumn3
+            // 
+            this.treeListColumn3.Caption = "Code";
+            this.treeListColumn3.FieldName = "Code";
+            this.treeListColumn3.Name = "treeListColumn3";
+            this.treeListColumn3.Visible = true;
+            this.treeListColumn3.VisibleIndex = 1;
+            // 
             // treeListColumn1
             // 
             this.treeListColumn1.Caption = "Description";
             this.treeListColumn1.FieldName = "Description";
             this.treeListColumn1.Name = "treeListColumn1";
             this.treeListColumn1.Visible = true;
-            this.treeListColumn1.VisibleIndex = 1;
+            this.treeListColumn1.VisibleIndex = 0;
             // 
             // treeListColumn2
             // 
@@ -287,13 +302,29 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
             this.repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             // 
-            // treeListColumn3
+            // treeListColumn4
             // 
-            this.treeListColumn3.Caption = "Code";
-            this.treeListColumn3.FieldName = "Code";
-            this.treeListColumn3.Name = "treeListColumn3";
-            this.treeListColumn3.Visible = true;
-            this.treeListColumn3.VisibleIndex = 0;
+            this.treeListColumn4.Caption = "Description";
+            this.treeListColumn4.FieldName = "Description";
+            this.treeListColumn4.Name = "treeListColumn4";
+            this.treeListColumn4.Visible = true;
+            this.treeListColumn4.VisibleIndex = 0;
+            // 
+            // treeListColumn5
+            // 
+            this.treeListColumn5.Caption = "Code";
+            this.treeListColumn5.FieldName = "Code";
+            this.treeListColumn5.Name = "treeListColumn5";
+            this.treeListColumn5.Visible = true;
+            this.treeListColumn5.VisibleIndex = 1;
+            // 
+            // treeListColumn6
+            // 
+            this.treeListColumn6.Caption = "Active";
+            this.treeListColumn6.FieldName = "Active";
+            this.treeListColumn6.Name = "treeListColumn6";
+            this.treeListColumn6.Visible = true;
+            this.treeListColumn6.VisibleIndex = 2;
             // 
             // ItemClass
             // 
@@ -350,5 +381,8 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
         private DevExpress.XtraEditors.TreeListLookUpEdit treeListLookUpEdit1;
         private DevExpress.XtraTreeList.TreeList treeListLookUpEdit1TreeList;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn3;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn4;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn5;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn6;
     }
 }
