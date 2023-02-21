@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.33214.272
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JDAO2", "..\..\buzlinkHR\JDAO2\JDAO2.csproj", "{691CE717-C47A-40DF-A241-6961D80AB705}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Procurement.UI", "..\Buzlink.Procurement.UI\Buzlink.Procurement.UI.csproj", "{C28DED21-145A-4BB6-BE02-3ED55E4DA2A6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{691CE717-C47A-40DF-A241-6961D80AB705}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{691CE717-C47A-40DF-A241-6961D80AB705}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{691CE717-C47A-40DF-A241-6961D80AB705}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{691CE717-C47A-40DF-A241-6961D80AB705}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C28DED21-145A-4BB6-BE02-3ED55E4DA2A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C28DED21-145A-4BB6-BE02-3ED55E4DA2A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C28DED21-145A-4BB6-BE02-3ED55E4DA2A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C28DED21-145A-4BB6-BE02-3ED55E4DA2A6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7A213477-D3B6-4E87-9551-228233A6374D}
+	EndGlobalSection
+EndGlobal
