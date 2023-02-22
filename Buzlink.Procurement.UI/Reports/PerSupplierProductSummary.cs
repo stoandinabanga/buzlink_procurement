@@ -9,11 +9,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI.Security
+namespace Buzlink.Procurement.UI
 {
-    public partial class XtraForm1 : DevExpress.XtraEditors.XtraForm
+    public partial class PerSupplierProductSummary : DevExpress.XtraEditors.XtraForm
     {
-        public XtraForm1()
+        public PerSupplierProductSummary()
         {
             InitializeComponent();
         }

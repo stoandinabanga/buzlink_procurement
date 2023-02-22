@@ -1,5 +1,5 @@
 ﻿
-namespace Buzlink.Procurement.UI.Setups.ItemMaster
+namespace Buzlink.Procurement.UI
 {
     partial class ItemClass
     {
@@ -36,6 +36,9 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.treeListLookUpEdit1 = new DevExpress.XtraEditors.TreeListLookUpEdit();
             this.treeListLookUpEdit1TreeList = new DevExpress.XtraTreeList.TreeList();
+            this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn5 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn6 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.toggleSwitch1 = new DevExpress.XtraEditors.ToggleSwitch();
             this.order = new DevExpress.XtraEditors.SpinEdit();
             this.description = new DevExpress.XtraEditors.TextEdit();
@@ -51,10 +54,11 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn7 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn8 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn9 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.repositoryItemButtonEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.treeListColumn5 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.treeListColumn6 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.simpleButton2 = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
@@ -87,6 +91,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // simpleButton1
             // 
             this.simpleButton1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.simpleButton1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("simpleButton1.ImageOptions.Image")));
             this.simpleButton1.Location = new System.Drawing.Point(346, 13);
             this.simpleButton1.Name = "simpleButton1";
             this.simpleButton1.Size = new System.Drawing.Size(102, 28);
@@ -109,6 +114,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // 
             this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelControl1.Controls.Add(this.simpleButton2);
             this.panelControl1.Controls.Add(this.treeListLookUpEdit1);
             this.panelControl1.Controls.Add(this.toggleSwitch1);
             this.panelControl1.Controls.Add(this.order);
@@ -127,7 +133,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // treeListLookUpEdit1
             // 
             this.treeListLookUpEdit1.EditValue = "";
-            this.treeListLookUpEdit1.Location = new System.Drawing.Point(113, 79);
+            this.treeListLookUpEdit1.Location = new System.Drawing.Point(104, 74);
             this.treeListLookUpEdit1.Name = "treeListLookUpEdit1";
             this.treeListLookUpEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -150,6 +156,30 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeListLookUpEdit1TreeList.ParentFieldName = "ParentId";
             this.treeListLookUpEdit1TreeList.Size = new System.Drawing.Size(400, 200);
             this.treeListLookUpEdit1TreeList.TabIndex = 0;
+            // 
+            // treeListColumn4
+            // 
+            this.treeListColumn4.Caption = "Description";
+            this.treeListColumn4.FieldName = "Description";
+            this.treeListColumn4.Name = "treeListColumn4";
+            this.treeListColumn4.Visible = true;
+            this.treeListColumn4.VisibleIndex = 0;
+            // 
+            // treeListColumn5
+            // 
+            this.treeListColumn5.Caption = "Code";
+            this.treeListColumn5.FieldName = "Code";
+            this.treeListColumn5.Name = "treeListColumn5";
+            this.treeListColumn5.Visible = true;
+            this.treeListColumn5.VisibleIndex = 1;
+            // 
+            // treeListColumn6
+            // 
+            this.treeListColumn6.Caption = "Active";
+            this.treeListColumn6.FieldName = "Active";
+            this.treeListColumn6.Name = "treeListColumn6";
+            this.treeListColumn6.Visible = true;
+            this.treeListColumn6.VisibleIndex = 2;
             // 
             // toggleSwitch1
             // 
@@ -181,14 +211,14 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // description
             // 
             this.description.EditValue = "";
-            this.description.Location = new System.Drawing.Point(113, 52);
+            this.description.Location = new System.Drawing.Point(104, 47);
             this.description.Name = "description";
             this.description.Size = new System.Drawing.Size(217, 20);
             this.description.TabIndex = 2;
             // 
             // code
             // 
-            this.code.Location = new System.Drawing.Point(113, 24);
+            this.code.Location = new System.Drawing.Point(104, 19);
             this.code.Name = "code";
             this.code.Size = new System.Drawing.Size(217, 20);
             this.code.TabIndex = 1;
@@ -211,7 +241,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(48, 86);
+            this.labelControl1.Location = new System.Drawing.Point(39, 81);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(32, 13);
             this.labelControl1.TabIndex = 0;
@@ -219,7 +249,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // 
             // labelControl4
             // 
-            this.labelControl4.Location = new System.Drawing.Point(48, 56);
+            this.labelControl4.Location = new System.Drawing.Point(39, 51);
             this.labelControl4.Name = "labelControl4";
             this.labelControl4.Size = new System.Drawing.Size(53, 13);
             this.labelControl4.TabIndex = 0;
@@ -227,7 +257,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(48, 27);
+            this.labelControl2.Location = new System.Drawing.Point(39, 22);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(25, 13);
             this.labelControl2.TabIndex = 0;
@@ -260,7 +290,10 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeList1.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
             this.treeListColumn3,
             this.treeListColumn1,
-            this.treeListColumn2});
+            this.treeListColumn2,
+            this.treeListColumn7,
+            this.treeListColumn8,
+            this.treeListColumn9});
             this.treeList1.KeyFieldName = "Id";
             this.treeList1.Location = new System.Drawing.Point(3, 3);
             this.treeList1.Name = "treeList1";
@@ -269,6 +302,7 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeList1.ParentFieldName = "ParentId";
             this.treeList1.Size = new System.Drawing.Size(582, 266);
             this.treeList1.TabIndex = 0;
+            this.treeList1.FocusedNodeChanged += new DevExpress.XtraTreeList.FocusedNodeChangedEventHandler(this.treeList1_FocusedNodeChanged);
             // 
             // treeListColumn3
             // 
@@ -294,6 +328,30 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.treeListColumn2.Visible = true;
             this.treeListColumn2.VisibleIndex = 2;
             // 
+            // treeListColumn7
+            // 
+            this.treeListColumn7.Caption = "cat";
+            this.treeListColumn7.FieldName = "cat";
+            this.treeListColumn7.Name = "treeListColumn7";
+            this.treeListColumn7.Visible = true;
+            this.treeListColumn7.VisibleIndex = 3;
+            // 
+            // treeListColumn8
+            // 
+            this.treeListColumn8.Caption = "uat";
+            this.treeListColumn8.FieldName = "uat";
+            this.treeListColumn8.Name = "treeListColumn8";
+            this.treeListColumn8.Visible = true;
+            this.treeListColumn8.VisibleIndex = 4;
+            // 
+            // treeListColumn9
+            // 
+            this.treeListColumn9.Caption = "dat";
+            this.treeListColumn9.FieldName = "dat";
+            this.treeListColumn9.Name = "treeListColumn9";
+            this.treeListColumn9.Visible = true;
+            this.treeListColumn9.VisibleIndex = 5;
+            // 
             // repositoryItemButtonEdit2
             // 
             this.repositoryItemButtonEdit2.AutoHeight = false;
@@ -302,29 +360,14 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
             this.repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
             this.repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             // 
-            // treeListColumn4
+            // simpleButton2
             // 
-            this.treeListColumn4.Caption = "Description";
-            this.treeListColumn4.FieldName = "Description";
-            this.treeListColumn4.Name = "treeListColumn4";
-            this.treeListColumn4.Visible = true;
-            this.treeListColumn4.VisibleIndex = 0;
-            // 
-            // treeListColumn5
-            // 
-            this.treeListColumn5.Caption = "Code";
-            this.treeListColumn5.FieldName = "Code";
-            this.treeListColumn5.Name = "treeListColumn5";
-            this.treeListColumn5.Visible = true;
-            this.treeListColumn5.VisibleIndex = 1;
-            // 
-            // treeListColumn6
-            // 
-            this.treeListColumn6.Caption = "Active";
-            this.treeListColumn6.FieldName = "Active";
-            this.treeListColumn6.Name = "treeListColumn6";
-            this.treeListColumn6.Visible = true;
-            this.treeListColumn6.VisibleIndex = 2;
+            this.simpleButton2.Location = new System.Drawing.Point(334, 7);
+            this.simpleButton2.Name = "simpleButton2";
+            this.simpleButton2.Size = new System.Drawing.Size(71, 15);
+            this.simpleButton2.TabIndex = 5;
+            this.simpleButton2.Text = "simpleButton2";
+            this.simpleButton2.Click += new System.EventHandler(this.simpleButton2_Click);
             // 
             // ItemClass
             // 
@@ -384,5 +427,9 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn4;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn5;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn6;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn7;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn8;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn9;
+        private DevExpress.XtraEditors.SimpleButton simpleButton2;
     }
 }

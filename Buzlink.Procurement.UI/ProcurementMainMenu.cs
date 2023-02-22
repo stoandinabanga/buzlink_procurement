@@ -1,8 +1,5 @@
 ﻿using Buzlink.Common.Domain;
-using Buzlink.Procurement.UI.Security;
-using Buzlink.Procurement.UI.Setups.ItemMaster;
 using Buzlink.Procurement.UI.UI.Common;
-using Buzlink.Procurement.UI.Utilities;
 using DevExpress.XtraBars;
 using System;
 using System.Collections.Generic;
@@ -56,6 +53,7 @@ namespace Buzlink.Procurement.UI
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
             globalInfo.user = new User() { Id = 1, BranchId = 1, CompanyId = 1, FullName = "jhoncee" };
+            Buzlink.HR.UI.Utilities.globalInfo.user = globalInfo.user;
             handler = UpdateProgressBar;
             Task.Factory.StartNew(() =>
             {
@@ -69,11 +67,41 @@ namespace Buzlink.Procurement.UI
             Properties.Settings.Default.theme = str;
             Properties.Settings.Default.Save();
         }
+         
 
-        private void barButtonItem7_ItemClick(object sender, ItemClickEventArgs e)
+        private void barButtonItem6_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var emp = new ItemClass();
-            DisplayForms.ViewFormFloat(emp);
+            var frm = new ItemMasterUI();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem16_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new  SuppliersMaster();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem17_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new BranchesMaster();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem18_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new ProjectMaster();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem1_ItemClick(object sender, ItemClickEventArgs e)
+        {
+     
+        }
+
+        private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new  Buzlink.HR.UI.DepartmentUI();
+            DisplayForms.ViewFormFloat(frm);
         }
     }
 }

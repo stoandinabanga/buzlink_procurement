@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 
-namespace Buzlink.Procurement.UI.Utilities
+namespace Buzlink.Procurement.UI
 {
   public static  class  ExcelExporter
     {

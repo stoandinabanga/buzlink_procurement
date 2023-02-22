@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 
-namespace Buzlink.Procurement.UI.Security
+namespace Buzlink.Procurement.UI
 {
     public partial class FunctionOrFormAccess : DevExpress.XtraEditors.XtraForm
     {

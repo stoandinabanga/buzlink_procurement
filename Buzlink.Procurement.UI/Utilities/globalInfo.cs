@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Buzlink.Procurement.UI.Utilities
+namespace Buzlink.Procurement.UI
 {
    public class globalInfo
     {

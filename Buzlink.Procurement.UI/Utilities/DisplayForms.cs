@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI.Utilities
+namespace Buzlink.Procurement.UI
 {
    public  class DisplayForms
     {
@@ -31,9 +31,10 @@ namespace Buzlink.Procurement.UI.Utilities
         {
             frm.StartPosition = FormStartPosition.CenterScreen;
             frm.KeyPreview = true;
+            frm.MaximizeBox = false;
+            frm.FormBorderStyle = FormBorderStyle.FixedDialog;
             if (parent == null) parent = Program.main;
             return frm.ShowDialog(parent);
-
         }
     }
 }

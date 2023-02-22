@@ -5,7 +5,7 @@ using Repository;
 using JDAO2;
 using Buzlink.InfrastructureJDAO;
 
-namespace Buzlink.Procurement.UI.Configure
+namespace Buzlink.Procurement.UI
 {
     internal  class RegisterDependencyModule:  Module
     {

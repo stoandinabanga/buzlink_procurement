@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Buzlink.Procurement.UI.Configure
+namespace Buzlink.Procurement.UI
 {
     public class ContainerConfig
     {

@@ -89,6 +89,90 @@
     <Compile Include="ProgressForm.Designer.cs">
       <DependentUpon>ProgressForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\IncomingStocks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\IncomingStocks.Designer.cs">
+      <DependentUpon>IncomingStocks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\InventoryForecast.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\InventoryForecast.Designer.cs">
+      <DependentUpon>InventoryForecast.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\InventoryReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\InventoryReport.Designer.cs">
+      <DependentUpon>InventoryReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ItemForReorder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\ItemForReorder.Designer.cs">
+      <DependentUpon>ItemForReorder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\OutgoingStocks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\OutgoingStocks.Designer.cs">
+      <DependentUpon>OutgoingStocks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\PerSupplierProductSummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\PerSupplierProductSummary.Designer.cs">
+      <DependentUpon>PerSupplierProductSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\PurchasesPerItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\PurchasesPerItem.Designer.cs">
+      <DependentUpon>PurchasesPerItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Branches\BranchesMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Branches\BranchesMaster.Designer.cs">
+      <DependentUpon>BranchesMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Branches\CreateBranch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Branches\CreateBranch.Designer.cs">
+      <DependentUpon>CreateBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\ItemMaster\CreateItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\ItemMaster\CreateItem.Designer.cs">
+      <DependentUpon>CreateItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Projects\CreateProject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Projects\CreateProject.Designer.cs">
+      <DependentUpon>CreateProject.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Projects\ProjectMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Projects\ProjectMaster.Designer.cs">
+      <DependentUpon>ProjectMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Suppliers\CreateSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Suppliers\CreateSupplier.Designer.cs">
+      <DependentUpon>CreateSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Suppliers\SuppliersMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Suppliers\SuppliersMaster.Designer.cs">
+      <DependentUpon>SuppliersMaster.cs</DependentUpon>
+    </Compile>
     <Compile Include="TaskRunnder.cs" />
     <Compile Include="Configure\ContainerConfig.cs" />
     <Compile Include="Configure\RegisterDependencyModule.cs" />
@@ -112,23 +196,119 @@
     <Compile Include="Security\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
-    <Compile Include="Security\XtraForm1.cs">
+    <Compile Include="Setups\ItemMaster\ItemMasterUI.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Security\XtraForm1.Designer.cs">
-      <DependentUpon>XtraForm1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Setups\ItemMaster\CreateItem.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\ItemMaster\CreateItem.Designer.cs">
-      <DependentUpon>CreateItem.cs</DependentUpon>
+    <Compile Include="Setups\ItemMaster\ItemMasterUI.Designer.cs">
+      <DependentUpon>ItemMasterUI.cs</DependentUpon>
     </Compile>
     <Compile Include="Setups\ItemMaster\ItemClass.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Setups\ItemMaster\ItemClass.Designer.cs">
       <DependentUpon>ItemClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Adjustments\AdjustmentsMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Adjustments\AdjustmentsMaster.Designer.cs">
+      <DependentUpon>AdjustmentsMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Adjustments\CreateAdjustment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Adjustments\CreateAdjustment.Designer.cs">
+      <DependentUpon>CreateAdjustment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CanvassMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CanvassMaster.Designer.cs">
+      <DependentUpon>CanvassMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CreateCanvass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CreateCanvass.Designer.cs">
+      <DependentUpon>CreateCanvass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\ItemMerging\CreateItemMerging.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\ItemMerging\CreateItemMerging.Designer.cs">
+      <DependentUpon>CreateItemMerging.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\ItemMerging\ItemMergingMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\ItemMerging\ItemMergingMaster.Designer.cs">
+      <DependentUpon>ItemMergingMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\ItemReturn\CreateReturnToSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\ItemReturn\CreateReturnToSupplier.Designer.cs">
+      <DependentUpon>CreateReturnToSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\ItemReturn\ReturnItemMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\ItemReturn\ReturnItemMaster.Designer.cs">
+      <DependentUpon>ReturnItemMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\CreatePurchaseOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\CreatePurchaseOrder.Designer.cs">
+      <DependentUpon>CreatePurchaseOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\PurchaseOrderMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\PurchaseOrderMaster.Designer.cs">
+      <DependentUpon>PurchaseOrderMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\CreatePR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\CreatePR.Designer.cs">
+      <DependentUpon>CreatePR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\PRMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\PRMaster.Designer.cs">
+      <DependentUpon>PRMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\StockIn\CreateStockIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockIn\CreateStockIn.Designer.cs">
+      <DependentUpon>CreateStockIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\StockIn\StockInMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockIn\StockInMaster.Designer.cs">
+      <DependentUpon>StockInMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\StockOut\CreateStockOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockOut\CreateStockOut.Designer.cs">
+      <DependentUpon>CreateStockOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\StockOut\StockOutMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockOut\StockOutMaster.Designer.cs">
+      <DependentUpon>StockOutMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Utilities\CreateItemPricing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Utilities\CreateItemPricing.Designer.cs">
+      <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\ControlExtensions.cs" />
     <Compile Include="Utilities\DisplayForms.cs" />
@@ -155,6 +335,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Reports\PerSupplierProductSummary.resx">
+      <DependentUpon>PerSupplierProductSummary.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Security\Create User.resx">
       <DependentUpon>Create User.cs</DependentUpon>
     </EmbeddedResource>
@@ -164,14 +347,47 @@
     <EmbeddedResource Include="Security\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Security\XtraForm1.resx">
-      <DependentUpon>XtraForm1.cs</DependentUpon>
+    <EmbeddedResource Include="Setups\Branches\BranchesMaster.resx">
+      <DependentUpon>BranchesMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Branches\CreateBranch.resx">
+      <DependentUpon>CreateBranch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\CreateItem.resx">
       <DependentUpon>CreateItem.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Setups\ItemMaster\ItemMasterUI.resx">
+      <DependentUpon>ItemMasterUI.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\ItemClass.resx">
       <DependentUpon>ItemClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Projects\ProjectMaster.resx">
+      <DependentUpon>ProjectMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Suppliers\CreateSupplier.resx">
+      <DependentUpon>CreateSupplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Suppliers\SuppliersMaster.resx">
+      <DependentUpon>SuppliersMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Adjustments\AdjustmentsMaster.resx">
+      <DependentUpon>AdjustmentsMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\ItemMerging\ItemMergingMaster.resx">
+      <DependentUpon>ItemMergingMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
+      <DependentUpon>ReturnItemMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockIn\StockInMaster.resx">
+      <DependentUpon>StockInMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockOut\StockOutMaster.resx">
+      <DependentUpon>StockOutMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Utilities\CreateItemPricing.resx">
+      <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -191,6 +407,10 @@
     <ProjectReference Include="..\..\buzlinkHR\Buzlink.HR.Business\Buzlink.HR.Business.csproj">
       <Project>{B5467541-0181-4DF2-94DA-67B0DC4003D5}</Project>
       <Name>Buzlink.HR.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlinkHR\Buzlink.HR.UI\Buzlink.HR.UI.csproj">
+      <Project>{55950085-9cf3-482e-9bfd-31f2279d6a21}</Project>
+      <Name>Buzlink.HR.UI</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
@@ -228,6 +448,9 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Components\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

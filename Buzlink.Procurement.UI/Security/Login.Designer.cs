@@ -1,4 +1,4 @@
-﻿namespace Buzlink.Procurement.UI.Security
+﻿namespace Buzlink.Procurement.UI
 {
     partial class Login
     {

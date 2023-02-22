@@ -1,4 +1,4 @@
-﻿using Buzlink.Procurement.UI.Configure;
+﻿using Buzlink.Procurement.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;

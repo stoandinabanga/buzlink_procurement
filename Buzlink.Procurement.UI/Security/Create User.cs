@@ -2,11 +2,12 @@
 using System.Linq;
 using System.ComponentModel;
 using Buzlink.Common.Domain;
-using Buzlink.Procurement.UI.Utilities;
+using Buzlink.Procurement.UI;
 using Buzlink.HR.Business.Controllers;
 using Buzlink.HR.Domain;
+using Buzlink.Common.Domain.Entities;
 
-namespace Buzlink.Procurement.UI.Security
+namespace Buzlink.Procurement.UI
 {
     public partial class Create_User : DevExpress.XtraEditors.XtraForm
     {

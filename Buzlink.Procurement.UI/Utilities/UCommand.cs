@@ -1,5 +1,5 @@
 ﻿ 
-using Buzlink.Procurement.UI.Utilities;
+using Buzlink.Procurement.UI;
 using Buzlink.InfrastructureJDAO;
 
 namespace Buzlink.Procurement.UI

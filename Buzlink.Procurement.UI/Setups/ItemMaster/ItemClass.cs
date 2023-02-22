@@ -1,5 +1,5 @@
 ﻿using Buzlink.Procurement.Domain.Entities;
-using Buzlink.Procurement.UI.Utilities;
+using Buzlink.Procurement.UI;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI.Setups.ItemMaster
+namespace Buzlink.Procurement.UI
 {
     public partial class ItemClass : DevExpress.XtraEditors.XtraForm
     {
@@ -25,15 +25,22 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
 
         private void saveCommand_Click(object sender, EventArgs e)
         {
-            model.code = code.Text;
-            model.Description = description.Text;
-            model.Active = toggleSwitch1.IsOn;
-            var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
-            model.ParentId = parentModel == null ? 0 : parentModel.Id;
-            using (var command=new UCommand())
+            try
             {
-                command.repository.Add(model);
-                command.Commit();
+                model.code = code.Text;
+                model.Description = description.Text;
+                model.Active = toggleSwitch1.IsOn;
+                var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
+                model.ParentId = parentModel == null ? 0 : parentModel.Id;
+                using (var command = new UCommand())
+                {
+                    command.repository.Add(model);
+                    if (command.Commit()) clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
             }
         }
 
@@ -51,12 +58,39 @@ namespace Buzlink.Procurement.UI.Setups.ItemMaster
 
         private void ItemCategory_Load(object sender, EventArgs e)
         {
-            loadCategories();
+            clear();
         }
-
+       
+        void clear()
+        {
+            model = new ItemClassEntity();
+            loadCategories();
+            description.Text = "";
+            code.Text = "";
+            order.Value+=1 ;
+        }
+        
         private void simpleButton1_Click(object sender, EventArgs e)
         {
-            loadCategories();
+            clear();
+        }
+
+        private void treeList1_FocusedNodeChanged(object sender, DevExpress.XtraTreeList.FocusedNodeChangedEventArgs e)
+        {
+ 
+
+        }
+
+        private void simpleButton2_Click(object sender, EventArgs e)
+        {
+            var node = treeList1.GetFocusedRow() as ItemClassEntity;
+            using (var command=new UCommand())
+            {
+                var modelnode = command.repository.FindOne<ItemClassEntity>(node.Id, "");
+                var retx = command.repository.SoftDelete(modelnode);
+                command.Commit();
+            }
+  
         }
     }
 }
