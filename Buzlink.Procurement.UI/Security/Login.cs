@@ -30,13 +30,17 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var user = controller.Login(uname.Text, pwd.Text, (int)branches.EditValue);
-                if (user?.Id > 0)
-                {
-                    user.Branches = controller.Where<UserBranches>(x => x.UserId == user.Id).ToList();
-                    user.Roles = controller.Where<UserRole>(x => x.UserId == user.Id).ToList();
-                    Program.main.Show();
-                }
+                var user = controller.Login(uname.Text, pwd.Text,  branches.EditValue.ToString());
+                //if (user?.Id > 0)
+                //{
+                //    user.Branches = controller.Where<UserBranches>(x => x.UserId == user.Id).ToList();
+                //    user.Roles = controller.Where<UserRole>(x => x.UserId == user.Id).ToList();
+                //    Program.main.Show();
+                //}
+                user.Branches = controller.Where<UserBranches>(x => x.UserId == user.Id).ToList();
+                user.Roles = controller.Where<UserRole>(x => x.UserId == user.Id).ToList();
+                Program.main.Show();
+
             }
             catch (Exception ex)
             {

@@ -64,7 +64,11 @@
     <Reference Include="DevExpress.XtraLayout.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraPrinting.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraTreeList.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.8.6.3\lib\net45\FluentValidation.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -335,8 +339,26 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Reports\IncomingStocks.resx">
+      <DependentUpon>IncomingStocks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\InventoryForecast.resx">
+      <DependentUpon>InventoryForecast.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\InventoryReport.resx">
+      <DependentUpon>InventoryReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ItemForReorder.resx">
+      <DependentUpon>ItemForReorder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\OutgoingStocks.resx">
+      <DependentUpon>OutgoingStocks.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\PerSupplierProductSummary.resx">
       <DependentUpon>PerSupplierProductSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\PurchasesPerItem.resx">
+      <DependentUpon>PurchasesPerItem.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Security\Create User.resx">
       <DependentUpon>Create User.cs</DependentUpon>
@@ -362,6 +384,9 @@
     <EmbeddedResource Include="Setups\ItemMaster\ItemClass.resx">
       <DependentUpon>ItemClass.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Projects\CreateProject.resx">
+      <DependentUpon>CreateProject.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Setups\Projects\ProjectMaster.resx">
       <DependentUpon>ProjectMaster.cs</DependentUpon>
     </EmbeddedResource>
@@ -374,14 +399,47 @@
     <EmbeddedResource Include="Transactions\Adjustments\AdjustmentsMaster.resx">
       <DependentUpon>AdjustmentsMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Adjustments\CreateAdjustment.resx">
+      <DependentUpon>CreateAdjustment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Canvass\CanvassMaster.resx">
+      <DependentUpon>CanvassMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Canvass\CreateCanvass.resx">
+      <DependentUpon>CreateCanvass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\ItemMerging\CreateItemMerging.resx">
+      <DependentUpon>CreateItemMerging.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\ItemMerging\ItemMergingMaster.resx">
       <DependentUpon>ItemMergingMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\ItemReturn\CreateReturnToSupplier.resx">
+      <DependentUpon>CreateReturnToSupplier.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseOrder\CreatePurchaseOrder.resx">
+      <DependentUpon>CreatePurchaseOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseOrder\PurchaseOrderMaster.resx">
+      <DependentUpon>PurchaseOrderMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseRequest\CreatePR.resx">
+      <DependentUpon>CreatePR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseRequest\PRMaster.resx">
+      <DependentUpon>PRMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockIn\CreateStockIn.resx">
+      <DependentUpon>CreateStockIn.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\StockIn\StockInMaster.resx">
       <DependentUpon>StockInMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockOut\CreateStockOut.resx">
+      <DependentUpon>CreateStockOut.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\StockOut\StockOutMaster.resx">
       <DependentUpon>StockOutMaster.cs</DependentUpon>

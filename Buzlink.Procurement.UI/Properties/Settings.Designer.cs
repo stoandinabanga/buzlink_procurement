@@ -25,7 +25,7 @@ namespace Buzlink.Procurement.UI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Beizer")]
         public string theme {
             get {
                 return ((string)(this["theme"]));

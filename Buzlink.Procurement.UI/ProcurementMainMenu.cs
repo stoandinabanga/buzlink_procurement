@@ -45,14 +45,13 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle(Properties.Settings.Default.theme);
             string str = Properties.Settings.Default.theme;
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
-            //BonusSkins.Register();
-            //DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("The Bezier", "Office Colorful");
-
         }
+
+     
 
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
-            globalInfo.user = new User() { Id = 1, BranchId = 1, CompanyId = 1, FullName = "jhoncee" };
+            globalInfo.user = new User() { Id = "xxxxxxxxxxx"  , BranchId =  "xxxx", CompanyId =  "dfsd", FullName = "jhoncee" };
             Buzlink.HR.UI.Utilities.globalInfo.user = globalInfo.user;
             handler = UpdateProgressBar;
             Task.Factory.StartNew(() =>
@@ -72,36 +71,103 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem6_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new ItemMasterUI();
-            DisplayForms.ViewFormFloat(frm);
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem16_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new  SuppliersMaster();
-            DisplayForms.ViewFormFloat(frm);
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem17_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new BranchesMaster();
-            DisplayForms.ViewFormFloat(frm);
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem18_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new ProjectMaster();
-            DisplayForms.ViewFormFloat(frm);
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem1_ItemClick(object sender, ItemClickEventArgs e)
         {
-     
+            var frm = new PRMaster();
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new  Buzlink.HR.UI.DepartmentUI();
-            DisplayForms.ViewFormFloat(frm);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem10_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new  PRMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem11_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new CanvassMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem12_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new PurchaseOrderMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem13_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockInMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem14_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem22_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new IncomingStocks();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem15_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new OutgoingStocks();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem21_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new ItemForReorder();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem2_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new CanvassMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem3_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new PurchaseOrderMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem4_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockInMaster();
+            DisplayForms.ViewForm(frm);
         }
     }
 }

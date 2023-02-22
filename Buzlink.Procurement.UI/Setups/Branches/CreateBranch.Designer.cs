@@ -53,6 +53,8 @@ namespace Buzlink.Procurement.UI
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.empHead = new DevExpress.XtraEditors.LookUpEdit();
+            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.textEdit3 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit4 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit2 = new DevExpress.XtraEditors.TextEdit();
@@ -62,16 +64,14 @@ namespace Buzlink.Procurement.UI
             this.bar3 = new DevExpress.XtraBars.Bar();
             this.bar4 = new DevExpress.XtraBars.Bar();
             this.bar5 = new DevExpress.XtraBars.Bar();
-            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
-            this.empHead = new DevExpress.XtraEditors.LookUpEdit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.empHead.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit3.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit2.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.empHead.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -138,31 +138,31 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(474, 27);
+            this.barDockControlTop.Size = new System.Drawing.Size(476, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 237);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 239);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(474, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(476, 0);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 210);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 211);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(474, 27);
+            this.barDockControlRight.Location = new System.Drawing.Point(476, 28);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 210);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 211);
             // 
             // barButtonItem2
             // 
@@ -265,8 +265,34 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.textEdit1);
             this.panelControl1.Location = new System.Drawing.Point(12, 33);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(440, 179);
+            this.panelControl1.Size = new System.Drawing.Size(442, 179);
             this.panelControl1.TabIndex = 12;
+            // 
+            // empHead
+            // 
+            this.empHead.Location = new System.Drawing.Point(109, 131);
+            this.empHead.MenuManager = this.barManager1;
+            this.empHead.Name = "empHead";
+            this.empHead.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.empHead.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("FullName", "FullName"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("EmployeeNo", "Employee No")});
+            this.empHead.Properties.DisplayMember = "FullName";
+            this.empHead.Properties.NullText = "";
+            this.empHead.Properties.PopupFilterMode = DevExpress.XtraEditors.PopupFilterMode.Contains;
+            this.empHead.Properties.SearchMode = DevExpress.XtraEditors.Controls.SearchMode.AutoSuggest;
+            this.empHead.Properties.ValueMember = "Id";
+            this.empHead.Size = new System.Drawing.Size(297, 20);
+            this.empHead.TabIndex = 6;
+            // 
+            // labelControl5
+            // 
+            this.labelControl5.Location = new System.Drawing.Point(28, 134);
+            this.labelControl5.Name = "labelControl5";
+            this.labelControl5.Size = new System.Drawing.Size(25, 13);
+            this.labelControl5.TabIndex = 5;
+            this.labelControl5.Text = "Head";
             // 
             // textEdit3
             // 
@@ -337,38 +363,11 @@ namespace Buzlink.Procurement.UI
             this.bar5.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar5.Text = "Tools";
             // 
-            // labelControl5
-            // 
-            this.labelControl5.Location = new System.Drawing.Point(28, 134);
-            this.labelControl5.Name = "labelControl5";
-            this.labelControl5.Size = new System.Drawing.Size(25, 13);
-            this.labelControl5.TabIndex = 5;
-            this.labelControl5.Text = "Head";
-            // 
-            // empHead
-            // 
-            this.empHead.Location = new System.Drawing.Point(109, 131);
-            this.empHead.MenuManager = this.barManager1;
-            this.empHead.Name = "empHead";
-            this.empHead.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.empHead.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("FullName", "FullName"),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("EmployeeNo", "Employee No")});
-            this.empHead.Properties.DisplayMember = "FullName";
-            this.empHead.Properties.NullText = "";
-            this.empHead.Properties.PopupFilterMode = DevExpress.XtraEditors.PopupFilterMode.Contains;
-            this.empHead.Properties.SearchMode = DevExpress.XtraEditors.Controls.SearchMode.AutoSuggest;
-            this.empHead.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
-            this.empHead.Properties.ValueMember = "Id";
-            this.empHead.Size = new System.Drawing.Size(297, 20);
-            this.empHead.TabIndex = 6;
-            // 
             // CreateBranch
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(474, 237);
+            this.ClientSize = new System.Drawing.Size(476, 239);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
@@ -381,11 +380,11 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.empHead.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit3.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit2.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.empHead.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

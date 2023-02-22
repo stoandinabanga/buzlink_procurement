@@ -23,7 +23,7 @@ namespace Buzlink.Procurement.UI
             model = new ItemClassEntity();
         }
 
-        private void saveCommand_Click(object sender, EventArgs e)
+        private void save()
         {
             try
             {
@@ -31,7 +31,7 @@ namespace Buzlink.Procurement.UI
                 model.Description = description.Text;
                 model.Active = toggleSwitch1.IsOn;
                 var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
-                model.ParentId = parentModel == null ? 0 : parentModel.Id;
+                model.ParentId = parentModel == null ?  "" : parentModel.Id;
                 using (var command = new UCommand())
                 {
                     command.repository.Add(model);
@@ -70,27 +70,20 @@ namespace Buzlink.Procurement.UI
             order.Value+=1 ;
         }
         
-        private void simpleButton1_Click(object sender, EventArgs e)
+
+        private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            save();
+        }
+
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             clear();
         }
 
-        private void treeList1_FocusedNodeChanged(object sender, DevExpress.XtraTreeList.FocusedNodeChangedEventArgs e)
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
- 
 
-        }
-
-        private void simpleButton2_Click(object sender, EventArgs e)
-        {
-            var node = treeList1.GetFocusedRow() as ItemClassEntity;
-            using (var command=new UCommand())
-            {
-                var modelnode = command.repository.FindOne<ItemClassEntity>(node.Id, "");
-                var retx = command.repository.SoftDelete(modelnode);
-                command.Commit();
-            }
-  
         }
     }
 }

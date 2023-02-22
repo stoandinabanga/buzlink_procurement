@@ -30,5 +30,10 @@ namespace Buzlink.Procurement.UI
             var frm = new CreateItem( );
             DisplayForms.ViewFormDialog(frm);
         }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl1, "ItemMaster");
+        }
     }
 }

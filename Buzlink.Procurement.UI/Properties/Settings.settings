@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="theme" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">Beizer</Value>
     </Setting>
     <Setting Name="AutoCreateEntities" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>

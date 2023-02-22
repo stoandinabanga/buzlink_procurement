@@ -9,7 +9,7 @@ namespace Buzlink.Procurement.Domain.Entities
 {
   public  class  ItemClassEntity:BaseEntity
     {
-        public int ParentId  { get; set; }
+        public string ParentId  { get; set; }
         public string code  { get; set; }
         public string Description { get; set; }
         public bool Active { get; set; }  
