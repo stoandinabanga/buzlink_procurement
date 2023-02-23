@@ -21,7 +21,7 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var frm = new CreatePR();
-            DisplayForms.ViewFormDialog(frm);
+            DisplayForms.ViewFormFloat(frm);
         }
     }
 }

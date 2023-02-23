@@ -97,9 +97,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(748, 0);
+            this.barDockControlRight.Location = new System.Drawing.Point(748, 28);
             this.barDockControlRight.Manager = null;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 384);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 356);
             // 
             // bar3
             // 
@@ -339,11 +339,11 @@ namespace Buzlink.Procurement.UI
             this.ClientSize = new System.Drawing.Size(748, 384);
             this.Controls.Add(this.gridControl2);
             this.Controls.Add(this.gridControl1);
+            this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControl1);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
-            this.Controls.Add(this.barDockControlRight);
             this.Name = "StockInMaster";
             this.Text = "Stock-In";
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
