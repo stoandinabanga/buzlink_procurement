@@ -17,5 +17,11 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
         }
+
+        private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var frm = new CreateStockOut();
+            DisplayForms.ViewFormFloat(frm);
+        }
     }
 }

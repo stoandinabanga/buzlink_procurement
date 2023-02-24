@@ -169,5 +169,11 @@ namespace Buzlink.Procurement.UI
             var frm = new StockInMaster();
             DisplayForms.ViewForm(frm);
         }
+
+        private void barButtonItem24_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster();
+            DisplayForms.ViewForm(frm);
+        }
     }
 }

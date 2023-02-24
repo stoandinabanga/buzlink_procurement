@@ -13,5 +13,6 @@ namespace Buzlink.Procurement.Business.Controllers
         public ProcumentController(IUnitofWork service) : base(service)
         {
         }
+
     }
 }

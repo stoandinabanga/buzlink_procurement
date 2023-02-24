@@ -1,4 +1,4 @@
-﻿using Buzlink.Procurement.Domain.Entities;
+﻿using Buzlink.Common.Domain;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -18,11 +18,72 @@ namespace Buzlink.Procurement.UI
         public CreateItem()
         {
             InitializeComponent();
+            model = new ItemMasterEntity();
         }
         public CreateItem(ItemMasterEntity model)
         {
             this.model = model;
+            code.Text = model.Code;
+            description.Text = model.Description;
+            classTree.EditValue = model.ClassId;
+            typeLookup.EditValue = model.Type;
+            withexpr.Checked = model.WithExpiry;
+            discontinued.Checked = model.Discountinued;
+        } 
+
+        private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Save();
+        }
+        void Save()
+        {
+            try
+            {
+                if (!Msg.ContinueSave()) return;
+                model.Code = code.Text;
+                model.Description = description.Text;
+                model.UoM = (string)UoM.EditValue;
+                model.ClassId = (string)classTree.EditValue;
+                model.ClassName = classTree.Text;
+                model.Storage = storage.Text;
+                model.WithExpiry = withexpr.Checked;
+                model.Discountinued = discontinued.Checked;
+                using (var command = new UCommand())
+                {
+                    var controller = new ItemMasterController(command);
+                    controller.AddOrUpdate(model);
+                    if (command.Commit()) clear();
+
+                }
+            }
+            catch (Exception err)
+            {
+                Msg.Error(err);
+            }
+        }
+        void clear()
+        {
+            model = new ItemMasterEntity();
+            code.Text = model.Code;
+            description.Text = model.Description;
+            classTree.EditValue = model.ClassId;
+            typeLookup.EditValue = model.Type;
+            withexpr.Checked = model.WithExpiry;
+            discontinued.Checked = model.Discountinued; 
         }
 
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            clear();
+        }
+
+        private void classTree_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            if (e.Button.Caption=="+")
+            {
+                var frm = new ItemClass();
+                DisplayForms.ViewFormDialog(frm);
+            }
+        }
     }
 }

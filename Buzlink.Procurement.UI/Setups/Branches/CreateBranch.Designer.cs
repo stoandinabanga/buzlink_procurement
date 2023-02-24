@@ -138,15 +138,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(476, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(455, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 239);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 228);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(476, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(455, 0);
             // 
             // barDockControlLeft
             // 
@@ -154,15 +154,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 211);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 200);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(476, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(455, 28);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 211);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 200);
             // 
             // barButtonItem2
             // 
@@ -251,8 +251,6 @@ namespace Buzlink.Procurement.UI
             // 
             // panelControl1
             // 
-            this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.panelControl1.Controls.Add(this.empHead);
             this.panelControl1.Controls.Add(this.labelControl5);
             this.panelControl1.Controls.Add(this.labelControl4);
@@ -265,7 +263,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.textEdit1);
             this.panelControl1.Location = new System.Drawing.Point(12, 33);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(442, 179);
+            this.panelControl1.Size = new System.Drawing.Size(424, 179);
             this.panelControl1.TabIndex = 12;
             // 
             // empHead
@@ -367,7 +365,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(476, 239);
+            this.ClientSize = new System.Drawing.Size(455, 228);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);

@@ -255,6 +255,18 @@
     <Compile Include="Transactions\Adjustments\CreateAdjustment.Designer.cs">
       <DependentUpon>CreateAdjustment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\Canvass\AwardingWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\AwardingWindow.Designer.cs">
+      <DependentUpon>AwardingWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Canvass\BrowsePR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\BrowsePR.Designer.cs">
+      <DependentUpon>BrowsePR.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\Canvass\CanvassMaster.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -291,6 +303,24 @@
     <Compile Include="Transactions\ItemReturn\ReturnItemMaster.Designer.cs">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\MRF\CreateMRF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\MRF\CreateMRF.Designer.cs">
+      <DependentUpon>CreateMRF.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\MRF\MRFMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\MRF\MRFMaster.Designer.cs">
+      <DependentUpon>MRFMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\BrowseCanvass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseOrder\BrowseCanvass.Designer.cs">
+      <DependentUpon>BrowseCanvass.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\PurchaseOrder\CreatePurchaseOrder.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -302,6 +332,12 @@
     </Compile>
     <Compile Include="Transactions\PurchaseOrder\PurchaseOrderMaster.Designer.cs">
       <DependentUpon>PurchaseOrderMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\BrowseMRF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\PurchaseRequest\BrowseMRF.Designer.cs">
+      <DependentUpon>BrowseMRF.cs</DependentUpon>
     </Compile>
     <Compile Include="Transactions\PurchaseRequest\CreatePR.cs">
       <SubType>Form</SubType>

@@ -41,8 +41,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entities\ItemCategoryEntity.cs" />
-    <Compile Include="Entities\ItemMasterEntity.cs" />
     <Compile Include="Entities\PurchaseRequestEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

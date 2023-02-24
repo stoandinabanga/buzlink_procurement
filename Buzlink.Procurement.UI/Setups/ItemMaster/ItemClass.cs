@@ -1,4 +1,4 @@
-﻿using Buzlink.Procurement.Domain.Entities;
+﻿using Buzlink.Common.Domain;
 using Buzlink.Procurement.UI;
 using DevExpress.XtraEditors;
 using System;
