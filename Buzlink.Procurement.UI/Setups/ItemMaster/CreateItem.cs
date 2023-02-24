@@ -22,6 +22,7 @@ namespace Buzlink.Procurement.UI
         }
         public CreateItem(ItemMasterEntity model)
         {
+            InitializeComponent();
             this.model = model;
             code.Text = model.Code;
             description.Text = model.Description;
@@ -39,12 +40,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if (!Msg.ContinueSave()) return;
+                if (!Msg.ContinueSaving ()) return;
                 model.Code = code.Text;
                 model.Description = description.Text;
                 model.UoM = (string)UoM.EditValue;
                 model.ClassId = (string)classTree.EditValue;
                 model.ClassName = classTree.Text;
+                model.Type = typeLookup.Text;
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
                 model.Discountinued = discontinued.Checked;
@@ -69,7 +71,8 @@ namespace Buzlink.Procurement.UI
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
-            discontinued.Checked = model.Discountinued; 
+            discontinued.Checked = model.Discountinued;
+            loadClassAndTypes();
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -84,6 +87,23 @@ namespace Buzlink.Procurement.UI
                 var frm = new ItemClass();
                 DisplayForms.ViewFormDialog(frm);
             }
+        }
+
+
+        void loadClassAndTypes()
+        {
+            var command = new UCommand();
+            classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("");
+            typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("");
+
+            var uoms = command.context.Database.Datasource($"select distinct UoM from item_master");
+            UoM.Properties.DataSource = uoms;
+        }
+
+        private void CreateItem_Load(object sender, EventArgs e)
+        {
+            clear();
+
         }
     }
 }

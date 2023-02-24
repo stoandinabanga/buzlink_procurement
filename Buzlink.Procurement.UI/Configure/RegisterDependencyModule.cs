@@ -12,7 +12,7 @@ namespace Buzlink.Procurement.UI
         protected override void Load(ContainerBuilder builder)
         {
             // Scan an assembly for components
-        
+
             //string filepath = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\" + "Buzlink.HR.Business.dll";
             //var asm = System.Reflection.Assembly.LoadFile(filepath);
 
@@ -20,7 +20,7 @@ namespace Buzlink.Procurement.UI
             //    .Where(x => x.Namespace.Contains("Business") && x.Name.Contains("Controller"))
             //    .AsSelf()
             //    .InstancePerDependency();
-             
+
 
             //string filepath2 = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\" + "Buzlink.HR.Infrastructure.dll";
             //var asm2 = System.Reflection.Assembly.LoadFile(filepath2);
@@ -32,7 +32,8 @@ namespace Buzlink.Procurement.UI
             //.Where(t => t.Name.EndsWith("Repository"))
             //.AsImplementedInterfaces()
             //.InstancePerRequest();
-            //controller=new DepartmentController(new Infrastructure.UnitofWork<Department>(new Infrastructure.UCommand()));
+
+            //controller = new DepartmentController(new Infrastructure.UnitofWork<Department>(new Infrastructure.UCommand()));
             //builder.RegisterBuildCallback(c => c.Resolve<UnitofWork>());
             //builder.RegisterType<GenericController>().AsSelf().InstancePerLifetimeScope();
 

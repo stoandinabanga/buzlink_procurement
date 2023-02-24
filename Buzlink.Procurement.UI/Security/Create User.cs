@@ -29,7 +29,7 @@ namespace Buzlink.Procurement.UI
 
         void save()
         {
-            if (!Msg.ContinueSave()) return;
+            if (!Msg.ContinueSaving()) return;
             using (var c=new UCommand())
             {
                 var com = new UserController(c);

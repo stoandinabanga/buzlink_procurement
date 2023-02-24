@@ -6,7 +6,7 @@ namespace Buzlink.Procurement.UI
 {
     public class UCommand : UnitofWork
     {
-        public UCommand(bool HideCommitMessage=false):base(new ProcurementContext(Properties.Settings.Default.AutoCreateEntities))
+        public UCommand(bool HideCommitMessage=false,bool transactional=true):base(new ProcurementContext(Properties.Settings.Default.AutoCreateEntities, transactional))
         {
             context.Database.FeedBack = FeedBack;
             context.Database.HideCommitMessage = HideCommitMessage;

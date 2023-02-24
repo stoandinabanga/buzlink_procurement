@@ -26,16 +26,16 @@ namespace Buzlink.Procurement.UI
         private void save()
         {
             try
-            {
-                model.code = code.Text;
+            { 
                 model.Description = description.Text;
                 model.Active = toggleSwitch1.IsOn;
                 var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
                 model.ParentId = parentModel == null ?  "" : parentModel.Id;
                 using (var command = new UCommand())
                 {
-                    command.repository.Add(model);
-                    if (command.Commit()) clear();
+                    var controller = new ItemClassController(command);
+                    controller.AddOrUpdate(model);
+                    if ( command.Commit()) clear();
                 }
             }
             catch (Exception ex)
@@ -51,7 +51,7 @@ namespace Buzlink.Procurement.UI
 
       void loadCategories()
         {
-            var models = new UCommand().repository.Where<ItemClassEntity>($"Active='True'","") ;
+            var models = new ItemClassController(new UCommand()).Where<ItemClassEntity>($"Active='True'","") ;
             treeList1.DataSource = models;
             treeListLookUpEdit1.Properties.DataSource = models;
         }
@@ -66,7 +66,6 @@ namespace Buzlink.Procurement.UI
             model = new ItemClassEntity();
             loadCategories();
             description.Text = "";
-            code.Text = "";
             order.Value+=1 ;
         }
         
@@ -83,7 +82,20 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-
+            try
+            {
+                if (!Msg.ContinueDeleting()) return  ; 
+                using (var command=new UCommand())
+                {
+                    command.repository.SoftDelete<ItemClassEntity>(model);
+                    command.Commit();
+                    loadCategories();
+                }
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
         }
     }
 }

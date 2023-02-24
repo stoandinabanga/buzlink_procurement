@@ -1,5 +1,7 @@
-﻿using Buzlink.Procurement.UI;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.UI;
 using DevExpress.XtraEditors;
+using JDAO2;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,16 +16,43 @@ namespace Buzlink.Procurement.UI
 {
     public partial class ItemMasterUI : DevExpress.XtraEditors.XtraForm
     {
+        private ItemMasterController loader;
+        private int pageindex= 0, limit=60;
         public ItemMasterUI()
         {
             InitializeComponent();
+            loader = new ItemMasterController(new UCommand(false,false));
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var frm = new CreateItem();
             DisplayForms.ViewFormDialog(frm);
+            searchTopWhere();
         }
+
+        void searchTopWhere(bool all=false)
+        {
+            string fn = "";
+            if (barEditItem1.EditValue != null)
+                fn = barEditItem1.EditValue.ToString();
+
+            if (all)
+            {
+                var res = loader.FindAll<ItemMasterEntity>("");
+                gridControl1.DataSource = res;
+            }
+            else if (string.IsNullOrWhiteSpace(fn))
+            {
+                var res = loader.Where<ItemMasterEntity>(pageindex-1, limit);
+                gridControl1.DataSource = res; 
+            }
+            else
+            {
+                var res = loader.Where<ItemMasterEntity>(pageindex-1, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'","");
+                gridControl1.DataSource = res;
+            }
+        } 
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -34,6 +63,47 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             ExcelExporter.Export(gridControl1, "ItemMaster");
+        }
+
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            searchTopWhere();
+        } 
+       
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            pageindex += limit;
+            barHeaderItem1.Caption = pageindex - limit + 1 + "-" + pageindex + "";
+            searchTopWhere();
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            pageindex -= limit;
+            barHeaderItem1.Caption = pageindex - limit + 1 + "-" + pageindex + "";
+            searchTopWhere();
+        }
+
+        private void barButtonItem12_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        { 
+            searchTopWhere(true);
+        }
+
+        private void ItemMasterUI_Load(object sender, EventArgs e)
+        {
+            barHeaderItem1.Caption = 1 + "-" + limit.ToString();
+            searchTopWhere();
+            repositoryItemSearchControl1.ButtonClick += RepositoryItemSearchControl1_ButtonClick;
+            repositoryItemSearchControl1.KeyDown += RepositoryItemSearchControl1_KeyDown;
+        }
+        private void RepositoryItemSearchControl1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            searchTopWhere();
+        }
+        private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            searchTopWhere();
         }
     }
 }

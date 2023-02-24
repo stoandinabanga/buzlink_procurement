@@ -23,12 +23,12 @@ namespace Buzlink.Procurement.UI
             if (ex is TaskCanceledException || ex is OperationCanceledException) return;
             MessageBox.Show(ex.Message,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-        public static bool ContinueSave()
+        public static bool ContinueSaving()
         {
             return YesNo("Are you sure you want to continue saving this data?");
         }
 
-        public static bool  ContinueUpdate()
+        public static bool  ContinueUpdating()
         {
             return YesNo("Are you sure you want to continue update this data?");
         }
@@ -37,7 +37,7 @@ namespace Buzlink.Procurement.UI
         {
             return YesNo(msg + "?");
         }
-        public static  bool  ContinueCancel()
+        public static  bool  ContinueCancelling ()
         {
             return YesNo("Are you sure to cancel this record?");
         }
@@ -50,11 +50,11 @@ namespace Buzlink.Procurement.UI
             return YesNo("Are you sure to deactivate this record?");
         }
 
-        public static bool  ContinueDelete()
+        public static bool  ContinueDeleting()
         {
             return YesNo("Are you sure to delete this data?");
         }
-        public static bool  ContinueApprove()
+        public static bool  ContinueApproving()
         {
             return YesNo("Are you sure you want to approve this transaction?");
         }

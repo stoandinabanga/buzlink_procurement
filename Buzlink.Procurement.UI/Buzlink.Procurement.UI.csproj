@@ -243,6 +243,12 @@
     <Compile Include="Setups\ItemMaster\ItemClass.Designer.cs">
       <DependentUpon>ItemClass.cs</DependentUpon>
     </Compile>
+    <Compile Include="TileMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TileMenu.Designer.cs">
+      <DependentUpon>TileMenu.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\Adjustments\AdjustmentsMaster.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -468,6 +474,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\Suppliers\SuppliersMaster.resx">
       <DependentUpon>SuppliersMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TileMenu.resx">
+      <DependentUpon>TileMenu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\Adjustments\AdjustmentsMaster.resx">
       <DependentUpon>AdjustmentsMaster.cs</DependentUpon>

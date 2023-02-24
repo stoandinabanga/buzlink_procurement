@@ -58,6 +58,9 @@ namespace Buzlink.Procurement.UI
             {
                 new TaskRunnder(handler).Looper();
             });
+
+            var frm = new TileMenu();
+            DisplayForms.ViewForm(frm);
         }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
