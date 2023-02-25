@@ -18,9 +18,14 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
         }
 
-        private void CreateStockOut_Load(object sender, EventArgs e)
+        private void checkEdit4_CheckedChanged(object sender, EventArgs e)
         {
+            //TODO set branch to destination branch except current User Branch
+            //else set to current User Branch
+        }
 
+        private void barButtonItem17_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
         }
     }
 }

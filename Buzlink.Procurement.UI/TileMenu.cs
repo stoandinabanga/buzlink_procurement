@@ -17,5 +17,15 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
         }
+
+        private void TileMenu_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if(e.CloseReason==CloseReason.UserClosing) e.Cancel = true;
+        }
+
+        private void TileMenu_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

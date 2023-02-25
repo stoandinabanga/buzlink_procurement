@@ -45,12 +45,27 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controllers\ProcumentController.cs" />
+    <Compile Include="Controllers\StockOutController.cs" />
+    <Compile Include="Controllers\StockInController.cs" />
+    <Compile Include="Controllers\PurchaseOrderController.cs" />
+    <Compile Include="Controllers\Item\ItemClassController.cs" />
+    <Compile Include="Controllers\CanvassController.cs" />
+    <Compile Include="Controllers\PurchaseRequestController.cs" />
+    <Compile Include="Controllers\SupplierController.cs" />
+    <Compile Include="Controllers\Item\ItemMasterController.cs" />
+    <Compile Include="Controllers\Item\ItemTypeController.cs" />
+    <Compile Include="ObjectValidators\StockOutValidator.cs" />
+    <Compile Include="ObjectValidators\StockInValidator.cs" />
+    <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />
+    <Compile Include="ObjectValidators\CanvassValidator.cs" />
+    <Compile Include="ObjectValidators\PurchaseRequestValidator.cs" />
+    <Compile Include="ObjectValidators\ItemMasterValidator.cs" />
+    <Compile Include="ObjectValidators\Item\ItemClassValidator.cs" />
+    <Compile Include="ObjectValidators\Item\ItemMasterValidator.cs" />
+    <Compile Include="ObjectValidators\Item\ItemTypeValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ObjectValidators\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
@@ -59,6 +74,10 @@
     <ProjectReference Include="..\..\buzlink_common\Repository\Repository.csproj">
       <Project>{324bd5ed-3377-45fd-ad99-32b5014a3b75}</Project>
       <Name>Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Buzlink.Procurement.Domain\Buzlink.Procurement.Domain.csproj">
+      <Project>{55B1B9E6-1447-41A3-AD63-870D0E133D39}</Project>
+      <Name>Buzlink.Procurement.Domain</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

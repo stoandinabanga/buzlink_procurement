@@ -1,4 +1,4 @@
-﻿using Buzlink.Common.Domain;
+﻿using Auth.Domain;
 using Buzlink.Procurement.UI.UI.Common;
 using DevExpress.XtraBars;
 using System;
@@ -15,7 +15,6 @@ namespace Buzlink.Procurement.UI
 {
     public partial class ProcurementMainMenu : DevExpress.XtraEditors.XtraForm
     {
-        private Login login;
         public delegate void progressHandler(int i);
         private progressHandler handler;
 
@@ -47,8 +46,6 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
         }
 
-     
-
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
             globalInfo.user = new User() { Id = "xxxxxxxxxxx"  , BranchId =  "xxxx", CompanyId =  "dfsd", FullName = "jhoncee" };
@@ -61,6 +58,7 @@ namespace Buzlink.Procurement.UI
 
             var frm = new TileMenu();
             DisplayForms.ViewForm(frm);
+ 
         }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
@@ -177,6 +175,18 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new StockOutMaster();
             DisplayForms.ViewForm(frm);
+        }
+
+        private void xtraTabbedMdiManager1_BeginFloating(object sender, DevExpress.XtraTabbedMdi.FloatingCancelEventArgs e)
+        {
+            var frm = e.ChildForm;
+            if (frm.Name == "TileMenu") e.Cancel = true; 
+        }
+
+        private void xtraTabbedMdiManager1_PageAdded(object sender, DevExpress.XtraTabbedMdi.MdiTabPageEventArgs e)
+        {
+           if(e.Page.MdiChild.Name == "TileMenu")
+            e.Page.Pinned = true;
         }
     }
 }

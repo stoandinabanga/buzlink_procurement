@@ -97,7 +97,6 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn9 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn8 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
@@ -159,11 +158,11 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl25
             // 
-            this.labelControl25.Location = new System.Drawing.Point(450, 80);
+            this.labelControl25.Location = new System.Drawing.Point(444, 80);
             this.labelControl25.Name = "labelControl25";
-            this.labelControl25.Size = new System.Drawing.Size(33, 13);
+            this.labelControl25.Size = new System.Drawing.Size(86, 13);
             this.labelControl25.TabIndex = 12;
-            this.labelControl25.Text = "Branch";
+            this.labelControl25.Text = "Charge To Branch";
             // 
             // panelControl2
             // 
@@ -358,7 +357,7 @@ namespace Buzlink.Procurement.UI
             // 
             // lookUpEdit4
             // 
-            this.lookUpEdit4.Location = new System.Drawing.Point(531, 77);
+            this.lookUpEdit4.Location = new System.Drawing.Point(537, 77);
             this.lookUpEdit4.MenuManager = this.barManager1;
             this.lookUpEdit4.Name = "lookUpEdit4";
             this.lookUpEdit4.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -468,6 +467,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem17.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.Image")));
             this.barButtonItem17.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.LargeImage")));
             this.barButtonItem17.Name = "barButtonItem17";
+            this.barButtonItem17.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem17_ItemClick);
             // 
             // bar1
             // 
@@ -576,7 +576,7 @@ namespace Buzlink.Procurement.UI
             // 
             // checkEdit5
             // 
-            this.checkEdit5.Location = new System.Drawing.Point(528, 49);
+            this.checkEdit5.Location = new System.Drawing.Point(534, 49);
             this.checkEdit5.Name = "checkEdit5";
             this.checkEdit5.Properties.Caption = "Office Consumption";
             this.checkEdit5.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
@@ -587,7 +587,7 @@ namespace Buzlink.Procurement.UI
             // 
             // checkEdit3
             // 
-            this.checkEdit3.Location = new System.Drawing.Point(688, 49);
+            this.checkEdit3.Location = new System.Drawing.Point(694, 49);
             this.checkEdit3.Name = "checkEdit3";
             this.checkEdit3.Properties.Caption = "Expired";
             this.checkEdit3.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
@@ -598,7 +598,7 @@ namespace Buzlink.Procurement.UI
             // 
             // checkEdit1
             // 
-            this.checkEdit1.Location = new System.Drawing.Point(688, 26);
+            this.checkEdit1.Location = new System.Drawing.Point(694, 26);
             this.checkEdit1.MenuManager = this.barManager1;
             this.checkEdit1.Name = "checkEdit1";
             this.checkEdit1.Properties.Caption = "Wastage/Damage";
@@ -611,17 +611,18 @@ namespace Buzlink.Procurement.UI
             // checkEdit4
             // 
             this.checkEdit4.EditValue = true;
-            this.checkEdit4.Location = new System.Drawing.Point(528, 26);
+            this.checkEdit4.Location = new System.Drawing.Point(534, 26);
             this.checkEdit4.Name = "checkEdit4";
             this.checkEdit4.Properties.Caption = "Transfer to Branch";
             this.checkEdit4.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
             this.checkEdit4.Properties.RadioGroupIndex = 0;
             this.checkEdit4.Size = new System.Drawing.Size(115, 20);
             this.checkEdit4.TabIndex = 13;
+            this.checkEdit4.CheckedChanged += new System.EventHandler(this.checkEdit4_CheckedChanged);
             // 
             // labelControl3
             // 
-            this.labelControl3.Location = new System.Drawing.Point(450, 29);
+            this.labelControl3.Location = new System.Drawing.Point(444, 29);
             this.labelControl3.Name = "labelControl3";
             this.labelControl3.Size = new System.Drawing.Size(24, 13);
             this.labelControl3.TabIndex = 12;
@@ -699,7 +700,6 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2,
             this.gridColumn9,
             this.gridColumn8,
-            this.gridColumn7,
             this.gridColumn3});
             this.gridView1.GridControl = this.gridControl1;
             this.gridView1.Name = "gridView1";
@@ -749,20 +749,6 @@ namespace Buzlink.Procurement.UI
             this.gridColumn8.VisibleIndex = 3;
             this.gridColumn8.Width = 85;
             // 
-            // gridColumn7
-            // 
-            this.gridColumn7.AppearanceCell.Options.UseTextOptions = true;
-            this.gridColumn7.AppearanceCell.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.gridColumn7.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridColumn7.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridColumn7.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.gridColumn7.Caption = "Remarks";
-            this.gridColumn7.ColumnEdit = this.repositoryItemMemoEdit1;
-            this.gridColumn7.Name = "gridColumn7";
-            this.gridColumn7.Visible = true;
-            this.gridColumn7.VisibleIndex = 4;
-            this.gridColumn7.Width = 122;
-            // 
             // gridColumn3
             // 
             this.gridColumn3.AppearanceHeader.Options.UseTextOptions = true;
@@ -787,7 +773,6 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlTop);
             this.Name = "CreateStockOut";
             this.Text = "Stock Out Entry";
-            this.Load += new System.EventHandler(this.CreateStockOut_Load);
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
             this.panelControl2.ResumeLayout(false);
@@ -889,7 +874,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn2;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn9;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn8;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn7;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn3;
     }
 }

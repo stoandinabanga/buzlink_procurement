@@ -1,5 +1,6 @@
 ﻿using Buzlink.Common.Domain.Entities;
-using Buzlink.HR.Business.Controllers;
+using Buzlink.HR.Business;
+using Buzlink.HR.Domain;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;

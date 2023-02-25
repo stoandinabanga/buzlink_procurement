@@ -31,6 +31,7 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateSupplier));
+            DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule conditionValidationRule2 = new DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule();
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
@@ -49,53 +50,60 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
-            this.xtraTabControl1 = new DevExpress.XtraTab.XtraTabControl();
-            this.xtraTabPage1 = new DevExpress.XtraTab.XtraTabPage();
-            this.gridControl1 = new DevExpress.XtraGrid.GridControl();
-            this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.xtraTabPage2 = new DevExpress.XtraTab.XtraTabPage();
-            this.gridControl2 = new DevExpress.XtraGrid.GridControl();
-            this.gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.checkEdit2 = new DevExpress.XtraEditors.CheckEdit();
-            this.checkEdit1 = new DevExpress.XtraEditors.CheckEdit();
-            this.treeListLookUpEdit1 = new DevExpress.XtraEditors.TreeListLookUpEdit();
-            this.treeListLookUpEdit1TreeList = new DevExpress.XtraTreeList.TreeList();
-            this.lookUpEdit1 = new DevExpress.XtraEditors.LookUpEdit();
-            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.termType = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.TermDays = new DevExpress.XtraEditors.SpinEdit();
+            this.CredtiLimit = new DevExpress.XtraEditors.SpinEdit();
+            this.address = new DevExpress.XtraEditors.MemoEdit();
+            this.accredited = new DevExpress.XtraEditors.CheckEdit();
+            this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.textEdit3 = new DevExpress.XtraEditors.TextEdit();
-            this.textEdit2 = new DevExpress.XtraEditors.TextEdit();
-            this.textEdit1 = new DevExpress.XtraEditors.TextEdit();
+            this.Reg2303 = new DevExpress.XtraEditors.TextEdit();
+            this.SEC = new DevExpress.XtraEditors.TextEdit();
+            this.tradename = new DevExpress.XtraEditors.TextEdit();
+            this.email = new DevExpress.XtraEditors.TextEdit();
+            this.contactName = new DevExpress.XtraEditors.TextEdit();
+            this.contactNo = new DevExpress.XtraEditors.TextEdit();
+            this.TIN = new DevExpress.XtraEditors.TextEdit();
+            this.businessName = new DevExpress.XtraEditors.TextEdit();
+            this.code = new DevExpress.XtraEditors.TextEdit();
+            this.dxValidationProvider1 = new DevExpress.XtraEditors.DXErrorProvider.DXValidationProvider(this.components);
+            this.comboBoxEdit1 = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
+            this.spinEdit1 = new DevExpress.XtraEditors.SpinEdit();
+            this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl1)).BeginInit();
-            this.xtraTabControl1.SuspendLayout();
-            this.xtraTabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
-            this.xtraTabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gridControl2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit2.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lookUpEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit3.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit2.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CredtiLimit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.accredited.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Reg2303.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SEC.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tradename.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.email.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.contactName.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.contactNo.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TIN.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dxValidationProvider1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.comboBoxEdit1.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -142,6 +150,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem4.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem4.ImageOptions.Image")));
             this.barButtonItem4.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem4.ImageOptions.LargeImage")));
             this.barButtonItem4.Name = "barButtonItem4";
+            this.barButtonItem4.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem4_ItemClick);
             // 
             // barButtonItem1
             // 
@@ -150,6 +159,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.Image")));
             this.barButtonItem1.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.LargeImage")));
             this.barButtonItem1.Name = "barButtonItem1";
+            this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
             // 
             // barButtonItem5
             // 
@@ -164,31 +174,31 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(729, 27);
+            this.barDockControlTop.Size = new System.Drawing.Size(835, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 509);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 330);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(729, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(835, 0);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 482);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 302);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(729, 27);
+            this.barDockControlRight.Location = new System.Drawing.Point(835, 28);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 482);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 302);
             // 
             // barButtonItem2
             // 
@@ -254,281 +264,361 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem9.Id = 11;
             this.barButtonItem9.Name = "barButtonItem9";
             // 
-            // xtraTabControl1
-            // 
-            this.xtraTabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.xtraTabControl1.Location = new System.Drawing.Point(12, 241);
-            this.xtraTabControl1.Name = "xtraTabControl1";
-            this.xtraTabControl1.SelectedTabPage = this.xtraTabPage1;
-            this.xtraTabControl1.Size = new System.Drawing.Size(698, 256);
-            this.xtraTabControl1.TabIndex = 13;
-            this.xtraTabControl1.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
-            this.xtraTabPage1,
-            this.xtraTabPage2});
-            // 
-            // xtraTabPage1
-            // 
-            this.xtraTabPage1.Controls.Add(this.gridControl1);
-            this.xtraTabPage1.Name = "xtraTabPage1";
-            this.xtraTabPage1.Size = new System.Drawing.Size(696, 233);
-            this.xtraTabPage1.Text = "Packing";
-            // 
-            // gridControl1
-            // 
-            this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridControl1.Location = new System.Drawing.Point(0, 0);
-            this.gridControl1.MainView = this.gridView1;
-            this.gridControl1.MenuManager = this.barManager1;
-            this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(696, 233);
-            this.gridControl1.TabIndex = 5;
-            this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
-            this.gridView1});
-            // 
-            // gridView1
-            // 
-            this.gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-            this.gridColumn1,
-            this.gridColumn2,
-            this.gridColumn3});
-            this.gridView1.GridControl = this.gridControl1;
-            this.gridView1.Name = "gridView1";
-            // 
-            // gridColumn1
-            // 
-            this.gridColumn1.Caption = "gridColumn1";
-            this.gridColumn1.Name = "gridColumn1";
-            this.gridColumn1.Visible = true;
-            this.gridColumn1.VisibleIndex = 0;
-            // 
-            // gridColumn2
-            // 
-            this.gridColumn2.Caption = "gridColumn2";
-            this.gridColumn2.Name = "gridColumn2";
-            this.gridColumn2.Visible = true;
-            this.gridColumn2.VisibleIndex = 1;
-            // 
-            // gridColumn3
-            // 
-            this.gridColumn3.Caption = "gridColumn3";
-            this.gridColumn3.Name = "gridColumn3";
-            this.gridColumn3.Visible = true;
-            this.gridColumn3.VisibleIndex = 2;
-            // 
-            // xtraTabPage2
-            // 
-            this.xtraTabPage2.Controls.Add(this.gridControl2);
-            this.xtraTabPage2.Name = "xtraTabPage2";
-            this.xtraTabPage2.Size = new System.Drawing.Size(680, 198);
-            this.xtraTabPage2.Text = "Beginning";
-            // 
-            // gridControl2
-            // 
-            this.gridControl2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridControl2.Location = new System.Drawing.Point(0, 0);
-            this.gridControl2.MainView = this.gridView2;
-            this.gridControl2.MenuManager = this.barManager1;
-            this.gridControl2.Name = "gridControl2";
-            this.gridControl2.Size = new System.Drawing.Size(680, 198);
-            this.gridControl2.TabIndex = 6;
-            this.gridControl2.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
-            this.gridView2});
-            // 
-            // gridView2
-            // 
-            this.gridView2.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-            this.gridColumn4,
-            this.gridColumn5,
-            this.gridColumn6});
-            this.gridView2.GridControl = this.gridControl2;
-            this.gridView2.Name = "gridView2";
-            // 
-            // gridColumn4
-            // 
-            this.gridColumn4.Caption = "gridColumn1";
-            this.gridColumn4.Name = "gridColumn4";
-            this.gridColumn4.Visible = true;
-            this.gridColumn4.VisibleIndex = 0;
-            // 
-            // gridColumn5
-            // 
-            this.gridColumn5.Caption = "gridColumn2";
-            this.gridColumn5.Name = "gridColumn5";
-            this.gridColumn5.Visible = true;
-            this.gridColumn5.VisibleIndex = 1;
-            // 
-            // gridColumn6
-            // 
-            this.gridColumn6.Caption = "gridColumn3";
-            this.gridColumn6.Name = "gridColumn6";
-            this.gridColumn6.Visible = true;
-            this.gridColumn6.VisibleIndex = 2;
-            // 
             // panelControl1
             // 
-            this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panelControl1.Controls.Add(this.checkEdit2);
-            this.panelControl1.Controls.Add(this.checkEdit1);
-            this.panelControl1.Controls.Add(this.treeListLookUpEdit1);
-            this.panelControl1.Controls.Add(this.lookUpEdit1);
-            this.panelControl1.Controls.Add(this.labelControl4);
+            this.panelControl1.Controls.Add(this.comboBoxEdit1);
+            this.panelControl1.Controls.Add(this.termType);
+            this.panelControl1.Controls.Add(this.TermDays);
+            this.panelControl1.Controls.Add(this.spinEdit1);
+            this.panelControl1.Controls.Add(this.CredtiLimit);
+            this.panelControl1.Controls.Add(this.address);
+            this.panelControl1.Controls.Add(this.accredited);
+            this.panelControl1.Controls.Add(this.labelControl7);
+            this.panelControl1.Controls.Add(this.labelControl6);
             this.panelControl1.Controls.Add(this.labelControl3);
+            this.panelControl1.Controls.Add(this.labelControl10);
+            this.panelControl1.Controls.Add(this.labelControl13);
+            this.panelControl1.Controls.Add(this.labelControl9);
+            this.panelControl1.Controls.Add(this.labelControl11);
+            this.panelControl1.Controls.Add(this.labelControl12);
             this.panelControl1.Controls.Add(this.labelControl5);
+            this.panelControl1.Controls.Add(this.labelControl4);
+            this.panelControl1.Controls.Add(this.labelControl15);
+            this.panelControl1.Controls.Add(this.labelControl14);
+            this.panelControl1.Controls.Add(this.labelControl8);
             this.panelControl1.Controls.Add(this.labelControl2);
             this.panelControl1.Controls.Add(this.labelControl1);
-            this.panelControl1.Controls.Add(this.textEdit3);
-            this.panelControl1.Controls.Add(this.textEdit2);
-            this.panelControl1.Controls.Add(this.textEdit1);
+            this.panelControl1.Controls.Add(this.Reg2303);
+            this.panelControl1.Controls.Add(this.SEC);
+            this.panelControl1.Controls.Add(this.tradename);
+            this.panelControl1.Controls.Add(this.email);
+            this.panelControl1.Controls.Add(this.contactName);
+            this.panelControl1.Controls.Add(this.contactNo);
+            this.panelControl1.Controls.Add(this.TIN);
+            this.panelControl1.Controls.Add(this.businessName);
+            this.panelControl1.Controls.Add(this.code);
             this.panelControl1.Location = new System.Drawing.Point(12, 33);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(698, 202);
+            this.panelControl1.Size = new System.Drawing.Size(811, 277);
             this.panelControl1.TabIndex = 12;
             // 
-            // checkEdit2
+            // termType
             // 
-            this.checkEdit2.Location = new System.Drawing.Point(267, 156);
-            this.checkEdit2.Name = "checkEdit2";
-            this.checkEdit2.Properties.Caption = "With Expiry";
-            this.checkEdit2.Size = new System.Drawing.Size(98, 18);
-            this.checkEdit2.TabIndex = 8;
-            // 
-            // checkEdit1
-            // 
-            this.checkEdit1.Location = new System.Drawing.Point(129, 156);
-            this.checkEdit1.MenuManager = this.barManager1;
-            this.checkEdit1.Name = "checkEdit1";
-            this.checkEdit1.Properties.Caption = "Discontinued";
-            this.checkEdit1.Size = new System.Drawing.Size(98, 18);
-            this.checkEdit1.TabIndex = 8;
-            // 
-            // treeListLookUpEdit1
-            // 
-            this.treeListLookUpEdit1.Location = new System.Drawing.Point(129, 74);
-            this.treeListLookUpEdit1.MenuManager = this.barManager1;
-            this.treeListLookUpEdit1.Name = "treeListLookUpEdit1";
-            this.treeListLookUpEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            this.termType.EditValue = "In-Days";
+            this.termType.Location = new System.Drawing.Point(132, 183);
+            this.termType.MenuManager = this.barManager1;
+            this.termType.Name = "termType";
+            this.termType.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.treeListLookUpEdit1.Properties.TreeList = this.treeListLookUpEdit1TreeList;
-            this.treeListLookUpEdit1.Size = new System.Drawing.Size(265, 20);
-            this.treeListLookUpEdit1.TabIndex = 7;
+            this.termType.Properties.Items.AddRange(new object[] {
+            "COD",
+            "In-Days"});
+            this.termType.Size = new System.Drawing.Size(128, 20);
+            this.termType.TabIndex = 11;
             // 
-            // treeListLookUpEdit1TreeList
+            // TermDays
             // 
-            this.treeListLookUpEdit1TreeList.Location = new System.Drawing.Point(-27, -74);
-            this.treeListLookUpEdit1TreeList.Name = "treeListLookUpEdit1TreeList";
-            this.treeListLookUpEdit1TreeList.OptionsView.ShowIndentAsRowStyle = true;
-            this.treeListLookUpEdit1TreeList.Size = new System.Drawing.Size(400, 200);
-            this.treeListLookUpEdit1TreeList.TabIndex = 0;
-            // 
-            // lookUpEdit1
-            // 
-            this.lookUpEdit1.Location = new System.Drawing.Point(129, 100);
-            this.lookUpEdit1.MenuManager = this.barManager1;
-            this.lookUpEdit1.Name = "lookUpEdit1";
-            this.lookUpEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            this.TermDays.EditValue = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.TermDays.Location = new System.Drawing.Point(266, 183);
+            this.TermDays.Name = "TermDays";
+            this.TermDays.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.lookUpEdit1.Size = new System.Drawing.Size(265, 20);
-            this.lookUpEdit1.TabIndex = 6;
+            this.TermDays.Size = new System.Drawing.Size(131, 20);
+            this.TermDays.TabIndex = 10;
             // 
-            // labelControl4
+            // CredtiLimit
             // 
-            this.labelControl4.Location = new System.Drawing.Point(32, 107);
-            this.labelControl4.Name = "labelControl4";
-            this.labelControl4.Size = new System.Drawing.Size(24, 13);
-            this.labelControl4.TabIndex = 5;
-            this.labelControl4.Text = "Type";
+            this.CredtiLimit.EditValue = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.CredtiLimit.Location = new System.Drawing.Point(132, 209);
+            this.CredtiLimit.MenuManager = this.barManager1;
+            this.CredtiLimit.Name = "CredtiLimit";
+            this.CredtiLimit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.CredtiLimit.Size = new System.Drawing.Size(128, 20);
+            this.CredtiLimit.TabIndex = 10;
+            // 
+            // address
+            // 
+            this.address.Location = new System.Drawing.Point(498, 135);
+            this.address.MenuManager = this.barManager1;
+            this.address.Name = "address";
+            this.address.Size = new System.Drawing.Size(277, 73);
+            this.address.TabIndex = 9;
+            // 
+            // accredited
+            // 
+            this.accredited.Location = new System.Drawing.Point(132, 237);
+            this.accredited.MenuManager = this.barManager1;
+            this.accredited.Name = "accredited";
+            this.accredited.Properties.Caption = "Accredited";
+            this.accredited.Properties.RadioGroupIndex = 0;
+            this.accredited.Size = new System.Drawing.Size(98, 20);
+            this.accredited.TabIndex = 8;
+            this.accredited.TabStop = false;
+            // 
+            // labelControl7
+            // 
+            this.labelControl7.Location = new System.Drawing.Point(445, 111);
+            this.labelControl7.Name = "labelControl7";
+            this.labelControl7.Size = new System.Drawing.Size(35, 13);
+            this.labelControl7.TabIndex = 5;
+            this.labelControl7.Text = "2303 #";
+            // 
+            // labelControl6
+            // 
+            this.labelControl6.Location = new System.Drawing.Point(445, 86);
+            this.labelControl6.Name = "labelControl6";
+            this.labelControl6.Size = new System.Drawing.Size(45, 13);
+            this.labelControl6.TabIndex = 5;
+            this.labelControl6.Text = "SEC Reg.";
             // 
             // labelControl3
             // 
-            this.labelControl3.Location = new System.Drawing.Point(32, 81);
+            this.labelControl3.Location = new System.Drawing.Point(33, 60);
             this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(25, 13);
+            this.labelControl3.Size = new System.Drawing.Size(58, 13);
             this.labelControl3.TabIndex = 5;
-            this.labelControl3.Text = "Class";
+            this.labelControl3.Text = "Trade Name";
+            // 
+            // labelControl10
+            // 
+            this.labelControl10.Location = new System.Drawing.Point(33, 190);
+            this.labelControl10.Name = "labelControl10";
+            this.labelControl10.Size = new System.Drawing.Size(24, 13);
+            this.labelControl10.TabIndex = 5;
+            this.labelControl10.Text = "Term";
+            // 
+            // labelControl13
+            // 
+            this.labelControl13.Location = new System.Drawing.Point(33, 244);
+            this.labelControl13.Name = "labelControl13";
+            this.labelControl13.Size = new System.Drawing.Size(63, 13);
+            this.labelControl13.TabIndex = 5;
+            this.labelControl13.Text = "Accreditation";
+            // 
+            // labelControl9
+            // 
+            this.labelControl9.Location = new System.Drawing.Point(33, 216);
+            this.labelControl9.Name = "labelControl9";
+            this.labelControl9.Size = new System.Drawing.Size(53, 13);
+            this.labelControl9.TabIndex = 5;
+            this.labelControl9.Text = "Credit Limit";
+            // 
+            // labelControl11
+            // 
+            this.labelControl11.Location = new System.Drawing.Point(33, 164);
+            this.labelControl11.Name = "labelControl11";
+            this.labelControl11.Size = new System.Drawing.Size(24, 13);
+            this.labelControl11.TabIndex = 5;
+            this.labelControl11.Text = "Email";
+            // 
+            // labelControl12
+            // 
+            this.labelControl12.Location = new System.Drawing.Point(33, 111);
+            this.labelControl12.Name = "labelControl12";
+            this.labelControl12.Size = new System.Drawing.Size(68, 13);
+            this.labelControl12.TabIndex = 5;
+            this.labelControl12.Text = "Contact Name";
             // 
             // labelControl5
             // 
-            this.labelControl5.Location = new System.Drawing.Point(32, 133);
+            this.labelControl5.Location = new System.Drawing.Point(33, 138);
             this.labelControl5.Name = "labelControl5";
-            this.labelControl5.Size = new System.Drawing.Size(38, 13);
+            this.labelControl5.Size = new System.Drawing.Size(49, 13);
             this.labelControl5.TabIndex = 5;
-            this.labelControl5.Text = "Storage";
+            this.labelControl5.Text = "Contact #";
+            // 
+            // labelControl4
+            // 
+            this.labelControl4.Location = new System.Drawing.Point(445, 134);
+            this.labelControl4.Name = "labelControl4";
+            this.labelControl4.Size = new System.Drawing.Size(39, 13);
+            this.labelControl4.TabIndex = 5;
+            this.labelControl4.Text = "Address";
+            // 
+            // labelControl8
+            // 
+            this.labelControl8.Location = new System.Drawing.Point(445, 63);
+            this.labelControl8.Name = "labelControl8";
+            this.labelControl8.Size = new System.Drawing.Size(17, 13);
+            this.labelControl8.TabIndex = 5;
+            this.labelControl8.Text = "TIN";
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(32, 55);
+            this.labelControl2.Location = new System.Drawing.Point(33, 85);
             this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(53, 13);
+            this.labelControl2.Size = new System.Drawing.Size(71, 13);
             this.labelControl2.TabIndex = 5;
-            this.labelControl2.Text = "Description";
+            this.labelControl2.Text = "Business Name";
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(32, 29);
+            this.labelControl1.Location = new System.Drawing.Point(33, 34);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(25, 13);
             this.labelControl1.TabIndex = 5;
             this.labelControl1.Text = "Code";
             // 
-            // textEdit3
+            // Reg2303
             // 
-            this.textEdit3.Location = new System.Drawing.Point(129, 130);
-            this.textEdit3.Name = "textEdit3";
-            this.textEdit3.Size = new System.Drawing.Size(265, 20);
-            this.textEdit3.TabIndex = 4;
+            this.Reg2303.Location = new System.Drawing.Point(498, 109);
+            this.Reg2303.Name = "Reg2303";
+            this.Reg2303.Size = new System.Drawing.Size(277, 20);
+            this.Reg2303.TabIndex = 4;
             // 
-            // textEdit2
+            // SEC
             // 
-            this.textEdit2.Location = new System.Drawing.Point(129, 48);
-            this.textEdit2.Name = "textEdit2";
-            this.textEdit2.Size = new System.Drawing.Size(265, 20);
-            this.textEdit2.TabIndex = 4;
+            this.SEC.Location = new System.Drawing.Point(498, 83);
+            this.SEC.Name = "SEC";
+            this.SEC.Size = new System.Drawing.Size(277, 20);
+            this.SEC.TabIndex = 4;
             // 
-            // textEdit1
+            // tradename
             // 
-            this.textEdit1.Location = new System.Drawing.Point(129, 22);
-            this.textEdit1.MenuManager = this.barManager1;
-            this.textEdit1.Name = "textEdit1";
-            this.textEdit1.Size = new System.Drawing.Size(265, 20);
-            this.textEdit1.TabIndex = 4;
+            this.tradename.Location = new System.Drawing.Point(132, 53);
+            this.tradename.Name = "tradename";
+            this.tradename.Size = new System.Drawing.Size(265, 20);
+            this.tradename.TabIndex = 4;
+            conditionValidationRule2.ConditionOperator = DevExpress.XtraEditors.DXErrorProvider.ConditionOperator.Equals;
+            conditionValidationRule2.ErrorText = "Trade Name is required";
+            conditionValidationRule2.ErrorType = DevExpress.XtraEditors.DXErrorProvider.ErrorType.Critical;
+            conditionValidationRule2.Value1 = "";
+            this.dxValidationProvider1.SetValidationRule(this.tradename, conditionValidationRule2);
+            // 
+            // email
+            // 
+            this.email.Location = new System.Drawing.Point(132, 157);
+            this.email.Name = "email";
+            this.email.Properties.Mask.EditMask = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*.\\w+([-.]\\w+)*";
+            this.email.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
+            this.email.Size = new System.Drawing.Size(265, 20);
+            this.email.TabIndex = 4;
+            // 
+            // contactName
+            // 
+            this.contactName.Location = new System.Drawing.Point(132, 104);
+            this.contactName.Name = "contactName";
+            this.contactName.Size = new System.Drawing.Size(265, 20);
+            this.contactName.TabIndex = 4;
+            // 
+            // contactNo
+            // 
+            this.contactNo.Location = new System.Drawing.Point(132, 131);
+            this.contactNo.Name = "contactNo";
+            this.contactNo.Size = new System.Drawing.Size(265, 20);
+            this.contactNo.TabIndex = 4;
+            // 
+            // TIN
+            // 
+            this.TIN.Location = new System.Drawing.Point(498, 57);
+            this.TIN.Name = "TIN";
+            this.TIN.Size = new System.Drawing.Size(277, 20);
+            this.TIN.TabIndex = 4;
+            // 
+            // businessName
+            // 
+            this.businessName.Location = new System.Drawing.Point(132, 78);
+            this.businessName.Name = "businessName";
+            this.businessName.Size = new System.Drawing.Size(265, 20);
+            this.businessName.TabIndex = 4;
+            // 
+            // code
+            // 
+            this.code.Location = new System.Drawing.Point(132, 27);
+            this.code.MenuManager = this.barManager1;
+            this.code.Name = "code";
+            this.code.Properties.ReadOnly = true;
+            this.code.Properties.UseReadOnlyAppearance = false;
+            this.code.Size = new System.Drawing.Size(265, 20);
+            this.code.TabIndex = 4;
+            // 
+            // comboBoxEdit1
+            // 
+            this.comboBoxEdit1.EditValue = "VAT";
+            this.comboBoxEdit1.Location = new System.Drawing.Point(498, 31);
+            this.comboBoxEdit1.MenuManager = this.barManager1;
+            this.comboBoxEdit1.Name = "comboBoxEdit1";
+            this.comboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.comboBoxEdit1.Properties.Items.AddRange(new object[] {
+            "VAT",
+            "NON-VAT"});
+            this.comboBoxEdit1.Size = new System.Drawing.Size(100, 20);
+            this.comboBoxEdit1.TabIndex = 12;
+            // 
+            // labelControl14
+            // 
+            this.labelControl14.Location = new System.Drawing.Point(445, 34);
+            this.labelControl14.Name = "labelControl14";
+            this.labelControl14.Size = new System.Drawing.Size(43, 13);
+            this.labelControl14.TabIndex = 5;
+            this.labelControl14.Text = "VATABLE";
+            // 
+            // spinEdit1
+            // 
+            this.spinEdit1.EditValue = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.spinEdit1.Location = new System.Drawing.Point(667, 31);
+            this.spinEdit1.Name = "spinEdit1";
+            this.spinEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.spinEdit1.Size = new System.Drawing.Size(108, 20);
+            this.spinEdit1.TabIndex = 10;
+            // 
+            // labelControl15
+            // 
+            this.labelControl15.Location = new System.Drawing.Point(615, 34);
+            this.labelControl15.Name = "labelControl15";
+            this.labelControl15.Size = new System.Drawing.Size(33, 13);
+            this.labelControl15.TabIndex = 5;
+            this.labelControl15.Text = "VAT %";
             // 
             // CreateSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(729, 509);
-            this.Controls.Add(this.xtraTabControl1);
+            this.ClientSize = new System.Drawing.Size(835, 330);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
             this.Name = "CreateSupplier";
-            this.Text = "CreateSupplier";
+            this.Text = "Supplier";
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl1)).EndInit();
-            this.xtraTabControl1.ResumeLayout(false);
-            this.xtraTabPage1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
-            this.xtraTabPage2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gridControl2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit2.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lookUpEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit3.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit2.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CredtiLimit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.accredited.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Reg2303.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SEC.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tradename.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.email.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.contactName.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.contactNo.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TIN.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dxValidationProvider1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.comboBoxEdit1.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -554,32 +644,38 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.Repository.RepositoryItemSearchControl repositoryItemSearchControl1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem8;
         private DevExpress.XtraBars.BarButtonItem barButtonItem9;
-        private DevExpress.XtraTab.XtraTabControl xtraTabControl1;
-        private DevExpress.XtraTab.XtraTabPage xtraTabPage1;
-        private DevExpress.XtraGrid.GridControl gridControl1;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn1;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn2;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn3;
-        private DevExpress.XtraTab.XtraTabPage xtraTabPage2;
-        private DevExpress.XtraGrid.GridControl gridControl2;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView2;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn4;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn5;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn6;
         private DevExpress.XtraEditors.PanelControl panelControl1;
-        private DevExpress.XtraEditors.CheckEdit checkEdit2;
-        private DevExpress.XtraEditors.CheckEdit checkEdit1;
-        private DevExpress.XtraEditors.TreeListLookUpEdit treeListLookUpEdit1;
-        private DevExpress.XtraTreeList.TreeList treeListLookUpEdit1TreeList;
-        private DevExpress.XtraEditors.LookUpEdit lookUpEdit1;
-        private DevExpress.XtraEditors.LabelControl labelControl4;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.LabelControl labelControl5;
+        private DevExpress.XtraEditors.CheckEdit accredited;
         private DevExpress.XtraEditors.LabelControl labelControl2;
         private DevExpress.XtraEditors.LabelControl labelControl1;
-        private DevExpress.XtraEditors.TextEdit textEdit3;
-        private DevExpress.XtraEditors.TextEdit textEdit2;
-        private DevExpress.XtraEditors.TextEdit textEdit1;
+        private DevExpress.XtraEditors.TextEdit businessName;
+        private DevExpress.XtraEditors.TextEdit code;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.TextEdit tradename;
+        private DevExpress.XtraEditors.DXErrorProvider.DXValidationProvider dxValidationProvider1;
+        private DevExpress.XtraEditors.LabelControl labelControl5;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.TextEdit contactNo;
+        private DevExpress.XtraEditors.ComboBoxEdit termType;
+        private DevExpress.XtraEditors.SpinEdit TermDays;
+        private DevExpress.XtraEditors.SpinEdit CredtiLimit;
+        private DevExpress.XtraEditors.MemoEdit address;
+        private DevExpress.XtraEditors.LabelControl labelControl7;
+        private DevExpress.XtraEditors.LabelControl labelControl6;
+        private DevExpress.XtraEditors.LabelControl labelControl10;
+        private DevExpress.XtraEditors.LabelControl labelControl9;
+        private DevExpress.XtraEditors.LabelControl labelControl8;
+        private DevExpress.XtraEditors.TextEdit Reg2303;
+        private DevExpress.XtraEditors.TextEdit SEC;
+        private DevExpress.XtraEditors.TextEdit TIN;
+        private DevExpress.XtraEditors.LabelControl labelControl11;
+        private DevExpress.XtraEditors.TextEdit email;
+        private DevExpress.XtraEditors.LabelControl labelControl13;
+        private DevExpress.XtraEditors.LabelControl labelControl12;
+        private DevExpress.XtraEditors.TextEdit contactName;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit1;
+        private DevExpress.XtraEditors.LabelControl labelControl14;
+        private DevExpress.XtraEditors.SpinEdit spinEdit1;
+        private DevExpress.XtraEditors.LabelControl labelControl15;
     }
 }

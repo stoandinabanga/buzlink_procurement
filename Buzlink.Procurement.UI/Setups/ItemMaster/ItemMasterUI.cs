@@ -1,5 +1,5 @@
-﻿using Buzlink.Common.Domain;
-using Buzlink.Procurement.UI;
+﻿using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
 using JDAO2;
 using System;

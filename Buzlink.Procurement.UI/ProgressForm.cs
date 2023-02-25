@@ -34,5 +34,6 @@ namespace Buzlink.Procurement.UI.Common
             else
             marqueeProgressBarControl1.Text = i.ToString();
         }  
+
     }
 }

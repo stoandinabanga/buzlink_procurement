@@ -1,4 +1,5 @@
 ﻿
+using Auth.Domain;
 using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;

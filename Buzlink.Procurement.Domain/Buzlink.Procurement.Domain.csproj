@@ -32,6 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -41,8 +42,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entities\PurchaseRequestEntity.cs" />
+    <Compile Include="StockOutEntity.cs" />
+    <Compile Include="StockInEntity.cs" />
+    <Compile Include="CanvassEntity.cs" />
+    <Compile Include="Item\ItemClassEntity.cs" />
+    <Compile Include="Item\ItemMasterEntity.cs" />
+    <Compile Include="Item\ItemTypeEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PurchaseOrderEntity.cs" />
+    <Compile Include="PurchaseRequestEntity.cs" />
+    <Compile Include="SupplierEntity.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
