@@ -15,10 +15,18 @@ namespace Buzlink.Procurement.Business
         }
         public override T AddOrUpdate<T>(T entity)
         {
-            var res = new ItemMasterValidator().Validate(entity as ItemMasterEntity);
+            var model = entity as ItemMasterEntity;
+            var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
+
+            var checkItem = Where<ItemMasterEntity>( $"Id!='{model.Id}' and (Code='{model.Code.Trim().ToLower()}' or Description='{model.Description.Trim().ToLower()}')","Code");
+            if(checkItem.Count>0) throw new System.Exception("Code or Description is already exist", null);
             return base.AddOrUpdate(entity);
         }
 
+        public void LoadPacking(ItemMasterEntity  item)
+        {
+            item.Packings = Where<PackingEntity>($"itemId='{item.Id}'", "");
+        }
     }
 }

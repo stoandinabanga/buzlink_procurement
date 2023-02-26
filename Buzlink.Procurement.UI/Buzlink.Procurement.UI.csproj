@@ -166,6 +166,12 @@
     <Compile Include="Setups\Branches\CreateBranch.Designer.cs">
       <DependentUpon>CreateBranch.cs</DependentUpon>
     </Compile>
+    <Compile Include="Setups\ItemMaster\AddPacking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\ItemMaster\AddPacking.Designer.cs">
+      <DependentUpon>AddPacking.cs</DependentUpon>
+    </Compile>
     <Compile Include="Setups\ItemMaster\CreateItem.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -358,6 +364,7 @@
       <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\ControlExtensions.cs" />
+    <Compile Include="Utilities\CreateDynmicUOMRepo.cs" />
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
@@ -408,6 +415,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\Branches\CreateBranch.resx">
       <DependentUpon>CreateBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\ItemMaster\AddPacking.resx">
+      <DependentUpon>AddPacking.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\CreateItem.resx">
       <DependentUpon>CreateItem.cs</DependentUpon>
@@ -463,6 +473,9 @@
     <EmbeddedResource Include="Transactions\PurchaseOrder\PurchaseOrderMaster.resx">
       <DependentUpon>PurchaseOrderMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseRequest\BrowseMRF.resx">
+      <DependentUpon>BrowseMRF.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\PurchaseRequest\CreatePR.resx">
       <DependentUpon>CreatePR.cs</DependentUpon>
     </EmbeddedResource>
@@ -485,6 +498,29 @@
       <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.BaseEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchController.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.Company.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.GenericController.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemClassEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemMasterEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemTypeEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PackingEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderSignatoryEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestSignatoryEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutSignatoryEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.SupplierEntity.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

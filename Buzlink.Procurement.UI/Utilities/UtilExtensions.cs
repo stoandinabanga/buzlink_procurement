@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevExpress.XtraGrid.Views.Grid;
+using System;
 using System.Text;
 
 namespace Buzlink.Procurement.UI
@@ -24,6 +25,11 @@ namespace Buzlink.Procurement.UI
             StringBuilder builder = new StringBuilder(original);
             builder.Replace(toBeReplaced, newValue);
             return builder.ToString();
+        }
+        public static void EndEdit(this GridView view)
+        {
+            view.CloseEditor();
+            view.UpdateCurrentRow();
         }
     }
 }

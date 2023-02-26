@@ -19,11 +19,12 @@ namespace Buzlink.Procurement.UI
         public CreateItem()
         {
             InitializeComponent();
-            model = new ItemMasterEntity();
+            clear();
         }
         public CreateItem(ItemMasterEntity model)
         {
             InitializeComponent();
+            clear();
             this.model = model;
             code.Text = model.Code;
             description.Text = model.Description;
@@ -31,6 +32,9 @@ namespace Buzlink.Procurement.UI
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
             discontinued.Checked = model.Discountinued;
+            UoM.EditValue = model.UoM;
+            UoM.Enabled =  model.Packings.Count>0 ? false:true;
+            UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
         } 
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -51,13 +55,21 @@ namespace Buzlink.Procurement.UI
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
                 model.Discountinued = discontinued.Checked;
+
+                if (model.cat == DateTime.MinValue || model.Packings.Count==0)
+                {
+                    model.Packings.Clear();
+                    model.Packings.Add(new PackingEntity { isBase=true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
+                }
+
                 using (var command = new UCommand())
                 {
                     var controller = new ItemMasterController(command);
                     controller.AddOrUpdate(model);
+                    model.Packings.ForEach(packing =>command.repository.AddOrUpdate(packing) );
                     if (command.Commit()) clear();
-
                 }
+
             }
             catch (Exception err)
             {
@@ -73,6 +85,9 @@ namespace Buzlink.Procurement.UI
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
             discontinued.Checked = model.Discountinued;
+            UoM.EditValue = model.UoM;
+            UoM.Enabled = true;
+            UoM.ReadOnly = false;
             loadClassAndTypes();
         }
 
@@ -103,7 +118,7 @@ namespace Buzlink.Procurement.UI
 
         private void CreateItem_Load(object sender, EventArgs e)
         {
-            clear();
+ 
 
         }
     }

@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraEditors;
+﻿using Buzlink.Procurement.Business;
+using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,9 +14,16 @@ namespace Buzlink.Procurement.UI
 {
     public partial class BrowseMRF : DevExpress.XtraEditors.XtraForm
     {
+        internal MRFEntity selectedModel;
+       
         public BrowseMRF()
         {
             InitializeComponent();
+        }
+
+         void findPerBranch(string branchId)
+        {
+
         }
     }
 }

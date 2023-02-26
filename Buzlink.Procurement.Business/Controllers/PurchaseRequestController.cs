@@ -19,5 +19,11 @@ namespace Buzlink.Procurement.Business
             if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
             return base.AddOrUpdate(entity);
         }
+        public void LoadItems(PurchaseRequestEntity model )
+        {
+            model.Items = Where<PurchaseRequestDetailEntity>($"PRId='{model.Id}'", "");
+            model.Signatories = Where<PurchaseRequestSignatoryEntity>($"PRId='{model.Id}'", "") ;
+        }
+
     }
 }

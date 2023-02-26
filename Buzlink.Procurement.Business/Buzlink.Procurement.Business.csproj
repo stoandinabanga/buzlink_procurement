@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controllers\Item\PackingController.cs" />
     <Compile Include="Controllers\StockOutController.cs" />
     <Compile Include="Controllers\StockInController.cs" />
     <Compile Include="Controllers\PurchaseOrderController.cs" />
@@ -54,6 +55,7 @@
     <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
+    <Compile Include="MRFEntity.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />
@@ -64,8 +66,11 @@
     <Compile Include="ObjectValidators\Item\ItemMasterValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemTypeValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UnitConverter.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Utilities\" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>

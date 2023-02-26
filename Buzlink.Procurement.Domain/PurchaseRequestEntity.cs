@@ -17,17 +17,42 @@ namespace Buzlink.Procurement.Domain
         public string MRFReference { get; set; }
         public string Remarks  { get; set; }
         public List<PurchaseRequestDetailEntity> Items { get; set; }
+        public List<PurchaseRequestSignatoryEntity> Signatories { get; set; }
+
+        public PurchaseRequestEntity()
+        {
+            Items = new List<PurchaseRequestDetailEntity>();
+            Signatories = new List<PurchaseRequestSignatoryEntity>();
+        }
     }
 
     public class PurchaseRequestDetailEntity:BaseEntity
     {
+        public string PRId  { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
         public double Qty { get; set; }
         public string UoM  { get; set; }
-        public double BaseQty  { get; set; }
+
+        public double ConversionFactor   { get; set; }
+        public double Converted  { get; set; }
+        public string BaseUoM  { get; set; }
+
     }
+
+    public class PurchaseRequestSignatoryEntity : BaseEntity
+    {
+        public string PRId { get; set; }
+        public string PreparedBy { get; set; }
+        public string PreparedPosition { get; set; }
+        public string PreparedDate { get; set; }
+
+        public string ApprovedBy { get; set; }
+        public string ApprovedPosition { get; set; }
+        public string ApprovedDate { get; set; }
+
+    } 
 }
 
 

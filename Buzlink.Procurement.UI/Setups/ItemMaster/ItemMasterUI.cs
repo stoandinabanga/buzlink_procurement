@@ -1,6 +1,7 @@
 ﻿using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
 using JDAO2;
 using System;
 using System.Collections.Generic;
@@ -18,10 +19,13 @@ namespace Buzlink.Procurement.UI
     {
         private ItemMasterController loader;
         private int pageindex= 0, limit=60;
+        private ItemMasterEntity selectedModel;
+
         public ItemMasterUI()
         {
             InitializeComponent();
             loader = new ItemMasterController(new UCommand(false,false));
+            gridView2.BestFitColumns();
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -44,19 +48,19 @@ namespace Buzlink.Procurement.UI
             }
             else if (string.IsNullOrWhiteSpace(fn))
             {
-                var res = loader.Where<ItemMasterEntity>(pageindex-1, limit);
+                var res = loader.Where<ItemMasterEntity>(pageindex , limit);
                 gridControl1.DataSource = res; 
             }
             else
             {
-                var res = loader.Where<ItemMasterEntity>(pageindex-1, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'","");
+                var res = loader.Where<ItemMasterEntity>(pageindex, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'","");
                 gridControl1.DataSource = res;
             }
         } 
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            var frm = new CreateItem( );
+        { 
+            var frm = new CreateItem(selectedModel);
             DisplayForms.ViewFormDialog(frm);
         }
 
@@ -101,6 +105,26 @@ namespace Buzlink.Procurement.UI
             if (e.KeyCode != Keys.Enter) return;
             searchTopWhere();
         }
+
+        private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+            var view = sender as GridView;
+            selectedModel = view.GetFocusedRow() as ItemMasterEntity;
+            loader.LoadPacking(selectedModel);
+
+        }
+
+        private void barButtonItem13_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (selectedModel == null)
+            {
+                Msg.Inform("Select Item First.");
+                return;
+            }
+            var frm = new AddPacking(selectedModel);
+            DisplayForms.ViewFormDialog(frm);
+        }
+
         private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             searchTopWhere();

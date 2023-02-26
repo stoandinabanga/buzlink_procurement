@@ -20,6 +20,7 @@ namespace Buzlink.Procurement.Domain
         public string StockOutType   { get; set; }
 
         public List<StockOutDetailEntity> Items { get; set; }
+        public StockOutSignatoryEntity  Signatory { get; set; }
     }
 
     public class StockOutDetailEntity : BaseEntity
@@ -33,4 +34,17 @@ namespace Buzlink.Procurement.Domain
         public double BaseQty { get; set; }
 
     }
+
+    public class  StockOutSignatoryEntity : BaseEntity
+    {
+        public string PreparedBy { get; set; }
+        public string PreparedPosition { get; set; }
+        public string PreparedDate { get; set; }
+
+        public string ApprovedBy { get; set; }
+        public string ApprovedPosition { get; set; }
+        public string ApprovedDate { get; set; }
+
+    }
+
 }

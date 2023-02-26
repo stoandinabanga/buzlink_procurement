@@ -51,4 +51,13 @@ namespace Buzlink.Procurement.Domain
         public decimal Price { get; set; }
 
     }
+
+    public class PurchaseOrderSignatoryEntity : BaseEntity
+    {
+        public int SignOrder  { get; set; }
+        public string Name { get; set; }
+        public string Position { get; set; }
+        public string SignDate { get; set; }
+
+    }
 }
