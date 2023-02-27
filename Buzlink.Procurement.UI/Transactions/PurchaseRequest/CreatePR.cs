@@ -1,4 +1,6 @@
-﻿using Buzlink.Common.Domain;
+﻿using Auth.Business;
+using Auth.Domain;
+using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
@@ -22,7 +24,7 @@ namespace Buzlink.Procurement.UI
         private BranchController branchController  = new BranchController(new UCommand());
         private PurchaseRequestController controller  = new PurchaseRequestController(new UCommand());
         private ItemMasterController itemController = new ItemMasterController(new UCommand());
-        
+        private UserController userController = new UserController(new UCommand());
         public CreatePR()
         {
             InitializeComponent();
@@ -32,17 +34,39 @@ namespace Buzlink.Procurement.UI
         }
         public CreatePR(PurchaseRequestEntity model)
         {
-            InitializeComponent();
-            uomManager = new DynamicUoMRepoManager();
-            uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
-            clear();
-            this.model = model;
-            transDate.DateTime = model.TransDate;
-            reference.Text = model.Reference;
-            branch.EditValue = model.BranchId;
-            Mrf.Text = model.MRFReference;
-            Remarks.Text = model.Remarks;
-            gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
+            try
+            {
+                InitializeComponent();
+                uomManager = new DynamicUoMRepoManager();
+                uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
+               
+                clear();
+
+                this.model = model;
+                transDate.DateTime = model.TransDate;
+                reference.Text = model.Reference;
+                branch.EditValue = model.BranchId;
+                Mrf.Text = model.MRFReference;
+                Remarks.Text = model.Remarks;
+                gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
+
+                preparedname.Text = model.PreparedBy;
+                preparedPosition.Text = model.PreparedPosition;
+                preparedDate.DateTime = model.PreparedDate;
+
+                approvername.EditValue = model.ApprovedById;
+                approverPosition.Text = model.ApprovedPosition;
+                approvedDate.DateTime = model.ApprovedDate;
+
+                if (model.Status == "Approved")
+                {
+                    approvername.Enabled = false;
+                    approverPosition.Enabled = false;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(PackingEntity packing, PackingEntity basePacking, Repository.IEntity row)
@@ -75,12 +99,29 @@ namespace Buzlink.Procurement.UI
                 model.BranchId = (string)branch.EditValue;
                 model.MRFId = (string)reference.EditValue;
                 model.Remarks = Remarks.Text;
+
+                model.PreparedBy = globalInfo.user.FullName;
+                model.PreparedPosition = globalInfo.user.Position;
+                model.PreparedDate = preparedDate.DateTime;
+                model.PreparedById = globalInfo.user.Id;
+
+                if (approvername.ItemIndex > -1 && model.Status=="For Approval")
+                {
+                    model.ApprovedBy = approvername.Text;
+                    model.ApprovedPosition = approverPosition.Text;
+                    model.ApprovedDate = approvedDate.DateTime;
+                    model.ApprovedById = (string) approvername.EditValue;
+                }
+
                 using (var command = new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
                     controller.AddOrUpdate(model);
+                    command.repository.Delete<PurchaseRequestDetailEntity>($"PRId='{model.Id}'");
+                    
                     foreach (var item in model.Items)
                     {
+                        item.cat = DateTime.MinValue;
                         item.PRId = model.Id;
                         command.repository.AddOrUpdate(item);
                     }
@@ -96,6 +137,7 @@ namespace Buzlink.Procurement.UI
 
         void clear() {
             model = new PurchaseRequestEntity();
+
             gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
             branch.EditValue = "";
             Mrf.EditValue = "";
@@ -107,7 +149,20 @@ namespace Buzlink.Procurement.UI
             repoItemCode.DataSource = itemMaster; 
             repoItemDescription.DataSource = itemMaster;
             branch.Properties.DataSource = branchController.FindAll<BranchEntity>("");
-        
+
+
+            preparedname.Text = globalInfo.user.FullName;
+            preparedPosition.Text = globalInfo.user.Position;
+            preparedDate.DateTime = DateTime.Today;
+
+            userController = new UserController(new UCommand());
+
+            approvername.Properties.DataSource = userController.FindAllByStatus();
+            approvedDate.DateTime = DateTime.Today;
+
+            approvername.Enabled = true;
+            approverPosition.Enabled = true;
+
         }
 
         string generateReference() {
@@ -164,6 +219,20 @@ namespace Buzlink.Procurement.UI
         {
 
         }
+        private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
+                detail.ItemCode = repo.Code;
+                detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
 
         private void repoItemCode_EditValueChanged(object sender, EventArgs e)
         {
@@ -173,6 +242,7 @@ namespace Buzlink.Procurement.UI
                 var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
             }
             catch (Exception ex)
             {
@@ -186,17 +256,31 @@ namespace Buzlink.Procurement.UI
 
         private void gridView1_FocusedColumnChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedColumnChangedEventArgs e)
         {
+            //try
+            //{
+            //    if (e.FocusedColumn.FieldName == "ItemId")
+            //    {
+            //        var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
+            //        if(detail!=null) detail.UoM ="";
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //}
+        }
+
+        private void approvername_EditValueChanged(object sender, EventArgs e)
+        {
             try
             {
-                if (e.FocusedColumn.FieldName == "ItemId")
-                {
-                    var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
-                    if(detail!=null)  detail.UoM = "";
-                }
+                var user = approvername.GetSelectedDataRow() as User;
+                approverPosition.Text = user?.Position;
             }
             catch (Exception ex)
             {
             }
         }
+
+
     }
 }

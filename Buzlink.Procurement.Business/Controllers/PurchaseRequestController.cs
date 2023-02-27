@@ -22,7 +22,6 @@ namespace Buzlink.Procurement.Business
         public void LoadItems(PurchaseRequestEntity model )
         {
             model.Items = Where<PurchaseRequestDetailEntity>($"PRId='{model.Id}'", "");
-            model.Signatories = Where<PurchaseRequestSignatoryEntity>($"PRId='{model.Id}'", "") ;
         }
 
     }

@@ -52,6 +52,7 @@
     <Compile Include="PurchaseOrderEntity.cs" />
     <Compile Include="PurchaseRequestEntity.cs" />
     <Compile Include="SupplierEntity.cs" />
+    <Compile Include="WarehouseEntity.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">

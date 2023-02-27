@@ -16,14 +16,24 @@ namespace Buzlink.Procurement.Domain
         public DateTime MRFTransDate  { get; set; }
         public string MRFReference { get; set; }
         public string Remarks  { get; set; }
-        public List<PurchaseRequestDetailEntity> Items { get; set; }
-        public List<PurchaseRequestSignatoryEntity> Signatories { get; set; }
+        public string Status { get; set; } = "For Approval";
 
+        public string PreparedById { get; set; }
+        public string PreparedBy { get; set; }
+        public string PreparedPosition { get; set; }
+        public DateTime PreparedDate { get; set; }
+
+        public string ApprovedById { get; set; }
+        public string ApprovedBy { get; set; }
+        public string ApprovedPosition { get; set; }
+        public DateTime ApprovedDate { get; set; }
+
+        public List<PurchaseRequestDetailEntity> Items { get; set; }
         public PurchaseRequestEntity()
         {
             Items = new List<PurchaseRequestDetailEntity>();
-            Signatories = new List<PurchaseRequestSignatoryEntity>();
         }
+
     }
 
     public class PurchaseRequestDetailEntity:BaseEntity
@@ -41,18 +51,6 @@ namespace Buzlink.Procurement.Domain
 
     }
 
-    public class PurchaseRequestSignatoryEntity : BaseEntity
-    {
-        public string PRId { get; set; }
-        public string PreparedBy { get; set; }
-        public string PreparedPosition { get; set; }
-        public string PreparedDate { get; set; }
-
-        public string ApprovedBy { get; set; }
-        public string ApprovedPosition { get; set; }
-        public string ApprovedDate { get; set; }
-
-    } 
 }
 
 

@@ -21,20 +21,31 @@ namespace Buzlink.Procurement.Domain
         public string SupplierAddress { get; set; }
         public string SupplierTIN { get; set; }
         public string SupplierContact  { get; set; }
+
+        public string PreparedById { get; set; }
+        public string PreparedBy { get; set; }
+        public string PreparedPosition { get; set; }
+        public DateTime PreparedDate { get; set; }
+
+        public string ApprovedById { get; set; }
+        public string ApprovedBy { get; set; }
+        public string ApprovedPosition { get; set; }
+        public DateTime ApprovedDate { get; set; } 
+        public string Status { get; set; }
+
         public List<CanvassDetailEntity> Items { get; set; }
     }
 
     public class CanvassDetailEntity : BaseEntity
     {
+        public string CanvassId  { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
         public double Qty { get; set; }
         public string UoM { get; set; }
         public double BaseQty { get; set; }
-
         public decimal Price  { get; set; }
         public bool isAwarded  { get; set; }
-
     }
 }

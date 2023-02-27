@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
                 empHead.Text = model.HeadId;
                 mainBranch.EditValue = model.ParentId;
                 empHead.EditValue = model.HeadId;
+                toggleSwitch1.IsOn = model.Status == "Active" ? true : false;
             }
             catch (Exception ex)
             {
@@ -58,7 +59,7 @@ namespace Buzlink.Procurement.UI
                 model.HeadName = empHead.Text;
                 model.Contact = contact.Text;
                 model.Address = address.Text;
-                model.Status = "ACTIVE";
+                model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
                 model.ParentId = (string)mainBranch.EditValue;
                 model.CompanyId = model.ParentId=="" ? "" :   globalInfo.user.CompanyId;
 
@@ -81,6 +82,7 @@ namespace Buzlink.Procurement.UI
             description.Text = "";
             contact.Text = "";
             address.Text = "";
+            toggleSwitch1.IsOn = true;
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

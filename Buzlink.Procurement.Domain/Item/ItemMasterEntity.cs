@@ -19,8 +19,9 @@ namespace Buzlink.Procurement.Domain
         public string Type { get; set; }
         public string Storage { get; set; }
         public bool WithExpiry { get; set; }
-        public bool Discountinued { get; set; }
+        public bool Discountinued { get; set; } 
         public List<PackingEntity> Packings  { get; set; }
+
         public ItemMasterEntity()
         {
             Packings = new List<PackingEntity>();

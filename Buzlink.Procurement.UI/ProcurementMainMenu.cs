@@ -48,7 +48,7 @@ namespace Buzlink.Procurement.UI
 
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
-            globalInfo.user = new User() { Id = "xxxxxxxxxxx"  , BranchId =  "xxxx", CompanyId =  "dfsd", FullName = "jhoncee" };
+            globalInfo.user = new User() { Id = "xxxxxxxxxxx" ,Position="Procurement Clerk" , BranchId =  "xxxx", CompanyId =  "dfsd", FullName = "jhoncee",Email="johndoe@gmail.com",   EmployeeId="x1", Status="Active" };
             Buzlink.HR.UI.Utilities.globalInfo.user = globalInfo.user;
             handler = UpdateProgressBar;
             Task.Factory.StartNew(() =>
@@ -187,6 +187,18 @@ namespace Buzlink.Procurement.UI
         {
            if(e.Page.MdiChild.Name == "TileMenu")
             e.Page.Pinned = true;
+        }
+
+        private void barButtonItem25_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new WarehouseMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new SystemSettings ();
+            DisplayForms.ViewForm(frm);
         }
     }
 }

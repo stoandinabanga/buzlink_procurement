@@ -21,8 +21,9 @@ namespace Buzlink.Procurement.Business
            .NotNull();
 
             RuleFor(e => e.BranchId)
-           .NotEmpty()
-           .NotNull();
+           .NotEmpty().WithMessage("Select Branch")
+           .NotNull().WithMessage("Select Branch")
+           ;
 
             RuleForEach(model => model.Items).SetValidator(new PurchaseRequestChildValidator());
         }
