@@ -60,6 +60,11 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
+            this.branchEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.treeListLookUpEdit1TreeList = new DevExpress.XtraTreeList.TreeList();
+            this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.Mrf = new DevExpress.XtraEditors.ButtonEdit();
             this.Remarks = new DevExpress.XtraEditors.MemoEdit();
             this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
@@ -96,15 +101,13 @@ namespace Buzlink.Procurement.UI
             this.colUoM = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
-            this.treeListLookUpEdit1TreeList = new DevExpress.XtraTreeList.TreeList();
-            this.branchEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Mrf.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Remarks.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).BeginInit();
@@ -126,9 +129,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -202,6 +202,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem10.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem10.ImageOptions.Image")));
             this.barButtonItem10.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem10.ImageOptions.LargeImage")));
             this.barButtonItem10.Name = "barButtonItem10";
+            this.barButtonItem10.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem10_ItemClick);
             // 
             // barButtonItem11
             // 
@@ -361,6 +362,55 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(859, 105);
             this.panelControl1.TabIndex = 4;
+            // 
+            // branch
+            // 
+            this.branch.EditValue = "";
+            this.branch.Location = new System.Drawing.Point(101, 70);
+            this.branch.MenuManager = this.barManager1;
+            this.branch.Name = "branch";
+            this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.branch.Properties.DataSource = this.branchEntityBindingSource;
+            this.branch.Properties.DisplayMember = "Description";
+            this.branch.Properties.NullText = "";
+            this.branch.Properties.TreeList = this.treeListLookUpEdit1TreeList;
+            this.branch.Properties.ValueMember = "Id";
+            this.branch.Size = new System.Drawing.Size(291, 20);
+            this.branch.TabIndex = 6;
+            // 
+            // branchEntityBindingSource
+            // 
+            this.branchEntityBindingSource.DataSource = typeof(Buzlink.Common.Domain.BranchEntity);
+            // 
+            // treeListLookUpEdit1TreeList
+            // 
+            this.treeListLookUpEdit1TreeList.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
+            this.treeListColumn1,
+            this.treeListColumn2});
+            this.treeListLookUpEdit1TreeList.KeyFieldName = "Id";
+            this.treeListLookUpEdit1TreeList.Location = new System.Drawing.Point(0, 0);
+            this.treeListLookUpEdit1TreeList.Name = "treeListLookUpEdit1TreeList";
+            this.treeListLookUpEdit1TreeList.OptionsView.ShowIndentAsRowStyle = true;
+            this.treeListLookUpEdit1TreeList.ParentFieldName = "ParentId";
+            this.treeListLookUpEdit1TreeList.Size = new System.Drawing.Size(400, 200);
+            this.treeListLookUpEdit1TreeList.TabIndex = 0;
+            // 
+            // treeListColumn1
+            // 
+            this.treeListColumn1.Caption = "Code";
+            this.treeListColumn1.FieldName = "Code";
+            this.treeListColumn1.Name = "treeListColumn1";
+            this.treeListColumn1.Visible = true;
+            this.treeListColumn1.VisibleIndex = 0;
+            // 
+            // treeListColumn2
+            // 
+            this.treeListColumn2.Caption = "Description";
+            this.treeListColumn2.FieldName = "Description";
+            this.treeListColumn2.Name = "treeListColumn2";
+            this.treeListColumn2.Visible = true;
+            this.treeListColumn2.VisibleIndex = 1;
             // 
             // Mrf
             // 
@@ -674,45 +724,53 @@ namespace Buzlink.Procurement.UI
             // 
             // colItemCode
             // 
-            this.colItemCode.Caption = "Code";
+            this.colItemCode.Caption = "ITEM CODE";
             this.colItemCode.ColumnEdit = this.repoItemCode;
             this.colItemCode.FieldName = "ItemId";
             this.colItemCode.Name = "colItemCode";
             this.colItemCode.Visible = true;
             this.colItemCode.VisibleIndex = 0;
+            this.colItemCode.Width = 223;
             // 
             // colItemId
             // 
-            this.colItemId.Caption = "Item";
+            this.colItemId.Caption = "ITEM DESCRIPTION";
             this.colItemId.ColumnEdit = this.repoItemDescription;
             this.colItemId.FieldName = "ItemId";
             this.colItemId.Name = "colItemId";
             this.colItemId.Visible = true;
             this.colItemId.VisibleIndex = 1;
+            this.colItemId.Width = 405;
             // 
             // colQty
             // 
-            this.colQty.Caption = "Qty";
+            this.colQty.Caption = "QUANTITY";
             this.colQty.FieldName = "Qty";
             this.colQty.Name = "colQty";
             this.colQty.Visible = true;
             this.colQty.VisibleIndex = 2;
+            this.colQty.Width = 89;
             // 
             // colUoM
             // 
-            this.colUoM.Caption = "UoM";
+            this.colUoM.Caption = "UNIT";
             this.colUoM.FieldName = "UoM";
             this.colUoM.Name = "colUoM";
             this.colUoM.Visible = true;
             this.colUoM.VisibleIndex = 3;
+            this.colUoM.Width = 97;
             // 
             // gridColumn1
             // 
+            this.gridColumn1.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridColumn1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn1.Caption = "X";
             this.gridColumn1.ColumnEdit = this.repositoryItemButtonEdit1;
+            this.gridColumn1.MaxWidth = 20;
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
             this.gridColumn1.VisibleIndex = 4;
+            this.gridColumn1.Width = 20;
             // 
             // repositoryItemButtonEdit1
             // 
@@ -722,55 +780,6 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
             this.repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit1.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit1_ButtonClick);
-            // 
-            // branch
-            // 
-            this.branch.EditValue = "";
-            this.branch.Location = new System.Drawing.Point(101, 70);
-            this.branch.MenuManager = this.barManager1;
-            this.branch.Name = "branch";
-            this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.branch.Properties.DataSource = this.branchEntityBindingSource;
-            this.branch.Properties.DisplayMember = "Description";
-            this.branch.Properties.NullText = "";
-            this.branch.Properties.TreeList = this.treeListLookUpEdit1TreeList;
-            this.branch.Properties.ValueMember = "Id";
-            this.branch.Size = new System.Drawing.Size(291, 20);
-            this.branch.TabIndex = 6;
-            // 
-            // treeListLookUpEdit1TreeList
-            // 
-            this.treeListLookUpEdit1TreeList.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
-            this.treeListColumn1,
-            this.treeListColumn2});
-            this.treeListLookUpEdit1TreeList.KeyFieldName = "Id";
-            this.treeListLookUpEdit1TreeList.Location = new System.Drawing.Point(0, 0);
-            this.treeListLookUpEdit1TreeList.Name = "treeListLookUpEdit1TreeList";
-            this.treeListLookUpEdit1TreeList.OptionsView.ShowIndentAsRowStyle = true;
-            this.treeListLookUpEdit1TreeList.ParentFieldName = "ParentId";
-            this.treeListLookUpEdit1TreeList.Size = new System.Drawing.Size(400, 200);
-            this.treeListLookUpEdit1TreeList.TabIndex = 0;
-            // 
-            // branchEntityBindingSource
-            // 
-            this.branchEntityBindingSource.DataSource = typeof(Buzlink.Common.Domain.BranchEntity);
-            // 
-            // treeListColumn1
-            // 
-            this.treeListColumn1.Caption = "Code";
-            this.treeListColumn1.FieldName = "Code";
-            this.treeListColumn1.Name = "treeListColumn1";
-            this.treeListColumn1.Visible = true;
-            this.treeListColumn1.VisibleIndex = 0;
-            // 
-            // treeListColumn2
-            // 
-            this.treeListColumn2.Caption = "Description";
-            this.treeListColumn2.FieldName = "Description";
-            this.treeListColumn2.Name = "treeListColumn2";
-            this.treeListColumn2.Visible = true;
-            this.treeListColumn2.VisibleIndex = 1;
             // 
             // CreatePR
             // 
@@ -792,6 +801,9 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Mrf.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Remarks.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).EndInit();
@@ -814,9 +826,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

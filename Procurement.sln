@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Domain", "..\buzlink_c
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthUI", "..\buzlink_common\AuthUI\AuthUI.csproj", "{79213529-FEA5-45FB-AF91-83FD54729F8E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.HR.Domain", "..\buzlinkHR\Buzlink.HR.Domain\Buzlink.HR.Domain.csproj", "{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -106,6 +108,12 @@ Global
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

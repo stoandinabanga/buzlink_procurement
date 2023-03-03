@@ -15,12 +15,10 @@ namespace Buzlink.Procurement.UI
 {
     public partial class SuppliersMaster : DevExpress.XtraEditors.XtraForm
     {
-        private SupplierController loader;
         private int pageindex = 0, limit = 60;
         public SuppliersMaster()
         {
             InitializeComponent();
-            loader = new SupplierController(new UCommand());
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -31,24 +29,30 @@ namespace Buzlink.Procurement.UI
 
         void searchTopWhere(bool all = false)
         {
-            string fn = "";
-            if (barEditItem1.EditValue != null)
-                fn = barEditItem1.EditValue.ToString();
+            using (var command=new UCommand(false,false))
+            {
 
-            if (all)
-            {
-                var res = loader.FindAll<SupplierEntity>("");
-                gridControl1.DataSource = res;
-            }
-            else if (string.IsNullOrWhiteSpace(fn))
-            {
-                var res = loader.Where<ItemMasterEntity>(pageindex - 1, limit);
-                gridControl1.DataSource = res;
-            }
-            else
-            {
-                var res = loader.Where<ItemMasterEntity>(pageindex - 1, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'", "");
-                gridControl1.DataSource = res;
+            string fn = "";
+
+             var loader = new SupplierController(command);
+
+                if (barEditItem1.EditValue != null)  fn = barEditItem1.EditValue.ToString();
+
+                if (all)
+                {
+                    var res = command.repository.FindAll<SupplierEntity>("", "");
+                    gridControl1.DataSource = res;
+                }
+                else if (string.IsNullOrWhiteSpace(fn))
+                {
+                    var res = command.repository.Where<ItemMasterEntity>(pageindex - 1, limit,"","", "");
+                    gridControl1.DataSource = res;
+                }
+                else
+                {
+                    var res = command.repository.Where<ItemMasterEntity>(pageindex - 1, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'", "", "");
+                    gridControl1.DataSource = res;
+                }
             }
         }
 

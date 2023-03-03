@@ -1,28 +1,54 @@
 ﻿using Buzlink.Common.Domain;
 using Buzlink.Procurement.Domain;
 using Repository;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  PurchaseRequestController   : GenericController
+    public  class  PurchaseRequestController :  GenericController
     {
         private IUnitofWork service;
-        public PurchaseRequestController(IUnitofWork service) : base(service)
+        public PurchaseRequestController(IUnitofWork service) 
         {
             this.service = service;
         }
-        public override T AddOrUpdate<T>(T entity)
+
+        public IList<PurchaseRequestEntity> FindAll()
         {
-            var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
-            if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return base.AddOrUpdate(entity);
-        }
-        public void LoadItems(PurchaseRequestEntity model )
-        {
-            model.Items = Where<PurchaseRequestDetailEntity>($"PRId='{model.Id}'", "");
+            return service.repository.FindAll<PurchaseRequestEntity>("", "");
         }
 
+        public void LoadItems(PurchaseRequestEntity model )
+        {
+            try
+            {
+                if (model == null) return;
+                model.Items = this.service.repository.Where<PurchaseRequestDetailEntity>($"PRId='{model.Id}'", "", "");
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        /// <summary>
+        /// For Canvass Browse
+        /// </summary>
+        /// <param name="branchId"></param>
+        /// <returns></returns>
+        public List<PurchaseRequestEntity> BrowseApprovedPR(string branchId)
+        {
+           var models= service.repository.Where<PurchaseRequestEntity>($"Closed='False' and  status='Approved' and branchId like '{branchId}'", "", "");
+           return models;
+        }
+
+        public override T ValidateAndSave<T>(T entity)
+        {
+            var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
+            if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            return service.repository.AddOrUpdate(entity);
+        }
     }
 }

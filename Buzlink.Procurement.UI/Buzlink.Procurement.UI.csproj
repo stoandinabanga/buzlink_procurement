@@ -273,6 +273,13 @@
     <Compile Include="Transactions\Canvass\CanvassMaster.Designer.cs">
       <DependentUpon>CanvassMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\Canvass\CanvassSupplierDto.cs" />
+    <Compile Include="Transactions\Canvass\CanvassSupplierSelection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CanvassSupplierSelection.Designer.cs">
+      <DependentUpon>CanvassSupplierSelection.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\Canvass\CreateCanvass.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -386,6 +393,7 @@
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
+    <Compile Include="Utilities\InitializedData.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
@@ -483,8 +491,12 @@
     <EmbeddedResource Include="Transactions\Canvass\CanvassMaster.resx">
       <DependentUpon>CanvassMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Canvass\CanvassSupplierSelection.resx">
+      <DependentUpon>CanvassSupplierSelection.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\Canvass\CreateCanvass.resx">
       <DependentUpon>CreateCanvass.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\ItemMerging\CreateItemMerging.resx">
       <DependentUpon>CreateItemMerging.cs</DependentUpon>
@@ -545,7 +557,6 @@
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderSignatoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestEntity.datasource" />
-    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestSignatoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutDetailEntity.datasource" />

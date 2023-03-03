@@ -15,11 +15,9 @@ namespace Buzlink.Procurement.UI
 {
     public partial class PRMaster : DevExpress.XtraEditors.XtraForm
     {
-        private PurchaseRequestController controller;
         public PRMaster()
         {
             InitializeComponent();
-            controller = new PurchaseRequestController(new UCommand());
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -35,37 +33,55 @@ namespace Buzlink.Procurement.UI
         }
         void loadData()
         {
-            controller = new PurchaseRequestController(new UCommand());
-            gridControl1.DataSource = controller.FindAll<PurchaseRequestEntity>("");
+            using (var command=new UCommand())
+            {
+                gridControl1.DataSource = new PurchaseRequestController(command).FindAll();
+            }
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            controller = new PurchaseRequestController(new UCommand());
-            var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
-            controller.LoadItems(pr);
-            var frm = new CreatePR(pr);
-            DisplayForms.ViewFormFloat(frm);
+            try
+            {
+                var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+                loadItems(pr);
+                var frm = new CreatePR(pr);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void bandedGridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            controller = new PurchaseRequestController(new UCommand());
             var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
-            controller.LoadItems(pr);
+            loadItems(pr);
         }
 
         private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-            controller = new PurchaseRequestController(new UCommand());
             var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
-            controller.LoadItems(pr);
+            loadItems(pr);
+        }
+
+       void  loadItems(PurchaseRequestEntity prmodel)
+        {
+            using (var command = new UCommand()) 
+            {
+                var  controller = new PurchaseRequestController(command);
+                controller.LoadItems(prmodel);
+            }
         }
 
         private void PRMaster_Load(object sender, EventArgs e)
         {
             gridView2.BestFitColumns();
             gridView2.OptionsView.ColumnAutoWidth = false;
+        }
+
+        private void gridControl1_Click(object sender, EventArgs e)
+        {
         }
     }
 }

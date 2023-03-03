@@ -84,9 +84,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 397);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 357);
             // 
             // barManager1
             // 
@@ -241,23 +241,23 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(903, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(876, 27);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 425);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 384);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(903, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(876, 0);
             // 
             // barDockControl1
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(903, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(876, 27);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 397);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 357);
             // 
             // barButtonItem1
             // 
@@ -285,9 +285,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(903, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(876, 27);
             this.barDockControlRight.Manager = null;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 397);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 357);
             // 
             // bar2
             // 
@@ -307,10 +307,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.supplierEntityBindingSource.DataSource = typeof(Buzlink.Procurement.Domain.SupplierEntity);
             // 
-            // genericControllerBindingSource
-            // 
-            this.genericControllerBindingSource.DataSource = typeof(Buzlink.Common.Domain.GenericController);
-            // 
             // branchEntityBindingSource
             // 
             this.branchEntityBindingSource.DataSource = typeof(Buzlink.Common.Domain.BranchEntity);
@@ -326,13 +322,13 @@ namespace Buzlink.Procurement.UI
             this.treeList1.DataSource = this.branchEntityBindingSource;
             this.treeList1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.treeList1.KeyFieldName = "Id";
-            this.treeList1.Location = new System.Drawing.Point(0, 28);
+            this.treeList1.Location = new System.Drawing.Point(0, 27);
             this.treeList1.MenuManager = this.barManager1;
             this.treeList1.Name = "treeList1";
             this.treeList1.OptionsBehavior.Editable = false;
             this.treeList1.OptionsBehavior.ReadOnly = true;
             this.treeList1.ParentFieldName = "ParentId";
-            this.treeList1.Size = new System.Drawing.Size(903, 397);
+            this.treeList1.Size = new System.Drawing.Size(876, 357);
             this.treeList1.TabIndex = 27;
             this.treeList1.FocusedNodeChanged += new DevExpress.XtraTreeList.FocusedNodeChangedEventHandler(this.treeList1_FocusedNodeChanged);
             // 
@@ -386,7 +382,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(903, 425);
+            this.ClientSize = new System.Drawing.Size(876, 384);
             this.Controls.Add(this.treeList1);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlLeft);

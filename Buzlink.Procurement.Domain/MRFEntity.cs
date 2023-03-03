@@ -5,13 +5,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Buzlink.Procurement.Business
+namespace Buzlink.Procurement.Domain
 {
    public class MRFEntity:BaseEntity
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string BranchId { get; set; }
-
     }
 }

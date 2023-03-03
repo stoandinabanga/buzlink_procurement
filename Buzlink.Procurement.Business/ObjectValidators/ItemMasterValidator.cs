@@ -15,7 +15,6 @@ namespace Buzlink.Procurement.Business
             RuleFor(e => e.TradeName)
             .NotEmpty()
             .NotNull();
-
         }
     }
 }

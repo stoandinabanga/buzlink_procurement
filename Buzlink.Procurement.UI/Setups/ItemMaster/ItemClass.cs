@@ -34,7 +34,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new ItemClassController(command);
-                    controller.AddOrUpdate(model);
+                    controller.ValidateAndSave(model);
                     if ( command.Commit()) clear();
                 }
             }
@@ -51,9 +51,13 @@ namespace Buzlink.Procurement.UI
 
       void loadCategories()
         {
-            var models = new ItemClassController(new UCommand()).Where<ItemClassEntity>($"Active='True'","") ;
-            treeList1.DataSource = models;
-            treeListLookUpEdit1.Properties.DataSource = models;
+            using (var command=new UCommand())
+            {
+                var controller = new ItemClassController(command);
+                var models = controller.LoadActive();
+                treeList1.DataSource = models;
+                treeListLookUpEdit1.Properties.DataSource = models;
+            }
         }
 
         private void ItemCategory_Load(object sender, EventArgs e)

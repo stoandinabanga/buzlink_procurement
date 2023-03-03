@@ -7,8 +7,6 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreateBranch : DevExpress.XtraEditors.XtraForm
     {
-        private BranchController controller = new BranchController(new UCommand());
-        private EmployeeController employeeController = new EmployeeController(new UCommand());
         private BranchEntity model;
         public CreateBranch()
         {
@@ -36,11 +34,18 @@ namespace Buzlink.Procurement.UI
             }
         }
 
+        void loadInitData()
+        {
+            using (var command = new UCommand())
+            {
+
+                empHead.Properties.DataSource = command.repository.FindAll<Employee>("", "");
+                mainBranch.Properties.DataSource = command.repository.FindAll<BranchEntity>("", "");
+            }
+        }
         private void CreateBranch_Load(object sender, EventArgs e)
         {
-            empHead.Properties.DataSource = new HRController(new UCommand()).FindAll<Employee>("");
-            controller = new BranchController(new UCommand());
-            mainBranch.Properties.DataSource = controller.FindAll<BranchEntity>("");
+            loadInitData();
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -65,8 +70,8 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    controller = new BranchController(command);
-                    controller.AddOrUpdate(model);
+                    var controller = new BranchController(command);
+                    controller.ValidateAndSave(model);
                     if (command.Commit()) clear();
                 }
 
@@ -77,7 +82,7 @@ namespace Buzlink.Procurement.UI
             }
         }
         void clear() {
-            empHead.Properties.DataSource = employeeController.Where<Employee>($"", "");
+            loadInitData();
             code.Text = "";
             description.Text = "";
             contact.Text = "";
@@ -110,7 +115,6 @@ namespace Buzlink.Procurement.UI
 
         private void mainBranch_EditValueChanged(object sender, EventArgs e)
         {
-          
         }
 
         private void mainBranch_EditValueChanged_1(object sender, EventArgs e)

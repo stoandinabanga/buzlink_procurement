@@ -15,11 +15,9 @@ namespace Buzlink.Procurement.UI
     public partial class BranchesMaster : DevExpress.XtraEditors.XtraForm
     {
         private BranchEntity selectedModel;
-        private BranchController controller;
         public BranchesMaster()
         {
             InitializeComponent();
-            controller = new BranchController(new UCommand());
         }
 
         private void barButtonItem2_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -40,9 +38,10 @@ namespace Buzlink.Procurement.UI
         }
 
         void loadBranches() {
-            controller = new BranchController(new UCommand());
-            var models = controller.FindAll<BranchEntity>("");
-            treeList1.DataSource = models;
+            using (var command=new UCommand())
+            {
+                treeList1.DataSource = new BranchController(command).FindAll();
+            }
         }
 
         private void BranchesMaster_Load(object sender, EventArgs e)

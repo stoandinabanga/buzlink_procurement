@@ -13,9 +13,11 @@ namespace Buzlink.Procurement.Domain
     {
         public string Code { get; set; }
         public string Description { get; set; }
+        public string Generic  { get; set; }
         public string UoM { get; set; }
         public string ClassId { get; set; }
         public string ClassName { get; set; }
+        public string TypeId  { get; set; }
         public string Type { get; set; }
         public string Storage { get; set; }
         public bool WithExpiry { get; set; }
@@ -34,6 +36,7 @@ namespace Buzlink.Procurement.Domain
         public string ItemId { get; set; }
         public double Qty { get; set; }
         public string UoM  { get; set; }
+        public decimal SellingPrice  { get; set; }
     }
 
 }

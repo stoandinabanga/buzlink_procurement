@@ -23,23 +23,21 @@ namespace Buzlink.Procurement.Business
             .MinimumLength(2) ;
 
             RuleFor(e => e.UoM)
-            .NotEmpty()
-            .NotNull() 
-            .WithMessage("UoM must not be empty");
+            .NotEmpty().WithMessage("Unit must not be empty") 
+            .NotNull()   .WithMessage("Unit must not be empty");
 
             RuleFor(e => e.ClassId)
-           .NotEmpty()
+           .NotEmpty().WithMessage("Invalid Class")
            .NotNull().WithMessage("Invalid Class") 
            ;
 
             RuleFor(e => e.Type)
-           .NotEmpty()
-           .NotNull()
-           .NotNull().WithMessage("Invalid Type")
+           .NotEmpty().WithMessage("Invalid Type")
+           .NotNull().NotNull().WithMessage("Invalid Type")
            ;
 
-            RuleForEach(e => e.Packings)
-                .SetValidator(new PackingValidator());
+            //RuleForEach(e => e.Packings)
+            //    .SetValidator(new PackingValidator());
 
         }
     }
@@ -50,9 +48,8 @@ namespace Buzlink.Procurement.Business
         {
 
          RuleFor(e => e.ItemId)
-        .NotEmpty()
-        .NotNull() 
-        .WithMessage("Item not set for qty of packing")
+        .NotEmpty().WithMessage("Item not set for qty of packing")
+        .NotNull().WithMessage("Item not set for qty of packing")
         ;
 
 

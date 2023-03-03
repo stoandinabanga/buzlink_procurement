@@ -1,4 +1,7 @@
-﻿using DevExpress.XtraEditors;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,9 +16,36 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreateSupplier : DevExpress.XtraEditors.XtraForm
     {
+        private SupplierEntity model;
         public CreateSupplier()
         {
             InitializeComponent();
+            model = new SupplierEntity();
+        }
+        public CreateSupplier(SupplierEntity model)
+        {
+            InitializeComponent();
+            this.model = model;
+
+            code.Text = model.Code;
+            tradename.Text = model.TradeName;
+            businessName.Text = model.BusinessName;
+            contactName.Text = model.ContactName;
+            contactNo.Text = model.ContactNo;
+            email.Text = model.Email;
+            termType.Text = model.TermType;
+            TermDays.EditValue = model.TermDays;
+            CredtiLimit.Value = (decimal) model.CreditLimit;
+            accredited.Checked = model.Accredited;
+
+            vatType.Text = model.VatName;
+            vatPercent.Value =(decimal) model.VatPercent;
+            TIN.Text = model.TIN;
+            SEC.Text = model.SEC;
+            Reg2303.Text = model.Reg2303;
+            address.Text = model.Address;
+
+
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -23,23 +53,89 @@ namespace Buzlink.Procurement.UI
             save();
         }
 
-        void clear() { 
+        void clear() {
+           var  controller = new SupplierController(new UCommand());
+
+           
+            
+            model = new SupplierEntity();
+            code.Text = "";
+            tradename.Text = "";
+            businessName.Text = "";
+            contactName.Text = "";
+            contactNo.Text = "";
+            email.Text = "";
+            termType.Text = model.TermType;
+            TermDays.EditValue = model.TermDays;
+            CredtiLimit.Value = 0;
+            accredited.Checked = true;
+            vatType.Text = "VAT";
+            vatPercent.Value = 0;
+            TIN.Text = "";
+            SEC.Text = "";
+            Reg2303.Text = "";
+            address.Text = "";
         }
 
         void save()
-        {
-            if (!dxValidationProvider1.Validate()) return;
-            if (!Msg.ContinueSaving()) return;
+        { 
+            try
             {
 
+                if (!dxValidationProvider1.Validate()) return;
+                if (!Msg.ContinueSaving()) return;
+
+                model.Code = code.Text;
+                model.TradeName = tradename.Text;
+                model.BusinessName = businessName.Text;
+                model.ContactName = contactName.Text;
+                model.ContactNo = contactNo.Text;
+                model.Email = email.Text;
+                model.TermType = termType.Text;
+                model.TermDays = (int)TermDays.Value;
+                model.CreditLimit = (double)CredtiLimit.Value;
+                model.Accredited = accredited.Checked;
+                model.VatName = vatType.Text;
+                model.VatPercent = (double)vatPercent.Value;
+                model.TIN = TIN.Text;
+                model.SEC = SEC.Text;
+                model.Reg2303 = Reg2303.Text;
+                model.Address = address.Text;
+
+                using (var command = new UCommand())
+                {
+                    var controller = new SupplierController(command);
+                   
+                    controller.ValidateAndSave(model);
+                    if (command.Commit()) clear(); 
+                }
             }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-             
         }
-         
 
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                if (!Msg.ContinueDeleting()) return;
+                using (var command = new UCommand())
+                {
+                    var controller = new SupplierController(command);
+                    command.repository.SoftDelete(model);
+                    if (command.Commit()) clear();
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

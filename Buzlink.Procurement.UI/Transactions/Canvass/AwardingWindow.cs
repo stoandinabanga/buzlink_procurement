@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI.Transactions.Canvass
+namespace Buzlink.Procurement.UI
 {
     public partial class AwardingWindow : DevExpress.XtraEditors.XtraForm
     {

@@ -9,18 +9,23 @@ namespace Buzlink.Procurement.Business
     public  class PackingController  : GenericController
     {
         private IUnitofWork service;
-        public PackingController (IUnitofWork service) : base(service)
+        public PackingController (IUnitofWork service)  
         {
             this.service = service;
         }
-        public override T AddOrUpdate<T>(T entity)
+        public override T ValidateAndSave<T>(T entity)
         {
             var model = entity as PackingEntity;
             var res = new PackingValidator().Validate(model);
-            if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var checkItem = Where<PackingEntity>( $"Id!='{model.Id}'and itemId='{model.ItemId}' and UoM='{model.UoM}'","UoM");
-            if(checkItem.Count>0) throw new System.Exception("UoM is already exist", null);
-            return base.AddOrUpdate(entity);
+            if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            var checkItem = service.repository.Where<PackingEntity>($"Id!='{model.Id}'and itemId='{model.ItemId}' and UoM='{model.UoM}'", "UoM", "");
+            if (checkItem.Count > 0) throw new System.Exception("UoM is already exist", null);
+            return service.repository.AddOrUpdate(entity);
+        }
+
+        public IList<PackingEntity> LoadByItem(string ItemId)
+        {
+            return service.repository.Where<PackingEntity>($"ItemId='{ItemId}'","", "");
         }
     }
 }

@@ -17,14 +17,12 @@ namespace Buzlink.Procurement.UI
 {
     public partial class ItemMasterUI : DevExpress.XtraEditors.XtraForm
     {
-        private ItemMasterController loader;
         private int pageindex= 0, limit=60;
         private ItemMasterEntity selectedModel;
 
         public ItemMasterUI()
         {
             InitializeComponent();
-            loader = new ItemMasterController(new UCommand(false,false));
             gridView2.BestFitColumns();
         }
 
@@ -38,30 +36,40 @@ namespace Buzlink.Procurement.UI
         void searchTopWhere(bool all=false)
         {
             string fn = "";
-            if (barEditItem1.EditValue != null)
-                fn = barEditItem1.EditValue.ToString();
+            if (barEditItem1.EditValue != null)  fn = barEditItem1.EditValue.ToString();
 
-            if (all)
+            using (var command=new UCommand())
             {
-                var res = loader.FindAll<ItemMasterEntity>("");
-                gridControl1.DataSource = res;
+                if (all)
+                {
+                    var res =  command.repository.FindAll<ItemMasterEntity>("", "");
+                    gridControl1.DataSource = res;
+                }
+                else if (string.IsNullOrWhiteSpace(fn))
+                {
+                    var res = command.repository.Where<ItemMasterEntity>(pageindex, limit,"","", "");
+                    gridControl1.DataSource = res;
+                }
+                else
+                {
+                    var res = command.repository.Where<ItemMasterEntity>(pageindex, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'", "", "");
+                    gridControl1.DataSource = res;
+                }
             }
-            else if (string.IsNullOrWhiteSpace(fn))
-            {
-                var res = loader.Where<ItemMasterEntity>(pageindex , limit);
-                gridControl1.DataSource = res; 
-            }
-            else
-            {
-                var res = loader.Where<ItemMasterEntity>(pageindex, limit, $" description like '%{fn.RSQ()}%' or code like '%{fn.RSQ()}%'","");
-                gridControl1.DataSource = res;
-            }
+
         } 
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        { 
-            var frm = new CreateItem(selectedModel);
-            DisplayForms.ViewFormDialog(frm);
+        {
+            try
+            {
+                if (selectedModel == null) return;
+                var frm = new CreateItem(selectedModel);
+                DisplayForms.ViewFormDialog(frm);
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -110,9 +118,13 @@ namespace Buzlink.Procurement.UI
         {
             var view = sender as GridView;
             selectedModel = view.GetFocusedRow() as ItemMasterEntity;
-            loader.LoadPacking(selectedModel);
-
+            using (var command=new UCommand())
+            {
+                var loader = new ItemMasterController(command);
+                loader.LoadPacking(selectedModel);
+            }
         }
+
 
         private void barButtonItem13_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -123,6 +135,23 @@ namespace Buzlink.Procurement.UI
             }
             var frm = new AddPacking(selectedModel);
             DisplayForms.ViewFormDialog(frm);
+        }
+
+        private void gridView1_RowCellClick(object sender, RowCellClickEventArgs e)
+        {
+            try
+            {
+                var view = sender as GridView;
+                selectedModel = view.GetFocusedRow() as ItemMasterEntity;
+                using (var command = new UCommand())
+                {
+                    var loader = new ItemMasterController(command);
+                    loader.LoadPacking(selectedModel);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)

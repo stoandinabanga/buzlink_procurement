@@ -21,9 +21,6 @@ namespace Buzlink.Procurement.UI
     {
         private PurchaseRequestEntity model;
         private DynamicUoMRepoManager uomManager;
-        private BranchController branchController  = new BranchController(new UCommand());
-        private PurchaseRequestController controller  = new PurchaseRequestController(new UCommand());
-        private ItemMasterController itemController = new ItemMasterController(new UCommand());
         private UserController userController = new UserController(new UCommand());
         public CreatePR()
         {
@@ -113,20 +110,19 @@ namespace Buzlink.Procurement.UI
                     model.ApprovedById = (string) approvername.EditValue;
                 }
 
+
                 using (var command = new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    controller.AddOrUpdate(model);
+                    controller.ValidateAndSave(model);
                     command.repository.Delete<PurchaseRequestDetailEntity>($"PRId='{model.Id}'");
-                    
                     foreach (var item in model.Items)
                     {
-                        item.cat = DateTime.MinValue;
+                        item.Id = "";
                         item.PRId = model.Id;
-                        command.repository.AddOrUpdate(item);
+                        command.repository.Add(item);
                     }
                     if (command.Commit()) clear();
-
                 }
             }
             catch (Exception ex)
@@ -137,19 +133,13 @@ namespace Buzlink.Procurement.UI
 
         void clear() {
             model = new PurchaseRequestEntity();
-
             gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
+
             branch.EditValue = "";
             Mrf.EditValue = "";
             reference.EditValue = generateReference();
             transDate.DateTime = DateTime.Today;
-            Remarks.Text = "";
-
-            var itemMaster= itemController.FindAll<ItemMasterEntity>("");
-            repoItemCode.DataSource = itemMaster; 
-            repoItemDescription.DataSource = itemMaster;
-            branch.Properties.DataSource = branchController.FindAll<BranchEntity>("");
-
+            Remarks.Text = ""; 
 
             preparedname.Text = globalInfo.user.FullName;
             preparedPosition.Text = globalInfo.user.Position;
@@ -157,12 +147,19 @@ namespace Buzlink.Procurement.UI
 
             userController = new UserController(new UCommand());
 
-            approvername.Properties.DataSource = userController.FindAllByStatus();
+            approvername.Properties.DataSource = userController.FindAllActive();
             approvedDate.DateTime = DateTime.Today;
 
             approvername.Enabled = true;
             approverPosition.Enabled = true;
 
+            using (var command=new UCommand())
+            {
+                var itemMaster = new ItemMasterController(command).FindAll();
+                repoItemCode.DataSource = itemMaster;
+                repoItemDescription.DataSource = itemMaster;
+                branch.Properties.DataSource = new BranchController(command).FindActive();
+            }
         }
 
         string generateReference() {
@@ -281,6 +278,22 @@ namespace Buzlink.Procurement.UI
             }
         }
 
+        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (model == null) return;
+            if (!Msg.ContinueApproving()) return;
+            model.Status = "Approved";
+            model.ApprovedBy = globalInfo.user.FullName;
+            model.ApprovedPosition = globalInfo.user.Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user.Id;
 
+            using (var command=new UCommand())
+            {
+                command.repository.AddOrUpdate(model);
+                command.Commit();
+            }
+
+        }
     }
 }

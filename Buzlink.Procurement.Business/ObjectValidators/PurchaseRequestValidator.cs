@@ -34,24 +34,24 @@ namespace Buzlink.Procurement.Business
         public PurchaseRequestChildValidator()
         {
            RuleFor(e => e.ItemId)
-          .NotEmpty()
-          .NotNull();
+          .NotEmpty().WithMessage("Invalid Item")
+          .NotNull().WithMessage("Invalid Item");
 
           RuleFor(e => e.ItemName)
-          .NotEmpty()
-          .NotNull();
+          .NotEmpty().WithMessage("Invalid Item")
+          .NotNull().WithMessage("Invalid Item");
 
           RuleFor(e => e.Qty)
-          .NotEmpty()
-          .NotNull()
-          .GreaterThan(0)
+          .NotEmpty().WithMessage("Invalid Qty")
+          .NotNull().WithMessage("Invalid Qty")
+          .GreaterThan(0).WithMessage("Invalid Qty")
           ;
 
 
          RuleFor(e => e.UoM)
-          .NotEmpty()
-          .NotNull()
-          ;
+          .NotEmpty().WithMessage("Invalid UoM")
+          .NotNull().WithMessage("Invalid UoM")
+          ; 
 
         }
     }

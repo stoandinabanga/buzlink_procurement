@@ -31,7 +31,7 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateSupplier));
-            DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule conditionValidationRule2 = new DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule();
+            DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule conditionValidationRule1 = new DevExpress.XtraEditors.DXErrorProvider.ConditionValidationRule();
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
@@ -51,8 +51,10 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.vatType = new DevExpress.XtraEditors.ComboBoxEdit();
             this.termType = new DevExpress.XtraEditors.ComboBoxEdit();
             this.TermDays = new DevExpress.XtraEditors.SpinEdit();
+            this.vatPercent = new DevExpress.XtraEditors.SpinEdit();
             this.CredtiLimit = new DevExpress.XtraEditors.SpinEdit();
             this.address = new DevExpress.XtraEditors.MemoEdit();
             this.accredited = new DevExpress.XtraEditors.CheckEdit();
@@ -66,6 +68,8 @@ namespace Buzlink.Procurement.UI
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
@@ -79,16 +83,14 @@ namespace Buzlink.Procurement.UI
             this.businessName = new DevExpress.XtraEditors.TextEdit();
             this.code = new DevExpress.XtraEditors.TextEdit();
             this.dxValidationProvider1 = new DevExpress.XtraEditors.DXErrorProvider.DXValidationProvider(this.components);
-            this.comboBoxEdit1 = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
-            this.spinEdit1 = new DevExpress.XtraEditors.SpinEdit();
-            this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vatType.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vatPercent.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CredtiLimit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.accredited.Properties)).BeginInit();
@@ -102,8 +104,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dxValidationProvider1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.comboBoxEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -167,6 +167,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem5.Id = 4;
             this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
             this.barButtonItem5.Name = "barButtonItem5";
+            this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
             // 
             // barDockControlTop
             // 
@@ -174,13 +175,13 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(835, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(835, 27);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 330);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 324);
             this.barDockControlBottom.Manager = this.barManager1;
             this.barDockControlBottom.Size = new System.Drawing.Size(835, 0);
             // 
@@ -188,17 +189,17 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 302);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 297);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(835, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(835, 27);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 302);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 297);
             // 
             // barButtonItem2
             // 
@@ -266,10 +267,10 @@ namespace Buzlink.Procurement.UI
             // 
             // panelControl1
             // 
-            this.panelControl1.Controls.Add(this.comboBoxEdit1);
+            this.panelControl1.Controls.Add(this.vatType);
             this.panelControl1.Controls.Add(this.termType);
             this.panelControl1.Controls.Add(this.TermDays);
-            this.panelControl1.Controls.Add(this.spinEdit1);
+            this.panelControl1.Controls.Add(this.vatPercent);
             this.panelControl1.Controls.Add(this.CredtiLimit);
             this.panelControl1.Controls.Add(this.address);
             this.panelControl1.Controls.Add(this.accredited);
@@ -302,6 +303,20 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Size = new System.Drawing.Size(811, 277);
             this.panelControl1.TabIndex = 12;
             // 
+            // vatType
+            // 
+            this.vatType.EditValue = "VAT";
+            this.vatType.Location = new System.Drawing.Point(498, 31);
+            this.vatType.MenuManager = this.barManager1;
+            this.vatType.Name = "vatType";
+            this.vatType.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.vatType.Properties.Items.AddRange(new object[] {
+            "VAT",
+            "NON-VAT"});
+            this.vatType.Size = new System.Drawing.Size(100, 20);
+            this.vatType.TabIndex = 12;
+            // 
             // termType
             // 
             this.termType.EditValue = "In-Days";
@@ -330,6 +345,22 @@ namespace Buzlink.Procurement.UI
             this.TermDays.Size = new System.Drawing.Size(131, 20);
             this.TermDays.TabIndex = 10;
             // 
+            // vatPercent
+            // 
+            this.vatPercent.EditValue = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.vatPercent.Location = new System.Drawing.Point(667, 31);
+            this.vatPercent.Name = "vatPercent";
+            this.vatPercent.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.vatPercent.Properties.Mask.EditMask = "n2";
+            this.vatPercent.Properties.Mask.UseMaskAsDisplayFormat = true;
+            this.vatPercent.Size = new System.Drawing.Size(108, 20);
+            this.vatPercent.TabIndex = 10;
+            // 
             // CredtiLimit
             // 
             this.CredtiLimit.EditValue = new decimal(new int[] {
@@ -342,6 +373,8 @@ namespace Buzlink.Procurement.UI
             this.CredtiLimit.Name = "CredtiLimit";
             this.CredtiLimit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.CredtiLimit.Properties.Mask.EditMask = "n2";
+            this.CredtiLimit.Properties.Mask.UseMaskAsDisplayFormat = true;
             this.CredtiLimit.Size = new System.Drawing.Size(128, 20);
             this.CredtiLimit.TabIndex = 10;
             // 
@@ -360,7 +393,7 @@ namespace Buzlink.Procurement.UI
             this.accredited.Name = "accredited";
             this.accredited.Properties.Caption = "Accredited";
             this.accredited.Properties.RadioGroupIndex = 0;
-            this.accredited.Size = new System.Drawing.Size(98, 20);
+            this.accredited.Size = new System.Drawing.Size(98, 18);
             this.accredited.TabIndex = 8;
             this.accredited.TabStop = false;
             // 
@@ -444,6 +477,22 @@ namespace Buzlink.Procurement.UI
             this.labelControl4.TabIndex = 5;
             this.labelControl4.Text = "Address";
             // 
+            // labelControl15
+            // 
+            this.labelControl15.Location = new System.Drawing.Point(615, 34);
+            this.labelControl15.Name = "labelControl15";
+            this.labelControl15.Size = new System.Drawing.Size(33, 13);
+            this.labelControl15.TabIndex = 5;
+            this.labelControl15.Text = "VAT %";
+            // 
+            // labelControl14
+            // 
+            this.labelControl14.Location = new System.Drawing.Point(445, 34);
+            this.labelControl14.Name = "labelControl14";
+            this.labelControl14.Size = new System.Drawing.Size(43, 13);
+            this.labelControl14.TabIndex = 5;
+            this.labelControl14.Text = "VATABLE";
+            // 
             // labelControl8
             // 
             this.labelControl8.Location = new System.Drawing.Point(445, 63);
@@ -488,11 +537,11 @@ namespace Buzlink.Procurement.UI
             this.tradename.Name = "tradename";
             this.tradename.Size = new System.Drawing.Size(265, 20);
             this.tradename.TabIndex = 4;
-            conditionValidationRule2.ConditionOperator = DevExpress.XtraEditors.DXErrorProvider.ConditionOperator.Equals;
-            conditionValidationRule2.ErrorText = "Trade Name is required";
-            conditionValidationRule2.ErrorType = DevExpress.XtraEditors.DXErrorProvider.ErrorType.Critical;
-            conditionValidationRule2.Value1 = "";
-            this.dxValidationProvider1.SetValidationRule(this.tradename, conditionValidationRule2);
+            conditionValidationRule1.ConditionOperator = DevExpress.XtraEditors.DXErrorProvider.ConditionOperator.NotEquals;
+            conditionValidationRule1.ErrorText = "Trade Name is required";
+            conditionValidationRule1.ErrorType = DevExpress.XtraEditors.DXErrorProvider.ErrorType.Critical;
+            conditionValidationRule1.Value1 = "";
+            this.dxValidationProvider1.SetValidationRule(this.tradename, conditionValidationRule1);
             // 
             // email
             // 
@@ -541,55 +590,11 @@ namespace Buzlink.Procurement.UI
             this.code.Size = new System.Drawing.Size(265, 20);
             this.code.TabIndex = 4;
             // 
-            // comboBoxEdit1
-            // 
-            this.comboBoxEdit1.EditValue = "VAT";
-            this.comboBoxEdit1.Location = new System.Drawing.Point(498, 31);
-            this.comboBoxEdit1.MenuManager = this.barManager1;
-            this.comboBoxEdit1.Name = "comboBoxEdit1";
-            this.comboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.comboBoxEdit1.Properties.Items.AddRange(new object[] {
-            "VAT",
-            "NON-VAT"});
-            this.comboBoxEdit1.Size = new System.Drawing.Size(100, 20);
-            this.comboBoxEdit1.TabIndex = 12;
-            // 
-            // labelControl14
-            // 
-            this.labelControl14.Location = new System.Drawing.Point(445, 34);
-            this.labelControl14.Name = "labelControl14";
-            this.labelControl14.Size = new System.Drawing.Size(43, 13);
-            this.labelControl14.TabIndex = 5;
-            this.labelControl14.Text = "VATABLE";
-            // 
-            // spinEdit1
-            // 
-            this.spinEdit1.EditValue = new decimal(new int[] {
-            0,
-            0,
-            0,
-            0});
-            this.spinEdit1.Location = new System.Drawing.Point(667, 31);
-            this.spinEdit1.Name = "spinEdit1";
-            this.spinEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.spinEdit1.Size = new System.Drawing.Size(108, 20);
-            this.spinEdit1.TabIndex = 10;
-            // 
-            // labelControl15
-            // 
-            this.labelControl15.Location = new System.Drawing.Point(615, 34);
-            this.labelControl15.Name = "labelControl15";
-            this.labelControl15.Size = new System.Drawing.Size(33, 13);
-            this.labelControl15.TabIndex = 5;
-            this.labelControl15.Text = "VAT %";
-            // 
             // CreateSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(835, 330);
+            this.ClientSize = new System.Drawing.Size(835, 324);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
@@ -602,8 +607,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vatType.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vatPercent.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CredtiLimit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.accredited.Properties)).EndInit();
@@ -617,8 +624,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dxValidationProvider1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.comboBoxEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -673,9 +678,9 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.LabelControl labelControl13;
         private DevExpress.XtraEditors.LabelControl labelControl12;
         private DevExpress.XtraEditors.TextEdit contactName;
-        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit1;
+        private DevExpress.XtraEditors.ComboBoxEdit vatType;
         private DevExpress.XtraEditors.LabelControl labelControl14;
-        private DevExpress.XtraEditors.SpinEdit spinEdit1;
+        private DevExpress.XtraEditors.SpinEdit vatPercent;
         private DevExpress.XtraEditors.LabelControl labelControl15;
     }
 }

@@ -28,13 +28,16 @@ namespace Buzlink.Procurement.UI
             this.model = model;
             code.Text = model.Code;
             description.Text = model.Description;
+            generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
-            typeLookup.EditValue = model.Type;
+            typeLookup.EditValue = model.TypeId;
             withexpr.Checked = model.WithExpiry;
             discontinued.Checked = model.Discountinued;
             UoM.EditValue = model.UoM;
             UoM.Enabled =  model.Packings.Count>0 ? false:true;
             UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
+
+
         } 
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -48,28 +51,32 @@ namespace Buzlink.Procurement.UI
                 if (!Msg.ContinueSaving ()) return;
                 model.Code = code.Text;
                 model.Description = description.Text;
+                model.Generic = generic.Text;
                 model.UoM = (string)UoM.EditValue;
                 model.ClassId = (string)classTree.EditValue;
                 model.ClassName = classTree.Text;
-                model.Type = typeLookup.Text;
+                model.TypeId = (string)typeLookup.EditValue;
+                model.Type = (string)typeLookup.Text;
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
                 model.Discountinued = discontinued.Checked;
 
-                if (model.cat == DateTime.MinValue || model.Packings.Count==0)
-                {
-                    model.Packings.Clear();
-                    model.Packings.Add(new PackingEntity { isBase=true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
-                }
-
                 using (var command = new UCommand())
                 {
                     var controller = new ItemMasterController(command);
-                    controller.AddOrUpdate(model);
-                    model.Packings.ForEach(packing =>command.repository.AddOrUpdate(packing) );
-                    if (command.Commit()) clear();
-                }
+                    controller.ValidateAndSave(model);
 
+                    if (model.Packings.Count == 0)
+                    {
+                        model.Packings = new List<PackingEntity>();
+                        model.Packings.Add(new PackingEntity { isBase = true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
+                    }
+
+                    model.Packings.ForEach(packing => command.repository.AddOrUpdate(packing));
+                    if (command.Commit()) clear();
+
+
+                }
             }
             catch (Exception err)
             {
@@ -81,6 +88,7 @@ namespace Buzlink.Procurement.UI
             model = new ItemMasterEntity();
             code.Text = model.Code;
             description.Text = model.Description;
+            generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
@@ -109,8 +117,8 @@ namespace Buzlink.Procurement.UI
         void loadClassAndTypes()
         {
             var command = new UCommand();
-            classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("");
-            typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("");
+            classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
+            typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
 
             var uoms = command.context.Database.Datasource($"select distinct UoM from item_master");
             UoM.Properties.DataSource = uoms;

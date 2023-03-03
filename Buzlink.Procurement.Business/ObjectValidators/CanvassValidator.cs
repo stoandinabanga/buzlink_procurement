@@ -24,11 +24,6 @@ namespace Buzlink.Procurement.Business
            .NotEmpty()
            .NotNull();
 
-            RuleFor(e => e.SupplierId)
-           .NotEmpty()
-            .NotNull();
-
-
             RuleForEach(model => model.Items).SetValidator(new CanvassChildValidator());
         }
     }
@@ -45,31 +40,34 @@ namespace Buzlink.Procurement.Business
           .NotEmpty()
           .NotNull();
 
-          RuleFor(e => e.Qty)
-          .NotEmpty()
-          .NotNull()
-          .GreaterThan(0)
-          ;
-
          RuleFor(e => e.Qty)
         .NotEmpty()
         .NotNull()
         .GreaterThan(0)
         ;
 
-
-            RuleFor(e => e.UoM)
+          RuleFor(e => e.UoM)
           .NotEmpty()
           .NotNull()  
           ;
 
-        RuleFor(e => e.Price)
-        .NotEmpty()
-        .NotNull()
-        .GreaterThanOrEqualTo(0)
-        ;
+        When(e => string.IsNullOrEmpty(e.Supplier1Id), () => {
+            RuleFor(e => e.PPU1).NotNull().WithMessage(e => $"Invalid {e.Supplier1Name} price");
+            RuleFor(e => e.PPU1).NotEmpty().WithMessage(e => $"Invalid {e.Supplier1Name} price");
+            RuleFor(e => e.PPU1).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier1Name} price");
+        });
 
+        When(e => string.IsNullOrEmpty(e.Supplier2Id), () => {
+            RuleFor(e => e.PPU2).NotNull().WithMessage(e => $"Invalid {e.Supplier2Name} price");
+            RuleFor(e => e.PPU2).NotEmpty().WithMessage(e => $"Invalid {e.Supplier2Name} price");
+            RuleFor(e => e.PPU2).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier2Name} price");
+        });
 
+        When(e => string.IsNullOrEmpty(e.Supplier3Id), () => {
+            RuleFor(e => e.PPU3).NotNull().WithMessage(e => $"Invalid {e.Supplier3Name} price");
+            RuleFor(e => e.PPU3).NotEmpty().WithMessage(e => $"Invalid {e.Supplier3Name} price");
+            RuleFor(e => e.PPU3).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier3Name} price");
+        });
         }
     }
 }

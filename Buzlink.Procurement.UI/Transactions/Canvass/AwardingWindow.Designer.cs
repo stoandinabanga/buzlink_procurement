@@ -1,5 +1,5 @@
 ﻿
-namespace Buzlink.Procurement.UI.Transactions.Canvass
+namespace Buzlink.Procurement.UI
 {
     partial class AwardingWindow
     {

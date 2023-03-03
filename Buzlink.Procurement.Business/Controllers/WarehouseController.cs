@@ -6,19 +6,26 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  WarehouseController   : GenericController
+    public  class  WarehouseController   :  GenericController
     {
         private IUnitofWork service;
-        public WarehouseController(IUnitofWork service) : base(service)
+        public WarehouseController(IUnitofWork service) 
         {
             this.service = service;
         }
-        public override T AddOrUpdate<T>(T entity)
+
+        public override T ValidateAndSave<T>(T entity)
         {
             var model = entity as WarehouseEntity;
-            var res =  new WarehouseValidator().Validate(model);
-            if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return base.AddOrUpdate(entity);
+            var res = new WarehouseValidator().Validate(model);
+            if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            return service.repository.AddOrUpdate(entity);
         }
+
+        public IList<WarehouseEntity> FindAll()
+        {
+             return service.repository.FindAll<WarehouseEntity>("", "");
+        }
+
     }
 }

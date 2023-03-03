@@ -17,7 +17,6 @@ namespace Buzlink.Procurement.UI
     {
         private PackingEntity model;
         private ItemMasterEntity ItemModel;
-        private PackingController controller;
         public AddPacking(ItemMasterEntity itemModel)
         {
             InitializeComponent();
@@ -36,8 +35,8 @@ namespace Buzlink.Procurement.UI
                 model.ItemId = ItemModel.Id;
                 using (var command = new UCommand())
                 {
-                    controller = new PackingController(command);
-                    controller.AddOrUpdate(model);
+                   var controller = new PackingController(command);
+                    controller.ValidateAndSave(model);
                     if (command.Commit()) clear();
                 }
             }
@@ -49,7 +48,6 @@ namespace Buzlink.Procurement.UI
         }
 
         void clear() {
-            controller = new PackingController(new UCommand());
             model = new PackingEntity();
             spinEdit1.Value =0;
             textEdit1.Text = "";
@@ -93,12 +91,15 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var models = controller.Where<PackingEntity>($"itemId='{ItemModel.Id}' and isBase='False'","");
-                gridControl1.DataSource = models;
+                using (var command=new UCommand(false,false))
+                {
+                    var models = command.repository.Where<PackingEntity>($"itemId='{ItemModel.Id}' and isBase='False'", "", "");
+                    gridControl1.DataSource = models;
+                }
             }
             catch (Exception ex)
             {
-            }
+            } 
         }
 
        void remove()

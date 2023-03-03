@@ -22,14 +22,12 @@ namespace Buzlink.Procurement.UI
 
     public class DynamicUoMRepoManager
     {
-        private PackingController controller ;
         private List<DynmicUOMRepoModel> UoMRepos ;
         public delegate void UoMSelectedItemChangedDelegate(PackingEntity packing, PackingEntity basePacking,  IEntity row);
         public event UoMSelectedItemChangedDelegate UoMSelectedItemChangedEvent;
         public DynamicUoMRepoManager()
         {
           UoMRepos = new List<DynmicUOMRepoModel>();
-          controller = new PackingController(new UCommand());
         }
        public RepositoryItemLookUpEdit FindRepo(string ItemId)
         {
@@ -40,10 +38,14 @@ namespace Buzlink.Procurement.UI
         }
        private RepositoryItemLookUpEdit LoadPacking(string ItemId)
         {
-            var ds = controller.Where<PackingEntity>($"itemId='{ItemId}'", "");
-            return  CreateRepo(ItemId, ds);
+            using (var command=new UCommand())
+            {
+                var controller = new PackingController(command);
+                var ds = controller.LoadByItem(ItemId);
+                return CreateRepo(ItemId, ds);
+            }
         }
-        private RepositoryItemLookUpEdit CreateRepo(string ItemId,List<PackingEntity> ds)
+        private RepositoryItemLookUpEdit CreateRepo(string ItemId,IList<PackingEntity> ds)
         { 
             var repo = new RepositoryItemLookUpEdit();
             repo.DisplayMember = "UoM";

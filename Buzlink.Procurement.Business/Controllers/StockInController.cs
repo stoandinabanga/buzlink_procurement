@@ -9,15 +9,16 @@ namespace Buzlink.Procurement.Business
     public  class  StockInController   : GenericController
     {
         private IUnitofWork service;
-        public StockInController(IUnitofWork service) : base(service)
+        public StockInController(IUnitofWork service)  
         {
             this.service = service;
         }
-        public override T AddOrUpdate<T>(T entity)
+
+        public override T ValidateAndSave<T>(T entity)
         {
             var res = new StockInValidator().Validate(entity as StockInEntity);
-            if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return base.AddOrUpdate(entity);
+            if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            return service.repository.AddOrUpdate(entity);
         }
     }
 }

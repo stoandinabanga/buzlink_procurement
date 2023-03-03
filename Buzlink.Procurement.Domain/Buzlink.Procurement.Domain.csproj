@@ -42,6 +42,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MRFEntity.cs" />
     <Compile Include="StockOutEntity.cs" />
     <Compile Include="StockInEntity.cs" />
     <Compile Include="CanvassEntity.cs" />

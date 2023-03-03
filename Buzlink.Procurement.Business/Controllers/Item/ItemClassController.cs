@@ -9,16 +9,22 @@ namespace Buzlink.Procurement.Business
     public  class ItemClassController  : GenericController
     {
         private IUnitofWork service;
-        public ItemClassController(IUnitofWork service) : base(service)
+        public ItemClassController(IUnitofWork service)  
         { 
             this.service = service;
         }
-        public override T AddOrUpdate<T>(T entity)
+
+        public override T ValidateAndSave<T>(T entity)
         {
-            var res = new ItemClassValidator().Validate(entity as ItemClassEntity);
-            if (res.Errors.Count > 0)  throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return base.AddOrUpdate(entity);
+            var model = entity as ItemClassEntity;
+            var res = new ItemClassValidator().Validate(model);
+            if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            return service.repository.AddOrUpdate(entity);
         }
 
+        public List<ItemClassEntity> LoadActive()
+        {
+            return service.repository.Where<ItemClassEntity>($"Active='True'", "", "");
+        } 
     }
 }

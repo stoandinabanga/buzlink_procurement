@@ -17,6 +17,7 @@ namespace Buzlink.Procurement.Domain
         public string MRFReference { get; set; }
         public string Remarks  { get; set; }
         public string Status { get; set; } = "For Approval";
+        public bool Closed { get; set; } = false;
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }

@@ -51,7 +51,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     controller = new WarehouseController(command);
-                    controller.AddOrUpdate(model);
+                    controller.ValidateAndSave(model);
                     if (command.Commit()) clear();
                 }
             }
