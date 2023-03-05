@@ -255,31 +255,31 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(859, 27);
+            this.barDockControlTop.Size = new System.Drawing.Size(831, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 453);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 483);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(859, 19);
+            this.barDockControlBottom.Size = new System.Drawing.Size(831, 18);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 426);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 455);
             // 
             // barDockControl1
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(859, 27);
+            this.barDockControl1.Location = new System.Drawing.Point(831, 28);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 426);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 455);
             // 
             // barButtonItem2
             // 
@@ -358,9 +358,9 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.transDate);
             this.panelControl1.Controls.Add(this.reference);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelControl1.Location = new System.Drawing.Point(0, 27);
+            this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(859, 105);
+            this.panelControl1.Size = new System.Drawing.Size(831, 105);
             this.panelControl1.TabIndex = 4;
             // 
             // branch
@@ -510,9 +510,9 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Controls.Add(this.preparedPosition);
             this.panelControl2.Controls.Add(this.preparedname);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(0, 327);
+            this.panelControl2.Location = new System.Drawing.Point(0, 357);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(859, 126);
+            this.panelControl2.Size = new System.Drawing.Size(831, 126);
             this.panelControl2.TabIndex = 5;
             // 
             // approvername
@@ -649,13 +649,13 @@ namespace Buzlink.Procurement.UI
             // 
             this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridControl1.ExternalRepository = this.persistentRepository1;
-            this.gridControl1.Location = new System.Drawing.Point(0, 132);
+            this.gridControl1.Location = new System.Drawing.Point(0, 133);
             this.gridControl1.MainView = this.gridView1;
             this.gridControl1.MenuManager = this.barManager1;
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemButtonEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(859, 195);
+            this.gridControl1.Size = new System.Drawing.Size(831, 224);
             this.gridControl1.TabIndex = 10;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -785,7 +785,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(859, 472);
+            this.ClientSize = new System.Drawing.Size(831, 501);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.panelControl1);

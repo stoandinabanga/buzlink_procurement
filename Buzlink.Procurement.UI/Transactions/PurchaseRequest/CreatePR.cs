@@ -124,6 +124,7 @@ namespace Buzlink.Procurement.UI
                     }
                     if (command.Commit()) clear();
                 }
+
             }
             catch (Exception ex)
             {

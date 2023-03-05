@@ -9,7 +9,7 @@ namespace Buzlink.Procurement.Business
     public  class ItemMasterController  : GenericController
     {
         private IUnitofWork service;
-        public ItemMasterController(IUnitofWork service)  
+        public ItemMasterController(IUnitofWork service) :base()
         {
             this.service = service;
         }
