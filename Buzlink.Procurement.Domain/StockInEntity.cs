@@ -1,13 +1,15 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-  public  class StockInEntity : BaseEntity
+    [Table("stock_in", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public  class StockInEntity : BaseEntity
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
@@ -30,12 +32,16 @@ namespace Buzlink.Procurement.Domain
         public string ItemName { get; set; }
         public double BalanceQty  { get; set; }
         public string UoM { get; set; }
-        public double BaseQty { get; set; }
         public decimal Price  { get; set; }
 
+        public double BaseQty { get; set; }
+        public string Remarks  { get; set; }
+        
         //Received Info
         public double ReceivedQty { get; set; }
         public string ReceivedUoM { get; set; }
-        public double ReceivedQtyToBase { get; set; }
+        public double ConversionFactor { get; set; }
+        public double Converted { get; set; }
+        public string BaseUoM { get; set; }
     }
 }

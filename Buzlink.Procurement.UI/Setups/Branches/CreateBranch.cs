@@ -66,12 +66,11 @@ namespace Buzlink.Procurement.UI
                 model.Address = address.Text;
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
                 model.ParentId = (string)mainBranch.EditValue;
-                model.CompanyId = model.ParentId=="" ? "" :   globalInfo.user.CompanyId;
+                model.CompanyId = model.ParentId == "" ? "" : globalInfo.user.Branch.CompanyId;
 
                 using (var command = new UCommand())
-                {
-                    var controller = new BranchController(command);
-                    controller.ValidateAndSave(model);
+                { 
+                    Database.ValidateAndSaveEntity(new BranchController(command), model);
                     if (command.Commit()) clear();
                 }
 

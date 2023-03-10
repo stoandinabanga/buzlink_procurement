@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class ItemMasterController  : GenericController
+    public  class ItemMasterController  : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public ItemMasterController(IUnitofWork service) :base()
@@ -29,15 +29,24 @@ namespace Buzlink.Procurement.Business
             item.Packings = service.repository.Where<PackingEntity>($"itemId='{item.Id}'", "", "");
         }
 
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as ItemMasterEntity;
             var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-
+            
             var checkItem = service.repository.Where<ItemMasterEntity>($"Id!='{model.Id}' and (Code='{model.Code.Trim().ToLower()}' or Description='{model.Description.Trim().ToLower()}')", "Code", "");
             if (checkItem.Count > 0) throw new System.Exception("Code or Description is already exist", null);
-            return service.repository.AddOrUpdate(entity);
+            
+            var main = service.repository.AddOrUpdate(entity);
+           
+            if (model.Packings.Count == 0)
+            {
+                model.Packings = new List<PackingEntity>();
+                model.Packings.Add(new PackingEntity { isBase = true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
+            }
+            model.Packings.ForEach(packing => service.repository.AddOrUpdate(packing));
+            return main;
 
         } 
     }

@@ -6,14 +6,14 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  StockOutController   : GenericController
+    public  class  StockOutController   : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public StockOutController(IUnitofWork service)  
         {
             this.service = service;
         }
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var res = new StockOutValidator().Validate(entity as StockOutEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);

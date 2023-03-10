@@ -7,23 +7,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Buzlink.Procurement.Business.Controllers
+namespace Buzlink.Procurement.Business
 {
-   public class InventoryController : GenericController
+   public class InventoryController : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public InventoryController(IUnitofWork service)
         {
             this.service = service;
         }
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model=entity as InventoryEntity ;
             model.BaseQty = UnitConverter.ToBase(model.Quantity, model.ConversionFactor);
             var res = new InventoryValidator().Validate(entity as InventoryEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return service.repository.AddOrUpdate(entity);
-
-        }
+            return service.repository.AddOrUpdate(entity); 
+        }  
     }
 }

@@ -20,8 +20,7 @@ namespace Buzlink.Procurement.UI
     public partial class CreatePR : DevExpress.XtraEditors.XtraForm
     {
         private PurchaseRequestEntity model;
-        private DynamicUoMRepoManager uomManager;
-        private UserController userController = new UserController(new UCommand());
+        private DynamicUoMRepoManager uomManager; 
         public CreatePR()
         {
             InitializeComponent();
@@ -113,15 +112,8 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    var controller = new PurchaseRequestController(command);
-                    controller.ValidateAndSave(model);
-                    command.repository.Delete<PurchaseRequestDetailEntity>($"PRId='{model.Id}'");
-                    foreach (var item in model.Items)
-                    {
-                        item.Id = "";
-                        item.PRId = model.Id;
-                        command.repository.Add(item);
-                    }
+                    Database.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
+                     
                     if (command.Commit()) clear();
                 }
 
@@ -136,6 +128,7 @@ namespace Buzlink.Procurement.UI
             model = new PurchaseRequestEntity();
             gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
 
+            preparedDate.DateTime = DateTime.Today;
             branch.EditValue = "";
             Mrf.EditValue = "";
             reference.EditValue = generateReference();
@@ -144,23 +137,14 @@ namespace Buzlink.Procurement.UI
 
             preparedname.Text = globalInfo.user.FullName;
             preparedPosition.Text = globalInfo.user.Position;
-            preparedDate.DateTime = DateTime.Today;
-
-            userController = new UserController(new UCommand());
-
-            approvername.Properties.DataSource = userController.FindAllActive();
+            approvername.Properties.DataSource = globalInfo.Users;
+            repoItemCode.DataSource =  globalInfo.Items;
+            repoItemDescription.DataSource = globalInfo.Items;
+            branch.Properties.DataSource = globalInfo.Branches;
             approvedDate.DateTime = DateTime.Today;
-
             approvername.Enabled = true;
             approverPosition.Enabled = true;
 
-            using (var command=new UCommand())
-            {
-                var itemMaster = new ItemMasterController(command).FindAll();
-                repoItemCode.DataSource = itemMaster;
-                repoItemDescription.DataSource = itemMaster;
-                branch.Properties.DataSource = new BranchController(command).FindActive();
-            }
         }
 
         string generateReference() {

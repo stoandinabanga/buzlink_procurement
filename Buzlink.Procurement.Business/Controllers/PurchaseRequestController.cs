@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  PurchaseRequestController :  GenericController
+    public  class  PurchaseRequestController :  IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public PurchaseRequestController(IUnitofWork service) 
@@ -44,11 +44,20 @@ namespace Buzlink.Procurement.Business
            return models;
         }
 
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
+            var model = entity as PurchaseRequestEntity;
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return service.repository.AddOrUpdate(entity);
+            var main= service.repository.AddOrUpdate(entity);
+            service.repository.Delete<PurchaseRequestDetailEntity>($"PRId='{model.Id}'");
+            foreach (var item in model.Items)
+            {
+                item.Id = "";
+                item.PRId = model.Id;
+                service.repository.Add(item);
+            }
+            return main as T; 
         }
     }
 }

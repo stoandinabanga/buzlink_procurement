@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
 using System;
@@ -63,16 +64,9 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    var controller = new ItemMasterController(command);
-                    controller.ValidateAndSave(model);
-
-                    if (model.Packings.Count == 0)
-                    {
-                        model.Packings = new List<PackingEntity>();
-                        model.Packings.Add(new PackingEntity { isBase = true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
-                    }
-
-                    model.Packings.ForEach(packing => command.repository.AddOrUpdate(packing));
+                    Database.ValidateAndSaveEntity(new ItemMasterController(command), model);
+                  
+                   
                     if (command.Commit()) clear();
 
 

@@ -58,10 +58,7 @@ namespace Buzlink.Procurement.UI
         }
         void InitData()
         {
-            using (var command = new UCommand())
-            {
-                branch.Properties.DataSource = new BranchController(command).FindActive();
-            }
+            branch.Properties.DataSource = globalInfo.Branches;
         }
 
         void clear()
@@ -106,13 +103,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    new CanvassController(command).ValidateAndSave(model);
-                    command.repository.Delete<CanvassDetailEntity>($"CanvassId='{model.Id}'");
-                    foreach (var item in model.Items)
-                    {
-                        item.CanvassId = model.Id;
-                        command.repository.Add(item);
-                    }
+                    Database.ValidateAndSaveEntity(new CanvassController(command), model);
                     if (command.Commit()) clear();
                 }
             }

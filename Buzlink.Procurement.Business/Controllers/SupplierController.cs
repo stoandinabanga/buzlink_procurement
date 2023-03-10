@@ -8,14 +8,14 @@ using System.Linq.Expressions;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class SupplierController  : GenericController
+    public  class SupplierController  : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public SupplierController(IUnitofWork service) 
         {
             this.service = service;
         }
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var res = new SupplierValidator().Validate(entity as SupplierEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
@@ -23,7 +23,7 @@ namespace Buzlink.Procurement.Business
 
         }
 
-        public IList<SupplierEntity> FindActive()
+        public IList<SupplierEntity> FindAllActive()
         {
             return service.repository.Where<SupplierEntity>($"Status='Active'", "", "TradeName asc");
         }

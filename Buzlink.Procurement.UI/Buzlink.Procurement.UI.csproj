@@ -100,6 +100,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Components\SupplierComponent.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Configure\SystemSettings.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -393,7 +396,7 @@
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
-    <Compile Include="Utilities\InitializedData.cs" />
+    <Compile Include="Utilities\DataManager.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
@@ -635,7 +638,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Components\" />
     <Folder Include="Printouts\" />
   </ItemGroup>
   <ItemGroup>

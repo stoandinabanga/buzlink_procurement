@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  CanvassController   : GenericController
+    public  class  CanvassController   : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public CanvassController(IUnitofWork service)  
@@ -15,12 +15,19 @@ namespace Buzlink.Procurement.Business
             this.service = service;
         }
 
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as CanvassEntity;
             var res = new CanvassValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return service.repository.AddOrUpdate(entity);
+            var main=service.repository.AddOrUpdate(entity);
+            service.repository.Delete<CanvassDetailEntity>($"CanvassId='{model.Id}'");
+            foreach (var item in model.Items)
+            {
+                item.CanvassId = model.Id;
+                service.repository.Add(item);
+            }
+            return main as T;
         }
 
         public void LoadItems(CanvassEntity model)

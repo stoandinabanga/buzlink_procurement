@@ -33,10 +33,12 @@ namespace Buzlink.Procurement.UI
             this.toggleSwitch2 = new DevExpress.XtraEditors.ToggleSwitch();
             this.toggleSwitch3 = new DevExpress.XtraEditors.ToggleSwitch();
             this.toggleSwitch4 = new DevExpress.XtraEditors.ToggleSwitch();
+            this.toggleSwitch5 = new DevExpress.XtraEditors.ToggleSwitch();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch2.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch3.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch4.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch5.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // toggleSwitch1
@@ -75,11 +77,21 @@ namespace Buzlink.Procurement.UI
             this.toggleSwitch4.Size = new System.Drawing.Size(145, 18);
             this.toggleSwitch4.TabIndex = 1;
             // 
+            // toggleSwitch5
+            // 
+            this.toggleSwitch5.Location = new System.Drawing.Point(64, 168);
+            this.toggleSwitch5.Name = "toggleSwitch5";
+            this.toggleSwitch5.Properties.OffText = "Off";
+            this.toggleSwitch5.Properties.OnText = "Allow Direct Receiving";
+            this.toggleSwitch5.Size = new System.Drawing.Size(145, 18);
+            this.toggleSwitch5.TabIndex = 1;
+            // 
             // SystemSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(494, 300);
+            this.Controls.Add(this.toggleSwitch5);
             this.Controls.Add(this.toggleSwitch4);
             this.Controls.Add(this.toggleSwitch3);
             this.Controls.Add(this.toggleSwitch2);
@@ -90,6 +102,7 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch2.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch3.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch4.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch5.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -100,5 +113,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.ToggleSwitch toggleSwitch2;
         private DevExpress.XtraEditors.ToggleSwitch toggleSwitch3;
         private DevExpress.XtraEditors.ToggleSwitch toggleSwitch4;
+        private DevExpress.XtraEditors.ToggleSwitch toggleSwitch5;
     }
 }

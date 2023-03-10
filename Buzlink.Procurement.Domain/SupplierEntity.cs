@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 namespace Buzlink.Procurement.Domain
 {
 
- [Table("Supplier",Schema ="procurement")]
- public  class SupplierEntity: BaseEntity
+    [Table("supplier", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public  class SupplierEntity: BaseEntity
     {
         [MaxLength(25)]
         public string Code { get; set; }

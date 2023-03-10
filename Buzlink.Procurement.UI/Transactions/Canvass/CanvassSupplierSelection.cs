@@ -35,21 +35,14 @@ namespace Buzlink.Procurement.UI
 
         private void canvassEntityBindingSource_CurrentChanged(object sender, EventArgs e)
         {
-
         }
 
         void loadSuppliers()
         {
-            using (var command=new UCommand())
-            {
-                var controller = new SupplierController(command);
-                var suppliers = controller.FindActive();
-
-                supplier1.Properties.DataSource = suppliers;
-                supplier2.Properties.DataSource = suppliers;
-                supplier3.Properties.DataSource = suppliers;
-
-            }
+            globalInfo.dataManager.supplierManager.Load();
+            supplier1.Properties.DataSource = globalInfo.Suppliers;
+            supplier2.Properties.DataSource = globalInfo.Suppliers;
+            supplier3.Properties.DataSource = globalInfo.Suppliers;
         }
         private void CanvassSupplierSelection_Load(object sender, EventArgs e)
         {

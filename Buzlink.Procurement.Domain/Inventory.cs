@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-  [Table("Inventory")]
-  public  class InventoryEntity:BaseEntity
+    [Table("inventory", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public  class InventoryEntity:BaseEntity
     {
         public DateTime TransDate { get; set; }
         public string Reference { get; set; }

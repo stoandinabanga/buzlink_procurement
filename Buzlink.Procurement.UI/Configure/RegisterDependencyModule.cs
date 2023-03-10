@@ -14,12 +14,12 @@ namespace Buzlink.Procurement.UI
             // Scan an assembly for components
 
             //string filepath = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\" + "Buzlink.HR.Business.dll";
-            //var asm = System.Reflection.Assembly.LoadFile(filepath);
-
+            //var asm =  Assembly.LoadFile(filepath);
             //builder.RegisterAssemblyTypes(asm)
             //    .Where(x => x.Namespace.Contains("Business") && x.Name.Contains("Controller"))
             //    .AsSelf()
             //    .InstancePerDependency();
+
 
 
             //string filepath2 = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\" + "Buzlink.HR.Infrastructure.dll";
@@ -28,10 +28,10 @@ namespace Buzlink.Procurement.UI
             //    .Where(x=>x.Namespace.Contains("Infrastructure") &&  x.Name.Contains("Service"))
             //    .As(x=>x.GetInterfaces().FirstOrDefault(i=>i.Name=="I" + x.Name)).InstancePerDependency();
 
-            // builder.RegisterAssemblyTypes(typeof(Repository).Assembly)
-            //.Where(t => t.Name.EndsWith("Repository"))
-            //.AsImplementedInterfaces()
-            //.InstancePerRequest();
+           // builder.RegisterAssemblyTypes(typeof(Buzlink.InfrastructureJDAO.Repository).Assembly)
+           //.Where(t => t.Name.EndsWith("Repository"))
+           //.AsImplementedInterfaces()
+           //.InstancePerRequest();
 
             //controller = new DepartmentController(new Infrastructure.UnitofWork<Department>(new Infrastructure.UCommand()));
             //builder.RegisterBuildCallback(c => c.Resolve<UnitofWork>());

@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthUI", "..\buzlink_common
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.HR.Domain", "..\buzlinkHR\Buzlink.HR.Domain\Buzlink.HR.Domain.csproj", "{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Encryption", "..\buzlink_common\Encryption\Encryption.csproj", "{0A7559E2-EF08-47A3-9F0E-C3A700E94185}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -114,6 +116,12 @@ Global
 		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

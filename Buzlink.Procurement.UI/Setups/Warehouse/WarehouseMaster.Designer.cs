@@ -85,9 +85,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 398);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 397);
             // 
             // barManager1
             // 
@@ -242,7 +242,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(903, 27);
+            this.barDockControlTop.Size = new System.Drawing.Size(903, 28);
             // 
             // barDockControlBottom
             // 
@@ -256,9 +256,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(903, 27);
+            this.barDockControl1.Location = new System.Drawing.Point(903, 28);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 398);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 397);
             // 
             // barButtonItem1
             // 
@@ -286,9 +286,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(903, 27);
+            this.barDockControlRight.Location = new System.Drawing.Point(903, 28);
             this.barDockControlRight.Manager = null;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 398);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 397);
             // 
             // bar2
             // 
@@ -308,10 +308,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.supplierEntityBindingSource.DataSource = typeof(Buzlink.Procurement.Domain.SupplierEntity);
             // 
-            // genericControllerBindingSource
-            // 
-            this.genericControllerBindingSource.DataSource = typeof(Buzlink.Common.Domain.GenericController);
-            // 
             // branchEntityBindingSource
             // 
             this.branchEntityBindingSource.DataSource = typeof(Buzlink.Common.Domain.BranchEntity);
@@ -319,11 +315,11 @@ namespace Buzlink.Procurement.UI
             // gridControl1
             // 
             this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridControl1.Location = new System.Drawing.Point(0, 27);
+            this.gridControl1.Location = new System.Drawing.Point(0, 28);
             this.gridControl1.MainView = this.gridView1;
             this.gridControl1.MenuManager = this.barManager1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(903, 398);
+            this.gridControl1.Size = new System.Drawing.Size(903, 397);
             this.gridControl1.TabIndex = 33;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -350,7 +346,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
             this.gridColumn1.VisibleIndex = 0;
-            this.gridColumn1.Width = 323;
+            this.gridColumn1.Width = 275;
             // 
             // gridColumn2
             // 
@@ -361,7 +357,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2.Name = "gridColumn2";
             this.gridColumn2.Visible = true;
             this.gridColumn2.VisibleIndex = 1;
-            this.gridColumn2.Width = 555;
+            this.gridColumn2.Width = 435;
             // 
             // gridColumn3
             // 
@@ -370,6 +366,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
             this.gridColumn3.VisibleIndex = 2;
+            this.gridColumn3.Width = 79;
             // 
             // gridColumn4
             // 
@@ -378,6 +375,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn4.Name = "gridColumn4";
             this.gridColumn4.Visible = true;
             this.gridColumn4.VisibleIndex = 3;
+            this.gridColumn4.Width = 87;
             // 
             // WarehouseMaster
             // 

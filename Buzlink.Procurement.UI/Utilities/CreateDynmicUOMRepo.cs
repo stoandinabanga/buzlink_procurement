@@ -54,6 +54,8 @@ namespace Buzlink.Procurement.UI
             repo.DataSource = ds;
             repo.PopupFilterMode = DevExpress.XtraEditors.PopupFilterMode.Contains;
             repo.EditValueChanged += Repo_EditValueChanged;
+            repo.SearchMode = SearchMode.AutoComplete;
+            repo.BestFitMode = BestFitMode.BestFitResizePopup;
             var column = new LookUpColumnInfo("UoM");
             column.Caption = "UoM";
             repo.Columns.Add(column);

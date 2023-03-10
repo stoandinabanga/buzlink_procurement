@@ -1,13 +1,15 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-  public   class PurchaseRequestEntity:BaseEntity
+    [Table("pr_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public   class PurchaseRequestEntity:BaseEntity
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
@@ -49,6 +51,7 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor   { get; set; }
         public double Converted  { get; set; }
         public string BaseUoM  { get; set; }
+
 
     }
 

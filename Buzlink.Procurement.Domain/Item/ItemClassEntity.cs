@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-    [Table("item_class", Schema = "procurement")]
+    [Table("item_class", Schema =  SCHEMA.PROCUREMENT_SCHEMA)]
     public  class  ItemClassEntity:BaseEntity
     {
         public string ParentId  { get; set; }

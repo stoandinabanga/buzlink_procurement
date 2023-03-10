@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-    [Table("warehouse",Schema = "procurement")]
+    [Table("warehouse", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class WarehouseEntity  : BaseEntity
     {
         public string CompanyId { get; set; }

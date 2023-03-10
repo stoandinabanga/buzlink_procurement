@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using System;
 
@@ -46,12 +47,11 @@ namespace Buzlink.Procurement.UI
                 model.Description = description.Text;
                 model.Code = code.Text;
                 model.Contact = contact.Text;
-                model.CompanyId = model.ParentId=="" ? "" : globalInfo.user.CompanyId;
+                model.CompanyId = model.ParentId=="" ? "" : globalInfo.user.Branch.CompanyId;
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
                 using (var command = new UCommand())
                 {
-                    controller = new WarehouseController(command);
-                    controller.ValidateAndSave(model);
+                    Database.ValidateAndSaveEntity(new WarehouseController(command), model);
                     if (command.Commit()) clear();
                 }
             }

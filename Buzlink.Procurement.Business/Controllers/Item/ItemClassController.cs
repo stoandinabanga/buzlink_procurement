@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business 
 {
-    public  class ItemClassController  : GenericController
+    public  class ItemClassController  : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public ItemClassController(IUnitofWork service)  
@@ -14,7 +14,7 @@ namespace Buzlink.Procurement.Business
             this.service = service;
         }
 
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as ItemClassEntity;
             var res = new ItemClassValidator().Validate(model);

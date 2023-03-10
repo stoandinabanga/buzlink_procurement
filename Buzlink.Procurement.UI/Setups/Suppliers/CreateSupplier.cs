@@ -104,9 +104,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    var controller = new SupplierController(command);
-                   
-                    controller.ValidateAndSave(model);
+                    Database.ValidateAndSaveEntity(new SupplierController(command), model);
                     if (command.Commit()) clear(); 
                 }
             }

@@ -6,14 +6,14 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class PackingController  : GenericController
+    public  class PackingController  : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public PackingController (IUnitofWork service)  
         {
             this.service = service;
         }
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as PackingEntity;
             var res = new PackingValidator().Validate(model);

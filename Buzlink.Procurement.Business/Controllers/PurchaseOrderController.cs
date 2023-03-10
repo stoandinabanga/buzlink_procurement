@@ -6,14 +6,14 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  PurchaseOrderController   : GenericController
+    public  class  PurchaseOrderController   : IValidateAndSaveEntity
     {
         private IUnitofWork service;
         public PurchaseOrderController(IUnitofWork service) 
         {
             this.service = service;
         }
-        public override T ValidateAndSave<T>(T entity)
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var res = new PurchaseOrderValidator().Validate(entity as PurchaseOrderEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);

@@ -1,4 +1,6 @@
 ﻿using Auth.Domain;
+using AuthUI;
+using AuthUI.Security;
 using Buzlink.Procurement.UI.UI.Common;
 using DevExpress.XtraBars;
 using System;
@@ -17,24 +19,31 @@ namespace Buzlink.Procurement.UI
     {
         public delegate void progressHandler(int i);
         private progressHandler handler;
+        private Login login;
 
         private void UpdateProgressBar(int i)
         {
-            if (InvokeRequired)
+            try
             {
-                progressHandler setva = (ii) =>
+                if (InvokeRequired)
                 {
-                    barEditItem1.EditValue = ii;
+                    progressHandler setva = (ii) =>
+                    {
+                        barEditItem1.EditValue = ii;
+                        barEditItem1.Refresh();
+                        barEditItem1.Caption = ii.ToString();
+                    };
+                    Invoke(setva, new object[] { i });
+                }
+                else
+                {
+                    barEditItem1.EditValue = i;
                     barEditItem1.Refresh();
-                    barEditItem1.Caption = ii.ToString();
-                };
-                Invoke(setva, new object[] { i });
+                    barEditItem1.Caption = i.ToString();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                barEditItem1.EditValue = i;
-                barEditItem1.Refresh();
-                barEditItem1.Caption = i.ToString();
             }
         }
 
@@ -44,21 +53,35 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle(Properties.Settings.Default.theme);
             string str = Properties.Settings.Default.theme;
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
+            login = new Login();
+            login.OnLogin += Login_OnLogin;
+            login.ShowDialog();
+        }
+
+        private void Login_OnLogin(bool success, User user)
+        {
+            try
+            {
+                //if (!success) Application.Exit(new CancelEventArgs(false));
+                globalInfo.user = user;
+                HR.UI.Utilities.globalInfo.user = user;
+                globalInfo.dataManager.InitializedAll();
+                var frm = new TileMenu();
+                DisplayForms.ViewForm(frm,this);
+                login.Hide();
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
-            globalInfo.user = new User() { Id = "xxxxxxxxxxx" ,Position="Procurement Clerk" , BranchId =  "xxxx", CompanyId =  "dfsd", FullName = "jhoncee",Email="johndoe@gmail.com",   EmployeeId="x1", Status="Active" };
-            Buzlink.HR.UI.Utilities.globalInfo.user = globalInfo.user;
             handler = UpdateProgressBar;
             Task.Factory.StartNew(() =>
             {
                 new TaskRunnder(handler).Looper();
             });
-
-            var frm = new TileMenu();
-            DisplayForms.ViewForm(frm);
- 
         }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
@@ -198,6 +221,12 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new SystemSettings ();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem26_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new UserMaster();
             DisplayForms.ViewForm(frm);
         }
     }
