@@ -1,4 +1,6 @@
-﻿using DevExpress.XtraEditors;
+﻿using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,6 +24,91 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreateStockOut();
             DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (var command = new UCommand())
+            {
+                var controller = new StockOutController(command);
+                gridControl1.DataSource = controller.FindAll();
+            }
+        }
+
+        void FindDetail(StockOutEntity model)
+        {
+            try
+            {
+                using (var command = new UCommand())
+                {
+                    var controller = new StockOutController(command);
+                    model.Items = controller.FindDetails(model.Id).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+
+        }
+        private void bandedGridView1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void gridView2_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+
+        }
+
+        void UpdateStatus(StockOutEntity model, STOCKOUTSTATUS status)
+        {
+            try
+            {
+                if (model.Id == "") return;
+                if (!Msg.ContinueApproving()) return;
+                using (var command = new UCommand())
+                {
+                    var controller = new StockOutController(command);
+                    model.Status = Enum.GetName(typeof(STOCKINSTATUS), status);
+                    controller.UpdateStatus(model);
+                    command.Commit();
+                }
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+
+        void Cancel()
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (!Msg.ContinueCancelling()) return;
+                if (model.Status != "For Approval")
+                    Msg.Critical("Only for approval transaction can be cancelled");
+                UpdateStatus(model, STOCKOUTSTATUS.Cancelled);
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Cancel();
+        }
+
+        private void barButtonItem4_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (var command = new UCommand())
+            {
+                var controller = new StockOutController(command);
+                gridControl1.DataSource = controller.FindAll();
+            }
         }
     }
 }

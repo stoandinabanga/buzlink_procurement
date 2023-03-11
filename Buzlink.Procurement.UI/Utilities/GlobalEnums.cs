@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Buzlink.Procurement.UI 
+{
+    public enum STOCKINSTATUS 
+    {
+        For_Approval ,
+        Approved,
+        Declined,
+        Cancelled
+    }
+
+    public enum STOCKOUTSTATUS
+    {
+        For_Approval,
+        Approved,
+        Declined,
+        Cancelled 
+    }
+
+    public enum STOCKINTYPE
+    {
+        DIRECT,
+        PO,
+        TRANSFER
+    }
+    public enum STOCKOUTTYPE
+    {
+        TRANSFER,
+        CONSUMPTION,
+        WASTAGE,
+        EXPIRED,
+    }
+}

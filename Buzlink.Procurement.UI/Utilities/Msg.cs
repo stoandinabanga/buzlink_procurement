@@ -58,6 +58,11 @@ namespace Buzlink.Procurement.UI
         {
             return YesNo("Are you sure you want to approve this transaction?");
         }
+        public static bool ContinueDeclining()
+        {
+            return YesNo("Are you sure you want to decline this transaction?");
+        }
+
         public static bool MessageBoxContinueUnApprove()
         {
             return  YesNo("Are you sure you want to un-approve this transaction?");

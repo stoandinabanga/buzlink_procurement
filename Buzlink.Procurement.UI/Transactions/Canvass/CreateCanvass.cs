@@ -103,7 +103,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new CanvassController(command), model);
+                    Transaction.ValidateAndSaveEntity(new CanvassController(command), model);
                     if (command.Commit()) clear();
                 }
             }
@@ -148,7 +148,6 @@ namespace Buzlink.Procurement.UI
 
                 model.MRFId = prmodel.MRFId;
                 model.MRFReference = prmodel.MRFReference;
-                model.MRFTransDate = prmodel.MRFTransDate;
 
                 prmodel.Items.ForEach(item =>
                 {

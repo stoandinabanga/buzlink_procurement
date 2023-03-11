@@ -400,7 +400,7 @@
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
-    <Compile Include="Utilities\STATUSES.cs" />
+    <Compile Include="Utilities\GlobalEnums.cs" />
     <Compile Include="Utilities\UCommand.cs" />
     <Compile Include="Utilities\UtilExtensions.cs" />
     <EmbeddedResource Include="Configure\SystemSettings.resx">
@@ -512,6 +512,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\MRF\CreateMRF.resx">
+      <DependentUpon>CreateMRF.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\MRF\MRFMaster.resx">
+      <DependentUpon>MRFMaster.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\PurchaseOrder\CreatePurchaseOrder.resx">
       <DependentUpon>CreatePurchaseOrder.cs</DependentUpon>

@@ -64,7 +64,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new ItemMasterController(command), model);
+                    Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
                   
                    
                     if (command.Commit()) clear();

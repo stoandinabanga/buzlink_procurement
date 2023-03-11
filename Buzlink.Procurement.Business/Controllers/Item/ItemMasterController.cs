@@ -21,7 +21,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<ItemMasterEntity> FindAllActive()
         {
-            return service.repository.FindAll<ItemMasterEntity>("Discountinued='False'", "");
+            return service.repository.Where<ItemMasterEntity>("Discountinued='False'", "","");
         }
 
         public void LoadPacking(ItemMasterEntity item)

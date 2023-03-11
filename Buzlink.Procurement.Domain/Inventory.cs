@@ -12,6 +12,9 @@ namespace Buzlink.Procurement.Domain
     public  class InventoryEntity:BaseEntity
     {
         public DateTime TransDate { get; set; }
+        public string TransId  { get; set; }
+        public string BranchId   { get; set; }
+        public string WarehouseId  { get; set; }
         public string Reference { get; set; }
         public string ItemId { get; set; }
         public double Quantity  { get; set; }
@@ -25,7 +28,7 @@ namespace Buzlink.Procurement.Domain
         public string User { get; set; }
         public string Remarks { get; set; }
         public string BatchId { get; set; }
-        public string warehouseId { get; set; }
+
 
     }
 }

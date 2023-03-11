@@ -34,7 +34,7 @@ namespace Buzlink.Procurement.UI
                 model.ParentId = parentModel == null ?  "" : parentModel.Id;
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new ItemClassController(command), model);
+                    Transaction.ValidateAndSaveEntity(new ItemClassController(command), model);
                      
                     if ( command.Commit()) clear();
                 }

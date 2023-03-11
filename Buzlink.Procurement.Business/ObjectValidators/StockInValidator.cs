@@ -12,7 +12,7 @@ namespace Buzlink.Procurement.Business
     {
         public StockInValidator()
         { 
-            RuleFor(e => e.TransDate)
+             RuleFor(e => e.TransDate)
             .NotEmpty()
             .NotNull() ;
 
@@ -20,7 +20,7 @@ namespace Buzlink.Procurement.Business
            .NotEmpty()
            .NotNull();
 
-            RuleFor(e => e.BranchId)
+            RuleFor(e => e.BranchIdTo)
            .NotEmpty()
            .NotNull();
 
@@ -29,7 +29,6 @@ namespace Buzlink.Procurement.Business
            .NotNull();
 
             RuleForEach(model => model.Items).SetValidator(new StockInChildValidator());
-
         }
     }
   
@@ -38,22 +37,24 @@ namespace Buzlink.Procurement.Business
         public StockInChildValidator()
         {
             RuleFor(e => e.ItemId)
-            .NotEmpty()
-            .NotNull();
+            .NotEmpty().WithMessage("Select Item first.")
+            .NotNull().WithMessage("Select Item first.")
+            ;
 
             RuleFor(e => e.ItemName)
-            .NotEmpty()
-            .NotNull();
+           .NotEmpty().WithMessage("Select Item first.")
+           .NotNull().WithMessage("Select Item first.")
+           ;
 
             RuleFor(e => e.ReceivedQty)
-            .NotEmpty()
-            .NotNull()
-            .GreaterThan(0)
-            .LessThanOrEqualTo((e)=> e.BalanceQty) ;
+           .NotEmpty()
+           .NotNull()
+           .GreaterThan(0);
 
             RuleFor(e => e.ReceivedUoM)
-            .NotEmpty()
-            .NotNull()  ;
+            .NotEmpty().WithMessage("Select Unit of receive quantity.")
+            .NotNull().WithMessage("Select Unit of receive quantity.")
+            ;
 
         }
     }

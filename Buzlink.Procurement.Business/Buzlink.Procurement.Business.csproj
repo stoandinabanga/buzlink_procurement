@@ -57,6 +57,7 @@
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
     <Compile Include="Controllers\WarehouseController.cs" />
+    <Compile Include="Interfaces\IStockInController.cs" />
     <Compile Include="ObjectValidators\InventoryValidator.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />

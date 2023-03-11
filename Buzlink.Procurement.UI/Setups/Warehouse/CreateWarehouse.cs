@@ -51,7 +51,7 @@ namespace Buzlink.Procurement.UI
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new WarehouseController(command), model);
+                    Transaction.ValidateAndSaveEntity(new WarehouseController(command), model);
                     if (command.Commit()) clear();
                 }
             }

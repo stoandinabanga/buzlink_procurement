@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  StockInController   : IValidateAndSaveEntity
+    public  class  StockInController   : IStockInController
     {
         private IUnitofWork service;
         public StockInController(IUnitofWork service)  
@@ -14,20 +14,57 @@ namespace Buzlink.Procurement.Business
             this.service = service;
         }
 
+        public StockInEntity UpdateStatus(StockInEntity model)
+        {
+            return service.repository.AddOrUpdate(model);
+            //TODO Save Inventory
+            //If not Auto Approve in Stockin
+        }
+
+
+        public IList<StockInDetailEntity> FindDetails(string mainId)
+        {
+            return service.repository.Where<StockInDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{mainId}'","","");
+        }
+
+        public IList<StockInEntity> FindAll( )
+        {
+            return service.repository.FindAll<StockInEntity>("", "");
+        }
+
+        public IList<StockInEntity> FindPage(string param, int skip, int take)
+        {
+            return service.repository.Where<StockInEntity>(skip, take, param, "", "");
+        }
+
+        public string getReference()
+        {
+            return "ST";
+        }
+     
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var res = new StockInValidator().Validate(entity as StockInEntity);
+            var model = entity as StockInEntity;
+            var res = new StockInValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            var main= service.repository.AddOrUpdate(model);
 
-            //save detials
+            service.repository.Delete<StockInDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{model.Id}'");
+            //SAVE DETAILS
+            foreach (var item in model.Items)
+            {
+                item.MainId = main.Id;
+                service.repository.AddOrUpdate(item);
+            }
 
-            //save Inventory
-            //var enventory=new InventoryEntity
+            //TODO SAVE INVENTORY
+            //Database.ValidateAndSaveEntity(new InventoryController(service), new InventoryEntity
             //{
-            //     global
-            //}
-            //Database.ValidateAndSaveEntity(new InventoryController(service), entity);
-          return service.repository.AddOrUpdate(entity);
+            //    ItemId = item.ItemId,
+            //})
+            return main as T;
+
         }
     }
 }

@@ -19,7 +19,6 @@ namespace Buzlink.Procurement.Business
             RuleFor(e => e.Reference)
            .NotEmpty()
            .NotNull();
-  
 
         }
     }

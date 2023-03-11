@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraSplashScreen;
+﻿using DevExpress.XtraEditors;
+using DevExpress.XtraSplashScreen;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,8 @@ namespace Buzlink.Procurement.UI
         {
             frm.MdiParent =  Program.main;
             frm.KeyPreview = true;
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
+            (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
             if ( parent!=null)
                 frm.Show(parent);
             else
@@ -24,6 +27,8 @@ namespace Buzlink.Procurement.UI
         {
             frm.StartPosition = FormStartPosition.CenterScreen;
             frm.KeyPreview = true;
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
+            (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
             if (parent== null)  parent = Program.main;
             frm.Show(parent);
         }
@@ -32,6 +37,8 @@ namespace Buzlink.Procurement.UI
             frm.StartPosition = FormStartPosition.CenterScreen;
             frm.KeyPreview = true;
             frm.MaximizeBox = false;
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
+            (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
             frm.FormBorderStyle = FormBorderStyle.FixedDialog;
             if (parent == null) parent = Program.main;
             return frm.ShowDialog(parent);

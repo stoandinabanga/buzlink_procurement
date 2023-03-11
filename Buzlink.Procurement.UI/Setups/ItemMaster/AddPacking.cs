@@ -36,7 +36,7 @@ namespace Buzlink.Procurement.UI
                 model.ItemId = ItemModel.Id;
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new PackingController(command), model);
+                    Transaction.ValidateAndSaveEntity(new PackingController(command), model);
                     if (command.Commit()) clear();
                 }
             }

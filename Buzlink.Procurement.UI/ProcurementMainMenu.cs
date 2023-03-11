@@ -45,7 +45,7 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        }
+        } 
 
         public ProcurementMainMenu()
         {
@@ -55,19 +55,16 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
             login = new Login();
             login.OnLogin += Login_OnLogin;
-            login.ShowDialog();
+            DisplayForms.ViewFormDialog(login);
         }
-
         private void Login_OnLogin(bool success, User user)
         {
             try
             {
-                //if (!success) Application.Exit(new CancelEventArgs(false));
+                if (!success) Application.Exit(new CancelEventArgs(false));
                 globalInfo.user = user;
                 HR.UI.Utilities.globalInfo.user = user;
-                globalInfo.dataManager.InitializedAll();
-                var frm = new TileMenu();
-                DisplayForms.ViewForm(frm,this);
+                globalInfo.dataManager.InitializedAll(); 
                 login.Hide();
             }
             catch (Exception ex)
@@ -82,6 +79,7 @@ namespace Buzlink.Procurement.UI
             {
                 new TaskRunnder(handler).Looper();
             });
+            DisplayForms.ViewForm(new TileMenu());
         }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
@@ -228,6 +226,15 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new UserMaster();
             DisplayForms.ViewForm(frm);
+        }
+
+        private void ProcurementMainMenu_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F2)
+            {
+                DisplayForms.ViewFormDialog(login);
+            }
+
         }
     }
 }

@@ -70,7 +70,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 { 
-                    Database.ValidateAndSaveEntity(new BranchController(command), model);
+                    Transaction.ValidateAndSaveEntity(new BranchController(command), model);
                     if (command.Commit()) clear();
                 }
 

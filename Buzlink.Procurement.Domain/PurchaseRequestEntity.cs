@@ -15,7 +15,6 @@ namespace Buzlink.Procurement.Domain
         public DateTime TransDate { get; set; }
         public string BranchId { get; set; }
         public string MRFId { get; set; }
-        public DateTime MRFTransDate  { get; set; }
         public string MRFReference { get; set; }
         public string Remarks  { get; set; }
         public string Status { get; set; } = "For Approval";
@@ -36,7 +35,6 @@ namespace Buzlink.Procurement.Domain
         {
             Items = new List<PurchaseRequestDetailEntity>();
         }
-
     }
 
     public class PurchaseRequestDetailEntity:BaseEntity

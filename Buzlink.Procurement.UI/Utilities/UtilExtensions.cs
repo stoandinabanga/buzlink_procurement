@@ -1,6 +1,7 @@
 ﻿using DevExpress.XtraGrid.Views.Grid;
 using Microsoft.Win32;
 using System;
+using System.ComponentModel;
 using System.Text;
 
 namespace Buzlink.Procurement.UI
@@ -19,6 +20,17 @@ namespace Buzlink.Procurement.UI
         public static string RSQ(this string str)
         {
             return str.ReplaceAll("'", "\\'");
+        }
+        public static string ToStringObject(this object value)
+        {
+            try
+            {
+                return value.ToString();
+            }
+            catch (Exception)
+            {
+                return ""; 
+            }
         }
 
         public static string ReplaceAll(this string original, string toBeReplaced, string newValue)
@@ -41,8 +53,7 @@ namespace Buzlink.Procurement.UI
         {
             view.RestoreLayoutFromRegistry($@"buzlink\Layout\{name}");
         }
-
-          public static void RemoveRegistryDeleteSubKeyTree(this object str, string name)
+        public static void RemoveRegistryDeleteSubKeyTree(this object str, string name)
             {
             try
             {
@@ -64,5 +75,6 @@ namespace Buzlink.Procurement.UI
             {
             }
           }
+
     }
 }

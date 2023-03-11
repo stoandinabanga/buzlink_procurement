@@ -90,6 +90,7 @@ namespace Buzlink.Procurement.UI
                 gridView1.CloseEditor();
                 gridView1.UpdateCurrentRow();
                 if (!Msg.ContinueSaving()) return;
+
                 model.Reference = reference.Text;
                 model.TransDate = transDate.DateTime;
                 model.BranchId = (string)branch.EditValue;
@@ -112,7 +113,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    Database.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
+                    Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
                      
                     if (command.Commit()) clear();
                 }
@@ -158,7 +159,6 @@ namespace Buzlink.Procurement.UI
             {
                 model.MRFId = frm.selectedModel.Id;
                 model.MRFReference = frm.selectedModel.Reference;
-                model.MRFTransDate = frm.selectedModel.TransDate;
             }
         }
         private void Mrf_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)

@@ -19,13 +19,7 @@ namespace Buzlink.Procurement.Business
             RuleFor(e => e.Reference)
            .NotEmpty()
            .NotNull();
-
-            RuleFor(e => e.BranchId)
-           .NotEmpty()
-           .NotNull(); 
-
             RuleForEach(model => model.Items).SetValidator(new StockOutChildValidator());
-
         }
     }
   
@@ -34,12 +28,13 @@ namespace Buzlink.Procurement.Business
         public StockOutChildValidator()
         {
            RuleFor(e => e.ItemId)
-          .NotEmpty()
-          .NotNull();
+          .NotEmpty().WithMessage("Enter Item")
+          .NotNull().WithMessage("Enter Item")
+          ;
 
           RuleFor(e => e.ItemName)
-          .NotEmpty()
-          .NotNull();
+          .NotEmpty().WithMessage("Enter Item")
+          .NotNull().WithMessage("Enter Item");
 
           RuleFor(e => e.Qty)
           .NotEmpty()
