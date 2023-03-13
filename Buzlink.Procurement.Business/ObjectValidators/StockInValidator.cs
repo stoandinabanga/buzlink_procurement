@@ -20,9 +20,10 @@ namespace Buzlink.Procurement.Business
            .NotEmpty()
            .NotNull();
 
-            RuleFor(e => e.BranchIdTo)
+            RuleFor(e => e.BranchId)
            .NotEmpty()
            .NotNull();
+
 
             RuleFor(e => e.SupplierId)
            .NotEmpty()

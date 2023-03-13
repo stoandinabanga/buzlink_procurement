@@ -43,7 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Inventory.cs" />
-    <Compile Include="MRFEntity.cs" />
+    <Compile Include="MaterialRequestEntity.cs" />
     <Compile Include="StockOutEntity.cs" />
     <Compile Include="StockInEntity.cs" />
     <Compile Include="CanvassEntity.cs" />
@@ -54,7 +54,6 @@
     <Compile Include="PurchaseOrderEntity.cs" />
     <Compile Include="PurchaseRequestEntity.cs" />
     <Compile Include="SupplierEntity.cs" />
-    <Compile Include="WarehouseEntity.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">

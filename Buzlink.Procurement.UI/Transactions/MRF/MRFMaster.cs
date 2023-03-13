@@ -24,7 +24,6 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreateMRF();
             DisplayForms.ViewFormFloat(frm);
-
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -35,7 +34,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                gridControl1.DataSource = new PurchaseRequestController(command).FindAll();
+                gridControl1.DataSource = new  MaterialRequestController(command).FindAll();
             }
         }
 
@@ -43,9 +42,9 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+                var pr = bandedGridView1.GetFocusedRow() as  MaterialRequestEntity;
                 loadItems(pr);
-                var frm = new CreatePR(pr);
+                var frm = new CreateMRF(pr);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
@@ -55,22 +54,22 @@ namespace Buzlink.Procurement.UI
 
         private void bandedGridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+            var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
             loadItems(pr);
         }
 
         private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-            var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+            var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
             loadItems(pr);
         }
 
-       void  loadItems(PurchaseRequestEntity prmodel)
+       void  loadItems(MaterialRequestEntity prmodel)
         {
             using (var command = new UCommand()) 
             {
-                var  controller = new PurchaseRequestController(command);
-                controller.LoadItems(prmodel);
+                var  controller = new MaterialRequestController(command);
+                prmodel.Items= controller.FindDetail(prmodel.Id).ToList();
             }
         }
 

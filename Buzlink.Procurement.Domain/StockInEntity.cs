@@ -22,13 +22,11 @@ namespace Buzlink.Procurement.Domain
 
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
-        public string  BranchIdFrom { get; set; } 
-        public string  BranchIdTo { get; set; } 
+        public string  BranchId { get; set; } 
         public string typeReference  { get; set; } 
         public string Remarks { get; set; }
         public string SupplierId { get; set; }
         public string SupplierName { get; set; }
-
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -39,9 +37,7 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
-        public string Status { get; set; }
-
-
+  
         public List<StockInDetailEntity> Items { get; set; }
         public StockInEntity()
         {
@@ -50,6 +46,7 @@ namespace Buzlink.Procurement.Domain
         }
     }
 
+    [Table("stockin_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class StockInDetailEntity : BaseEntity
     {
         public string MainId  { get; set; }

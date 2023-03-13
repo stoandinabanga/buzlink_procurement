@@ -1,6 +1,8 @@
 ﻿using Auth.Domain;
 using AuthUI;
 using AuthUI.Security;
+using Buzlink.Common.Domain;
+using Buzlink.HR.UI;
 using Buzlink.Procurement.UI.UI.Common;
 using DevExpress.XtraBars;
 using System;
@@ -53,10 +55,34 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle(Properties.Settings.Default.theme);
             string str = Properties.Settings.Default.theme;
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
+            using (var command=new UCommand())
+            {
+                var cc = new CompanyController(command);
+                var companies= cc.FindAll();
+                if (companies.Count() == 0)
+                {
+                    var newc = new CompanySetup();
+                    newc.OnCompanyCreated += Newc_OnCompanyCreated;
+                    DisplayForms.ViewFormDialog(newc, this);
+                    return;
+                }
+            }
+
             login = new Login();
             login.OnLogin += Login_OnLogin;
             DisplayForms.ViewFormDialog(login);
         }
+
+        private void Newc_OnCompanyCreated(Company company)
+        {
+            if (company != null)
+            {
+                login = new Login();
+                login.OnLogin += Login_OnLogin;
+                DisplayForms.ViewFormDialog(login);
+            }
+        }
+
         private void Login_OnLogin(bool success, User user)
         {
             try
@@ -212,8 +238,8 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem25_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new WarehouseMaster();
-            DisplayForms.ViewForm(frm);
+            //var frm = new WarehouseMaster();
+            //DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
@@ -234,7 +260,26 @@ namespace Buzlink.Procurement.UI
             {
                 DisplayForms.ViewFormDialog(login);
             }
+        }
 
+        private void barButtonItem29_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewFormFloat(new CompanySetup());
+        }
+
+        private void barButtonItem30_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewFormFloat(new EmployeeMasterList());
+        }
+
+        private void barButtonItem28_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new MRFMaster());
+        }
+
+        private void barButtonItem27_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new MRFMaster());
         }
     }
 }

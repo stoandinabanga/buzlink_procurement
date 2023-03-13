@@ -51,22 +51,22 @@ namespace Buzlink.Procurement.Business
           .NotNull()  
           ;
 
-        When(e => string.IsNullOrEmpty(e.Supplier1Id), () => {
+        When(e => !string.IsNullOrEmpty(e.Supplier1Id), () => {
             RuleFor(e => e.PPU1).NotNull().WithMessage(e => $"Invalid {e.Supplier1Name} price");
             RuleFor(e => e.PPU1).NotEmpty().WithMessage(e => $"Invalid {e.Supplier1Name} price");
-            RuleFor(e => e.PPU1).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier1Name} price");
+            RuleFor(e => e.PPU1).GreaterThan(0).WithMessage(e => $"Invalid {e.Supplier1Name} price");
         });
 
-        When(e => string.IsNullOrEmpty(e.Supplier2Id), () => {
+        When(e => !string.IsNullOrEmpty(e.Supplier2Id), () => {
             RuleFor(e => e.PPU2).NotNull().WithMessage(e => $"Invalid {e.Supplier2Name} price");
             RuleFor(e => e.PPU2).NotEmpty().WithMessage(e => $"Invalid {e.Supplier2Name} price");
-            RuleFor(e => e.PPU2).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier2Name} price");
+            RuleFor(e => e.PPU2).GreaterThan(0).WithMessage(e => $"Invalid {e.Supplier2Name} price");
         });
 
-        When(e => string.IsNullOrEmpty(e.Supplier3Id), () => {
+        When(e => !string.IsNullOrEmpty(e.Supplier3Id), () => {
             RuleFor(e => e.PPU3).NotNull().WithMessage(e => $"Invalid {e.Supplier3Name} price");
             RuleFor(e => e.PPU3).NotEmpty().WithMessage(e => $"Invalid {e.Supplier3Name} price");
-            RuleFor(e => e.PPU3).LessThanOrEqualTo(0).WithMessage(e => $"Invalid {e.Supplier3Name} price");
+            RuleFor(e => e.PPU3).GreaterThan(0).WithMessage(e => $"Invalid {e.Supplier3Name} price");
         });
         }
     }

@@ -43,7 +43,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem11 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
-            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
             this.barButtonItem12 = new DevExpress.XtraBars.BarButtonItem();
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
@@ -59,6 +58,7 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
+            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
             this.branchEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -90,16 +90,23 @@ namespace Buzlink.Procurement.UI
             this.preparedPosition = new DevExpress.XtraEditors.TextEdit();
             this.preparedname = new DevExpress.XtraEditors.TextEdit();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
+            this.purchaseRequestDetailEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.persistentRepository1 = new DevExpress.XtraEditors.Repository.PersistentRepository(this.components);
             this.repoItemCode = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repoItemDescription = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repoItemUoMEmty = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
-            this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.colItemCode = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colItemId = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colQty = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colUoM = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
+            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colItemCode = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colItemDescription = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colMRFQty = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colMRFUoM = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colQty = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colUoM = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.gridColumn1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
@@ -124,10 +131,11 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.preparedPosition.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.preparedname.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.purchaseRequestDetailEntityBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemDescription)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -174,7 +182,7 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem10, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barSubItem1, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem12, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.bar6.Text = "Tools";
             // 
             // barButtonItem4
@@ -219,15 +227,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
             this.barButtonItem5.Name = "barButtonItem5";
             // 
-            // barSubItem1
-            // 
-            this.barSubItem1.Caption = "Browse";
-            this.barSubItem1.Id = 15;
-            this.barSubItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barSubItem1.ImageOptions.Image")));
-            this.barSubItem1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem12, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
-            this.barSubItem1.Name = "barSubItem1";
-            // 
             // barButtonItem12
             // 
             this.barButtonItem12.Caption = "MRF";
@@ -261,7 +260,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 485);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 578);
             this.barDockControlBottom.Manager = this.barManager1;
             this.barDockControlBottom.Size = new System.Drawing.Size(833, 18);
             // 
@@ -271,7 +270,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 457);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 550);
             // 
             // barDockControl1
             // 
@@ -279,7 +278,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
             this.barDockControl1.Location = new System.Drawing.Point(833, 28);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 457);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 550);
             // 
             // barButtonItem2
             // 
@@ -344,6 +343,13 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem9.Enabled = false;
             this.barButtonItem9.Id = 11;
             this.barButtonItem9.Name = "barButtonItem9";
+            // 
+            // barSubItem1
+            // 
+            this.barSubItem1.Caption = "Browse";
+            this.barSubItem1.Id = 15;
+            this.barSubItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barSubItem1.ImageOptions.Image")));
+            this.barSubItem1.Name = "barSubItem1";
             // 
             // panelControl1
             // 
@@ -510,7 +516,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Controls.Add(this.preparedPosition);
             this.panelControl2.Controls.Add(this.preparedname);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(0, 359);
+            this.panelControl2.Location = new System.Drawing.Point(0, 452);
             this.panelControl2.Name = "panelControl2";
             this.panelControl2.Size = new System.Drawing.Size(833, 126);
             this.panelControl2.TabIndex = 5;
@@ -647,18 +653,23 @@ namespace Buzlink.Procurement.UI
             // 
             // gridControl1
             // 
+            this.gridControl1.DataSource = this.purchaseRequestDetailEntityBindingSource;
             this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridControl1.ExternalRepository = this.persistentRepository1;
             this.gridControl1.Location = new System.Drawing.Point(0, 133);
-            this.gridControl1.MainView = this.gridView1;
+            this.gridControl1.MainView = this.bandedGridView1;
             this.gridControl1.MenuManager = this.barManager1;
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemButtonEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(833, 226);
+            this.gridControl1.Size = new System.Drawing.Size(833, 319);
             this.gridControl1.TabIndex = 10;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
-            this.gridView1});
+            this.bandedGridView1});
+            // 
+            // purchaseRequestDetailEntityBindingSource
+            // 
+            this.purchaseRequestDetailEntityBindingSource.DataSource = typeof(Buzlink.Procurement.Domain.PurchaseRequestDetailEntity);
             // 
             // persistentRepository1
             // 
@@ -696,6 +707,7 @@ namespace Buzlink.Procurement.UI
             this.repoItemDescription.NullText = "";
             this.repoItemDescription.PopupFilterMode = DevExpress.XtraEditors.PopupFilterMode.Contains;
             this.repoItemDescription.SearchMode = DevExpress.XtraEditors.Controls.SearchMode.AutoComplete;
+            this.repoItemDescription.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.repoItemDescription.ValueMember = "Id";
             this.repoItemDescription.EditValueChanged += new System.EventHandler(this.repoItemDescription_EditValueChanged);
             // 
@@ -709,57 +721,138 @@ namespace Buzlink.Procurement.UI
             this.repoItemUoMEmty.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.repoItemUoMEmty.ValueMember = "Id";
             // 
-            // gridView1
+            // bandedGridView1
             // 
-            this.gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.bandedGridView1.Bands.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.GridBand[] {
+            this.gridBand1,
+            this.gridBand2,
+            this.gridBand3,
+            this.gridBand4});
+            this.bandedGridView1.Columns.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn[] {
             this.colItemCode,
-            this.colItemId,
+            this.colItemDescription,
+            this.colMRFUoM,
+            this.colMRFQty,
             this.colQty,
             this.colUoM,
             this.gridColumn1});
-            this.gridView1.GridControl = this.gridControl1;
-            this.gridView1.Name = "gridView1";
-            this.gridView1.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom;
-            this.gridView1.CustomRowCellEdit += new DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventHandler(this.gridView1_CustomRowCellEdit);
-            this.gridView1.FocusedColumnChanged += new DevExpress.XtraGrid.Views.Base.FocusedColumnChangedEventHandler(this.gridView1_FocusedColumnChanged);
+            this.bandedGridView1.GridControl = this.gridControl1;
+            this.bandedGridView1.Name = "bandedGridView1";
+            this.bandedGridView1.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom;
+            this.bandedGridView1.CustomRowCellEdit += new DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventHandler(this.bandedGridView1_CustomRowCellEdit);
+            this.bandedGridView1.ValidatingEditor += new DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventHandler(this.bandedGridView1_ValidatingEditor);
+            // 
+            // gridBand1
+            // 
+            this.gridBand1.Columns.Add(this.colItemCode);
+            this.gridBand1.Columns.Add(this.colItemDescription);
+            this.gridBand1.Name = "gridBand1";
+            this.gridBand1.OptionsBand.AllowMove = false;
+            this.gridBand1.VisibleIndex = 0;
+            this.gridBand1.Width = 386;
             // 
             // colItemCode
             // 
-            this.colItemCode.Caption = "ITEM CODE";
+            this.colItemCode.AppearanceHeader.Options.UseTextOptions = true;
+            this.colItemCode.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colItemCode.Caption = "Item Code";
             this.colItemCode.ColumnEdit = this.repoItemCode;
             this.colItemCode.FieldName = "ItemId";
             this.colItemCode.Name = "colItemCode";
+            this.colItemCode.OptionsColumn.AllowMove = false;
             this.colItemCode.Visible = true;
-            this.colItemCode.VisibleIndex = 0;
-            this.colItemCode.Width = 223;
+            this.colItemCode.Width = 133;
             // 
-            // colItemId
+            // colItemDescription
             // 
-            this.colItemId.Caption = "ITEM DESCRIPTION";
-            this.colItemId.ColumnEdit = this.repoItemDescription;
-            this.colItemId.FieldName = "ItemId";
-            this.colItemId.Name = "colItemId";
-            this.colItemId.Visible = true;
-            this.colItemId.VisibleIndex = 1;
-            this.colItemId.Width = 405;
+            this.colItemDescription.AppearanceHeader.Options.UseTextOptions = true;
+            this.colItemDescription.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colItemDescription.Caption = "Item Description";
+            this.colItemDescription.ColumnEdit = this.repoItemDescription;
+            this.colItemDescription.FieldName = "ItemId";
+            this.colItemDescription.Name = "colItemDescription";
+            this.colItemDescription.OptionsColumn.AllowMove = false;
+            this.colItemDescription.Visible = true;
+            this.colItemDescription.Width = 253;
+            // 
+            // gridBand2
+            // 
+            this.gridBand2.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand2.Caption = "MRF QTY";
+            this.gridBand2.Columns.Add(this.colMRFQty);
+            this.gridBand2.Columns.Add(this.colMRFUoM);
+            this.gridBand2.Name = "gridBand2";
+            this.gridBand2.OptionsBand.AllowMove = false;
+            this.gridBand2.VisibleIndex = 1;
+            this.gridBand2.Width = 168;
+            // 
+            // colMRFQty
+            // 
+            this.colMRFQty.AppearanceHeader.Options.UseTextOptions = true;
+            this.colMRFQty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colMRFQty.Caption = "Qty";
+            this.colMRFQty.FieldName = "MRFQty";
+            this.colMRFQty.Name = "colMRFQty";
+            this.colMRFQty.OptionsColumn.AllowEdit = false;
+            this.colMRFQty.OptionsColumn.AllowMove = false;
+            this.colMRFQty.OptionsColumn.ReadOnly = true;
+            this.colMRFQty.Visible = true;
+            this.colMRFQty.Width = 84;
+            // 
+            // colMRFUoM
+            // 
+            this.colMRFUoM.AppearanceHeader.Options.UseTextOptions = true;
+            this.colMRFUoM.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colMRFUoM.Caption = "Unit";
+            this.colMRFUoM.FieldName = "MRFUoM";
+            this.colMRFUoM.Name = "colMRFUoM";
+            this.colMRFUoM.OptionsColumn.AllowEdit = false;
+            this.colMRFUoM.OptionsColumn.AllowMove = false;
+            this.colMRFUoM.OptionsColumn.ReadOnly = true;
+            this.colMRFUoM.Visible = true;
+            this.colMRFUoM.Width = 84;
+            // 
+            // gridBand3
+            // 
+            this.gridBand3.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand3.Caption = "PR QTY";
+            this.gridBand3.Columns.Add(this.colQty);
+            this.gridBand3.Columns.Add(this.colUoM);
+            this.gridBand3.Name = "gridBand3";
+            this.gridBand3.OptionsBand.AllowMove = false;
+            this.gridBand3.VisibleIndex = 2;
+            this.gridBand3.Width = 201;
             // 
             // colQty
             // 
-            this.colQty.Caption = "QUANTITY";
+            this.colQty.AppearanceHeader.Options.UseTextOptions = true;
+            this.colQty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colQty.Caption = "Qty";
             this.colQty.FieldName = "Qty";
             this.colQty.Name = "colQty";
+            this.colQty.OptionsColumn.AllowMove = false;
             this.colQty.Visible = true;
-            this.colQty.VisibleIndex = 2;
-            this.colQty.Width = 89;
+            this.colQty.Width = 106;
             // 
             // colUoM
             // 
-            this.colUoM.Caption = "UNIT";
+            this.colUoM.AppearanceHeader.Options.UseTextOptions = true;
+            this.colUoM.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colUoM.Caption = "Unit";
             this.colUoM.FieldName = "UoM";
             this.colUoM.Name = "colUoM";
+            this.colUoM.OptionsColumn.AllowMove = false;
             this.colUoM.Visible = true;
-            this.colUoM.VisibleIndex = 3;
-            this.colUoM.Width = 97;
+            this.colUoM.Width = 95;
+            // 
+            // gridBand4
+            // 
+            this.gridBand4.Columns.Add(this.gridColumn1);
+            this.gridBand4.Name = "gridBand4";
+            this.gridBand4.VisibleIndex = 3;
+            this.gridBand4.Width = 44;
             // 
             // gridColumn1
             // 
@@ -767,11 +860,10 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn1.Caption = "X";
             this.gridColumn1.ColumnEdit = this.repositoryItemButtonEdit1;
-            this.gridColumn1.MaxWidth = 20;
             this.gridColumn1.Name = "gridColumn1";
+            this.gridColumn1.OptionsColumn.AllowMove = false;
             this.gridColumn1.Visible = true;
-            this.gridColumn1.VisibleIndex = 4;
-            this.gridColumn1.Width = 20;
+            this.gridColumn1.Width = 44;
             // 
             // repositoryItemButtonEdit1
             // 
@@ -786,7 +878,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(833, 503);
+            this.ClientSize = new System.Drawing.Size(833, 596);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.panelControl1);
@@ -822,10 +914,11 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.preparedPosition.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.preparedname.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.purchaseRequestDetailEntityBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemDescription)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -863,7 +956,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.LabelControl labelControl5;
         private DevExpress.XtraBars.Bar bar1;
         private DevExpress.XtraGrid.GridControl gridControl1;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
         private DevExpress.XtraEditors.LabelControl labelControl11;
         private DevExpress.XtraEditors.LabelControl labelControl8;
         private DevExpress.XtraEditors.LabelControl labelControl10;
@@ -884,11 +976,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem barButtonItem12;
         private DevExpress.XtraEditors.ButtonEdit Mrf;
         private DevExpress.XtraEditors.LabelControl labelControl4;
-        private DevExpress.XtraGrid.Columns.GridColumn colItemId;
-        private DevExpress.XtraGrid.Columns.GridColumn colQty;
-        private DevExpress.XtraGrid.Columns.GridColumn colUoM;
-        private DevExpress.XtraGrid.Columns.GridColumn colItemCode;
-        private DevExpress.XtraGrid.Columns.GridColumn gridColumn1;
         private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit repositoryItemButtonEdit1;
         private DevExpress.XtraEditors.Repository.PersistentRepository persistentRepository1;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repoItemCode;
@@ -899,5 +986,18 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTreeList.TreeList treeListLookUpEdit1TreeList;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn1;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridView bandedGridView1;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colItemCode;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colItemDescription;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colQty;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colUoM;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn gridColumn1;
+        private System.Windows.Forms.BindingSource purchaseRequestDetailEntityBindingSource;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colMRFQty;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colMRFUoM;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
     }
 }

@@ -1,31 +1,25 @@
 ﻿using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
-using DevExpress.XtraEditors;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Linq;
 
-namespace Buzlink.Procurement.UI 
+namespace Buzlink.Procurement.UI
 {
     public partial class BrowsePR : DevExpress.XtraEditors.XtraForm
     {
-        internal PurchaseRequestEntity model;
+        public delegate void BrowseSelectionHandler(PurchaseRequestEntity PR );
+        public event BrowseSelectionHandler OnBrowseSelection;
         public BrowsePR()
         {
             InitializeComponent();
-        }
+        } 
 
         void LoadBranch()
         {
             using (var command=new UCommand())
             {
-                branchEntityBindingSource.DataSource = new BranchController(command).FindAll();
+                branchEntityBindingSource.DataSource = new BranchController(command).FindAll(globalInfo.user.Branch.CompanyId);
             }
         }
 
@@ -36,14 +30,12 @@ namespace Buzlink.Procurement.UI
 
         void FindPurchaseRequest()
         {
-
             try
             {
                 using (var command=new UCommand())
                 {
-                    string branchId = checkEdit1.Checked ? "%" :(string) branch.EditValue;
-                    if (string.IsNullOrEmpty(branchId)) branchId = "%";
-                    gridControl1.DataSource = new PurchaseRequestController(command).BrowseApprovedPR(branchId);
+                    var controller = new PurchaseRequestController(command);
+                    gridControl1.DataSource =  controller.FindByStatus(globalInfo.user.Branch.BranchId,"Approved");
                 }
             }
             catch (Exception ex)
@@ -68,20 +60,18 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-
-            DialogResult = DialogResult.OK;
-
+            selectItem();
         }
 
         void loadItem()
         {
             try
             {
+                var model = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
                 using (var command = new UCommand())
                 {
-                    model = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
                     var controller = new PurchaseRequestController(command);
-                    controller.LoadItems(model);
+                    model.Items = controller.FindDetail(model.Id).ToList() ;
                 }
             }
             catch (Exception ex)
@@ -99,9 +89,26 @@ namespace Buzlink.Procurement.UI
             loadItem();
         }
 
+        void selectItem()
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return; 
+                var model = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+                if (model.Items.Count == 0)
+                {
+                    Msg.Critical("Select PR first");
+                    return;
+                }
+                OnBrowseSelection?.Invoke(model);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            DialogResult = DialogResult.OK;
+            selectItem();
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

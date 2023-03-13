@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateItem));
             DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions3 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject9 = new DevExpress.Utils.SerializableAppearanceObject();
@@ -45,7 +46,7 @@ namespace Buzlink.Procurement.UI
             this.bar3 = new DevExpress.XtraBars.Bar();
             this.bar4 = new DevExpress.XtraBars.Bar();
             this.bar5 = new DevExpress.XtraBars.Bar();
-            this.barManager1 = new DevExpress.XtraBars.BarManager();
+            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
@@ -305,14 +306,14 @@ namespace Buzlink.Procurement.UI
             this.code.MenuManager = this.barManager1;
             this.code.Name = "code";
             this.code.Size = new System.Drawing.Size(326, 20);
-            this.code.TabIndex = 4;
+            this.code.TabIndex = 2;
             // 
             // description
             // 
             this.description.Location = new System.Drawing.Point(128, 106);
             this.description.Name = "description";
             this.description.Size = new System.Drawing.Size(326, 20);
-            this.description.TabIndex = 4;
+            this.description.TabIndex = 3;
             // 
             // panelControl1
             // 
@@ -355,7 +356,7 @@ namespace Buzlink.Procurement.UI
             this.storage.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.storage.Properties.ValueMember = "Description";
             this.storage.Size = new System.Drawing.Size(326, 20);
-            this.storage.TabIndex = 11;
+            this.storage.TabIndex = 6;
             // 
             // UoM
             // 
@@ -374,7 +375,7 @@ namespace Buzlink.Procurement.UI
             this.UoM.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.UoM.Properties.ValueMember = "UoM";
             this.UoM.Size = new System.Drawing.Size(326, 20);
-            this.UoM.TabIndex = 10;
+            this.UoM.TabIndex = 5;
             // 
             // spinEdit2
             // 
@@ -391,7 +392,7 @@ namespace Buzlink.Procurement.UI
             this.spinEdit2.Properties.Mask.EditMask = "n2";
             this.spinEdit2.Properties.Mask.UseMaskAsDisplayFormat = true;
             this.spinEdit2.Size = new System.Drawing.Size(326, 20);
-            this.spinEdit2.TabIndex = 9;
+            this.spinEdit2.TabIndex = 7;
             // 
             // withexpr
             // 
@@ -399,7 +400,7 @@ namespace Buzlink.Procurement.UI
             this.withexpr.Name = "withexpr";
             this.withexpr.Properties.Caption = "With Expiry";
             this.withexpr.Size = new System.Drawing.Size(98, 20);
-            this.withexpr.TabIndex = 8;
+            this.withexpr.TabIndex = 9;
             // 
             // discontinued
             // 
@@ -424,7 +425,7 @@ namespace Buzlink.Procurement.UI
             this.classTree.Properties.TreeList = this.treeListLookUpEdit1TreeList;
             this.classTree.Properties.ValueMember = "Id";
             this.classTree.Size = new System.Drawing.Size(326, 20);
-            this.classTree.TabIndex = 7;
+            this.classTree.TabIndex = 0;
             this.classTree.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.classTree_ButtonClick);
             // 
             // treeListLookUpEdit1TreeList
@@ -460,10 +461,10 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Description", "Description")});
             this.typeLookup.Properties.DisplayMember = "Description";
             this.typeLookup.Properties.NullText = "";
-            this.typeLookup.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
+            this.typeLookup.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             this.typeLookup.Properties.ValueMember = "Id";
             this.typeLookup.Size = new System.Drawing.Size(326, 20);
-            this.typeLookup.TabIndex = 6;
+            this.typeLookup.TabIndex = 1;
             // 
             // labelControl4
             // 
@@ -549,6 +550,7 @@ namespace Buzlink.Procurement.UI
             this.Name = "CreateItem";
             this.Text = "Create Item";
             this.Load += new System.EventHandler(this.CreateItem_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CreateItem_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).EndInit();

@@ -121,10 +121,9 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var loader = new ItemMasterController(command);
-                loader.LoadPacking(selectedModel);
+                selectedModel.Packings=loader.FindDetail(selectedModel.Id).ToList();
             }
         }
-
 
         private void barButtonItem13_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -146,7 +145,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var loader = new ItemMasterController(command);
-                    loader.LoadPacking(selectedModel);
+                    selectedModel.Packings =loader.FindDetail(selectedModel.Id).ToList();
                 }
             }
             catch (Exception ex)

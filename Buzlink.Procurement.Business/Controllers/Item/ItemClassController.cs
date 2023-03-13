@@ -6,14 +6,13 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business 
 {
-    public  class ItemClassController  : IValidateAndSaveEntity
+    public  class ItemClassController  :  IItemClassController
     {
         private IUnitofWork service;
         public ItemClassController(IUnitofWork service)  
         { 
             this.service = service;
         }
-
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as ItemClassEntity;
@@ -21,10 +20,28 @@ namespace Buzlink.Procurement.Business
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             return service.repository.AddOrUpdate(entity);
         }
-
-        public List<ItemClassEntity> LoadActive()
+        public IList<ItemClassEntity> Where(string param, string order)
         {
-            return service.repository.Where<ItemClassEntity>($"Active='True'", "", "");
-        } 
+            return service.repository.Where<ItemClassEntity>(param, "", order);
+        }
+        public IList<ItemClassEntity> FindAll()
+        {
+            return service.repository.Where<ItemClassEntity>($"", "", "");
+        }
+        public IList<ItemClassEntity> FindAllActive()
+        {
+            return FindAll();
+        }
+        public IList<ItemClassEntity> FindPage(string param, int skip, int take)
+        {
+            throw new System.NotImplementedException();
+        }
+        public ItemClassEntity FindOne(string Id)
+        {
+            return service.repository.FindOne<ItemClassEntity>(Id, "");
+        }
+
+
     }
+
 }

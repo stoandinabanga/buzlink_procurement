@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-    [Table("pr", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    [Table("po", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PurchaseOrderEntity:BaseEntity
     { 
         public string Reference { get; set; }
@@ -40,10 +40,18 @@ namespace Buzlink.Procurement.Domain
         public string Address2Contact { get; set; }
 
         public List<PurchaseOrderDetailEntity> Items { get; set; }
+ 
+        public PurchaseOrderEntity()
+        {
+            Status = "For Approval";
+            Items = new List<PurchaseOrderDetailEntity>();
+        }
     }
 
+    [Table("po_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PurchaseOrderDetailEntity : BaseEntity
     {
+        public string MainId  { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }

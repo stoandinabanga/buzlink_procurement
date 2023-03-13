@@ -4,6 +4,7 @@ using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreateMRF  : DevExpress.XtraEditors.XtraForm
     {
-        private MRFEntity model;
+        private MaterialRequestEntity model;
         private DynamicUoMRepoManager uomManager; 
         public CreateMRF()
         {
@@ -28,7 +29,7 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
         }
-        public  CreateMRF(MRFEntity model)
+        public  CreateMRF(MaterialRequestEntity model)
         {
             try
             {
@@ -43,7 +44,7 @@ namespace Buzlink.Procurement.UI
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
                 Remarks.Text = model.Remarks;
-                gridControl1.DataSource = new BindingList<MRFDetailEntity>(model.Items);
+                gridControl1.DataSource = new BindingList<MaterialRequestDetailEntity>(model.Items);
 
                 preparedname.Text = model.PreparedBy;
                 preparedPosition.Text = model.PreparedPosition;
@@ -68,7 +69,7 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var detail = row as MRFDetailEntity;
+                var detail = row as MaterialRequestDetailEntity;
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
@@ -86,15 +87,12 @@ namespace Buzlink.Procurement.UI
         void save() {
             try
             {
-                gridView1.CloseEditor();
-                gridView1.UpdateCurrentRow();
+                gridView1.EndEdit(); 
                 if (!Msg.ContinueSaving()) return;
-
                 model.Reference = reference.Text;
                 model.TransDate = transDate.DateTime;
                 model.BranchId = (string)branch.EditValue;
                 model.Remarks = Remarks.Text;
-
                 model.PreparedBy = globalInfo.user.FullName;
                 model.PreparedPosition = globalInfo.user.Position;
                 model.PreparedDate = preparedDate.DateTime;
@@ -111,8 +109,7 @@ namespace Buzlink.Procurement.UI
 
                 using (var command = new UCommand())
                 {
-                    Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
-                     
+                    Transaction.ValidateAndSaveEntity(new MaterialRequestController(command), model);
                     if (command.Commit()) clear();
                 }
 
@@ -124,16 +121,12 @@ namespace Buzlink.Procurement.UI
         }
 
         void clear() {
-            model = new MRFEntity();
-            gridControl1.DataSource = new BindingList<MRFDetailEntity>(model.Items);
-
+            model = new MaterialRequestEntity();
+            gridControl1.DataSource = new BindingList<MaterialRequestDetailEntity>(model.Items);
             preparedDate.DateTime = DateTime.Today;
-            branch.EditValue = "";
-            Mrf.EditValue = "";
-            reference.EditValue = generateReference();
+            branch.EditValue = ""; 
             transDate.DateTime = DateTime.Today;
             Remarks.Text = ""; 
-
             preparedname.Text = globalInfo.user.FullName;
             preparedPosition.Text = globalInfo.user.Position;
             approvername.Properties.DataSource = globalInfo.Users;
@@ -143,11 +136,12 @@ namespace Buzlink.Procurement.UI
             approvedDate.DateTime = DateTime.Today;
             approvername.Enabled = true;
             approverPosition.Enabled = true;
+            using (var command=new UCommand() )
+            {
+                var controller  = new MaterialRequestController(command);
+                reference.EditValue = controller. GetReference();
+            }
 
-        }
-
-        string generateReference() {
-            return "PR23-00001";
         }
 
         private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
@@ -162,7 +156,7 @@ namespace Buzlink.Procurement.UI
                 }
                 else if (e.Column.FieldName == "Qty")
                 {
-                    var detail = view.GetFocusedRow() as MRFDetailEntity;
+                    var detail = view.GetFocusedRow() as MaterialRequestDetailEntity;
                     if (detail == null) return;
                     detail.Converted = UnitConverter.ToBase(detail.Qty, detail.ConversionFactor );
                 }
@@ -186,7 +180,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as MRFDetailEntity;
+                var detail = gridView1.GetFocusedRow() as MaterialRequestDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -201,7 +195,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as MRFDetailEntity;
+                var detail = gridView1.GetFocusedRow() as MaterialRequestDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -222,7 +216,7 @@ namespace Buzlink.Procurement.UI
             //{
             //    if (e.FocusedColumn.FieldName == "ItemId")
             //    {
-            //        var detail = gridView1.GetFocusedRow() as MRFDetailEntity;
+            //        var detail = gridView1.GetFocusedRow() as MaterialRequestDetailEntity;
             //        if(detail!=null) detail.UoM ="";
             //    }
             //}
@@ -243,8 +237,8 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
+        void UpDateStatus()
+        { 
             if (model == null) return;
             if (!Msg.ContinueApproving()) return;
             model.Status = "Approved";
@@ -252,13 +246,40 @@ namespace Buzlink.Procurement.UI
             model.ApprovedPosition = globalInfo.user.Position;
             model.ApprovedDate = DateTime.Today;
             model.ApprovedById = globalInfo.user.Id;
-
-            using (var command=new UCommand())
+            using (var command = new UCommand())
             {
-                command.repository.AddOrUpdate(model);
+                var controller = new MaterialRequestController(command);
+                controller.UpdateStatus(model);
                 command.Commit();
             }
+        }
 
+        void Approve()
+        {
+            if(model.Status!="For Approval")
+            {
+                Msg.Critical("Only for approval transaction can be approve");
+                return;
+            }
+            UpDateStatus();
+        }
+
+        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+
+        private void gridView1_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
+        {
+            
+        }
+
+        private void gridView1_ValidateRow(object sender, DevExpress.XtraGrid.Views.Base.ValidateRowEventArgs e)
+        {
+        }
+
+        private void gridView1_InvalidRowException(object sender, DevExpress.XtraGrid.Views.Base.InvalidRowExceptionEventArgs e)
+        {
         }
     }
 }

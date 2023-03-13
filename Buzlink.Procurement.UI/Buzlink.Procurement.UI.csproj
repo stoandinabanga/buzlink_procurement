@@ -109,6 +109,10 @@
     <Compile Include="Configure\SystemSettings.Designer.cs">
       <DependentUpon>SystemSettings.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\DataHelpers\BranchManager.cs" />
+    <Compile Include="Helpers\DataHelpers\ItemMasterManager.cs" />
+    <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
+    <Compile Include="Helpers\DataHelpers\UserManager.cs" />
     <Compile Include="ProcurementMainMenu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -169,6 +173,12 @@
     <Compile Include="Setups\Branches\BranchesMaster.Designer.cs">
       <DependentUpon>BranchesMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Setups\Branches\CompanySetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Branches\CompanySetup.Designer.cs">
+      <DependentUpon>CompanySetup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Setups\Branches\CreateBranch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -211,18 +221,6 @@
     <Compile Include="Setups\Suppliers\SuppliersMaster.Designer.cs">
       <DependentUpon>SuppliersMaster.cs</DependentUpon>
     </Compile>
-    <Compile Include="Setups\Warehouse\WarehouseMaster.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\Warehouse\WarehouseMaster.Designer.cs">
-      <DependentUpon>WarehouseMaster.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Setups\Warehouse\CreateWarehouse.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\Warehouse\CreateWarehouse.Designer.cs">
-      <DependentUpon>CreateWarehouse.cs</DependentUpon>
-    </Compile>
     <Compile Include="TaskRunnder.cs" />
     <Compile Include="Configure\ContainerConfig.cs" />
     <Compile Include="Configure\RegisterDependencyModule.cs" />
@@ -258,12 +256,6 @@
     <Compile Include="Transactions\Adjustments\CreateAdjustment.Designer.cs">
       <DependentUpon>CreateAdjustment.cs</DependentUpon>
     </Compile>
-    <Compile Include="Transactions\Canvass\AwardingWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Transactions\Canvass\AwardingWindow.Designer.cs">
-      <DependentUpon>AwardingWindow.cs</DependentUpon>
-    </Compile>
     <Compile Include="Transactions\Canvass\BrowsePR.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -282,6 +274,12 @@
     </Compile>
     <Compile Include="Transactions\Canvass\CanvassSupplierSelection.Designer.cs">
       <DependentUpon>CanvassSupplierSelection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CanvassAwarding.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\Canvass\CanvassAwarding.Designer.cs">
+      <DependentUpon>CanvassAwarding.cs</DependentUpon>
     </Compile>
     <Compile Include="Transactions\Canvass\CreateCanvass.cs">
       <SubType>Form</SubType>
@@ -385,10 +383,10 @@
     <Compile Include="Transactions\StockOut\StockOutMaster.Designer.cs">
       <DependentUpon>StockOutMaster.cs</DependentUpon>
     </Compile>
-    <Compile Include="Transactions\Utilities\CreateItemPricing.cs">
+    <Compile Include="Setups\CreateItemPricing.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Transactions\Utilities\CreateItemPricing.Designer.cs">
+    <Compile Include="Setups\CreateItemPricing.Designer.cs">
       <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\ControlExtensions.cs" />
@@ -396,7 +394,7 @@
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
-    <Compile Include="Utilities\DataManager.cs" />
+    <Compile Include="Helpers\DataHelpers\DataManager.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
@@ -446,6 +444,9 @@
     <EmbeddedResource Include="Setups\Branches\BranchesMaster.resx">
       <DependentUpon>BranchesMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Branches\CompanySetup.resx">
+      <DependentUpon>CompanySetup.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Setups\Branches\CreateBranch.resx">
       <DependentUpon>CreateBranch.cs</DependentUpon>
     </EmbeddedResource>
@@ -473,12 +474,6 @@
     <EmbeddedResource Include="Setups\Suppliers\SuppliersMaster.resx">
       <DependentUpon>SuppliersMaster.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Warehouse\WarehouseMaster.resx">
-      <DependentUpon>WarehouseMaster.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Warehouse\CreateWarehouse.resx">
-      <DependentUpon>CreateWarehouse.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="TileMenu.resx">
       <DependentUpon>TileMenu.cs</DependentUpon>
     </EmbeddedResource>
@@ -496,6 +491,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\Canvass\CanvassSupplierSelection.resx">
       <DependentUpon>CanvassSupplierSelection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\Canvass\CanvassAwarding.resx">
+      <DependentUpon>CanvassAwarding.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\Canvass\CreateCanvass.resx">
       <DependentUpon>CreateCanvass.cs</DependentUpon>
@@ -546,7 +545,7 @@
     <EmbeddedResource Include="Transactions\StockOut\StockOutMaster.resx">
       <DependentUpon>StockOutMaster.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Transactions\Utilities\CreateItemPricing.resx">
+    <EmbeddedResource Include="Setups\CreateItemPricing.resx">
       <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
@@ -554,12 +553,13 @@
     <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchController.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.Company.datasource" />
-    <None Include="Properties\DataSources\Buzlink.Common.Domain.GenericController.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemClassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemMasterEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemTypeEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.MaterialRequestDetailEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.MaterialRequestEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PackingEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderEntity.datasource" />
@@ -570,7 +570,6 @@
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutEntity.datasource" />
-    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutSignatoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.SupplierEntity.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

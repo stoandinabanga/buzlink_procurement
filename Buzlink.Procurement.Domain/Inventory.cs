@@ -27,8 +27,6 @@ namespace Buzlink.Procurement.Domain
         public DateTime Expiry { get; set; }
         public string User { get; set; }
         public string Remarks { get; set; }
-        public string BatchId { get; set; }
-
-
+        public string BatchId { get; set; } 
     }
 }

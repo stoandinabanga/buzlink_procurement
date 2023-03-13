@@ -15,8 +15,8 @@ namespace Buzlink.Procurement.UI
     public partial class CanvassSupplierSelection : DevExpress.XtraEditors.XtraForm
     {
         private List<CanvassSupplierDto> suppliers;
-        public delegate void SupplierSelectionOkDelegate(List<CanvassSupplierDto> suppliers);
-        public event SupplierSelectionOkDelegate SupplierSelectionOkEvent;
+        public delegate void SupplierSelectionHandler(List<CanvassSupplierDto> suppliers);
+        public event SupplierSelectionHandler OnSupplierSelection;
         public CanvassSupplierSelection(List<CanvassSupplierDto>  suppliers)
         {
             try
@@ -51,6 +51,7 @@ namespace Buzlink.Procurement.UI
 
         private void simpleButton1_Click(object sender, EventArgs e)
         {
+            suppliers.Clear();
             if (!string.IsNullOrWhiteSpace((string)supplier1.EditValue))
             {
                 suppliers.Add(new CanvassSupplierDto { SupplierId =  supplier1.EditValue.ToString(), SupplierName = supplier1.Text });
@@ -62,14 +63,18 @@ namespace Buzlink.Procurement.UI
             if (!none2.Checked &&  !string.IsNullOrWhiteSpace((string)supplier3.EditValue))
             {
                 suppliers.Add(new CanvassSupplierDto { SupplierId =  supplier3.EditValue.ToString(), SupplierName = supplier3.Text });
-            } 
-            this.SupplierSelectionOkEvent?.Invoke(suppliers);
-            DialogResult = DialogResult.OK;
+            }
+
+            var d = suppliers.GroupBy(x => x.SupplierId).Select(x=> new CanvassSupplierDto {
+                SupplierId=x.Key,
+                SupplierName=x.FirstOrDefault().SupplierName
+            });
+            suppliers = d.ToList();
+            OnSupplierSelection?.Invoke(suppliers);
         }
 
         private void supplier1_EditValueChanged(object sender, EventArgs e)
         {
-            
         }
     }
 }

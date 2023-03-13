@@ -1,7 +1,7 @@
 ﻿
 namespace Buzlink.Procurement.UI
 {
-    partial class CreateWarehouse
+    partial class CompanySetup
     {
         /// <summary>
         /// Required designer variable.
@@ -30,12 +30,11 @@ namespace Buzlink.Procurement.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateWarehouse));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CompanySetup));
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
             this.bar7 = new DevExpress.XtraBars.Bar();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
@@ -49,15 +48,17 @@ namespace Buzlink.Procurement.UI
             this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
-            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.toggleSwitch1 = new DevExpress.XtraEditors.ToggleSwitch();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
+            this.TIN = new DevExpress.XtraEditors.TextEdit();
+            this.email = new DevExpress.XtraEditors.TextEdit();
             this.contact = new DevExpress.XtraEditors.TextEdit();
+            this.address = new DevExpress.XtraEditors.TextEdit();
             this.description = new DevExpress.XtraEditors.TextEdit();
-            this.code = new DevExpress.XtraEditors.TextEdit();
             this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.bar1 = new DevExpress.XtraBars.Bar();
@@ -68,10 +69,11 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch1.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TIN.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.email.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.contact.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.description.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -89,7 +91,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem2,
             this.barButtonItem3,
             this.barButtonItem4,
-            this.barButtonItem5,
             this.barHeaderItem1,
             this.barButtonItem6,
             this.barButtonItem7,
@@ -107,8 +108,7 @@ namespace Buzlink.Procurement.UI
             this.bar6.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar6.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem4, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.bar6.Text = "Tools";
             // 
             // barButtonItem4
@@ -129,14 +129,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem1.Name = "barButtonItem1";
             this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
             // 
-            // barButtonItem5
-            // 
-            this.barButtonItem5.Caption = "Delete";
-            this.barButtonItem5.Id = 4;
-            this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
-            this.barButtonItem5.Name = "barButtonItem5";
-            this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
-            // 
             // bar7
             // 
             this.bar7.BarName = "Custom 3";
@@ -155,31 +147,31 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(530, 27);
+            this.barDockControlTop.Size = new System.Drawing.Size(535, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 227);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 283);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(530, 19);
+            this.barDockControlBottom.Size = new System.Drawing.Size(535, 18);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 27);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 200);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 255);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(530, 27);
+            this.barDockControlRight.Location = new System.Drawing.Point(535, 28);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 200);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 255);
             // 
             // barButtonItem2
             // 
@@ -234,84 +226,97 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem9.Id = 11;
             this.barButtonItem9.Name = "barButtonItem9";
             // 
-            // labelControl2
-            // 
-            this.labelControl2.Location = new System.Drawing.Point(35, 60);
-            this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(53, 13);
-            this.labelControl2.TabIndex = 5;
-            this.labelControl2.Text = "Description";
-            // 
-            // labelControl1
-            // 
-            this.labelControl1.Location = new System.Drawing.Point(35, 33);
-            this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(25, 13);
-            this.labelControl1.TabIndex = 5;
-            this.labelControl1.Text = "Code";
-            // 
-            // panelControl1
-            // 
-            this.panelControl1.Controls.Add(this.toggleSwitch1);
-            this.panelControl1.Controls.Add(this.labelControl3);
-            this.panelControl1.Controls.Add(this.labelControl4);
-            this.panelControl1.Controls.Add(this.labelControl2);
-            this.panelControl1.Controls.Add(this.labelControl1);
-            this.panelControl1.Controls.Add(this.contact);
-            this.panelControl1.Controls.Add(this.description);
-            this.panelControl1.Controls.Add(this.code);
-            this.panelControl1.Location = new System.Drawing.Point(38, 50);
-            this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(452, 158);
-            this.panelControl1.TabIndex = 12;
-            // 
-            // toggleSwitch1
-            // 
-            this.toggleSwitch1.Location = new System.Drawing.Point(116, 111);
-            this.toggleSwitch1.MenuManager = this.barManager1;
-            this.toggleSwitch1.Name = "toggleSwitch1";
-            this.toggleSwitch1.Properties.OffText = "Deactivated";
-            this.toggleSwitch1.Properties.OnText = "Active";
-            this.toggleSwitch1.Size = new System.Drawing.Size(192, 18);
-            this.toggleSwitch1.TabIndex = 6;
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Location = new System.Drawing.Point(35, 116);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(31, 13);
-            this.labelControl3.TabIndex = 5;
-            this.labelControl3.Text = "Status";
-            // 
             // labelControl4
             // 
-            this.labelControl4.Location = new System.Drawing.Point(35, 86);
+            this.labelControl4.Location = new System.Drawing.Point(35, 95);
             this.labelControl4.Name = "labelControl4";
             this.labelControl4.Size = new System.Drawing.Size(38, 13);
             this.labelControl4.TabIndex = 5;
             this.labelControl4.Text = "Contact";
             // 
+            // labelControl3
+            // 
+            this.labelControl3.Location = new System.Drawing.Point(35, 68);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(39, 13);
+            this.labelControl3.TabIndex = 5;
+            this.labelControl3.Text = "Address";
+            // 
+            // labelControl2
+            // 
+            this.labelControl2.Location = new System.Drawing.Point(35, 42);
+            this.labelControl2.Name = "labelControl2";
+            this.labelControl2.Size = new System.Drawing.Size(53, 13);
+            this.labelControl2.TabIndex = 5;
+            this.labelControl2.Text = "Description";
+            // 
+            // panelControl1
+            // 
+            this.panelControl1.Controls.Add(this.labelControl5);
+            this.panelControl1.Controls.Add(this.labelControl6);
+            this.panelControl1.Controls.Add(this.labelControl4);
+            this.panelControl1.Controls.Add(this.labelControl3);
+            this.panelControl1.Controls.Add(this.labelControl2);
+            this.panelControl1.Controls.Add(this.TIN);
+            this.panelControl1.Controls.Add(this.email);
+            this.panelControl1.Controls.Add(this.contact);
+            this.panelControl1.Controls.Add(this.address);
+            this.panelControl1.Controls.Add(this.description);
+            this.panelControl1.Location = new System.Drawing.Point(38, 50);
+            this.panelControl1.Name = "panelControl1";
+            this.panelControl1.Size = new System.Drawing.Size(457, 203);
+            this.panelControl1.TabIndex = 12;
+            // 
+            // labelControl5
+            // 
+            this.labelControl5.Location = new System.Drawing.Point(35, 147);
+            this.labelControl5.Name = "labelControl5";
+            this.labelControl5.Size = new System.Drawing.Size(17, 13);
+            this.labelControl5.TabIndex = 5;
+            this.labelControl5.Text = "TIN";
+            // 
+            // labelControl6
+            // 
+            this.labelControl6.Location = new System.Drawing.Point(35, 121);
+            this.labelControl6.Name = "labelControl6";
+            this.labelControl6.Size = new System.Drawing.Size(24, 13);
+            this.labelControl6.TabIndex = 5;
+            this.labelControl6.Text = "Email";
+            // 
+            // TIN
+            // 
+            this.TIN.Location = new System.Drawing.Point(116, 144);
+            this.TIN.Name = "TIN";
+            this.TIN.Size = new System.Drawing.Size(297, 20);
+            this.TIN.TabIndex = 4;
+            // 
+            // email
+            // 
+            this.email.Location = new System.Drawing.Point(116, 118);
+            this.email.Name = "email";
+            this.email.Size = new System.Drawing.Size(297, 20);
+            this.email.TabIndex = 4;
+            // 
             // contact
             // 
-            this.contact.Location = new System.Drawing.Point(116, 83);
+            this.contact.Location = new System.Drawing.Point(116, 92);
             this.contact.Name = "contact";
             this.contact.Size = new System.Drawing.Size(297, 20);
             this.contact.TabIndex = 4;
             // 
+            // address
+            // 
+            this.address.Location = new System.Drawing.Point(116, 65);
+            this.address.Name = "address";
+            this.address.Size = new System.Drawing.Size(297, 20);
+            this.address.TabIndex = 4;
+            // 
             // description
             // 
-            this.description.Location = new System.Drawing.Point(116, 57);
+            this.description.Location = new System.Drawing.Point(116, 39);
             this.description.Name = "description";
             this.description.Size = new System.Drawing.Size(297, 20);
             this.description.TabIndex = 4;
-            // 
-            // code
-            // 
-            this.code.Location = new System.Drawing.Point(116, 31);
-            this.code.MenuManager = this.barManager1;
-            this.code.Name = "code";
-            this.code.Size = new System.Drawing.Size(297, 20);
-            this.code.TabIndex = 4;
             // 
             // treeListColumn1
             // 
@@ -370,27 +375,28 @@ namespace Buzlink.Procurement.UI
             this.bar5.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar5.Text = "Tools";
             // 
-            // CreateWarehouse
+            // CompanySetup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(530, 246);
+            this.ClientSize = new System.Drawing.Size(535, 301);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
-            this.Name = "CreateWarehouse";
-            this.Text = "Warehouse";
+            this.Name = "CompanySetup";
+            this.Text = "Company";
             this.Load += new System.EventHandler(this.CreateBranch_Load);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.toggleSwitch1.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TIN.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.email.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.contact.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.address.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.description.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -401,16 +407,15 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.Bar bar6;
         private DevExpress.XtraBars.BarButtonItem barButtonItem4;
         private DevExpress.XtraBars.BarButtonItem barButtonItem1;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem5;
         private DevExpress.XtraBars.BarDockControl barDockControlTop;
         private DevExpress.XtraBars.BarDockControl barDockControlBottom;
         private DevExpress.XtraBars.BarDockControl barDockControlLeft;
         private DevExpress.XtraBars.BarDockControl barDockControlRight;
         private DevExpress.XtraEditors.PanelControl panelControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.LabelControl labelControl2;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.TextEdit description;
-        private DevExpress.XtraEditors.TextEdit code;
         private DevExpress.XtraBars.BarButtonItem barButtonItem2;
         private DevExpress.XtraBars.BarButtonItem barButtonItem3;
         private DevExpress.XtraBars.BarHeaderItem barHeaderItem1;
@@ -424,12 +429,14 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.Bar bar3;
         private DevExpress.XtraBars.Bar bar4;
         private DevExpress.XtraBars.Bar bar5;
+        private DevExpress.XtraEditors.TextEdit contact;
+        private DevExpress.XtraEditors.TextEdit address;
         private DevExpress.XtraBars.Bar bar7;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn1;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
-        private DevExpress.XtraEditors.ToggleSwitch toggleSwitch1;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.LabelControl labelControl4;
-        private DevExpress.XtraEditors.TextEdit contact;
+        private DevExpress.XtraEditors.LabelControl labelControl5;
+        private DevExpress.XtraEditors.TextEdit TIN;
+        private DevExpress.XtraEditors.LabelControl labelControl6;
+        private DevExpress.XtraEditors.TextEdit email;
     }
 }

@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class PackingController  : IValidateAndSaveEntity
+    public  class PackingController  : IPackingController
     {
         private IUnitofWork service;
         public PackingController (IUnitofWork service)  
@@ -22,10 +22,35 @@ namespace Buzlink.Procurement.Business
             if (checkItem.Count > 0) throw new System.Exception("UoM is already exist", null);
             return service.repository.AddOrUpdate(entity);
         }
-
-        public IList<PackingEntity> LoadByItem(string ItemId)
+         
+        public IList<PackingEntity> Where(string param, string order)
         {
-            return service.repository.Where<PackingEntity>($"ItemId='{ItemId}'","", "");
+            return service.repository.Where<PackingEntity>(param, "", order);
         }
+
+        public IList<PackingEntity> FindAll()
+        {
+            return service.repository.FindAll<PackingEntity>($"", "");
+        }
+
+        public IList<PackingEntity> FindAllActive()
+        {
+            return FindAll();
+        }
+
+        public IList<PackingEntity> FindPage(string param, int skip, int take)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public PackingEntity FindOne(string Id)
+        {
+            return service.repository.FindOne<PackingEntity>(Id, "");
+        }
+        public IList<PackingEntity> FindDetail(string mainId)
+        {
+            return service.repository.Where<PackingEntity>($"{{nameof(PackingEntity.ItemId)}}='{mainId}'", "", "");
+        }
+
     }
 }

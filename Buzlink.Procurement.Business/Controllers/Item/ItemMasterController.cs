@@ -6,29 +6,37 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class ItemMasterController  : IValidateAndSaveEntity
+    public  class ItemMasterController  : IItemMasterController
     {
         private IUnitofWork service;
         public ItemMasterController(IUnitofWork service) :base()
         {
             this.service = service;
         }
-     
         public IList<ItemMasterEntity> FindAll( )
         {
-            return service.repository.FindAll<ItemMasterEntity>("", "");
+            return service.repository.FindAll<ItemMasterEntity>("", $" Code ASC,Description ASC");
         }
-
         public IList<ItemMasterEntity> FindAllActive()
         {
-            return service.repository.Where<ItemMasterEntity>("Discountinued='False'", "","");
+            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Status)}='Active'", "",$" Code ASC,Description ASC");
         }
-
-        public void LoadPacking(ItemMasterEntity item)
+        public IList<PackingEntity> FindDetail(string mainId)
         {
-            item.Packings = service.repository.Where<PackingEntity>($"itemId='{item.Id}'", "", "");
+             return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
         }
-
+        public ItemMasterEntity FindOne(string Id)
+        {
+            return service.repository.FindOne<ItemMasterEntity>(Id, "");
+        }
+        public IList<ItemMasterEntity> FindPage(string param, int skip, int take)
+        {
+            return FindAll();
+        }
+        public IList<ItemMasterEntity> Where(string param, string order)
+        {
+            return service.repository.Where<ItemMasterEntity>(param, "", order);
+        }
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as ItemMasterEntity;

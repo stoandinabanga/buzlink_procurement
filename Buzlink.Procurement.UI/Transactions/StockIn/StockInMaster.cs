@@ -43,7 +43,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new StockInController(command);
-                    model.Items = controller.FindDetails(model.Id).ToList();
+                    model.Items = controller.FindDetail(model.Id).ToList();
                 }
             }
             catch (Exception ex)

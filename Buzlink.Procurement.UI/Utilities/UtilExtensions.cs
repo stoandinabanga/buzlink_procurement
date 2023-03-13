@@ -12,7 +12,6 @@ namespace Buzlink.Procurement.UI
         {
             return dateTime.ToString("yyyy-MM-dd H:mm:ss");
         }
-
         public static string ToMysqlDate(this DateTime dateTime)
         {
             return dateTime.ToString("yyyy-MM-dd");
@@ -32,7 +31,6 @@ namespace Buzlink.Procurement.UI
                 return ""; 
             }
         }
-
         public static string ReplaceAll(this string original, string toBeReplaced, string newValue)
         {
             StringBuilder builder = new StringBuilder(original);
@@ -44,7 +42,6 @@ namespace Buzlink.Procurement.UI
             view.CloseEditor();
             view.UpdateCurrentRow();
         }
-
         public static void SaveGridLayout(this GridView view, string name)
         {
             view.SaveLayoutToRegistry($@"buzlink\Layout\{name}");

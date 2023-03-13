@@ -4,6 +4,7 @@ using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,30 +21,83 @@ namespace Buzlink.Procurement.UI
     {
         private CanvassEntity model;
         private List<CanvassSupplierDto> suppliers;
-        private ItemMasterController itemController = new ItemMasterController(new UCommand());
+        private DynamicUoMRepoManager uomManager;
+        private CanvassSupplierSelection BrowseSupplier;
+        private BrowsePR PRWindow  ;
+
         public CreateCanvass()
         {
             InitializeComponent();
-            clear(); 
+            uomManager = new DynamicUoMRepoManager();
+            uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
+            clear();
         }
-         
+    
+        private void UomManager_UoMSelectedItemChangedEvent(PackingEntity packing, PackingEntity basePacking, Repository.IEntity row)
+        {
+                try
+                {
+                    var detail = row as CanvassDetailEntity;
+                    detail.BaseUoM = basePacking.UoM;
+                    detail.ConversionFactor = packing.Qty;
+                    detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+                }
+            catch (Exception ex)
+            {
+            }
+        }
+
         public CreateCanvass(CanvassEntity model)
         {
             try
             {
                 InitializeComponent();
                 clear();
+
+                uomManager = new DynamicUoMRepoManager();
+                uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
+
                 this.model = model;
+                GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
+                if (model.IsAwarded)
+                {
+                    awardTab.PageVisible = true;
+                    gridControl1.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
+                }
+
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
+                branch.Enabled = false;
                 remarks.Text = model.Remarks;
-                GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
-
-
-                preparedBy.Text = model.PreparedBy;
+                prReference.Text = model.PRReference;
+                mrftxt.Text = model.MRFReference;
+                preparedname.Text = model.PreparedBy;
                 preparedPosition.Text = model.PreparedPosition;
                 preparedDate.DateTime = model.PreparedDate;
+                approvername.EditValue = model.ApprovedById;
+                approverPosition.Text = model.ApprovedPosition;
+                approvedDate.DateTime = model.ApprovedDate;
+              
+                if (model.Status == "Approved")
+                {
+                    approvername.Enabled = false;
+                    approverPosition.Enabled = false;
+                }
+                if (!string.IsNullOrWhiteSpace(model.Supplier1Id))
+                {
+                    suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier1Id, SupplierName = model.Supplier1Name });
+                }
+                if (!string.IsNullOrWhiteSpace(model.Supplier2Id))
+                {
+                    suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier2Id, SupplierName = model.Supplier2Name });
+                }
+                if (!string.IsNullOrWhiteSpace(model.Supplier3Id))
+                {
+                    suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier3Id, SupplierName = model.Supplier3Name });
+                }
+                setSupplier();
+
 
             }
             catch (Exception ex)
@@ -60,28 +114,103 @@ namespace Buzlink.Procurement.UI
         {
             branch.Properties.DataSource = globalInfo.Branches;
         }
-
+         
         void clear()
         {
             suppliers = new List<CanvassSupplierDto>();
             model = new CanvassEntity();
             GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
-            InitData();
+            awardTab.PageVisible = false;
+            gridBand1.Visible = false;
+            gridBand2.Visible = false;
+            gridBand3.Visible = false;
+
+            gridBand1.Caption = "";
+            gridBand2.Caption = "";
+            gridBand3.Caption = "";
+
+            gridBand1.Tag = "";
+            gridBand2.Tag = "";
+            gridBand3.Tag = "";  
+            InitData(); 
+            branch.Enabled = true;
             branch.EditValue = "";
             prReference.Text = "";
-
+            mrftxt.Text = "";
             reference.EditValue = generateReference();
             transDate.DateTime = DateTime.Today;
             remarks.Text = "";
 
-            preparedBy.Text = globalInfo.user.FullName;
+
+
+            preparedname.Text = globalInfo.user.FullName;
             preparedPosition.Text = globalInfo.user.Position;
-            preparedDate.DateTime = DateTime.Today;
+            approvername.Properties.DataSource = globalInfo.Users;
+            repoItemCode.DataSource = globalInfo.Items;
+            repoItemDescription.DataSource = globalInfo.Items;
+            branch.Properties.DataSource = globalInfo.Branches;
+            approvedDate.DateTime = DateTime.Today;
+            approvername.Enabled = true;
+            approverPosition.Enabled = true;
+            IsLocked();
+
+            BandedGridView1.OptionsView.NewItemRowPosition = NewItemRowPosition.Bottom;
+            ItemCode.OptionsColumn.ReadOnly = false;
+            ItemCode.OptionsColumn.AllowEdit = true;
+            ItemName.OptionsColumn.ReadOnly = false;
+            ItemName.OptionsColumn.AllowEdit = true;
+            Qty.OptionsColumn.ReadOnly = false;
+            Qty.OptionsColumn.AllowEdit = true;
+            Unit.OptionsColumn.ReadOnly = false;
+            Unit.OptionsColumn.AllowEdit = true;
+            ItemCode.AppearanceCell.BackColor = Color.Transparent;
+            ItemName.AppearanceCell.BackColor = Color.Transparent;
+            Qty.AppearanceCell.BackColor = Color.Transparent;
+            Unit.AppearanceCell.BackColor = Color.Transparent;
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             save();
+        }
+
+        void setModelForSaving()
+        {
+            model.Reference = reference.Text;
+            model.TransDate = transDate.DateTime;
+            model.BranchId = (string)branch.EditValue;
+            model.Remarks = remarks.Text;
+
+            model.Supplier1Id = gridBand1.Tag.ToStringObject();
+            model.Supplier1Name = gridBand1.Caption;
+            model.Supplier2Id = gridBand2.Tag.ToStringObject();
+            model.Supplier2Name = gridBand2.Caption;
+            model.Supplier3Id = gridBand3.Tag.ToStringObject();
+            model.Supplier3Name = gridBand3.Caption;
+
+            model.PreparedBy = globalInfo.user.FullName;
+            model.PreparedPosition = globalInfo.user.Position;
+            model.PreparedDate = preparedDate.DateTime;
+            model.PreparedById = globalInfo.user.Id;
+            foreach (var item in model.Items)
+            {
+                item.PPU1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.PPU1;
+                item.Total1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.Total1;
+                item.Supplier1Awarded = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.Supplier1Awarded;
+                item.Supplier1Remarks = string.IsNullOrWhiteSpace(model.Supplier1Id) ? "" : item.Supplier1Remarks;
+
+                item.PPU2 = string.IsNullOrWhiteSpace(model.Supplier2Id) ? 0 : item.PPU2;
+                item.Total2 = string.IsNullOrWhiteSpace(model.Supplier2Id) ? 0 : item.Total2;
+                item.Supplier2Awarded = string.IsNullOrWhiteSpace(model.Supplier2Id) ? 0 : item.Supplier2Awarded;
+                item.Supplier2Remarks = string.IsNullOrWhiteSpace(model.Supplier2Id) ? "" : item.Supplier2Remarks;
+
+                item.PPU3 = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.PPU3;
+                item.Total3 = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Total3;
+                item.Supplier3Awarded = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Supplier3Awarded;
+                item.Supplier3Remarks = string.IsNullOrWhiteSpace(model.Supplier3Id) ? "" : item.Supplier3Remarks;
+
+            }
+
         }
         void save()
         {
@@ -89,18 +218,12 @@ namespace Buzlink.Procurement.UI
             {
                 BandedGridView1.EndEdit();
                 if (!Msg.ContinueSaving()) return;
-                model.Reference = reference.Text;
-                model.TransDate = transDate.DateTime;
-                model.BranchId = (string)branch.EditValue;
-                model.Remarks = remarks.Text;
-
-                 
-
-                model.PreparedBy = globalInfo.user.FullName;
-                model.PreparedPosition = globalInfo.user.Position;
-                model.PreparedDate = preparedDate.DateTime;
-                model.PreparedById = globalInfo.user.Id;
-
+                if (suppliers.Count==0)
+                {
+                    Msg.Critical("You must select atleast 1 supplier");
+                    return;
+                }
+                setModelForSaving();
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new CanvassController(command), model);
@@ -114,9 +237,12 @@ namespace Buzlink.Procurement.UI
         }
         string generateReference()
         {
-            return "CS23-00001";
+            using (var command=new UCommand())
+            {
+                var controller = new CanvassController(command);
+                return controller.GetReference();
+            }
         }
-
 
         private void CreateCanvass_Load(object sender, EventArgs e)
         {
@@ -125,101 +251,283 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem17_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            browsePR();
+            FindPurchaseRequest();
         }
 
-        void browsePR()
+        void FindPurchaseRequest()
         {
-            var frm = new BrowsePR();
-            if (DisplayForms.ViewFormDialog(frm) == DialogResult.OK)
-            {
-                if (frm?.model == null || frm?.model?.Items==null) return;
-                var prmodel = frm.model;
-                prReference.Text = prmodel.Reference;
-                prDate.DateTime = prmodel.TransDate;
-                branch.EditValue = prmodel.BranchId;
-                remarks.Text = prmodel.Remarks;
 
-
-                model.PRId = prmodel.Id;
-                model.PRReference = prmodel.Reference;
-                model.PRTransDate = prmodel.TransDate;
-                model.BranchId=  prmodel.BranchId;
-
-                model.MRFId = prmodel.MRFId;
-                model.MRFReference = prmodel.MRFReference;
-
-                prmodel.Items.ForEach(item =>
-                {
-                    model.Items.Add(new CanvassDetailEntity
-                    {
-                            ItemId=item.ItemId,
-                            ItemCode=item.ItemCode,
-                            ItemName=item.ItemName,
-                            Qty=item.Qty,
-                            UoM=item.UoM,
-                            BaseUoM = item.BaseUoM,
-                            ConversionFactor = item.ConversionFactor,
-                            Converted = item.Converted,
-                            PPU1=0,
-                            PPU2 = 0,
-                            PPU3 = 0,
-                            Total1 = 0,
-                            Total2 = 0,
-                            Total3 = 0,
-                    });
-                });
-                BandedGridView1.RefreshData();
-            }
+            PRWindow = new BrowsePR();
+            PRWindow.OnBrowseSelection += PRWindow_OnBrowseSelection;
+            DisplayForms.ViewFormDialog(PRWindow); 
         }
-        private void prReference_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+
+        void IsLocked()
         {
-            browsePR();
+            PPU1.OptionsColumn.ReadOnly = true;
+            PPU2.OptionsColumn.ReadOnly = true;
+            PPU3.OptionsColumn.ReadOnly = true;
+            remarks1.OptionsColumn.ReadOnly = true;
+            remarks2.OptionsColumn.ReadOnly = true;
+            remarks3.OptionsColumn.ReadOnly = true;
+
+            var dsSource = GridControl3.DataSource as BindingList<CanvassDetailEntity>;
+            if (suppliers.Count == 0) return;
+            if (dsSource.Count == 0) return;
+
+            PPU1.OptionsColumn.ReadOnly = string.IsNullOrWhiteSpace(model.Supplier1Id);
+            remarks1.OptionsColumn.ReadOnly = PPU1.OptionsColumn.ReadOnly;
+            PPU2.OptionsColumn.ReadOnly = string.IsNullOrWhiteSpace(model.Supplier2Id);
+            remarks2.OptionsColumn.ReadOnly = PPU2.OptionsColumn.ReadOnly;
+            PPU3.OptionsColumn.ReadOnly = string.IsNullOrWhiteSpace(model.Supplier3Id);
+            remarks3.OptionsColumn.ReadOnly = PPU3.OptionsColumn.ReadOnly;
+
         }
- 
-
-        private void simpleButton1_Click(object sender, EventArgs e)
-        {
-            var frm=new CanvassSupplierSelection(suppliers);
-            frm.SupplierSelectionOkEvent += Frm_SupplierSelectionOkEvent;
-            DisplayForms.ViewFormDialog(frm);
-        }
-
-        private void Frm_SupplierSelectionOkEvent(List<CanvassSupplierDto> suppliers)
-        {
-            this.suppliers = suppliers; 
-            var dsSource= GridControl3.DataSource as BindingList<CanvassDetailEntity>;
-
-            gridBand1.Caption = suppliers.Count > 0 ? suppliers[0]?.SupplierName : "SUPPLIER 1";
-            gridBand2.Caption = suppliers.Count > 1 ? suppliers[1]?.SupplierName : "SUPPLIER 2";
-            gridBand3.Caption = suppliers.Count > 2 ? suppliers[2]?.SupplierName : "SUPPLIER 3";
-
-            foreach (var item in dsSource)
-            {
-                item.Supplier1Id = suppliers.Count > 0 ? suppliers[0]?.SupplierId : "";
-                item.Supplier2Id = suppliers.Count > 1 ? suppliers[1]?.SupplierId : "";
-                item.Supplier3Id = suppliers.Count > 2 ? suppliers[2]?.SupplierId : "";
-
-                item.Supplier1Name= suppliers.Count > 0 ? suppliers[0]?.SupplierName : "";
-                item.Supplier2Name     = suppliers.Count > 1 ? suppliers[1]?.SupplierName : "";
-                item.Supplier3Name = suppliers.Count > 2 ? suppliers[2]?.SupplierName : "";
-            }
-
-            BandedGridView1.RefreshData();
-        }
-
-        private void BandedGridView1_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
+        private void PRWindow_OnBrowseSelection(PurchaseRequestEntity PR)
         {
             try
             {
-                var model = BandedGridView1.GetRow(e.RowHandle) as CanvassDetailEntity;
-                if (e.Column.FieldName == "PPU1") model.Total1 =(decimal) model.Qty * model.PPU1;
-                if (e.Column.FieldName == "PPU2") model.Total2 =(decimal) model.Qty * model.PPU2;
-                if (e.Column.FieldName == "PPU3") model.Total3 =(decimal) model.Qty * model.PPU3;
+                PRWindow.Close();
+                var currentSuppliers = suppliers;
+                clear(); 
+                suppliers = currentSuppliers;
+                if (PR.Items.Count == 0) return;
+                prReference.Text = PR.Reference;
+                mrftxt.Text = PR.MRFReference;
+                branch.EditValue = PR.BranchId;
+                remarks.Text = PR.Remarks;
+                branch.Enabled = false;
+                model.BranchId = PR.BranchId;
+                model.PRId = PR.Id;
+                model.PRReference = PR.Reference;
+                model.MRFId = PR.MRFId;
+                model.MRFReference = PR.MRFReference;
+                model.Remarks = PR.Remarks;
+                remarks.Text = model.Remarks;
+                PR.Items.ForEach(item =>
+                {
+                    model.Items.Add(new CanvassDetailEntity
+                    {
+                        ItemId = item.ItemId,
+                        ItemCode = item.ItemCode,
+                        ItemName = item.ItemName,
+                        Qty = item.Qty,
+                        UoM = item.UoM,
+                        BaseUoM = item.BaseUoM,
+                        ConversionFactor = item.ConversionFactor,
+                        Converted = item.Converted,
+                    });
+                }); 
+                setSupplier();
+                IsLocked();
+
+                BandedGridView1.OptionsView.NewItemRowPosition = NewItemRowPosition.None;
+                ItemCode.OptionsColumn.ReadOnly = true;
+                ItemCode.OptionsColumn.AllowEdit = false;
+                ItemName.OptionsColumn.ReadOnly = true;
+                ItemName.OptionsColumn.AllowEdit = false;
+                Qty.OptionsColumn.ReadOnly = true;
+                Qty.OptionsColumn.AllowEdit = false;
+                Unit.OptionsColumn.ReadOnly = true;
+                Unit.OptionsColumn.AllowEdit = false;
+                ItemCode.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+                ItemName.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+                Qty.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+                Unit.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+
+                BandedGridView1.RefreshData();
             }
             catch (Exception ex)
             {
             }
         }
+
+        private void prReference_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            FindPurchaseRequest();
+        }
+
+        private void simpleButton1_Click(object sender, EventArgs e)
+        {
+            BrowseSupplier  = new CanvassSupplierSelection(suppliers);
+            BrowseSupplier.OnSupplierSelection += BrowseSupplier_OnSupplierSelection;
+            DisplayForms.ViewFormDialog(BrowseSupplier);
+        }
+
+        private void BrowseSupplier_OnSupplierSelection(List<CanvassSupplierDto> suppliers)
+        {
+            this.suppliers = suppliers;
+            BrowseSupplier.Close(); 
+            setSupplier();
+        }
+
+        void setSupplier()
+        {
+            var dsSource = GridControl3.DataSource as BindingList<CanvassDetailEntity>;
+            if (suppliers.Count == 0) return;
+            if (dsSource.Count == 0) return;
+
+            model.Supplier1Id= suppliers.Count > 0 ? suppliers[0]?.SupplierId : "";
+            model.Supplier2Id= suppliers.Count > 1 ? suppliers[1]?.SupplierId : "";
+            model.Supplier3Id= suppliers.Count > 2 ? suppliers[2]?.SupplierId : "";
+            model.Supplier1Name = suppliers.Count > 0 ? suppliers[0]?.SupplierName : "";
+            model.Supplier2Name = suppliers.Count > 1 ? suppliers[1]?.SupplierName : "";
+            model.Supplier3Name = suppliers.Count > 2 ? suppliers[2]?.SupplierName : "";
+            gridBand1.Caption = model.Supplier1Name;
+            gridBand2.Caption = model.Supplier2Name;
+            gridBand3.Caption = model.Supplier3Name;
+            gridBand1.Tag = model.Supplier1Id;
+            gridBand2.Tag = model.Supplier2Id;
+            gridBand3.Tag = model.Supplier3Id;
+            gridBand1.Visible = suppliers.Count > 0;
+            gridBand2.Visible = suppliers.Count > 1;
+            gridBand3.Visible = suppliers.Count > 2;
+
+            foreach (var item in dsSource)
+            {
+                if (model.Supplier1Id != item.Supplier1Id)
+                {
+                    item.PPU1 = 0;
+                    item.Total1 = 0;
+                    item.Supplier1Awarded = 0;
+                    item.Supplier1Remarks = "";
+                }
+                if (model.Supplier2Id != item.Supplier2Id)
+                {
+                    item.PPU2 = 0;
+                    item.Total2 = 0;
+                    item.Supplier2Awarded = 0;
+                    item.Supplier2Remarks = "";
+                }
+                if (model.Supplier3Id != item.Supplier3Id)
+                {
+                    item.PPU3 = 0;
+                    item.Total3 = 0;
+                    item.Supplier3Awarded = 0;
+                    item.Supplier3Remarks = "";
+                }
+
+                item.Supplier1Id = model.Supplier1Id;
+                item.Supplier2Id = model.Supplier2Id;
+                item.Supplier3Id = model.Supplier3Id;
+                item.Supplier1Name = model.Supplier1Name;
+                item.Supplier2Name = model.Supplier2Name;
+                item.Supplier3Name = model.Supplier3Name;
+            }
+            IsLocked();
+            BandedGridView1.RefreshData();
+        }
+        private void BandedGridView1_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
+        {
+            try
+            {
+                var model = BandedGridView1.GetRow(e.RowHandle) as CanvassDetailEntity;
+                if (e.Column.FieldName == nameof(CanvassDetailEntity.PPU1)  || e.Column.FieldName == nameof(CanvassDetailEntity.Qty)) model.Total1 =(decimal) model.Qty * model.PPU1;
+                if (e.Column.FieldName == nameof(CanvassDetailEntity.PPU2)  || e.Column.FieldName == nameof(CanvassDetailEntity.Qty)) model.Total2 =(decimal) model.Qty * model.PPU2;
+                if (e.Column.FieldName == nameof(CanvassDetailEntity.PPU3)  || e.Column.FieldName == nameof(CanvassDetailEntity.Qty)) model.Total3 =(decimal) model.Qty * model.PPU3;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+        void UpDateStatus()
+        {
+            if (model == null) return;
+            if (!Msg.ContinueApproving()) return;
+            model.Status = "Approved";
+            model.ApprovedBy = globalInfo.user.FullName;
+            model.ApprovedPosition = globalInfo.user.Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user.Id;
+            using (var command = new UCommand())
+            {
+                var controller = new CanvassController(command);
+                controller.UpdateStatus(model);
+                command.Commit();
+            }
+        }
+        void Approve()
+        {
+            if (model.Status != "For Approval")
+            {
+                Msg.Critical("Only for approval transaction can be approve");
+                return;
+            }
+            else if(!model.IsAwarded)
+            {
+                Msg.Critical("Award the supplier first.");
+                return;
+            }
+            UpDateStatus();
+        }
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+        private void prReference_EditValueChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void prReference_Click(object sender, EventArgs e)
+        {
+            FindPurchaseRequest();
+        }
+
+        private void panelControl1_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+        private void BandedGridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
+        {
+
+            try
+            {
+                GridView view = sender as GridView;
+                if (e.Column.FieldName == nameof(CanvassDetailEntity.UoM))
+                {
+                    string ItemId = (string)view.GetRowCellValue(e.RowHandle, nameof(CanvassDetailEntity.ItemId));
+                    e.RepositoryItem = uomManager.FindRepo(ItemId);
+                }
+                else if (e.Column.FieldName == nameof(CanvassDetailEntity.Qty))
+                {
+                    var detail = view.GetFocusedRow() as CanvassDetailEntity;
+                    if (detail == null) return;
+                    detail.Converted = UnitConverter.ToBase(detail.Qty, detail.ConversionFactor);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                var detail = BandedGridView1.GetFocusedRow() as CanvassDetailEntity;
+                detail.ItemCode = repo.Code;
+                detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void repoItemCode_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                var detail = BandedGridView1.GetFocusedRow() as CanvassDetailEntity;
+                detail.ItemCode = repo.Code;
+                detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
+            }
+            catch (Exception ex)
+            {
+            }
+        } 
     }
 }

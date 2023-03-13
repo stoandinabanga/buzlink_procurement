@@ -76,7 +76,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    reference.EditValue = controller.getReference();
+                    reference.EditValue = controller.GetReference();
                 }
             }
             catch (Exception ex)
@@ -159,7 +159,8 @@ namespace Buzlink.Procurement.UI
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
                 model.StockOutType = (int)type;
-                model.BranchIdTo = branch.EditValue.ToStringObject();
+                model.BranchId = globalInfo.user.Branch.BranchId;
+                model.TransferToBranchId = branch.EditValue.ToStringObject();
 
                 model.PreparedBy = globalInfo.user.FullName;
                 model.PreparedPosition = globalInfo.user.Position;

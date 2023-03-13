@@ -29,7 +29,7 @@ namespace Buzlink.Procurement.UI
             try
             { 
                 model.Description = description.Text;
-                model.Active = toggleSwitch1.IsOn;
+                model.Status = toggleSwitch1.IsOn ? toggleSwitch1.Properties.OnText : toggleSwitch1.Properties.OffText;
                 var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
                 model.ParentId = parentModel == null ?  "" : parentModel.Id;
                 using (var command = new UCommand())
@@ -55,7 +55,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new ItemClassController(command);
-                var models = controller.LoadActive();
+                var models = controller.FindAllActive();
                 treeList1.DataSource = models;
                 treeListLookUpEdit1.Properties.DataSource = models;
             }

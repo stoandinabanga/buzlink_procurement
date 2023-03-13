@@ -8,10 +8,12 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    public interface IStockInController : IValidateAndSaveEntity,IFind<StockInEntity>
+    public interface IStockInController : IValidateAndSaveEntity,
+        IFind<StockInEntity>,
+        IFindDetail<StockInDetailEntity>,
+        IUpdateStatus<StockInEntity>
     {
-        string getReference();
-        IList<StockInEntity> FindPage(string param,int take, int skip);
-        IList<StockInDetailEntity> FindDetails (string mainId);
+        string GetReference();
+        IList<StockInEntity> FindByStatus(string branchId, string status);
     }
 }

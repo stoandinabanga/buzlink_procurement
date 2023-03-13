@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-    [Table("pr_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    [Table("pr", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public   class PurchaseRequestEntity:BaseEntity
     {
         public string Reference { get; set; }
@@ -16,8 +16,7 @@ namespace Buzlink.Procurement.Domain
         public string BranchId { get; set; }
         public string MRFId { get; set; }
         public string MRFReference { get; set; }
-        public string Remarks  { get; set; }
-        public string Status { get; set; } = "For Approval";
+        public string Remarks  { get; set; } 
         public bool Closed { get; set; } = false;
 
         public string PreparedById { get; set; }
@@ -33,26 +32,27 @@ namespace Buzlink.Procurement.Domain
         public List<PurchaseRequestDetailEntity> Items { get; set; }
         public PurchaseRequestEntity()
         {
+            Status = "For Approval";
             Items = new List<PurchaseRequestDetailEntity>();
         }
     }
 
+    [Table("pr_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PurchaseRequestDetailEntity:BaseEntity
     {
         public string PRId  { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
+        public double MRFQty { get; set; }
+        public string MRFUoM { get; set; }
         public double Qty { get; set; }
         public string UoM  { get; set; }
 
         public double ConversionFactor   { get; set; }
         public double Converted  { get; set; }
         public string BaseUoM  { get; set; }
-
-
     }
-
 }
 
 

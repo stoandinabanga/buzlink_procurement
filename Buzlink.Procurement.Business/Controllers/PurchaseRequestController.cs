@@ -14,43 +14,14 @@ namespace Buzlink.Procurement.Business
         public PurchaseRequestController(IUnitofWork service) 
         {
             this.service = service;
-        }
-
-        public IList<PurchaseRequestEntity> FindAll()
-        {
-            return service.repository.FindAll<PurchaseRequestEntity>("", "");
-        }
-
-        public void LoadItems(PurchaseRequestEntity model )
-        {
-            try
-            {
-                if (model == null) return;
-                model.Items = this.service.repository.Where<PurchaseRequestDetailEntity>($"PRId='{model.Id}'", "", "");
-            }
-            catch (Exception ex)
-            {
-            }
-        }
-
-        /// <summary>
-        /// For Canvass Browse
-        /// </summary>
-        /// <param name="branchId"></param>
-        /// <returns></returns>
-        public List<PurchaseRequestEntity> BrowseApprovedPR(string branchId)
-        {
-           var models= service.repository.Where<PurchaseRequestEntity>($"Closed='False' and  status='Approved' and branchId like '{branchId}'", "", "");
-           return models;
-        }
-
+        } 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as PurchaseRequestEntity;
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             var main= service.repository.AddOrUpdate(entity);
-            service.repository.Delete<PurchaseRequestDetailEntity>($"PRId='{model.Id}'");
+            service.repository.Delete<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.PRId)}='{model.Id}'");
             foreach (var item in model.Items)
             {
                 item.Id = "";
@@ -58,6 +29,43 @@ namespace Buzlink.Procurement.Business
                 service.repository.Add(item);
             }
             return main as T; 
+        }
+        public IList<PurchaseRequestEntity> FindAll()
+        {
+            return service.repository.FindAll<PurchaseRequestEntity>("", "");
+        }
+        public string GetReference()
+        {
+            return "REF";
+        }
+        public IList<PurchaseRequestEntity> Where(string param, string order)
+        {
+            return service.repository.Where<PurchaseRequestEntity>(param, "", "");
+        }
+        public IList<PurchaseRequestEntity> FindAllActive()
+        {
+            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}!='Cancelled'", "", "");
+        }
+        public IList<PurchaseRequestEntity> FindPage(string param, int skip, int take)
+        {
+            return service.repository.Where<PurchaseRequestEntity>(skip, take, $"{nameof(PurchaseRequestEntity.Status)}!='Cancelled'", "", "");
+        }
+        public PurchaseRequestEntity FindOne(string Id)
+        {
+            return service.repository.FindOne<PurchaseRequestEntity>(Id, "");
+        }
+        public IList<PurchaseRequestDetailEntity> FindDetail(string mainId)
+        {
+            return service.repository.Where<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.PRId)}='{mainId}'", "", "");
+        }
+        public PurchaseRequestEntity UpdateStatus(PurchaseRequestEntity model)
+        {
+            return service.repository.AddOrUpdate(model);
+        }
+        public IList<PurchaseRequestEntity> FindByStatus(string branchId, string status)
+        {
+            var models = service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}='{status}' and {nameof(PurchaseRequestEntity.BranchId)} like '{branchId}'", "", "");
+            return models;
         }
     }
 }

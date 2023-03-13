@@ -8,14 +8,13 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Domain
 {
-    [Table("mrf", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
-    public class MRFEntity:BaseEntity
+    [Table("material_request",Schema =SCHEMA.PROCUREMENT_SCHEMA)]
+    public class MaterialRequestEntity:BaseEntity
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string BranchId { get; set; }
         public string Remarks { get; set; }
-        public string Status { get; set; } = "For Approval";
         public bool Closed { get; set; } = false;
 
         public string PreparedById { get; set; }
@@ -28,13 +27,16 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
 
-        public List<MRFDetailEntity> Items { get; set; }
-        public MRFEntity()
+        public List<MaterialRequestDetailEntity> Items { get; set; }
+        public MaterialRequestEntity()
         {
-            Items = new List<MRFDetailEntity>();
-        }
-    }
-    public class MRFDetailEntity : BaseEntity
+            Status = "For Approval";
+            Items = new List<MaterialRequestDetailEntity>();
+        } 
+    } 
+     
+    [Table("Material_request_detail",Schema =SCHEMA.PROCUREMENT_SCHEMA)]
+    public class MaterialRequestDetailEntity : BaseEntity
     {
         public string MainId { get; set; }
         public string ItemId { get; set; }
@@ -49,5 +51,4 @@ namespace Buzlink.Procurement.Domain
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
     }
-
 }

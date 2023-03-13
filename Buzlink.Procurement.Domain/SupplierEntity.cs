@@ -32,9 +32,7 @@ namespace Buzlink.Procurement.Domain
         public  bool Accredited  { get; set; }
         [MaxLength(20)]
         public  string VatName    { get; set; }
-        public double VatPercent   { get; set; }
-        [MaxLength(12)]
-        public string Status { get; set; } = "Active";
+        public double VatPercent   { get; set; } 
         [MaxLength(20)]
         public string TIN { get; set; }
         [MaxLength(20)]

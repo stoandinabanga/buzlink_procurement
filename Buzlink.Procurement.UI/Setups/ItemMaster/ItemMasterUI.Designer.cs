@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ItemMasterUI));
             this.gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -44,7 +45,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.barManager1 = new DevExpress.XtraBars.BarManager();
+            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
@@ -67,6 +68,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.bar2 = new DevExpress.XtraBars.Bar();
+            this.gridColumn11 = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
@@ -127,6 +129,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2,
             this.gridColumn3,
             this.gridColumn4,
+            this.gridColumn11,
             this.gridColumn10,
             this.gridColumn5,
             this.gridColumn6,
@@ -147,6 +150,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
             this.gridColumn1.VisibleIndex = 0;
+            this.gridColumn1.Width = 144;
             // 
             // gridColumn2
             // 
@@ -157,6 +161,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2.Name = "gridColumn2";
             this.gridColumn2.Visible = true;
             this.gridColumn2.VisibleIndex = 1;
+            this.gridColumn2.Width = 144;
             // 
             // gridColumn3
             // 
@@ -167,6 +172,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
             this.gridColumn3.VisibleIndex = 2;
+            this.gridColumn3.Width = 132;
             // 
             // gridColumn4
             // 
@@ -177,6 +183,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn4.Name = "gridColumn4";
             this.gridColumn4.Visible = true;
             this.gridColumn4.VisibleIndex = 3;
+            this.gridColumn4.Width = 145;
             // 
             // gridColumn10
             // 
@@ -184,7 +191,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn10.FieldName = "Generic";
             this.gridColumn10.Name = "gridColumn10";
             this.gridColumn10.Visible = true;
-            this.gridColumn10.VisibleIndex = 4;
+            this.gridColumn10.VisibleIndex = 5;
+            this.gridColumn10.Width = 145;
             // 
             // gridColumn5
             // 
@@ -194,7 +202,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn5.FieldName = "Storage";
             this.gridColumn5.Name = "gridColumn5";
             this.gridColumn5.Visible = true;
-            this.gridColumn5.VisibleIndex = 5;
+            this.gridColumn5.VisibleIndex = 6;
+            this.gridColumn5.Width = 145;
             // 
             // gridColumn6
             // 
@@ -204,7 +213,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn6.FieldName = "WithExpiry";
             this.gridColumn6.Name = "gridColumn6";
             this.gridColumn6.Visible = true;
-            this.gridColumn6.VisibleIndex = 6;
+            this.gridColumn6.VisibleIndex = 7;
+            this.gridColumn6.Width = 145;
             // 
             // gridColumn7
             // 
@@ -214,7 +224,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn7.FieldName = "Discontinued";
             this.gridColumn7.Name = "gridColumn7";
             this.gridColumn7.Visible = true;
-            this.gridColumn7.VisibleIndex = 7;
+            this.gridColumn7.VisibleIndex = 8;
+            this.gridColumn7.Width = 152;
             // 
             // barManager1
             // 
@@ -430,6 +441,17 @@ namespace Buzlink.Procurement.UI
             this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar2.Text = "Custom 3";
             // 
+            // gridColumn11
+            // 
+            this.gridColumn11.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridColumn11.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridColumn11.Caption = "Unit";
+            this.gridColumn11.FieldName = "UoM";
+            this.gridColumn11.Name = "gridColumn11";
+            this.gridColumn11.Visible = true;
+            this.gridColumn11.VisibleIndex = 4;
+            this.gridColumn11.Width = 145;
+            // 
             // ItemMasterUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -491,5 +513,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn9;
         private DevExpress.XtraBars.BarButtonItem barButtonItem13;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn10;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn11;
     }
 }

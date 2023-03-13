@@ -17,5 +17,10 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
         }
+
+        private void barButtonItem17_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+
+        }
     }
 }

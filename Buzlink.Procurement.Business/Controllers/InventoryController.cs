@@ -9,12 +9,16 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-   public class InventoryController : IValidateAndSaveEntity
+   public class InventoryController : IInventoryController<InventoryEntity>
     {
         private IUnitofWork service;
         public InventoryController(IUnitofWork service)
         {
             this.service = service;
+        }
+        public IList<InventoryEntity> FindAll(string branchId)
+        {
+            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.BranchId)}='{branchId}'", "","");
         }
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {

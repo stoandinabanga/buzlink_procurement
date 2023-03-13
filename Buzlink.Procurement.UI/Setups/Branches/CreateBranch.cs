@@ -8,24 +8,25 @@ namespace Buzlink.Procurement.UI
     public partial class CreateBranch : DevExpress.XtraEditors.XtraForm
     {
         private BranchEntity model;
+        private BranchEntity mainBranch ;
+
         public CreateBranch()
         {
             InitializeComponent();
-            model = new BranchEntity();
-
+            clear();
         }
         public CreateBranch(BranchEntity model)
         {
             try
             {
                 InitializeComponent();
+                clear();
                 this.model = model;
                 code.Text = model.Code;
                 description.Text = model.Description;
                 address.Text = model.Address;
                 contact.Text = model.Contact;
-                empHead.Text = model.HeadId;
-                mainBranch.EditValue = model.ParentId;
+                empHead.Text = model.HeadId; 
                 empHead.EditValue = model.HeadId;
                 toggleSwitch1.IsOn = model.Status == "Active" ? true : false;
             }
@@ -38,9 +39,9 @@ namespace Buzlink.Procurement.UI
         {
             using (var command = new UCommand())
             {
-
                 empHead.Properties.DataSource = command.repository.FindAll<Employee>("", "");
-                mainBranch.Properties.DataSource = command.repository.FindAll<BranchEntity>("", "");
+                var branchController = new BranchController(command);
+                mainBranch = branchController.FindMain(globalInfo.user.Branch.CompanyId);
             }
         }
         private void CreateBranch_Load(object sender, EventArgs e)
@@ -51,12 +52,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             save();
-
         }
         void save() {
             try
             {
-
+                
                 if (!Msg.ContinueSaving()) return;
                 model.Description = description.Text;
                 model.Code = code.Text;
@@ -65,9 +65,13 @@ namespace Buzlink.Procurement.UI
                 model.Contact = contact.Text;
                 model.Address = address.Text;
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
-                model.ParentId = (string)mainBranch.EditValue;
-                model.CompanyId = model.ParentId == "" ? "" : globalInfo.user.Branch.CompanyId;
 
+                if (mainBranch!=null)
+                {
+                    model.ParentId = mainBranch.Id;
+                    model.CompanyId = mainBranch.CompanyId;
+                }
+            
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new BranchController(command), model);
@@ -82,13 +86,13 @@ namespace Buzlink.Procurement.UI
         }
         void clear() {
             loadInitData();
+            model = new BranchEntity();
             code.Text = "";
             description.Text = "";
             contact.Text = "";
             address.Text = "";
             toggleSwitch1.IsOn = true;
         }
-
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             remove();
@@ -104,33 +108,11 @@ namespace Buzlink.Procurement.UI
                 SUCCESS = command.Commit();
             }
             if (SUCCESS) clear();
-
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             clear();
-        }
-
-        private void mainBranch_EditValueChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void mainBranch_EditValueChanged_1(object sender, EventArgs e)
-        {
-            try
-            {
-                var branch = mainBranch.GetSelectedDataRow() as BranchEntity;
-                if(branch != null)
-                {
-                    model.ParentId = branch?.Id ?? "";
-                    model.CompanyId = branch.CompanyId ?? "";
-                    empHead.EditValue = branch.HeadId;
-                }
-            }
-            catch (Exception ex)
-            {
-            }
         }
     }
 }

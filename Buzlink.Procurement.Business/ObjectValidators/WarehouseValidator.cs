@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Domain;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Domain;
 using FluentValidation;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    internal class WarehouseValidator : AbstractValidator<WarehouseEntity>
+    internal class WarehouseValidator : AbstractValidator<BranchEntity>
     {
         public WarehouseValidator()
         {

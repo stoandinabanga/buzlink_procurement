@@ -220,6 +220,7 @@ namespace Buzlink.Procurement.UI
             this.repoItemDescription.NullText = "";
             this.repoItemDescription.PopupFilterMode = DevExpress.XtraEditors.PopupFilterMode.Contains;
             this.repoItemDescription.SearchMode = DevExpress.XtraEditors.Controls.SearchMode.AutoComplete;
+            this.repoItemDescription.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.repoItemDescription.ValueMember = "Id";
             this.repoItemDescription.EditValueChanged += new System.EventHandler(this.repoItemDescription_EditValueChanged);
             // 

@@ -21,6 +21,7 @@ namespace Buzlink.Procurement.UI
     {
         private PurchaseRequestEntity model;
         private DynamicUoMRepoManager uomManager; 
+        private BrowseMRF MRF_WINDOW;
         public CreatePR()
         {
             InitializeComponent();
@@ -28,6 +29,7 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
         }
+     
         public CreatePR(PurchaseRequestEntity model)
         {
             try
@@ -35,9 +37,7 @@ namespace Buzlink.Procurement.UI
                 InitializeComponent();
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
-               
                 clear();
-
                 this.model = model;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
@@ -64,6 +64,62 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
+        void IsLock(bool locked)
+        { 
+            bandedGridView1.OptionsView.NewItemRowPosition = locked ? NewItemRowPosition.None : NewItemRowPosition.Bottom;
+            colItemCode.OptionsColumn.ReadOnly = locked;
+            colItemDescription.OptionsColumn.ReadOnly = locked;
+            colMRFQty.OptionsColumn.ReadOnly = locked;
+            colMRFUoM.OptionsColumn.ReadOnly = locked;
+            colUoM.OptionsColumn.ReadOnly =false;
+
+            colItemCode.OptionsColumn.AllowEdit = !locked;
+            colItemDescription.OptionsColumn.AllowEdit = !locked;
+            colMRFQty.OptionsColumn.AllowEdit = !locked;
+            colMRFUoM.OptionsColumn.AllowEdit = !locked;
+            colUoM.OptionsColumn.AllowEdit = true;
+            gridBand2.Visible = locked; 
+            branch.ReadOnly = locked; 
+        }
+        private void Frm_OnFindMRF(MaterialRequestEntity MRF )
+        {
+            MRF_WINDOW.Close();
+            clear();
+            IsLock(true);
+
+            model.MRFId = MRF.Id;
+            model.MRFReference = MRF.Reference;
+            model.BranchId = MRF.BranchId;
+            model.Remarks = MRF.Remarks;
+            branch.EditValue = MRF.BranchId;
+            Remarks.Text = MRF.Remarks;
+            Mrf.EditValue = MRF.Reference;
+
+            foreach (var item in MRF.Items)
+            {
+                model.Items.Add(new PurchaseRequestDetailEntity
+                {
+                    ItemId=item.ItemId,
+                    ItemCode = item.ItemCode,
+                    ItemName = item.ItemName,
+                    UoM = item.UoM,
+                    MRFQty = item.Qty,
+                    MRFUoM = item.UoM,
+                    Qty = item.Qty,
+                    ConversionFactor = item.ConversionFactor,
+                    Converted = item.Converted,
+                    BaseUoM = item.UoM
+                });
+            }
+            bandedGridView1.RefreshData();
+        }
+
+        void BrowseMRF()
+        {
+            MRF_WINDOW = new BrowseMRF();
+            MRF_WINDOW.OnFindMRF += Frm_OnFindMRF;
+            DisplayForms.ViewFormDialog(MRF_WINDOW);
+        }
 
         private void UomManager_UoMSelectedItemChangedEvent(PackingEntity packing, PackingEntity basePacking, Repository.IEntity row)
         {
@@ -87,8 +143,8 @@ namespace Buzlink.Procurement.UI
         void save() {
             try
             {
-                gridView1.CloseEditor();
-                gridView1.UpdateCurrentRow();
+                bandedGridView1.CloseEditor();
+                bandedGridView1.UpdateCurrentRow();
                 if (!Msg.ContinueSaving()) return;
 
                 model.Reference = reference.Text;
@@ -127,8 +183,8 @@ namespace Buzlink.Procurement.UI
 
         void clear() {
             model = new PurchaseRequestEntity();
+            IsLock(false);
             gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
-
             preparedDate.DateTime = DateTime.Today;
             branch.EditValue = "";
             Mrf.EditValue = "";
@@ -152,35 +208,29 @@ namespace Buzlink.Procurement.UI
             return "PR23-00001";
         }
 
-        void browseMrf()
-        {
-            var frm = new BrowseMRF();
-            if(  DisplayForms.ViewFormDialog(frm)==DialogResult.OK )
-            {
-                model.MRFId = frm.selectedModel.Id;
-                model.MRFReference = frm.selectedModel.Reference;
-            }
-        }
+      
+
+     
         private void Mrf_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-            browseMrf(); 
+            BrowseMRF(); 
         }
         private void barButtonItem12_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            browseMrf();
+            BrowseMRF();
         }
 
-        private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
+        private void bandedGridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
         {
             try
             {
                 GridView view = sender as GridView;
-                if (e.Column.FieldName == "UoM")
+                if (e.Column.FieldName ==  nameof(PurchaseRequestDetailEntity.UoM))
                 {
-                    string ItemId = (string)view.GetRowCellValue(e.RowHandle, "ItemId");
+                    string ItemId = (string)view.GetRowCellValue(e.RowHandle, nameof(PurchaseRequestDetailEntity.ItemId));
                     e.RepositoryItem = uomManager.FindRepo(ItemId);
                 }
-                else if (e.Column.FieldName == "Qty")
+                else if (e.Column.FieldName == nameof(PurchaseRequestDetailEntity.Qty))
                 {
                     var detail = view.GetFocusedRow() as PurchaseRequestDetailEntity;
                     if (detail == null) return;
@@ -206,7 +256,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
+                var detail = bandedGridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -221,7 +271,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
+                var detail = bandedGridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -233,16 +283,16 @@ namespace Buzlink.Procurement.UI
 
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-            gridView1.DeleteSelectedRows();
+            bandedGridView1.DeleteSelectedRows();
         }
 
-        private void gridView1_FocusedColumnChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedColumnChangedEventArgs e)
+        private void bandedGridView1_FocusedColumnChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedColumnChangedEventArgs e)
         {
             //try
             //{
             //    if (e.FocusedColumn.FieldName == "ItemId")
             //    {
-            //        var detail = gridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
+            //        var detail = bandedGridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
             //        if(detail!=null) detail.UoM ="";
             //    }
             //}
@@ -263,7 +313,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        void UpDateStatus()
         {
             if (model == null) return;
             if (!Msg.ContinueApproving()) return;
@@ -272,13 +322,42 @@ namespace Buzlink.Procurement.UI
             model.ApprovedPosition = globalInfo.user.Position;
             model.ApprovedDate = DateTime.Today;
             model.ApprovedById = globalInfo.user.Id;
-
-            using (var command=new UCommand())
+            using (var command = new UCommand())
             {
-                command.repository.AddOrUpdate(model);
+                var controller = new PurchaseRequestController(command);
+                controller.UpdateStatus(model);
                 command.Commit();
             }
+        }
 
+        void Approve()
+        {
+            if (model.Status != "For Approval")
+            {
+                Msg.Critical("Only for approval transaction can be approve");
+                return;
+            }
+            UpDateStatus();
+        }
+
+        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+
+        private void bandedGridView1_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
+        {
+            if (!gridBand2.Visible) return;
+            GridView view = sender as GridView;
+            if (view.FocusedColumn == colQty)
+            {
+                var row = view.GetFocusedRow() as PurchaseRequestDetailEntity;
+                if (row.Qty > row.MRFQty)
+                {
+                    e.ErrorText = "Qty cannot be greaterthan the requested quantity";
+                    e.Valid = false;
+                }
+            }
         }
     }
 }

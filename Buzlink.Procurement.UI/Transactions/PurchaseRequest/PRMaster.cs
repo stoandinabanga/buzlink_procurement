@@ -70,7 +70,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand()) 
             {
                 var  controller = new PurchaseRequestController(command);
-                controller.LoadItems(prmodel);
+                prmodel.Items=controller.FindDetail(prmodel.Id).ToList();
             }
         }
 

@@ -41,7 +41,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new PackingController(command);
-                var ds = controller.LoadByItem(ItemId);
+                var ds = controller.FindDetail(ItemId);
                 return CreateRepo(ItemId, ds);
             }
         }

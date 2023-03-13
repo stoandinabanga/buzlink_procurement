@@ -13,7 +13,5 @@ namespace Buzlink.Procurement.Domain
     {
         public string ParentId  { get; set; }
         public string Description { get; set; }
-        public bool Active { get; set; }  
-
     }
 }

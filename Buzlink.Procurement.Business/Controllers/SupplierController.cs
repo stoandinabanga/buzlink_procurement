@@ -20,12 +20,11 @@ namespace Buzlink.Procurement.Business
             var res = new SupplierValidator().Validate(entity as SupplierEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             return service.repository.AddOrUpdate(entity);
-
         }
 
         public IList<SupplierEntity> FindAllActive()
         {
-            return service.repository.Where<SupplierEntity>($"Status='Active'", "", "TradeName asc");
+            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.Status)}='Active'", "", "TradeName asc");
         }
     }
 }

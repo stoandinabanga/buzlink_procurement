@@ -1,2 +1,9 @@
 ﻿TODO
 	Auto Generate reference
+
+
+	ITem Master Tab order
+	
+	all grid= cell validation for quantity
+
+	Allow Direct PO for PR if no need canvass

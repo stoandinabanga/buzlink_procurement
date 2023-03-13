@@ -10,9 +10,8 @@ namespace Buzlink.Procurement.Domain
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
-        public string BranchIdFrom { get; set; }
-        public string BranchIdTo { get; set; }
-
+        public string BranchId  { get; set; }
+        public string TransferToBranchId  { get; set; }
         public string MRFId  { get; set; }
         public string MRF  { get; set; } 
          
@@ -27,8 +26,7 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedById { get; set; }
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
-        public DateTime ApprovedDate { get; set; }
-        public string Status { get; set; }
+        public DateTime ApprovedDate { get; set; } 
         public List<StockOutDetailEntity> Items { get; set; }
 
         public StockOutEntity()
@@ -38,6 +36,7 @@ namespace Buzlink.Procurement.Domain
         }
     }
 
+    [Table("stockout_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class StockOutDetailEntity : BaseEntity
     {
         public string MainId { get; set; }

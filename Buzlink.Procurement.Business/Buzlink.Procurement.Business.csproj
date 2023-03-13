@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Controllers\InventoryController.cs" />
     <Compile Include="Controllers\Item\PackingController.cs" />
+    <Compile Include="Controllers\MaterialRequestController.cs" />
     <Compile Include="Controllers\StockOutController.cs" />
     <Compile Include="Controllers\StockInController.cs" />
     <Compile Include="Controllers\PurchaseOrderController.cs" />
@@ -56,9 +57,20 @@
     <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
-    <Compile Include="Controllers\WarehouseController.cs" />
+    <Compile Include="Interfaces\IInventoryController.cs" />
+    <Compile Include="Interfaces\IProjectController.cs" />
+    <Compile Include="Interfaces\IMaterialRequestController.cs" />
+    <Compile Include="Interfaces\Item\IItemClassController.cs" />
+    <Compile Include="Interfaces\Item\IItemMasterController.cs" />
+    <Compile Include="Interfaces\Item\IItemTypeController.cs" />
+    <Compile Include="Interfaces\Item\IPackingController.cs" />
+    <Compile Include="Interfaces\ICanvassController.cs" />
+    <Compile Include="Interfaces\IPurchaseOrderController.cs" />
+    <Compile Include="Interfaces\IPurchaseRequestController.cs" />
     <Compile Include="Interfaces\IStockInController.cs" />
+    <Compile Include="Interfaces\IStockOutController.cs" />
     <Compile Include="ObjectValidators\InventoryValidator.cs" />
+    <Compile Include="ObjectValidators\MaterialRequestValidator.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />

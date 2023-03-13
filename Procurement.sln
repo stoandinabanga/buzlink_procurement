@@ -33,6 +33,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Encryption", "..\buzlink_co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataManager", "..\buzlink_common\DataManager\DataManager.csproj", "{71FA38AA-42F7-4176-A64A-804731672B8B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Extensions", "..\buzlink_common\Buzlink.Extensions\Buzlink.Extensions.csproj", "{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProcurementTesting", "ProcurementTesting\ProcurementTesting.csproj", "{879B1E82-FC20-4029-A5BF-0326F3C9396B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -130,6 +134,18 @@ Global
 		{71FA38AA-42F7-4176-A64A-804731672B8B}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{71FA38AA-42F7-4176-A64A-804731672B8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{71FA38AA-42F7-4176-A64A-804731672B8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

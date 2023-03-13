@@ -6,6 +6,14 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.UI 
 {
+    public enum MRFSTATUS 
+    {
+        For_Approval,
+        Approved,
+        Declined,
+        Cancelled
+    }
+
     public enum STOCKINSTATUS 
     {
         For_Approval ,
@@ -14,7 +22,7 @@ namespace Buzlink.Procurement.UI
         Cancelled
     }
 
-    public enum STOCKOUTSTATUS
+    public enum STOCKOUTSTATUS 
     {
         For_Approval,
         Approved,

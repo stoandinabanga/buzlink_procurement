@@ -33,7 +33,7 @@ namespace Buzlink.Procurement.UI
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.TypeId;
             withexpr.Checked = model.WithExpiry;
-            discontinued.Checked = model.Discountinued;
+            discontinued.Checked = model.Status!="Active";
             UoM.EditValue = model.UoM;
             UoM.Enabled =  model.Packings.Count>0 ? false:true;
             UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
@@ -50,6 +50,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueSaving ()) return;
+                var isnew = model.Id == "";
                 model.Code = code.Text;
                 model.Description = description.Text;
                 model.Generic = generic.Text;
@@ -60,17 +61,16 @@ namespace Buzlink.Procurement.UI
                 model.Type = (string)typeLookup.Text;
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
-                model.Discountinued = discontinued.Checked;
+                model.Status = !discontinued.Checked ? "Active" : "Deactivated";
 
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
-                  
                    
                     if (command.Commit()) clear();
-
-
                 }
+                if (isnew) globalInfo.dataManager.itemMasterManager.Add(model);
+                globalInfo.dataManager.itemMasterManager.Load();
             }
             catch (Exception err)
             {
@@ -86,7 +86,7 @@ namespace Buzlink.Procurement.UI
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
-            discontinued.Checked = model.Discountinued;
+            discontinued.Checked = false;
             UoM.EditValue = model.UoM;
             UoM.Enabled = true;
             UoM.ReadOnly = false;
@@ -107,14 +107,17 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-
         void loadClassAndTypes()
         {
             var command = new UCommand();
             classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
             typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
 
-            var uoms = command.context.Database.Datasource($"select distinct UoM from item_master");
+            var units= globalInfo.Items.Select(x => new
+            {
+                UoM=x.UoM
+            }).Distinct();
+            var uoms = units;
             UoM.Properties.DataSource = uoms;
         }
 
@@ -122,6 +125,12 @@ namespace Buzlink.Procurement.UI
         {
  
 
+        }
+
+        private void CreateItem_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+                SendKeys.Send("{TAB}");
         }
     }
 }

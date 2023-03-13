@@ -38,15 +38,15 @@ namespace Buzlink.Procurement.UI
             this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.none1 = new DevExpress.XtraEditors.CheckEdit();
             this.none2 = new DevExpress.XtraEditors.CheckEdit();
+            this.none1 = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.supplier1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplier2.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplier3.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.none1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.none2.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.none1.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // supplier1
@@ -157,30 +157,30 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.supplier1);
             this.panelControl1.Location = new System.Drawing.Point(24, 18);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(520, 176);
+            this.panelControl1.Size = new System.Drawing.Size(533, 176);
             this.panelControl1.TabIndex = 3;
-            // 
-            // none1
-            // 
-            this.none1.Location = new System.Drawing.Point(464, 70);
-            this.none1.Name = "none1";
-            this.none1.Properties.Caption = "None";
-            this.none1.Size = new System.Drawing.Size(51, 18);
-            this.none1.TabIndex = 3;
             // 
             // none2
             // 
             this.none2.Location = new System.Drawing.Point(464, 93);
             this.none2.Name = "none2";
             this.none2.Properties.Caption = "None";
-            this.none2.Size = new System.Drawing.Size(51, 18);
+            this.none2.Size = new System.Drawing.Size(51, 20);
             this.none2.TabIndex = 3;
+            // 
+            // none1
+            // 
+            this.none1.Location = new System.Drawing.Point(464, 70);
+            this.none1.Name = "none1";
+            this.none1.Properties.Caption = "None";
+            this.none1.Size = new System.Drawing.Size(51, 20);
+            this.none1.TabIndex = 3;
             // 
             // CanvassSupplierSelection
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(574, 225);
+            this.ClientSize = new System.Drawing.Size(584, 216);
             this.Controls.Add(this.panelControl1);
             this.Name = "CanvassSupplierSelection";
             this.Text = "Select Supplier";
@@ -191,8 +191,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.none1.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.none2.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.none1.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }

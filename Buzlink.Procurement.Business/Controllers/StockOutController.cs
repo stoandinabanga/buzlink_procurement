@@ -6,37 +6,14 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  StockOutController   : IValidateAndSaveEntity
+    public  class  StockOutController   : IStockOutController
     {
         private IUnitofWork service;
       
         public StockOutController(IUnitofWork service)  
         {
             this.service = service;
-        }
-
-        public IList<StockOutDetailEntity> FindDetails(string mainId)
-        {
-            return service.repository.Where<StockOutDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{mainId}'", "", "");
-        }
-        public IList<StockOutEntity> FindAll()
-        {
-            return service.repository.FindAll<StockOutEntity>("", "");
-        }
-
-        public StockOutEntity UpdateStatus(StockOutEntity model)
-        {
-            return service.repository.AddOrUpdate(model);
-            //TODO Save Inventory
-            //If not Auto Approve in Stockin
-        }
-
-        public string getReference()
-        {
-            return "SO";
-        }
-
-
+        } 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
 
@@ -57,7 +34,43 @@ namespace Buzlink.Procurement.Business
             //    ItemId = item.ItemId,
             //})
             return main as T;
-        } 
-
-    }
+        }
+        public IList<StockOutEntity> FindAll()
+        {
+            return service.repository.FindAll<StockOutEntity>("", "");
+        }
+        public string GetReference()
+        {
+            return "REF";
+        }
+        public IList<StockOutEntity> Where(string param, string order)
+        {
+            return service.repository.Where<StockOutEntity>(param, "", "");
+        }
+        public IList<StockOutEntity> FindAllActive()
+        {
+            return service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.Status)}!='Cancelled'", "", "");
+        }
+        public IList<StockOutEntity> FindPage(string param, int skip, int take)
+        {
+            return service.repository.Where<StockOutEntity>(skip, take, $"{nameof(StockOutEntity.Status)}!='Cancelled'", "", "");
+        }
+        public StockOutEntity FindOne(string Id)
+        {
+            return service.repository.FindOne<StockOutEntity>(Id, "");
+        }
+        public IList<StockOutDetailEntity> FindDetail(string mainId)
+        {
+            return service.repository.Where<StockOutDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", "");
+        }
+        public StockOutEntity UpdateStatus(StockOutEntity model)
+        {
+            return service.repository.AddOrUpdate(model);
+        }
+        public IList<StockOutEntity> FindByStatus(string branchId, string status)
+        {
+            var models = service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.Status)}='{status}' and {nameof(StockOutEntity.BranchId)} like '{branchId}'", "", "");
+            return models;
+        }
+    } 
 }
