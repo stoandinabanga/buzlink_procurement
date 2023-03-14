@@ -13,8 +13,6 @@ namespace Buzlink.Procurement.Domain
     [Table("supplier", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public  class SupplierEntity: BaseEntity
     {
-        [MaxLength(25)]
-        public string Code { get; set; }
         [MaxLength(100)]
         public string TradeName { get; set; }
         [MaxLength(100)]
@@ -39,6 +37,11 @@ namespace Buzlink.Procurement.Domain
         public string SEC { get; set; }
         [MaxLength(20)]
         public string Reg2303 { get; set; }
+
+        public SupplierEntity()
+        {
+            Status = "Actve";
+        }
 
     }
 }

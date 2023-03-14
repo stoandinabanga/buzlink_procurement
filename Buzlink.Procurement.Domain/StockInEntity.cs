@@ -57,6 +57,8 @@ namespace Buzlink.Procurement.Domain
         public string UoM { get; set; }
         public decimal Price  { get; set; }
         public string Remarks  { get; set; }
+        public bool IsOpen  { get; set; }
+
         //Received Info
         public double ReceivedQty { get; set; }
         public string ReceivedUoM { get; set; }

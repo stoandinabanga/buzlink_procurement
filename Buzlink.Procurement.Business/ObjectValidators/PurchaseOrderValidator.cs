@@ -32,12 +32,7 @@ namespace Buzlink.Procurement.Business
             .NotEmpty()
             .NotNull();
 
-            RuleFor(e => e.TermDays)
-            .NotEmpty()
-            .NotNull();
-
             RuleForEach(model => model.Items).SetValidator(new PurchaseOrderChildValidator());
-
         }
     }
   
@@ -45,31 +40,28 @@ namespace Buzlink.Procurement.Business
     {
         public PurchaseOrderChildValidator()
         {
-           RuleFor(e => e.ItemId)
-          .NotEmpty()
-          .NotNull();
 
-          RuleFor(e => e.ItemName)
-          .NotEmpty()
-          .NotNull();
+           RuleFor(e => e.ItemId)
+          .NotEmpty().WithMessage("Item Name must not be empty")
+          .NotNull().WithMessage("Item Name must not be empty")
+          ;
 
           RuleFor(e => e.Qty)
-          .NotEmpty()
-          .NotNull()
-          .GreaterThan(0)
+                .NotEmpty().WithMessage("Quantiy must not be empty")
+                .NotNull().WithMessage("Quantiy must not be empty")
+                .GreaterThan(0).WithMessage("Quantiy must be greaterthan 0") 
           ;
 
-           RuleFor(e => e.UoM)
-          .NotEmpty()
-          .NotNull()  
+            RuleFor(e => e.UoM)
+            .NotEmpty().WithMessage("Unit must not be empty")
+            .NotNull().WithMessage("Unit must not be empty")
+            ;
+
+            RuleFor(e => e.Price)
+                .NotEmpty().WithMessage("Price must not be empty")
+                .NotNull().WithMessage("Price must not be empty")
+                .GreaterThan(0).WithMessage("Price must be greaterthan 0")
           ;
-
-        RuleFor(e => e.Price)
-        .NotEmpty()
-        .NotNull()
-        .GreaterThanOrEqualTo(0)
-        ;
-
 
         }
     }

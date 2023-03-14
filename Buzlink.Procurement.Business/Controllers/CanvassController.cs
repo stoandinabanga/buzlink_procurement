@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Domain;
 using Repository;
 using System;
@@ -74,6 +75,18 @@ namespace Buzlink.Procurement.Business
             model.Items =  service.repository.Where<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.CanvassId)}='{model.Id}'", "", "");
             model.Awarded = model.Items;
             return model;
+        }
+
+        public List<CanvassForPOMainModel> FindCanvassForPOMain(string branchId)
+        {
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPO('{branchId}')");
+            return data.ToList<CanvassForPOMainModel>();
+        }
+
+        public List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string mainId, string supplierId)
+        {
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{mainId}','{supplierId}')");
+            return data.ToList<CanvassForPODetailModel>();
         }
     }
 }

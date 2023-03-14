@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Domain;
 using Repository;
 using System.Collections.Generic;
@@ -16,6 +17,7 @@ namespace Buzlink.Procurement.Business
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as PurchaseOrderEntity;
+            if (model.Id == "") model.Reference = GetReference();
             var res = new PurchaseOrderValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             var main= service.repository.AddOrUpdate(entity);
@@ -35,7 +37,7 @@ namespace Buzlink.Procurement.Business
          
         public string GetReference()
         {
-            return "REF";
+            return "PO";
         }
 
         public IList<PurchaseOrderEntity> Where(string param, string order)
@@ -67,10 +69,22 @@ namespace Buzlink.Procurement.Business
             return service.repository.AddOrUpdate(model);
         }
 
-        public IList<PurchaseOrderEntity> FindByStatus(string branchId, string status)
+        public List<PurchaseOrderEntity> FindByStatus(string branchId, string status)
         {
             var models = service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.Status)}='{status}' and {nameof(PurchaseOrderEntity.BranchId)} like '{branchId}'", "", "");
             return models;
+        }
+
+        public List<PurchaseOrderEntity> FindForStockIn(string branchId)
+        {
+            return service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.IsOpen)}='True' and {nameof(PurchaseOrderEntity.BranchId)}={branchId}","","");
+
+        }
+
+        public List<PurchaseOrderDetailEntity> FindForStockInDetail(string mainId)
+        {
+            var data = service.repository.Datasource($"call PO_forStockIn_details('{mainId}')");
+            return data.ToList<PurchaseOrderDetailEntity>(); 
         }
     }
 }

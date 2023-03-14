@@ -11,36 +11,46 @@ namespace Buzlink.Procurement.Domain
     [Table("po", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PurchaseOrderEntity:BaseEntity
     { 
+        public string BranchId { get; set; }
+        public string MRFId { get; set; }
+        public string PRId { get; set; } 
+        public string CanvassId { get; set; } 
+
+        public string MRFReference  { get; set; }
+        public string PRReference  { get; set; }
+        public string CanvassReference   { get; set; }
+
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
-        public string BranchId { get; set; }
-        public string CanvassId { get; set; }
-        public string CanvassDate { get; set; }
-        public string CanvassReference  { get; set; }
         public string Remarks { get; set; }
 
-
+        public string TermName { get; set; }
+        public int  TermDays  { get; set; }
         public string SupplierId { get; set; }
         public string SupplierName { get; set; }
         public string SupplierAddress { get; set; }
         public string SupplierTIN { get; set; }
         public string SupplierContact { get; set; }
-
-        public string TermName { get; set; }
-        public int  TermDays { get; set; }
-
-
+       
         //delivery Address 1
-        public string Address1Name { get; set; }
-        public string Address1Address { get; set; }
-        public string Address1Contact  { get; set; }
-        //address 2
-        public string Address2Name { get; set; }
-        public string Address2Address { get; set; }
-        public string Address2Contact { get; set; }
+        public string DeliveryName1 { get; set; }
+        public string DeliveryAddress1 { get; set; }
+        public string DeliveryContact1 { get; set; }
+
+
+        public string PreparedById { get; set; }
+        public string PreparedBy { get; set; }
+        public string PreparedPosition { get; set; }
+        public DateTime PreparedDate { get; set; }
+
+        public string ApprovedById { get; set; }
+        public string ApprovedBy { get; set; }
+        public string ApprovedPosition { get; set; }
+        public DateTime ApprovedDate { get; set; }
+        public bool IsOpen { get; set; }
+
 
         public List<PurchaseOrderDetailEntity> Items { get; set; }
- 
         public PurchaseOrderEntity()
         {
             Status = "For Approval";
@@ -57,9 +67,13 @@ namespace Buzlink.Procurement.Domain
         public string ItemName { get; set; }
         public double Qty { get; set; }
         public string UoM { get; set; }
-        public double BaseQty { get; set; }
         public decimal Price { get; set; }
+        public decimal Total  { get; set; }
 
+
+        public double ConversionFactor { get; set; }
+        public double Converted { get; set; }
+        public string BaseUoM { get; set; }
     }
 
     public class PurchaseOrderSignatoryEntity : BaseEntity
@@ -68,6 +82,6 @@ namespace Buzlink.Procurement.Domain
         public string Name { get; set; }
         public string Position { get; set; }
         public string SignDate { get; set; }
-
     }
+
 }

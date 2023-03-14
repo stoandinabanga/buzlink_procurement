@@ -359,6 +359,18 @@
     <Compile Include="Transactions\PurchaseRequest\PRMaster.Designer.cs">
       <DependentUpon>PRMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\StockIn\BrowseTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockIn\BrowseTransfer.Designer.cs">
+      <DependentUpon>BrowseTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\StockIn\BrowsePO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\StockIn\BrowsePO.Designer.cs">
+      <DependentUpon>BrowsePO.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\StockIn\CreateStockIn.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -518,6 +530,9 @@
     <EmbeddedResource Include="Transactions\MRF\MRFMaster.resx">
       <DependentUpon>MRFMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\PurchaseOrder\BrowseCanvass.resx">
+      <DependentUpon>BrowseCanvass.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\PurchaseOrder\CreatePurchaseOrder.resx">
       <DependentUpon>CreatePurchaseOrder.cs</DependentUpon>
     </EmbeddedResource>
@@ -532,6 +547,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\PurchaseRequest\PRMaster.resx">
       <DependentUpon>PRMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockIn\BrowseTransfer.resx">
+      <DependentUpon>BrowseTransfer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\StockIn\BrowsePO.resx">
+      <DependentUpon>BrowsePO.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\StockIn\CreateStockIn.resx">
       <DependentUpon>CreateStockIn.cs</DependentUpon>
@@ -555,6 +576,9 @@
     <None Include="Properties\DataSources\Buzlink.Common.Domain.Company.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPODetailModel.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPOMainModel.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemClassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemMasterEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemTypeEntity.datasource" />

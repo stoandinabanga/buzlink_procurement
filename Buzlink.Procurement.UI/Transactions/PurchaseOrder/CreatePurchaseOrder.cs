@@ -1,4 +1,9 @@
-﻿using DevExpress.XtraEditors;
+﻿using Buzlink.Common.Domain;
+using Buzlink.HR.Business;
+using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,14 +18,385 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreatePurchaseOrder : DevExpress.XtraEditors.XtraForm
     {
+        private BrowseCanvass canvasForm;
+        private PurchaseOrderEntity model;
+        private DynamicUoMRepoManager uomManager;
         public CreatePurchaseOrder()
         {
             InitializeComponent();
+            uomManager = new DynamicUoMRepoManager();
+            uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
+            clear();
+        }
+
+      
+
+        public CreatePurchaseOrder(PurchaseOrderEntity model)
+        {
+            InitializeComponent();
+            uomManager = new DynamicUoMRepoManager();
+            uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
+            clear();
+            this.model = model;
+
+        }
+
+        private void UomManager_UoMSelectedItemChangedEvent(PackingEntity packing, PackingEntity basePacking, Repository.IEntity row)
+        {
+            try
+            {
+                var detail = row as PurchaseOrderDetailEntity;
+                detail.BaseUoM = basePacking.UoM;
+                detail.ConversionFactor = packing.Qty;
+                detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        void FindCanvass()
+        {
+            canvasForm = new BrowseCanvass();
+            canvasForm.OnBrowseSelection += CanvasForm_OnBrowseSelection;
+            DisplayForms.ViewFormDialog(canvasForm, this);
         }
 
         private void barButtonItem17_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            FindCanvass();
+        }
+
+        private void CanvasForm_OnBrowseSelection(CanvassForPOMainModel Canvass)
+        {
+            try
+            {
+                canvasForm.Close();
+                clear();
+                if (Canvass.Items.Count == 0) return;
+
+                canvassReference.Text = Canvass.Reference;
+                supplier.EditValue = Canvass.SupplierId;
+                branch.EditValue = Canvass.BranchId;
+                branch.Enabled = false;
+                remarks.Text = Canvass.Remarks;
+
+                model.BranchId = Canvass.BranchId;
+                model.MRFId = Canvass.MRFId;
+                model.PRId = Canvass.PRId;
+                model.CanvassId = Canvass.CanvassId;
+
+                model.MRFReference = Canvass.MRFReference;
+                model.PRReference = Canvass.PRReference;
+                model.CanvassReference = Canvass.Reference;
+                model.SupplierId = Canvass.SupplierId;
+                model.SupplierName = Canvass.SupplierName;
+                model.Remarks = Canvass.Remarks;
+
+                Canvass.Items.ForEach(item =>
+                {
+                    model.Items.Add(new PurchaseOrderDetailEntity
+                    {
+                        ItemId = item.ItemId,
+                        ItemCode = item.ItemCode,
+                        ItemName = item.ItemName,
+                        Qty = item.Qty,
+                        UoM = item.UoM,
+                        Price = item.Price,
+                        Total = item.Total,
+                        BaseUoM = item.BaseUoM,
+                        ConversionFactor = item.ConversionFactor,
+                        Converted = item.Converted,
+                    });
+                });
+
+                IsLocked(true); 
+                gridView1.RefreshData();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        void IsLocked(bool locked)
+        {
+            gridView1.OptionsView.NewItemRowPosition = locked ?  DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.None : DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom;
+            colItemCode.OptionsColumn.ReadOnly = locked;
+            colItemCode.OptionsColumn.AllowEdit = !locked;
+            colItemName.OptionsColumn.ReadOnly = locked;
+            colItemName.OptionsColumn.AllowEdit = !locked;
+            colQty.OptionsColumn.ReadOnly = locked;
+            colQty.OptionsColumn.AllowEdit = !locked;
+            colUoM.OptionsColumn.ReadOnly = locked;
+            colUoM.OptionsColumn.AllowEdit = !locked;
+            colPrice.OptionsColumn.ReadOnly = locked;
+            colPrice.OptionsColumn.AllowEdit = !locked;
+            
+            colTotal.OptionsColumn.ReadOnly = true;
+            colTotal.OptionsColumn.AllowEdit = false;
+            supplier.ReadOnly = locked;
+            colx.Visible = !locked;
+        }
+        void clear()
+        {
+            model = new PurchaseOrderEntity();
+            PoGrid.DataSource = new BindingList<PurchaseOrderDetailEntity>(model.Items);
+            InitData();  
+            branch.Enabled = true;
+            branch.EditValue = "";
+            canvassReference.Text = "";
+            transDate.DateTime = DateTime.Today;
+            remarks.Text = "";
+
+            supplier.ItemIndex  = -1;
+            tin.Text = "";
+            suppliercontact.Text = "";
+            supplierAddress.Text = "";
+            
+            preparedname.Text = globalInfo.user.FullName;
+            preparedPosition.Text = globalInfo.user.Position;
+            approvername.Properties.DataSource = globalInfo.Users;
+            repoItemCode.DataSource = globalInfo.Items;
+            repoItemDescription.DataSource = globalInfo.Items;
+            supplier.Properties.DataSource = globalInfo.Suppliers;
+
+            branch.Properties.DataSource = globalInfo.Branches;
+            approvedDate.DateTime = DateTime.Today;
+            approvername.Enabled = true;
+            approverPosition.Enabled = true;
+            IsLocked(false);
+            //colTotal.AppearanceCell.BackColor = Color;
+        }
+
+        void InitData()
+        {
+            using (var command=new UCommand())
+            {
+                var branchController = new BranchController(command);
+                var supplierController  = new SupplierController(command);
+                var empController  = new EmployeeController(command);
+                var controller   = new PurchaseOrderController(command);
+                reference.EditValue = controller.GetReference();
+                model.Reference = reference.Text;
+
+            }
+        }
+
+        private void canvassReference_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            FindCanvass();
+        }
+
+        private void canvassReference_Click(object sender, EventArgs e)
+        {
+            FindCanvass();
+        }
+
+        private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            clear();
+        }
+
+        private void supplier_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var vendor = supplier.GetSelectedDataRow() as SupplierEntity;
+                termType.Text = vendor.TermType;
+                TermDays.EditValue = vendor.TermDays;
+                supplierAddress.Text = vendor.Address;
+                tin.Text = vendor.TIN;
+                suppliercontact.Text = vendor.ContactNo;
+            }
+            catch (Exception ex)
+            {
+            }
 
         }
+
+        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            save();
+        }
+
+        void setPOInfo()
+        {
+            if (!string.IsNullOrWhiteSpace(model.CanvassId)) {
+                model.SupplierId = supplier.EditValue.ToStringObject();
+                model.BranchId = branch.EditValue.ToStringObject();
+            }
+            model.SupplierAddress = supplierAddress.Text;
+            model.SupplierContact = suppliercontact.Text; 
+            model.SupplierTIN = tin.Text;
+            model.TermName = termType.Text;
+            model.TermDays = (int) TermDays.Value;
+            model.Remarks = remarks.Text;
+            model.TransDate = transDate.DateTime;
+            model.DeliveryName1 = deliveryName.Text;
+            model.DeliveryAddress1 = deliveryAddress.Text;
+            model.DeliveryContact1 = DeliveryContact.Text;
+
+            model.PreparedBy = globalInfo.user.FullName;
+            model.PreparedPosition = globalInfo.user.Position;
+            model.PreparedDate = preparedDate.DateTime;
+            model.PreparedById = globalInfo.user.Id;
+
+            if (approvername.ItemIndex > -1 && model.Status == "For Approval")
+            {
+                model.ApprovedBy = approvername.Text;
+                model.ApprovedPosition = approverPosition.Text;
+                model.ApprovedDate = approvedDate.DateTime;
+                model.ApprovedById = (string)approvername.EditValue;
+            }
+        }
+
+        bool validate()
+        {
+            if (model.Items.Count == 0)
+            {
+                Msg.Critical("Nothing to save");
+                return false;
+            }
+            foreach (var item in model.Items)
+            {
+                if (item.Qty == 0)
+                {
+                    Msg.Critical($"Invalid quantity for item {item.ItemName}");
+                    return false;
+                }
+                else if (item.UoM == "")
+                {
+                    Msg.Critical($"Invalid Unit for item {item.ItemName}");
+                    return false;
+                }
+                else if (item.Price == 0)
+                {
+                    Msg.Critical($"Invalid price for item {item.ItemName}");
+                    return false;
+                }
+            }
+            return true;
+        }
+        void save()
+        {
+            try
+            {
+                setPOInfo();
+                if (!validate()) return;
+                if (!Msg.ContinueSaving()) return;
+                using (var command = new UCommand())
+                {
+                    Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), model);
+                    if (command.Commit()) clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+
+
+        private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                var detail = gridView1.GetFocusedRow() as PurchaseOrderDetailEntity;
+                detail.ItemCode = repo.Code;
+                detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void repoItemCode_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                var detail = gridView1.GetFocusedRow() as PurchaseOrderDetailEntity;
+                detail.ItemCode = repo.Code;
+                detail.ItemName = repo.Description;
+                detail.UoM = repo.UoM;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void gridView1_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
+        {
+            try
+            {
+                var model = gridView1.GetRow(e.RowHandle) as PurchaseOrderDetailEntity;
+                if (e.Column.FieldName == nameof(PurchaseOrderDetailEntity.Price) || e.Column.FieldName == nameof(PurchaseOrderDetailEntity.Qty)) model.Total = (decimal)model.Qty * model.Price;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
+        {
+            try
+            {
+                GridView view = sender as GridView;
+                if (e.Column.FieldName == nameof(PurchaseOrderDetailEntity.UoM))
+                {
+                    string ItemId = (string)view.GetRowCellValue(e.RowHandle, nameof(PurchaseOrderDetailEntity.ItemId));
+                    e.RepositoryItem = uomManager.FindRepo(ItemId);
+                }
+                else if (e.Column.FieldName == nameof(PurchaseOrderDetailEntity.Qty))
+                {
+                    var detail = view.GetFocusedRow() as PurchaseOrderDetailEntity;
+                    if (detail == null) return;
+                    detail.Converted = UnitConverter.ToBase(detail.Qty, detail.ConversionFactor);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+     
+        private void repositoryItemButtonEdit2_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            gridView1.DeleteSelectedRows();
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+        void UpDateStatus()
+        {
+            if (model == null) return;
+            if (!Msg.ContinueApproving()) return;
+            model.Status = "Approved";
+            model.ApprovedBy = globalInfo.user.FullName;
+            model.ApprovedPosition = globalInfo.user.Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user.Id;
+            using (var command = new UCommand())
+            {
+                var controller = new PurchaseOrderController(command);
+                controller.UpdateStatus(model);
+                command.Commit();
+            }
+        }
+
+        void Approve()
+        {
+            if (model.Status != "For Approval")
+            {
+                Msg.Critical("Only for approval transaction can be approve");
+                return;
+            }
+            UpDateStatus();
+        }
+
     }
 }

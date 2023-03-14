@@ -14,6 +14,8 @@ namespace Buzlink.Procurement.Business
         IUpdateStatus<PurchaseOrderEntity>
     {
         string GetReference();
-        IList<PurchaseOrderEntity> FindByStatus(string branchId, string status);
+        List<PurchaseOrderEntity> FindByStatus(string branchId, string status);
+        List<PurchaseOrderEntity> FindForStockIn(string branchId);
+        List<PurchaseOrderDetailEntity> FindForStockInDetail(string mainId);
     }
 }

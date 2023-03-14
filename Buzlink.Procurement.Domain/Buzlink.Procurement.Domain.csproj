@@ -42,11 +42,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Canvass\CanvassForPOMainModel.cs" />
     <Compile Include="Inventory.cs" />
     <Compile Include="MaterialRequestEntity.cs" />
     <Compile Include="StockOutEntity.cs" />
     <Compile Include="StockInEntity.cs" />
-    <Compile Include="CanvassEntity.cs" />
+    <Compile Include="Canvass\CanvassEntity.cs" />
     <Compile Include="Item\ItemClassEntity.cs" />
     <Compile Include="Item\ItemMasterEntity.cs" />
     <Compile Include="Item\ItemTypeEntity.cs" />

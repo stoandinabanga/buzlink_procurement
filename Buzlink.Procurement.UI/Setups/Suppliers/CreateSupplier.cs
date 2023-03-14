@@ -20,14 +20,13 @@ namespace Buzlink.Procurement.UI
         public CreateSupplier()
         {
             InitializeComponent();
-            model = new SupplierEntity();
+            clear();
         }
         public CreateSupplier(SupplierEntity model)
         {
             InitializeComponent();
+            clear();
             this.model = model;
-
-            code.Text = model.Code;
             tradename.Text = model.TradeName;
             businessName.Text = model.BusinessName;
             contactName.Text = model.ContactName;
@@ -37,15 +36,12 @@ namespace Buzlink.Procurement.UI
             TermDays.EditValue = model.TermDays;
             CredtiLimit.Value = (decimal) model.CreditLimit;
             accredited.Checked = model.Accredited;
-
             vatType.Text = model.VatName;
             vatPercent.Value =(decimal) model.VatPercent;
             TIN.Text = model.TIN;
             SEC.Text = model.SEC;
             Reg2303.Text = model.Reg2303;
             address.Text = model.Address;
-
-
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -54,12 +50,7 @@ namespace Buzlink.Procurement.UI
         }
 
         void clear() {
-           var  controller = new SupplierController(new UCommand());
-
-           
-            
             model = new SupplierEntity();
-            code.Text = "";
             tradename.Text = "";
             businessName.Text = "";
             contactName.Text = "";
@@ -85,7 +76,6 @@ namespace Buzlink.Procurement.UI
                 if (!dxValidationProvider1.Validate()) return;
                 if (!Msg.ContinueSaving()) return;
 
-                model.Code = code.Text;
                 model.TradeName = tradename.Text;
                 model.BusinessName = businessName.Text;
                 model.ContactName = contactName.Text;
@@ -117,6 +107,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            clear();
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -127,13 +118,25 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new SupplierController(command);
-                    command.repository.SoftDelete(model);
+                    model.Status = "Cancelled";
+                    controller.UpdateStatus(model);
                     if (command.Commit()) clear();
                 }
             }
             catch (Exception ex)
             {
             }
+        }
+
+        private void tradename_EditValueChanged(object sender, EventArgs e)
+        {
+            if (businessName.Text == "")  businessName.Text = tradename.Text;
+        }
+
+        private void CreateSupplier_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+                SendKeys.Send("{TAB}");
         }
     }
 }

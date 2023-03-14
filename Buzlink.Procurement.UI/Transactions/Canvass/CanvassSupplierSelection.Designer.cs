@@ -58,7 +58,6 @@ namespace Buzlink.Procurement.UI
             this.supplier1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.supplier1.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Code", "Code"),
             new DevExpress.XtraEditors.Controls.LookUpColumnInfo("TradeName", "Trade Name")});
             this.supplier1.Properties.DisplayMember = "TradeName";
             this.supplier1.Properties.NullText = "";
@@ -79,7 +78,6 @@ namespace Buzlink.Procurement.UI
             this.supplier2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.supplier2.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Code", "Code"),
             new DevExpress.XtraEditors.Controls.LookUpColumnInfo("TradeName", "Trade Name")});
             this.supplier2.Properties.DisplayMember = "TradeName";
             this.supplier2.Properties.NullText = "";
@@ -99,7 +97,6 @@ namespace Buzlink.Procurement.UI
             this.supplier3.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.supplier3.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Code", "Code"),
             new DevExpress.XtraEditors.Controls.LookUpColumnInfo("TradeName", "Trade Name")});
             this.supplier3.Properties.DisplayMember = "TradeName";
             this.supplier3.Properties.NullText = "";

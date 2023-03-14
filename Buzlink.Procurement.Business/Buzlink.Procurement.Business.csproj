@@ -58,6 +58,7 @@
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
+    <Compile Include="Interfaces\IItemMasterController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
     <Compile Include="Interfaces\IMaterialRequestController.cs" />
     <Compile Include="Interfaces\Item\IItemClassController.cs" />
@@ -90,6 +91,10 @@
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
       <Name>Buzlink.Common.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Extensions\Buzlink.Extensions.csproj">
+      <Project>{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}</Project>
+      <Name>Buzlink.Extensions</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Repository\Repository.csproj">
       <Project>{324bd5ed-3377-45fd-ad99-32b5014a3b75}</Project>
