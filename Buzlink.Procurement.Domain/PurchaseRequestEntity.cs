@@ -16,8 +16,8 @@ namespace Buzlink.Procurement.Domain
         public string BranchId { get; set; }
         public string MRFId { get; set; }
         public string MRFReference { get; set; }
-        public string Remarks  { get; set; } 
-        public bool Closed { get; set; } = false;
+        public string Remarks  { get; set; }
+        public bool IsOpen { get; set; } = true;
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -45,9 +45,11 @@ namespace Buzlink.Procurement.Domain
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
         public double MRFQty { get; set; }
-        public string MRFUoM { get; set; }
+        public string MRFUoM { get; set; } 
         public double Qty { get; set; }
         public string UoM  { get; set; }
+        public decimal Price { get; set; }
+        public decimal Total { get; set; }
 
         public double ConversionFactor   { get; set; }
         public double Converted  { get; set; }

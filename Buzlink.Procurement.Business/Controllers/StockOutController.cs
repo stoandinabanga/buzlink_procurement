@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Domain;
 using Repository;
 using System.Collections.Generic;
@@ -67,10 +68,23 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.AddOrUpdate(model);
         }
-        public IList<StockOutEntity> FindByStatus(string branchId, string status)
+        public  List<StockOutEntity> FindByStatus(string branchId, string status)
         {
             var models = service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.Status)}='{status}' and {nameof(StockOutEntity.BranchId)} like '{branchId}'", "", "");
             return models;
         }
+         
+
+        public List<StockOutEntity> FindForStockIn(string branchId)
+        {
+            return service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.IsOpen)}='True' and {nameof(StockOutEntity.BranchId)}='{branchId}'", "", "");
+        }
+
+        public List<StockOutDetailEntity> FindForStockInDetail(string mainId)
+        {
+            var data = service.repository.Datasource($"call Transfer_forStockIn_details('{mainId}')");
+            return data.ToList<StockOutDetailEntity>();
+        }
+
     } 
 }

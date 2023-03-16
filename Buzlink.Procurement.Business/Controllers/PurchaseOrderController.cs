@@ -77,7 +77,7 @@ namespace Buzlink.Procurement.Business
 
         public List<PurchaseOrderEntity> FindForStockIn(string branchId)
         {
-            return service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.IsOpen)}='True' and {nameof(PurchaseOrderEntity.BranchId)}={branchId}","","");
+            return service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.IsOpen)}='True' and {nameof(PurchaseOrderEntity.BranchId)}='{branchId}'","","");
 
         }
 

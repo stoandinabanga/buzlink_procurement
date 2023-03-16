@@ -111,6 +111,7 @@
     </Compile>
     <Compile Include="Helpers\DataHelpers\BranchManager.cs" />
     <Compile Include="Helpers\DataHelpers\ItemMasterManager.cs" />
+    <Compile Include="Helpers\DataHelpers\ModelCreators.cs" />
     <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
     <Compile Include="Helpers\DataHelpers\UserManager.cs" />
     <Compile Include="ProcurementMainMenu.cs">

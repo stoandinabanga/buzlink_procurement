@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Domain;
 using Repository;
 using System;
@@ -8,7 +9,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  MaterialRequestController :  IMaterialRequestController
+    public  class  MaterialRequestController : IMaterialRequestController
     {
         private IUnitofWork service;
         public MaterialRequestController(IUnitofWork service) 
@@ -31,6 +32,7 @@ namespace Buzlink.Procurement.Business
             }
             return main  ;
         }
+
         public IList<MaterialRequestEntity> FindAll()
         {
             return service.repository.FindAll<MaterialRequestEntity>("", "");
@@ -81,9 +83,20 @@ namespace Buzlink.Procurement.Business
            return service.repository.AddOrUpdate(model);
         }
 
-        public IList<MaterialRequestEntity> FindByStatus(string branchId, string status)
+        public  List<MaterialRequestEntity> FindByStatus(string branchId, string status)
         {
             return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.BranchId)}='{branchId}' and {nameof(MaterialRequestEntity.Status)}='{status}'", "", "");
+        }
+
+        public List<MaterialRequestEntity> FindForPRORStockOut(string branchId)
+        {
+            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.BranchId)}='{branchId}' and {nameof(MaterialRequestEntity.IsOpen)}='True' and status!='Cancelled'", "", "");
+        }
+
+        public List<MaterialRequestDetailEntity> FindForPRORStockOutDetail(string mainId)
+        {
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{mainId}')");
+            return data.ToList<MaterialRequestDetailEntity>();
         }
     }
 }

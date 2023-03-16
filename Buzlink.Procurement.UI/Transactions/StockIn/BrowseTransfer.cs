@@ -6,23 +6,23 @@ using System.Linq;
 
 namespace Buzlink.Procurement.UI
 {
-    public partial class BrowseTransfer : DevExpress.XtraEditors.XtraForm
+    public partial class BrowseTransfer  : DevExpress.XtraEditors.XtraForm
     {
-        public delegate void BrowseSelectionHandler(CanvassForPOMainModel Canvass);
+        public delegate void BrowseSelectionHandler(StockOutEntity transfer);
         public event BrowseSelectionHandler OnBrowseSelection;
-        public BrowseTransfer()
+        public BrowseTransfer() 
         {
             InitializeComponent();
         } 
           
-        void FindOpenCanvass()
+        void FindPO()
         {
             try
             {
                 using (var command=new UCommand())
                 {
-                    var controller = new CanvassController(command);
-                    gridControl1.DataSource =  controller.FindCanvassForPOMain(globalInfo.user.Branch.BranchId);
+                    var controller = new StockOutController(command);
+                    gridControl1.DataSource =  controller.FindForStockIn(globalInfo.user.Branch.BranchId);
                 }
             }
             catch (Exception ex)
@@ -32,17 +32,17 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FindOpenCanvass();
+            FindPO();
         }
 
         private void branch_EditValueChanged(object sender, EventArgs e)
         {
-            FindOpenCanvass();
+            FindPO();
         }
 
         private void checkEdit1_CheckedChanged(object sender, EventArgs e)
         {
-            FindOpenCanvass();
+            FindPO();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -54,11 +54,11 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as  CanvassForPOMainModel;
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
                 using (var command = new UCommand())
                 {
-                    var controller = new CanvassController(command);
-                    model.Items = controller.FindCanvassDetailForCanvass(model.CanvassId,model.SupplierId) ;
+                    var controller = new StockOutController(command);
+                    model.Items = controller.FindForStockInDetail(model.Id) ;
                 }
             }
             catch (Exception ex)
@@ -81,10 +81,10 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (bandedGridView1.RowCount == 0) return; 
-                var model = bandedGridView1.GetFocusedRow() as CanvassForPOMainModel;
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
                 if (model.Items.Count == 0)
                 {
-                    Msg.Critical("Select PR first");
+                    Msg.Critical("Select PO first");
                     return;
                 }
                 OnBrowseSelection?.Invoke(model);
@@ -100,7 +100,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FindOpenCanvass();
+            FindPO();
         }
     }
 }

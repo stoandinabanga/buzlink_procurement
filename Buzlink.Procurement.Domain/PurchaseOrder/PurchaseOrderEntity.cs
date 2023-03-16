@@ -47,7 +47,7 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
-        public bool IsOpen { get; set; }
+        public bool IsOpen { get; set; } = true;
 
 
         public List<PurchaseOrderDetailEntity> Items { get; set; }

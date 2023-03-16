@@ -90,7 +90,8 @@ namespace Buzlink.Procurement.UI
                 if (!success) Application.Exit(new CancelEventArgs(false));
                 globalInfo.user = user;
                 HR.UI.Utilities.globalInfo.user = user;
-                globalInfo.dataManager.InitializedAll(); 
+                globalInfo.dataManager.InitializedAll();
+                ModelCreators.CreateEntities();
                 login.Hide();
             }
             catch (Exception ex)

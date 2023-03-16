@@ -28,6 +28,7 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
+
         }
      
         public CreatePR(PurchaseRequestEntity model)
@@ -86,14 +87,14 @@ namespace Buzlink.Procurement.UI
             MRF_WINDOW.Close();
             clear();
             IsLock(true);
+            Mrf.EditValue = MRF.Reference;
+            branch.EditValue = MRF.BranchId;
+            Remarks.Text = MRF.Remarks;
 
             model.MRFId = MRF.Id;
             model.MRFReference = MRF.Reference;
             model.BranchId = MRF.BranchId;
             model.Remarks = MRF.Remarks;
-            branch.EditValue = MRF.BranchId;
-            Remarks.Text = MRF.Remarks;
-            Mrf.EditValue = MRF.Reference;
 
             foreach (var item in MRF.Items)
             {
@@ -104,8 +105,10 @@ namespace Buzlink.Procurement.UI
                     ItemName = item.ItemName,
                     UoM = item.UoM,
                     MRFQty = item.Qty,
-                    MRFUoM = item.UoM,
-                    Qty = item.Qty,
+                    MRFUoM = item.UoM, 
+                    Qty = item.Qty, 
+                    Price=item.Price,
+                    Total=item.Total,
                     ConversionFactor = item.ConversionFactor,
                     Converted = item.Converted,
                     BaseUoM = item.UoM
@@ -129,12 +132,29 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+
+                updateTotal(detail);
             }
             catch (Exception ex)
             {
             }
         }
-        
+ 
+
+        void updateTotal(PurchaseRequestDetailEntity detail)
+        {
+            try
+            {
+                if (detail == null) return;
+                detail.Total = 0;
+                if (string.IsNullOrWhiteSpace(detail.UoM)) return;
+                detail.Total = detail.Price * (decimal)detail.Converted;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             save();
@@ -143,14 +163,13 @@ namespace Buzlink.Procurement.UI
         void save() {
             try
             {
-                bandedGridView1.CloseEditor();
-                bandedGridView1.UpdateCurrentRow();
+                bandedGridView1.EndEdit();
+
                 if (!Msg.ContinueSaving()) return;
 
                 model.Reference = reference.Text;
                 model.TransDate = transDate.DateTime;
                 model.BranchId = (string)branch.EditValue;
-                model.MRFId = (string)reference.EditValue;
                 model.Remarks = Remarks.Text;
 
                 model.PreparedBy = globalInfo.user.FullName;
@@ -166,11 +185,9 @@ namespace Buzlink.Procurement.UI
                     model.ApprovedById = (string) approvername.EditValue;
                 }
 
-
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
-                     
                     if (command.Commit()) clear();
                 }
 
@@ -235,6 +252,7 @@ namespace Buzlink.Procurement.UI
                     var detail = view.GetFocusedRow() as PurchaseRequestDetailEntity;
                     if (detail == null) return;
                     detail.Converted = UnitConverter.ToBase(detail.Qty, detail.ConversionFactor );
+                    updateTotal(detail);
                 }
             }
             catch (Exception ex)
@@ -260,6 +278,7 @@ namespace Buzlink.Procurement.UI
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
+                updateTotal(detail);
             }
             catch (Exception ex)
             {
@@ -275,6 +294,7 @@ namespace Buzlink.Procurement.UI
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
+                updateTotal(detail);
             }
             catch (Exception ex)
             {

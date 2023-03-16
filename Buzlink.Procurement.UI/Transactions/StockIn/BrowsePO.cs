@@ -8,7 +8,7 @@ namespace Buzlink.Procurement.UI
 {
     public partial class BrowsePO : DevExpress.XtraEditors.XtraForm
     {
-        public delegate void BrowseSelectionHandler(CanvassForPOMainModel Canvass);
+        public delegate void BrowseSelectionHandler(PurchaseOrderEntity po);
         public event BrowseSelectionHandler OnBrowseSelection;
         public BrowsePO()
         {
@@ -54,11 +54,11 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as  CanvassForPOMainModel;
+                var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
                 using (var command = new UCommand())
                 {
-                    var controller = new CanvassController(command);
-                    model.Items = controller.FindCanvassDetailForCanvass(model.CanvassId,model.SupplierId) ;
+                    var controller = new PurchaseOrderController(command);
+                    model.Items = controller.FindForStockInDetail(model.Id) ;
                 }
             }
             catch (Exception ex)
@@ -81,10 +81,10 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (bandedGridView1.RowCount == 0) return; 
-                var model = bandedGridView1.GetFocusedRow() as CanvassForPOMainModel;
+                var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
                 if (model.Items.Count == 0)
                 {
-                    Msg.Critical("Select PR first");
+                    Msg.Critical("Select PO first");
                     return;
                 }
                 OnBrowseSelection?.Invoke(model);

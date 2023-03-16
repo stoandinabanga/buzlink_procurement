@@ -20,6 +20,7 @@ namespace Buzlink.Procurement.UI
 
         private StockOutEntity model;
         private DynamicUoMRepoManager uomManager;
+        private BrowseMRF MRF_WINDOW;
 
         public CreateStockOut()
         {
@@ -45,6 +46,7 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+                updateTotal(detail);
             }
             catch (Exception ex)
             {
@@ -95,6 +97,7 @@ namespace Buzlink.Procurement.UI
         void optionSelected()
         {
             branch.Enabled = optiontransfer.Checked;
+            branch.EditValue = globalInfo.user.Branch.BranchId;
         }
 
         private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
@@ -102,13 +105,15 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as StockOutDetailEntity;
+                var detail = bandedGridView1.GetFocusedRow() as StockOutDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
                 detail.Converted = 1;
+
+                updateTotal(detail);
             }
             catch (Exception ex)
             {
@@ -120,13 +125,14 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
-                var detail = gridView1.GetFocusedRow() as StockOutDetailEntity;
+                var detail = bandedGridView1.GetFocusedRow() as StockOutDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
                 detail.Converted = 1;
+                updateTotal(detail);
             }
             catch (Exception ex)
             {
@@ -141,7 +147,7 @@ namespace Buzlink.Procurement.UI
 
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-            gridView1.DeleteSelectedRows();
+            bandedGridView1.DeleteSelectedRows();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -158,10 +164,9 @@ namespace Buzlink.Procurement.UI
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
-                model.StockOutType = (int)type;
-                model.BranchId = globalInfo.user.Branch.BranchId;
-                model.TransferToBranchId = branch.EditValue.ToStringObject();
-
+                model.StockOutType = (int)type; 
+                model.FromBranchId = globalInfo.user.Branch.BranchId;
+                model.BranchId = branch.EditValue.ToStringObject();
                 model.PreparedBy = globalInfo.user.FullName;
                 model.PreparedPosition = globalInfo.user.Position;
                 model.PreparedDate = preparedDate.DateTime;
@@ -194,8 +199,74 @@ namespace Buzlink.Procurement.UI
         }
          void BrowseTransaction()
         {
-            DisplayForms.ViewFormDialog(new BrowseMRF());
+
+            MRF_WINDOW = new BrowseMRF();
+            MRF_WINDOW.OnFindMRF += BrowseMRF_OnFindMRF;
+            DisplayForms.ViewFormDialog(MRF_WINDOW);
+
         }
+
+        private void BrowseMRF_OnFindMRF(MaterialRequestEntity MRF)
+        {
+            try
+            {
+                MRF_WINDOW.Close();
+                Clear();
+                IsLock(true);
+                branch.EditValue = MRF.BranchId;
+                branch.Enabled = false;
+                remarks.Text = MRF.Remarks;
+                mrftxt.Text = MRF.Reference;
+
+                model.MRFId = MRF.Id;
+                model.MRF = MRF.Reference;
+                model.BranchId = MRF.BranchId;
+                model.Remarks = MRF.Remarks;
+
+
+                foreach (var item in MRF.Items)
+                {
+                    model.Items.Add(new StockOutDetailEntity
+                    {
+                        ItemId = item.ItemId,
+                        ItemCode = item.ItemCode,
+                        ItemName = item.ItemName,
+                        UoM = item.UoM,
+                        Qty = item.Qty,
+                        Price = item.Price,
+                        Total =(decimal)item.Qty * item.Price,
+                        ConversionFactor = item.ConversionFactor,
+                        Converted = item.Converted,
+                        BaseUoM = item.UoM
+                    });
+                }
+                bandedGridView1.RefreshData();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        void IsLock(bool locked)
+        {
+            bandedGridView1.OptionsView.NewItemRowPosition = locked ? NewItemRowPosition.None : NewItemRowPosition.Bottom;
+            //colItemCode.OptionsColumn.ReadOnly = locked;
+            //colItemDescription.OptionsColumn.ReadOnly = locked;
+            //colMRFQty.OptionsColumn.ReadOnly = locked;
+            //colMRFUoM.OptionsColumn.ReadOnly = locked;
+            //colUoM.OptionsColumn.ReadOnly = false;
+
+            //colItemCode.OptionsColumn.AllowEdit = !locked;
+            //colItemDescription.OptionsColumn.AllowEdit = !locked;
+            //colMRFQty.OptionsColumn.AllowEdit = !locked;
+            //colMRFUoM.OptionsColumn.AllowEdit = !locked;
+            //colUoM.OptionsColumn.AllowEdit = true;
+            gridBand2.Visible = locked;
+            branch.ReadOnly = locked;
+            branch.Enabled = !locked;
+        }
+
+
         private void mrftxt_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             BrowseTransaction();
@@ -203,7 +274,15 @@ namespace Buzlink.Procurement.UI
 
         private void CreateStockOut_Load(object sender, EventArgs e)
         {
+        }
 
+
+        void updateTotal(StockOutDetailEntity detail)
+        {
+            if (detail == null) return;
+            detail.Total = 0;
+            if (!string.IsNullOrWhiteSpace(detail.UoM)) return;
+            detail.Total = detail.Price * (decimal)detail.Qty;
         }
 
         private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
@@ -222,6 +301,7 @@ namespace Buzlink.Procurement.UI
                     var detail = view.GetFocusedRow() as StockOutDetailEntity;
                     if (detail == null) return;
                     detail.Converted = UnitConverter.ToBase(detail.Qty, detail.ConversionFactor);
+                    updateTotal(detail);
                 }
             }
             catch (Exception ex)
@@ -296,6 +376,21 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Cancel();
+        }
+
+        private void optionconsumption_CheckedChanged(object sender, EventArgs e)
+        {
+            optionSelected();
+        }
+
+        private void optionwastage_CheckedChanged(object sender, EventArgs e)
+        {
+            optionSelected();
+        }
+
+        private void optionexpired_CheckedChanged(object sender, EventArgs e)
+        {
+            optionSelected();
         }
     }
 }

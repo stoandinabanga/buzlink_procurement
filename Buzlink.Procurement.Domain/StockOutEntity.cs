@@ -10,13 +10,14 @@ namespace Buzlink.Procurement.Domain
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
-        public string BranchId  { get; set; }
-        public string TransferToBranchId  { get; set; }
+        public string FromBranchId  { get; set; }
+        public string BranchId  { get; set; }//To BranchId 
         public string MRFId  { get; set; }
         public string MRF  { get; set; } 
          
         public string Remarks { get; set; }
         public int  StockOutType   { get; set; }
+        public bool IsOpen { get; set; } = true;
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -43,9 +44,14 @@ namespace Buzlink.Procurement.Domain
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
-        public decimal Price { get; set; }
-        public double Qty  { get; set; }
+
+        public double MRFQty  { get; set; }
+        public string MRFUoM  { get; set; }
+
         public string UoM { get; set; }
+        public double Qty { get; set; }
+        public decimal Price { get; set; }
+        public decimal Total  { get; set; }
 
         public string Remarks { get; set; }
         public double ConversionFactor { get; set; }

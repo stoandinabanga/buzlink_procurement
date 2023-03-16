@@ -110,5 +110,10 @@ namespace Buzlink.Procurement.UI
                 gridControl1.DataSource = controller.FindAll();
             }
         }
+
+        private void StockOutMaster_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

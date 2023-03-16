@@ -97,8 +97,6 @@ namespace Buzlink.Procurement.UI
                     suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier3Id, SupplierName = model.Supplier3Name });
                 }
                 setSupplier();
-
-
             }
             catch (Exception ex)
             {
@@ -363,9 +361,7 @@ namespace Buzlink.Procurement.UI
 
         void setSupplier()
         {
-            var dsSource = GridControl3.DataSource as BindingList<CanvassDetailEntity>;
-            if (suppliers.Count == 0) return;
-            if (dsSource.Count == 0) return;
+            if (suppliers.Count == 0) return; 
 
             model.Supplier1Id= suppliers.Count > 0 ? suppliers[0]?.SupplierId : "";
             model.Supplier2Id= suppliers.Count > 1 ? suppliers[1]?.SupplierId : "";
@@ -382,7 +378,7 @@ namespace Buzlink.Procurement.UI
             gridBand1.Visible = suppliers.Count > 0;
             gridBand2.Visible = suppliers.Count > 1;
             gridBand3.Visible = suppliers.Count > 2;
-
+            var dsSource = GridControl3.DataSource as BindingList<CanvassDetailEntity>;
             foreach (var item in dsSource)
             {
                 if (model.Supplier1Id != item.Supplier1Id)

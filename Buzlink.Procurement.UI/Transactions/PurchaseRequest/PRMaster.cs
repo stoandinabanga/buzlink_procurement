@@ -17,7 +17,7 @@ namespace Buzlink.Procurement.UI
     {
         public PRMaster()
         {
-            InitializeComponent();
+            InitializeComponent();  
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

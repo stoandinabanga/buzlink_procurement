@@ -1,4 +1,6 @@
-﻿using DevExpress.XtraEditors;
+﻿using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,6 +23,47 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var frm = new CreatePurchaseOrder();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        void FindData()
+        {
+            using (var command=new UCommand())
+            {
+                var Controller = new PurchaseOrderController(command);
+                gridControl1.DataSource = Controller.FindAll();
+            }
+        }
+        void LoadItems()
+        {
+            var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+
+            using (var command = new UCommand())
+            {
+                var Controller = new PurchaseOrderController(command);
+                model.Items = Controller.FindDetail(model.Id).ToList();
+            }
+        }
+
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            FindData();
+        }
+
+        private void bandedGridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+            LoadItems();
+        }
+
+        private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+        {
+            LoadItems();
+        }
+
+        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+            var frm = new CreatePurchaseOrder(model);
             DisplayForms.ViewFormFloat(frm);
         }
     }

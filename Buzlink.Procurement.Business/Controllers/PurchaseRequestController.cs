@@ -67,5 +67,6 @@ namespace Buzlink.Procurement.Business
             var models = service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}='{status}' and {nameof(PurchaseRequestEntity.BranchId)} like '{branchId}'", "", "");
             return models;
         }
+
     }
 }

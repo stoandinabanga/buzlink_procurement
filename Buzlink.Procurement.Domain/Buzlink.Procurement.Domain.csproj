@@ -52,7 +52,7 @@
     <Compile Include="Item\ItemMasterEntity.cs" />
     <Compile Include="Item\ItemTypeEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="PurchaseOrderEntity.cs" />
+    <Compile Include="PurchaseOrder\PurchaseOrderEntity.cs" />
     <Compile Include="PurchaseRequestEntity.cs" />
     <Compile Include="SupplierEntity.cs" />
   </ItemGroup>

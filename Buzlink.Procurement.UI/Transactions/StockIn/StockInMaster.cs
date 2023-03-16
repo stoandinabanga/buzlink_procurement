@@ -32,7 +32,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new StockInController(command);
-                gridControl1.DataSource = controller.FindAll();
+                gridControl1.DataSource = controller.FindAll(); 
             }
         }
 
@@ -103,6 +103,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Cancel();
+        }
+
+        private void StockInMaster_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

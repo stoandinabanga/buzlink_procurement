@@ -13,20 +13,23 @@ namespace Buzlink.Procurement.Domain
     {
         public string MRFId    { get; set; }
         public string PRId { get; set; }
-        public string CanvassId { get; set; }
-        public string MRF    { get; set; }
-        public string PR    { get; set; }
-        public string Canvass     { get; set; }
+        public string CanvassId { get; set; } 
+
+        public string MRFReference     { get; set; }
+        public string PRReference     { get; set; }
+        public string CanvassReference      { get; set; }
+
         public int type { get; set; }//1=Direct|2=PO3=Transfer 
         public string typeId  { get; set; }//PO/Transfer
+        public string typeReference { get; set; }
 
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string  BranchId { get; set; } 
-        public string typeReference  { get; set; } 
         public string Remarks { get; set; }
         public string SupplierId { get; set; }
         public string SupplierName { get; set; }
+
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -56,6 +59,7 @@ namespace Buzlink.Procurement.Domain
         public double BalanceQty  { get; set; }
         public string UoM { get; set; }
         public decimal Price  { get; set; }
+        public decimal Total  { get; set; }
         public string Remarks  { get; set; }
         public bool IsOpen  { get; set; }
 

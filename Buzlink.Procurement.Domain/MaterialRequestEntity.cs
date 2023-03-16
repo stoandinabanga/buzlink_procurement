@@ -15,7 +15,7 @@ namespace Buzlink.Procurement.Domain
         public DateTime TransDate { get; set; }
         public string BranchId { get; set; }
         public string Remarks { get; set; }
-        public bool Closed { get; set; } = false;
+        public bool IsOpen   { get; set; } = true;
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -26,6 +26,7 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
+
 
         public List<MaterialRequestDetailEntity> Items { get; set; }
         public MaterialRequestEntity()
@@ -42,13 +43,16 @@ namespace Buzlink.Procurement.Domain
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
+        public string UoM { get; set; }
+
         public decimal Price { get; set; }
         public double Qty { get; set; }
-        public string UoM { get; set; }
+        public decimal Total { get; set; }
 
         public string Remarks { get; set; }
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+
     }
 }

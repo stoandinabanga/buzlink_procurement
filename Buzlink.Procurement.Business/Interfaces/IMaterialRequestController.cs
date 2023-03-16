@@ -14,6 +14,11 @@ namespace Buzlink.Procurement.Business
         IUpdateStatus<MaterialRequestEntity>
     {
         string GetReference();
-        IList<MaterialRequestEntity> FindByStatus(string branchId, string status);
+        List<MaterialRequestEntity> FindByStatus(string branchId, string status);
+
+        List<MaterialRequestEntity> FindForPRORStockOut (string branchId );
+        List<MaterialRequestDetailEntity> FindForPRORStockOutDetail (string mainId  );
+
+
     }
 }

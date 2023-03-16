@@ -13,7 +13,10 @@ namespace Buzlink.Procurement.Business
         IFindDetail<StockOutDetailEntity>,
         IUpdateStatus<StockOutEntity> 
     {
+
         string GetReference();
-        IList<StockOutEntity> FindByStatus(string branchId, string status);
+        List<StockOutEntity> FindByStatus(string branchId, string status);
+        List<StockOutEntity> FindForStockIn(string branchId);
+        List<StockOutDetailEntity> FindForStockInDetail(string mainId);
     }
 }

@@ -37,5 +37,4 @@ namespace Buzlink.Procurement.Domain
         public string UoM  { get; set; }
         public decimal SellingPrice  { get; set; }
     }
-
 }

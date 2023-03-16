@@ -55,6 +55,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colrrqty = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colrruom = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.total = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colremarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.xcol = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
@@ -68,7 +69,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem6 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
-            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
             this.barButtonItem17 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem18 = new DevExpress.XtraBars.BarButtonItem();
             this.bar1 = new DevExpress.XtraBars.Bar();
@@ -174,7 +174,7 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemMemoEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(905, 219);
+            this.gridControl1.Size = new System.Drawing.Size(904, 229);
             this.gridControl1.TabIndex = 21;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1});
@@ -258,6 +258,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn4,
             this.colrrqty,
             this.colrruom,
+            this.total,
             this.colremarks,
             this.xcol});
             this.bandedGridView1.GridControl = this.gridControl1;
@@ -309,6 +310,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn6.AppearanceHeader.Options.UseTextOptions = true;
             this.gridColumn6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn6.Caption = "Price";
+            this.gridColumn6.DisplayFormat.FormatString = "{0:n2}";
+            this.gridColumn6.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn6.FieldName = "Price";
             this.gridColumn6.Name = "gridColumn6";
             this.gridColumn6.Visible = true;
@@ -332,6 +335,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.AppearanceHeader.Options.UseTextOptions = true;
             this.gridColumn3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn3.Caption = "Qty";
+            this.gridColumn3.DisplayFormat.FormatString = "{0:n2}";
+            this.gridColumn3.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn3.FieldName = "BalanceQty";
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
@@ -356,19 +361,22 @@ namespace Buzlink.Procurement.UI
             this.gridBand3.Caption = "Received";
             this.gridBand3.Columns.Add(this.colrrqty);
             this.gridBand3.Columns.Add(this.colrruom);
+            this.gridBand3.Columns.Add(this.total);
             this.gridBand3.Name = "gridBand3";
             this.gridBand3.VisibleIndex = 2;
-            this.gridBand3.Width = 160;
+            this.gridBand3.Width = 224;
             // 
             // colrrqty
             // 
             this.colrrqty.AppearanceHeader.Options.UseTextOptions = true;
             this.colrrqty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colrrqty.Caption = "Qty";
+            this.colrrqty.DisplayFormat.FormatString = "{0:n2}";
+            this.colrrqty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colrrqty.FieldName = "ReceivedQty";
             this.colrrqty.Name = "colrrqty";
             this.colrrqty.Visible = true;
-            this.colrrqty.Width = 79;
+            this.colrrqty.Width = 73;
             // 
             // colrruom
             // 
@@ -378,7 +386,18 @@ namespace Buzlink.Procurement.UI
             this.colrruom.FieldName = "ReceivedUoM";
             this.colrruom.Name = "colrruom";
             this.colrruom.Visible = true;
-            this.colrruom.Width = 81;
+            this.colrruom.Width = 76;
+            // 
+            // total
+            // 
+            this.total.AppearanceHeader.Options.UseTextOptions = true;
+            this.total.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.total.Caption = "Total";
+            this.total.DisplayFormat.FormatString = "{0:n2}";
+            this.total.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.total.FieldName = "Total";
+            this.total.Name = "total";
+            this.total.Visible = true;
             // 
             // gridBand4
             // 
@@ -436,7 +455,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(905, 166);
+            this.panelControl1.Size = new System.Drawing.Size(904, 166);
             this.panelControl1.TabIndex = 19;
             // 
             // supplier
@@ -499,7 +518,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem16,
             this.barButtonItem6,
             this.barButtonItem7,
-            this.barSubItem1,
             this.barButtonItem17,
             this.barButtonItem18});
             this.barManager1.MaxItemId = 18;
@@ -519,7 +537,7 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem6, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem7, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem8, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barSubItem1, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem17, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.bar6.Text = "Tools";
             // 
             // barButtonItem2
@@ -569,19 +587,9 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem8.Name = "barButtonItem8";
             this.barButtonItem8.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem8_ItemClick);
             // 
-            // barSubItem1
-            // 
-            this.barSubItem1.Caption = "Browse";
-            this.barSubItem1.Id = 15;
-            this.barSubItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barSubItem1.ImageOptions.Image")));
-            this.barSubItem1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem17, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem18, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
-            this.barSubItem1.Name = "barSubItem1";
-            // 
             // barButtonItem17
             // 
-            this.barButtonItem17.Caption = "PO";
+            this.barButtonItem17.Caption = "Browse";
             this.barButtonItem17.Id = 16;
             this.barButtonItem17.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.Image")));
             this.barButtonItem17.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.LargeImage")));
@@ -595,7 +603,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem18.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem18.ImageOptions.Image")));
             this.barButtonItem18.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem18.ImageOptions.LargeImage")));
             this.barButtonItem18.Name = "barButtonItem18";
-            this.barButtonItem18.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem18_ItemClick);
             // 
             // bar1
             // 
@@ -615,15 +622,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(905, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(904, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 539);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 549);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(905, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(904, 18);
             // 
             // barDockControlLeft
             // 
@@ -631,15 +638,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 511);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 521);
             // 
             // barDockControl2
             // 
             this.barDockControl2.CausesValidation = false;
             this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl2.Location = new System.Drawing.Point(905, 28);
+            this.barDockControl2.Location = new System.Drawing.Point(904, 28);
             this.barDockControl2.Manager = this.barManager1;
-            this.barDockControl2.Size = new System.Drawing.Size(0, 511);
+            this.barDockControl2.Size = new System.Drawing.Size(0, 521);
             // 
             // barButtonItem9
             // 
@@ -781,6 +788,7 @@ namespace Buzlink.Procurement.UI
             // 
             // poReference
             // 
+            this.poReference.EditValue = "";
             this.poReference.Location = new System.Drawing.Point(547, 55);
             this.poReference.MenuManager = this.barManager1;
             this.poReference.Name = "poReference";
@@ -884,9 +892,9 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Controls.Add(this.preparedPosition);
             this.panelControl2.Controls.Add(this.preparedname);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(0, 413);
+            this.panelControl2.Location = new System.Drawing.Point(0, 423);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(905, 126);
+            this.panelControl2.Size = new System.Drawing.Size(904, 126);
             this.panelControl2.TabIndex = 20;
             // 
             // approvername
@@ -1061,9 +1069,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(905, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(904, 28);
             this.barDockControl1.Manager = null;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 511);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 521);
             // 
             // treeListColumn3
             // 
@@ -1085,7 +1093,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(905, 557);
+            this.ClientSize = new System.Drawing.Size(904, 567);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.panelControl2);
@@ -1181,7 +1189,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.CheckEdit transferOption;
         private DevExpress.XtraEditors.CheckEdit pooptions;
         private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraBars.BarSubItem barSubItem1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem17;
         private DevExpress.XtraBars.BarButtonItem barButtonItem18;
         private DevExpress.XtraEditors.LabelControl labelControl25;
@@ -1221,11 +1228,12 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.TextEdit preparedname;
         private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit repositoryItemButtonEdit1;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn xcol;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn3;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn4;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn total;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
-        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn3;
-        private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn4;
     }
 }

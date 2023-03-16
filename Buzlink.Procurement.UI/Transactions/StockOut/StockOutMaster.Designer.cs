@@ -40,6 +40,17 @@ namespace Buzlink.Procurement.UI
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.stockOutEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
+            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colMRF = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand6 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colStatus = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colReference = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colTransDate = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colStockOutType = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colRemarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colPreparedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colApprovedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colPreparedBy = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colPreparedPosition = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -73,17 +84,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem13 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
             this.bar2 = new DevExpress.XtraBars.Bar();
-            this.colMRF = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colPreparedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colApprovedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colReference = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colRemarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colStatus = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colStockOutType = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colTransDate = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.gridBand6 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockOutEntityBindingSource)).BeginInit();
@@ -194,6 +194,96 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.OptionsBehavior.ReadOnly = true;
             this.bandedGridView1.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridView2_FocusedRowChanged);
             this.bandedGridView1.Click += new System.EventHandler(this.bandedGridView1_Click);
+            // 
+            // gridBand1
+            // 
+            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand1.Columns.Add(this.colMRF);
+            this.gridBand1.Name = "gridBand1";
+            this.gridBand1.VisibleIndex = 0;
+            this.gridBand1.Width = 99;
+            // 
+            // colMRF
+            // 
+            this.colMRF.FieldName = "MRF";
+            this.colMRF.Name = "colMRF";
+            this.colMRF.Visible = true;
+            this.colMRF.Width = 99;
+            // 
+            // gridBand6
+            // 
+            this.gridBand6.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand6.Caption = "STOCK-OUT";
+            this.gridBand6.Columns.Add(this.colStatus);
+            this.gridBand6.Columns.Add(this.colReference);
+            this.gridBand6.Columns.Add(this.colTransDate);
+            this.gridBand6.Columns.Add(this.colStockOutType);
+            this.gridBand6.Columns.Add(this.colRemarks);
+            this.gridBand6.Name = "gridBand6";
+            this.gridBand6.VisibleIndex = 1;
+            this.gridBand6.Width = 589;
+            // 
+            // colStatus
+            // 
+            this.colStatus.FieldName = "Status";
+            this.colStatus.Name = "colStatus";
+            this.colStatus.Visible = true;
+            this.colStatus.Width = 108;
+            // 
+            // colReference
+            // 
+            this.colReference.FieldName = "Reference";
+            this.colReference.Name = "colReference";
+            this.colReference.Visible = true;
+            this.colReference.Width = 114;
+            // 
+            // colTransDate
+            // 
+            this.colTransDate.FieldName = "TransDate";
+            this.colTransDate.Name = "colTransDate";
+            this.colTransDate.Visible = true;
+            this.colTransDate.Width = 118;
+            // 
+            // colStockOutType
+            // 
+            this.colStockOutType.FieldName = "StockOutType";
+            this.colStockOutType.Name = "colStockOutType";
+            this.colStockOutType.Visible = true;
+            this.colStockOutType.Width = 133;
+            // 
+            // colRemarks
+            // 
+            this.colRemarks.FieldName = "Remarks";
+            this.colRemarks.Name = "colRemarks";
+            this.colRemarks.Visible = true;
+            this.colRemarks.Width = 116;
+            // 
+            // gridBand4
+            // 
+            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand4.Caption = "SIGNATORIES";
+            this.gridBand4.Columns.Add(this.colPreparedBy1);
+            this.gridBand4.Columns.Add(this.colApprovedBy1);
+            this.gridBand4.Name = "gridBand4";
+            this.gridBand4.VisibleIndex = 2;
+            this.gridBand4.Width = 197;
+            // 
+            // colPreparedBy1
+            // 
+            this.colPreparedBy1.FieldName = "PreparedBy";
+            this.colPreparedBy1.Name = "colPreparedBy1";
+            this.colPreparedBy1.Visible = true;
+            this.colPreparedBy1.Width = 96;
+            // 
+            // colApprovedBy1
+            // 
+            this.colApprovedBy1.FieldName = "ApprovedBy";
+            this.colApprovedBy1.Name = "colApprovedBy1";
+            this.colApprovedBy1.Visible = true;
+            this.colApprovedBy1.Width = 101;
             // 
             // gridView1
             // 
@@ -478,96 +568,6 @@ namespace Buzlink.Procurement.UI
             this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar2.Text = "Custom 3";
             // 
-            // colMRF
-            // 
-            this.colMRF.FieldName = "MRF";
-            this.colMRF.Name = "colMRF";
-            this.colMRF.Visible = true;
-            this.colMRF.Width = 99;
-            // 
-            // colPreparedBy1
-            // 
-            this.colPreparedBy1.FieldName = "PreparedBy";
-            this.colPreparedBy1.Name = "colPreparedBy1";
-            this.colPreparedBy1.Visible = true;
-            this.colPreparedBy1.Width = 96;
-            // 
-            // colApprovedBy1
-            // 
-            this.colApprovedBy1.FieldName = "ApprovedBy";
-            this.colApprovedBy1.Name = "colApprovedBy1";
-            this.colApprovedBy1.Visible = true;
-            this.colApprovedBy1.Width = 101;
-            // 
-            // colReference
-            // 
-            this.colReference.FieldName = "Reference";
-            this.colReference.Name = "colReference";
-            this.colReference.Visible = true;
-            this.colReference.Width = 114;
-            // 
-            // colRemarks
-            // 
-            this.colRemarks.FieldName = "Remarks";
-            this.colRemarks.Name = "colRemarks";
-            this.colRemarks.Visible = true;
-            this.colRemarks.Width = 116;
-            // 
-            // colStatus
-            // 
-            this.colStatus.FieldName = "Status";
-            this.colStatus.Name = "colStatus";
-            this.colStatus.Visible = true;
-            this.colStatus.Width = 108;
-            // 
-            // colStockOutType
-            // 
-            this.colStockOutType.FieldName = "StockOutType";
-            this.colStockOutType.Name = "colStockOutType";
-            this.colStockOutType.Visible = true;
-            this.colStockOutType.Width = 133;
-            // 
-            // colTransDate
-            // 
-            this.colTransDate.FieldName = "TransDate";
-            this.colTransDate.Name = "colTransDate";
-            this.colTransDate.Visible = true;
-            this.colTransDate.Width = 118;
-            // 
-            // gridBand1
-            // 
-            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand1.Columns.Add(this.colMRF);
-            this.gridBand1.Name = "gridBand1";
-            this.gridBand1.VisibleIndex = 0;
-            this.gridBand1.Width = 99;
-            // 
-            // gridBand6
-            // 
-            this.gridBand6.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand6.Caption = "STOCK-OUT";
-            this.gridBand6.Columns.Add(this.colStatus);
-            this.gridBand6.Columns.Add(this.colReference);
-            this.gridBand6.Columns.Add(this.colTransDate);
-            this.gridBand6.Columns.Add(this.colStockOutType);
-            this.gridBand6.Columns.Add(this.colRemarks);
-            this.gridBand6.Name = "gridBand6";
-            this.gridBand6.VisibleIndex = 1;
-            this.gridBand6.Width = 589;
-            // 
-            // gridBand4
-            // 
-            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand4.Caption = "SIGNATORIES";
-            this.gridBand4.Columns.Add(this.colPreparedBy1);
-            this.gridBand4.Columns.Add(this.colApprovedBy1);
-            this.gridBand4.Name = "gridBand4";
-            this.gridBand4.VisibleIndex = 2;
-            this.gridBand4.Width = 197;
-            // 
             // StockOutMaster
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -581,6 +581,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlTop);
             this.Name = "StockOutMaster";
             this.Text = "Stock-Out Transactions";
+            this.Load += new System.EventHandler(this.StockOutMaster_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockOutEntityBindingSource)).EndInit();

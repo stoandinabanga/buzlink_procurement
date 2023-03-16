@@ -19,7 +19,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new MaterialRequestController(command);
-                gridControl1.DataSource = controller.FindAll();
+                gridControl1.DataSource = controller.FindForPRORStockOut(globalInfo.user.Branch.BranchId);
             }
         }
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -69,7 +69,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new MaterialRequestController(command);
-                model.Items = controller.FindDetail(model.Id).ToList();
+                model.Items = controller.FindForPRORStockOutDetail(model.Id).ToList();
             }
         }
 
@@ -81,6 +81,11 @@ namespace Buzlink.Procurement.UI
         private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
             loadDetail();
+        }
+
+        private void BrowseMRF_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

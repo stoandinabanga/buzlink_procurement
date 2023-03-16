@@ -116,12 +116,18 @@ namespace Buzlink.Procurement.UI
 
         private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            var view = sender as GridView;
-            selectedModel = view.GetFocusedRow() as ItemMasterEntity;
-            using (var command=new UCommand())
+            try
             {
-                var loader = new ItemMasterController(command);
-                selectedModel.Packings=loader.FindDetail(selectedModel.Id).ToList();
+                var view = sender as GridView;
+                selectedModel = view.GetFocusedRow() as ItemMasterEntity;
+                using (var command = new UCommand())
+                {
+                    var loader = new ItemMasterController(command);
+                    selectedModel.Packings = loader.FindDetail(selectedModel.Id).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
             }
         }
 

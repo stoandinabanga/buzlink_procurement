@@ -38,6 +38,26 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear();
             this.model = model;
+            PoGrid .DataSource = new BindingList<PurchaseOrderDetailEntity>(model.Items);
+            branch.EditValue = model.BranchId;
+            branch.Enabled = false;
+            supplier.Enabled = false;
+            supplier.EditValue = model.SupplierId;
+            supplierAddress.Text = model.SupplierAddress;
+            suppliercontact.Text = model.SupplierContact;
+            tin.Text = model.SupplierTIN;
+            termType.Text = model.TermName;
+            TermDays.Value = model.TermDays;
+            transDate.DateTime = model.TransDate;
+            reference.Text = model.Reference;
+            remarks.Text = model.Remarks;
+
+            deliveryName.Text = model.DeliveryName1;
+            deliveryAddress.Text = model.DeliveryAddress1;
+            DeliveryContact.Text = model.DeliveryContact1;
+            approvername.EditValue = model.ApprovedById;
+            approverPosition.EditValue = model.ApprovedPosition;
+            approvedDate.DateTime = model.ApprovedDate;
 
         }
 
@@ -49,6 +69,7 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+
             }
             catch (Exception ex)
             {
@@ -85,7 +106,6 @@ namespace Buzlink.Procurement.UI
                 model.MRFId = Canvass.MRFId;
                 model.PRId = Canvass.PRId;
                 model.CanvassId = Canvass.CanvassId;
-
                 model.MRFReference = Canvass.MRFReference;
                 model.PRReference = Canvass.PRReference;
                 model.CanvassReference = Canvass.Reference;
@@ -178,7 +198,6 @@ namespace Buzlink.Procurement.UI
                 var controller   = new PurchaseOrderController(command);
                 reference.EditValue = controller.GetReference();
                 model.Reference = reference.Text;
-
             }
         }
 
@@ -202,11 +221,11 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var vendor = supplier.GetSelectedDataRow() as SupplierEntity;
-                termType.Text = vendor.TermType;
-                TermDays.EditValue = vendor.TermDays;
-                supplierAddress.Text = vendor.Address;
-                tin.Text = vendor.TIN;
-                suppliercontact.Text = vendor.ContactNo;
+                termType.Text = vendor?.TermType ??  "";
+                TermDays.EditValue = vendor?.TermDays ?? 0;
+                supplierAddress.Text = vendor?.Address ?? "";
+                tin.Text = vendor?.TIN ?? "";
+                suppliercontact.Text = vendor?.ContactNo ?? "";
             }
             catch (Exception ex)
             {
@@ -225,6 +244,7 @@ namespace Buzlink.Procurement.UI
                 model.SupplierId = supplier.EditValue.ToStringObject();
                 model.BranchId = branch.EditValue.ToStringObject();
             }
+
             model.SupplierAddress = supplierAddress.Text;
             model.SupplierContact = suppliercontact.Text; 
             model.SupplierTIN = tin.Text;
