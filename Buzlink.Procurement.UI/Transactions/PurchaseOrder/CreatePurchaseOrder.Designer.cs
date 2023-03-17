@@ -31,11 +31,11 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreatePurchaseOrder));
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions4 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject13 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject14 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject15 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject16 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barButtonItem16 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
@@ -108,6 +108,8 @@ namespace Buzlink.Procurement.UI
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
             this.canvassReference = new DevExpress.XtraEditors.ButtonEdit();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.deliveryAddress = new DevExpress.XtraEditors.MemoEdit();
+            this.supplierAddress = new DevExpress.XtraEditors.MemoEdit();
             this.termType = new DevExpress.XtraEditors.ComboBoxEdit();
             this.TermDays = new DevExpress.XtraEditors.SpinEdit();
             this.deliveryName = new DevExpress.XtraEditors.TextEdit();
@@ -124,8 +126,6 @@ namespace Buzlink.Procurement.UI
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.suppliercontact = new DevExpress.XtraEditors.TextEdit();
             this.DeliveryContact = new DevExpress.XtraEditors.TextEdit();
-            this.supplierAddress = new DevExpress.XtraEditors.MemoEdit();
-            this.deliveryAddress = new DevExpress.XtraEditors.MemoEdit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
@@ -153,6 +153,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.canvassReference.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryName.Properties)).BeginInit();
@@ -161,8 +163,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.supplier.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.suppliercontact.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DeliveryContact.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // bar1
@@ -642,7 +642,7 @@ namespace Buzlink.Procurement.UI
             this.colQty.AppearanceHeader.Options.UseTextOptions = true;
             this.colQty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colQty.Caption = "Qty";
-            this.colQty.DisplayFormat.FormatString = "{0:n2}";
+            this.colQty.DisplayFormat.FormatString = "{0:n1}";
             this.colQty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colQty.FieldName = "Qty";
             this.colQty.Name = "colQty";
@@ -704,7 +704,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.repositoryItemButtonEdit2.AutoHeight = false;
             this.repositoryItemButtonEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions4, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject13, serializableAppearanceObject14, serializableAppearanceObject15, serializableAppearanceObject16, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
             this.repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit2.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit2_ButtonClick);
@@ -895,6 +895,21 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Size = new System.Drawing.Size(882, 195);
             this.panelControl1.TabIndex = 15;
             // 
+            // deliveryAddress
+            // 
+            this.deliveryAddress.Location = new System.Drawing.Point(548, 120);
+            this.deliveryAddress.Name = "deliveryAddress";
+            this.deliveryAddress.Size = new System.Drawing.Size(309, 39);
+            this.deliveryAddress.TabIndex = 18;
+            // 
+            // supplierAddress
+            // 
+            this.supplierAddress.Location = new System.Drawing.Point(98, 115);
+            this.supplierAddress.MenuManager = this.barManager1;
+            this.supplierAddress.Name = "supplierAddress";
+            this.supplierAddress.Size = new System.Drawing.Size(309, 28);
+            this.supplierAddress.TabIndex = 18;
+            // 
             // termType
             // 
             this.termType.EditValue = "In-Days";
@@ -1057,21 +1072,6 @@ namespace Buzlink.Procurement.UI
             this.DeliveryContact.Size = new System.Drawing.Size(306, 20);
             this.DeliveryContact.TabIndex = 0;
             // 
-            // supplierAddress
-            // 
-            this.supplierAddress.Location = new System.Drawing.Point(98, 115);
-            this.supplierAddress.MenuManager = this.barManager1;
-            this.supplierAddress.Name = "supplierAddress";
-            this.supplierAddress.Size = new System.Drawing.Size(309, 28);
-            this.supplierAddress.TabIndex = 18;
-            // 
-            // deliveryAddress
-            // 
-            this.deliveryAddress.Location = new System.Drawing.Point(548, 120);
-            this.deliveryAddress.Name = "deliveryAddress";
-            this.deliveryAddress.Size = new System.Drawing.Size(309, 39);
-            this.deliveryAddress.TabIndex = 18;
-            // 
             // CreatePurchaseOrder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1116,6 +1116,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryName.Properties)).EndInit();
@@ -1124,8 +1126,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.supplier.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.suppliercontact.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DeliveryContact.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

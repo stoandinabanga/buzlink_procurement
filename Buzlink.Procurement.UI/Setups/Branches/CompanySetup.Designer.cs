@@ -29,9 +29,8 @@ namespace Buzlink.Procurement.UI
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CompanySetup));
-            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
+            this.barManager1 = new DevExpress.XtraBars.BarManager();
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
@@ -295,28 +294,28 @@ namespace Buzlink.Procurement.UI
             this.email.Location = new System.Drawing.Point(116, 118);
             this.email.Name = "email";
             this.email.Size = new System.Drawing.Size(297, 20);
-            this.email.TabIndex = 4;
+            this.email.TabIndex = 3;
             // 
             // contact
             // 
             this.contact.Location = new System.Drawing.Point(116, 92);
             this.contact.Name = "contact";
             this.contact.Size = new System.Drawing.Size(297, 20);
-            this.contact.TabIndex = 4;
+            this.contact.TabIndex = 2;
             // 
             // address
             // 
             this.address.Location = new System.Drawing.Point(116, 65);
             this.address.Name = "address";
             this.address.Size = new System.Drawing.Size(297, 20);
-            this.address.TabIndex = 4;
+            this.address.TabIndex = 1;
             // 
             // description
             // 
             this.description.Location = new System.Drawing.Point(116, 39);
             this.description.Name = "description";
             this.description.Size = new System.Drawing.Size(297, 20);
-            this.description.TabIndex = 4;
+            this.description.TabIndex = 0;
             // 
             // treeListColumn1
             // 
@@ -387,6 +386,8 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlTop);
             this.Name = "CompanySetup";
             this.Text = "Company";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.CompanySetup_FormClosing);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.CompanySetup_FormClosed);
             this.Load += new System.EventHandler(this.CreateBranch_Load);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();

@@ -67,6 +67,7 @@ namespace Buzlink.Procurement.UI
 
        void  loadItems(PurchaseRequestEntity prmodel)
         {
+            if (prmodel == null) return;
             using (var command = new UCommand()) 
             {
                 var  controller = new PurchaseRequestController(command);

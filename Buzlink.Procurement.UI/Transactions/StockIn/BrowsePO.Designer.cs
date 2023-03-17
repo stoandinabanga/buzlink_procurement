@@ -142,7 +142,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.AppearanceHeader.Options.UseTextOptions = true;
             this.gridColumn1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn1.Caption = "PRICE";
-            this.gridColumn1.DisplayFormat.FormatString = "{0:n1}";
+            this.gridColumn1.DisplayFormat.FormatString = "{0:n2}";
             this.gridColumn1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn1.FieldName = "Price";
             this.gridColumn1.Name = "gridColumn1";
@@ -155,7 +155,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2.AppearanceHeader.Options.UseTextOptions = true;
             this.gridColumn2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridColumn2.Caption = "TOTAL";
-            this.gridColumn2.DisplayFormat.FormatString = "{0:n1}";
+            this.gridColumn2.DisplayFormat.FormatString = "{0:n2}";
             this.gridColumn2.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn2.FieldName = "Total";
             this.gridColumn2.Name = "gridColumn2";
@@ -478,6 +478,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlTop);
             this.Name = "BrowsePO";
             this.Text = "Purchase Order";
+            this.Load += new System.EventHandler(this.BrowsePO_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.purchaseOrderEntityBindingSource)).EndInit();

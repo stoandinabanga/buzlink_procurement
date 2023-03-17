@@ -466,7 +466,7 @@ namespace Buzlink.Procurement.UI
             this.treeListColumn2.Visible = true;
             this.treeListColumn2.VisibleIndex = 1;
             // 
-            // BrowsePO
+            // BrowseTransfer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -476,8 +476,8 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
-            this.Name = "BrowsePO";
-            this.Text = "Purchase Order";
+            this.Name = "BrowseTransfer";
+            this.Text = "Stock Transfer";
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.purchaseOrderEntityBindingSource)).EndInit();

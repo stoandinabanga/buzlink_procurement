@@ -84,7 +84,7 @@ namespace Buzlink.Procurement.UI
         }
         void InitData()
         {
-            branch.Properties.DataSource = globalInfo.Branches;
+            branch.Properties.DataSource = globalInfo.Branches();
         }
         void clear()
         {
@@ -106,12 +106,12 @@ namespace Buzlink.Procurement.UI
             prtxt.Text = "";
             mrftxt.Text = "";
             remarks.Text = "";
-            preparedname.Text = globalInfo.user.FullName;
-            preparedPosition.Text = globalInfo.user.Position;
-            approvername.Properties.DataSource = globalInfo.Users;
-            repoItemCode.DataSource = globalInfo.Items;
-            repoItemDescription.DataSource = globalInfo.Items;
-            branch.Properties.DataSource = globalInfo.Branches;
+            preparedname.Text = globalInfo.user().FullName;
+            preparedPosition.Text = globalInfo.user().Position;
+            approvername.Properties.DataSource = globalInfo.user();
+            repoItemCode.DataSource = globalInfo.Items();
+            repoItemDescription.DataSource = globalInfo.Items();
+            branch.Properties.DataSource = globalInfo.Branches();
             approvedDate.DateTime = DateTime.Today;
             approvername.Enabled = true;
             approverPosition.Enabled = true;
@@ -137,10 +137,10 @@ namespace Buzlink.Procurement.UI
             model.Supplier3Id = gridBand3.Tag.ToStringObject();
             model.Supplier3Name = gridBand3.Caption;
 
-            model.PreparedBy = globalInfo.user.FullName;
-            model.PreparedPosition = globalInfo.user.Position;
+            model.PreparedBy = globalInfo.user().FullName;
+            model.PreparedPosition = globalInfo.user().Position;
             model.PreparedDate = preparedDate.DateTime;
-            model.PreparedById = globalInfo.user.Id;
+            model.PreparedById = globalInfo.user().Id;
             foreach (var item in model.Items)
             {
                 item.PPU1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.PPU1;
@@ -256,10 +256,10 @@ namespace Buzlink.Procurement.UI
             if (model == null) return;
             if (!Msg.ContinueApproving()) return;
             model.Status = "Approved";
-            model.ApprovedBy = globalInfo.user.FullName;
-            model.ApprovedPosition = globalInfo.user.Position;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;
-            model.ApprovedById = globalInfo.user.Id;
+            model.ApprovedById = globalInfo.user().Id;
             using (var command = new UCommand())
             {
                 var controller = new CanvassController(command);

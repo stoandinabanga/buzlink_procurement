@@ -1,21 +1,17 @@
-﻿using Buzlink.Procurement.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using JDAO2;
 
-namespace Buzlink.Procurement.UI 
+namespace Buzlink.Procurement.Business
 {
-   public class ModelCreators
+    public class  ProcurementModelCreators
     {
-        public static void CreateEntities()
+        public static void CreateEntities(MysqlContext context )
         {
-            if (!Properties.Settings.Default.AutoCreateEntities) return;
-            using (var command = new UCommand())
+            using (var command = new UoW(context))
             {
-                command.repository.FindOne<MaterialRequestEntity>("","");
-                command.repository.FindOne<MaterialRequestDetailEntity>("","");
+                command.repository.FindOne<MaterialRequestEntity>("", "");
+                command.repository.FindOne<MaterialRequestDetailEntity>("", "");
                 command.repository.FindOne<PurchaseRequestEntity>("", "");
                 command.repository.FindOne<PurchaseRequestDetailEntity>("", "");
                 command.repository.FindOne<CanvassEntity>("", "");

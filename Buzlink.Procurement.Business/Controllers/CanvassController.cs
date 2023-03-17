@@ -28,6 +28,17 @@ namespace Buzlink.Procurement.Business
                 item.CanvassId = model.Id;
                 service.repository.Add(item);
             }
+
+            if (!string.IsNullOrWhiteSpace(model.PRId))
+            {
+                var prController = new PurchaseRequestController(service);
+                var pr=prController.FindOne(model.PRId);
+                if (pr != null && pr.IsOpen==true)
+                {
+                    pr.IsOpen = false;
+                    Transaction.ValidateAndSaveEntity(prController, pr);
+                }
+            }
             return main;
         }
 
@@ -72,6 +83,7 @@ namespace Buzlink.Procurement.Business
 
         public CanvassEntity FindDetails(CanvassEntity model)
         {
+            if (model == null) return null;
             model.Items =  service.repository.Where<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.CanvassId)}='{model.Id}'", "", "");
             model.Awarded = model.Items;
             return model;

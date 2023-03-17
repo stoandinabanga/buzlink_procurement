@@ -37,6 +37,7 @@
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -57,6 +58,13 @@
     <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
+    <Compile Include="Helpers\DataHelpers\BranchManager.cs" />
+    <Compile Include="Helpers\DataHelpers\ItemMasterManager.cs" />
+    <Compile Include="Helpers\ProcurementModelCreators.cs" />
+    <Compile Include="Helpers\DataHelpers\ProcurementDataManager.cs" />
+    <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
+    <Compile Include="Helpers\Msg.cs" />
+    <Compile Include="Helpers\UoW.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
     <Compile Include="Interfaces\IItemMasterController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
@@ -88,6 +96,10 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <ProjectReference Include="..\..\buzlink_common\Auth.Domain\Auth.Domain.csproj">
+      <Project>{78ee14b1-c894-470c-932c-5149d4536b1b}</Project>
+      <Name>Auth.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
       <Name>Buzlink.Common.Domain</Name>
@@ -95,6 +107,18 @@
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Extensions\Buzlink.Extensions.csproj">
       <Project>{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}</Project>
       <Name>Buzlink.Extensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj">
+      <Project>{23bc6cb7-d630-426c-8704-bd68b8b3761b}</Project>
+      <Name>Buzlink.InfrastructureJDAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\DataManager\DataManager.csproj">
+      <Project>{71fa38aa-42f7-4176-a64a-804731672b8b}</Project>
+      <Name>DataManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\JDAO2\JDAO2.csproj">
+      <Project>{691CE717-C47A-40DF-A241-6961D80AB705}</Project>
+      <Name>JDAO2</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Repository\Repository.csproj">
       <Project>{324bd5ed-3377-45fd-ad99-32b5014a3b75}</Project>

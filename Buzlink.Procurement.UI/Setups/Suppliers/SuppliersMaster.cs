@@ -59,5 +59,10 @@ namespace Buzlink.Procurement.UI
         {
             FinSuppliers();
         }
+
+        private void SuppliersMaster_Load(object sender, EventArgs e)
+        {
+            FinSuppliers();
+        }
     }
 }

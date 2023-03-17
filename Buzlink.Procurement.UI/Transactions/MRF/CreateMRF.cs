@@ -93,10 +93,10 @@ namespace Buzlink.Procurement.UI
                 model.TransDate = transDate.DateTime;
                 model.BranchId = (string)branch.EditValue;
                 model.Remarks = Remarks.Text;
-                model.PreparedBy = globalInfo.user.FullName;
-                model.PreparedPosition = globalInfo.user.Position;
+                model.PreparedBy = globalInfo.user().FullName;
+                model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = preparedDate.DateTime;
-                model.PreparedById = globalInfo.user.Id;
+                model.PreparedById = globalInfo.user().Id;
 
                 if (approvername.ItemIndex > -1 && model.Status=="For Approval")
                 {
@@ -127,12 +127,12 @@ namespace Buzlink.Procurement.UI
             branch.EditValue = ""; 
             transDate.DateTime = DateTime.Today;
             Remarks.Text = ""; 
-            preparedname.Text = globalInfo.user.FullName;
-            preparedPosition.Text = globalInfo.user.Position;
-            approvername.Properties.DataSource = globalInfo.Users;
-            repoItemCode.DataSource =  globalInfo.Items;
-            repoItemDescription.DataSource = globalInfo.Items;
-            branch.Properties.DataSource = globalInfo.Branches;
+            preparedname.Text = globalInfo.user().FullName;
+            preparedPosition.Text = globalInfo.user().Position;
+            approvername.Properties.DataSource = globalInfo.user();
+            repoItemCode.DataSource =  globalInfo.Items();
+            repoItemDescription.DataSource = globalInfo.Items();
+            branch.Properties.DataSource = globalInfo.Branches();
             approvedDate.DateTime = DateTime.Today;
             approvername.Enabled = true;
             approverPosition.Enabled = true;
@@ -242,10 +242,10 @@ namespace Buzlink.Procurement.UI
             if (model == null) return;
             if (!Msg.ContinueApproving()) return;
             model.Status = "Approved";
-            model.ApprovedBy = globalInfo.user.FullName;
-            model.ApprovedPosition = globalInfo.user.Position;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;
-            model.ApprovedById = globalInfo.user.Id;
+            model.ApprovedById = globalInfo.user().Id;
             using (var command = new UCommand())
             {
                 var controller = new MaterialRequestController(command);

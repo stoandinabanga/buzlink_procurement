@@ -77,6 +77,8 @@ namespace Buzlink.Procurement.UI
                 var controller = new CanvassController(command);
                 model = controller.FindDetails(model);
 
+                if (model == null) return;
+
                 IS1.Caption = model.Supplier1Name;
                 IS2.Caption = model.Supplier2Name;
                 IS3.Caption = model.Supplier3Name;

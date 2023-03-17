@@ -1,12 +1,14 @@
-﻿using Auth.Domain;
+﻿using Auth.Business;
+using Auth.Domain;
 using AuthUI;
 using AuthUI.Security;
 using Buzlink.Common.Domain;
 using Buzlink.HR.UI;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.UI.UI.Common;
 using DevExpress.XtraBars;
 using System;
-using System.Collections.Generic;
+using System.Collections.Generic; 
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -62,7 +64,7 @@ namespace Buzlink.Procurement.UI
                 if (companies.Count() == 0)
                 {
                     var newc = new CompanySetup();
-                    newc.OnCompanyCreated += Newc_OnCompanyCreated;
+                    newc.OnCompanyCreated += Newc_OnCompanyCreated; ;
                     DisplayForms.ViewFormDialog(newc, this);
                     return;
                 }
@@ -73,8 +75,9 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormDialog(login);
         }
 
-        private void Newc_OnCompanyCreated(Company company)
+        private void Newc_OnCompanyCreated(bool success, BranchEntity company)
         {
+            if (!success) Application.Exit(new CancelEventArgs(false));
             if (company != null)
             {
                 login = new Login();
@@ -87,11 +90,16 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+
                 if (!success) Application.Exit(new CancelEventArgs(false));
-                globalInfo.user = user;
-                HR.UI.Utilities.globalInfo.user = user;
-                globalInfo.dataManager.InitializedAll();
-                ModelCreators.CreateEntities();
+                ProcurementModelCreators.CreateEntities(globalInfo.ProcurementContext());
+                AuthModelCreators.CreateEntities(globalInfo.CommonContext());
+                new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
+                new AuthDataManager().InitializedAll(globalInfo.CommonContext());
+
+                userlabel.Caption = user.FullName;
+                branchLabel.Caption = user.Branch.BranchName;
+
                 login.Hide();
             }
             catch (Exception ex)
@@ -281,6 +289,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem27_ItemClick(object sender, ItemClickEventArgs e)
         {
             DisplayForms.ViewForm(new MRFMaster());
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            timelabel.Caption = DateTime.Now.ToString().ToUpper();
         }
     }
 }

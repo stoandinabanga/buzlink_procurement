@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  PurchaseRequestController :  IValidateAndSaveEntity
+    public  class  PurchaseRequestController : IPurchaseRequestController
     {
         private IUnitofWork service;
         public PurchaseRequestController(IUnitofWork service) 
@@ -62,11 +62,20 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.AddOrUpdate(model);
         }
-        public IList<PurchaseRequestEntity> FindByStatus(string branchId, string status)
+        public  List<PurchaseRequestEntity> FindByStatus(string branchId, string status)
         {
             var models = service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}='{status}' and {nameof(PurchaseRequestEntity.BranchId)} like '{branchId}'", "", "");
             return models;
         }
 
+        public List<PurchaseRequestEntity> FindPRForCanvass(string branchId)
+        {
+            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}='Approved' and {nameof(PurchaseRequestEntity.IsOpen)}='True'", "", "");
+        }
+
+        public List<PurchaseRequestDetailEntity> FindPRForCanvassDetail(string mainId)
+        {
+            return FindDetail(mainId).ToList();
+        }
     }
 }

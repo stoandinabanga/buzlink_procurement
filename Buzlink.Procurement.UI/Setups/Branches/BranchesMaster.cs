@@ -40,7 +40,7 @@ namespace Buzlink.Procurement.UI
         void loadBranches() {
             using (var command=new UCommand())
             {
-                treeList1.DataSource = new BranchController(command).FindAll(globalInfo.user.Branch.CompanyId);
+                treeList1.DataSource = new BranchController(command).FindAll(globalInfo.user().Branch.CompanyId);
             }
         }
 

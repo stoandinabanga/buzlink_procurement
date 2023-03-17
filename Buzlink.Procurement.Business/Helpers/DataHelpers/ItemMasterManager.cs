@@ -1,18 +1,15 @@
-﻿using Buzlink.Procurement.Business;
-using Buzlink.Procurement.Domain;
+﻿using Buzlink.Procurement.Domain;
+using DataManager;
+using JDAO2;
+using Repository;
 
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.Business
 {
     public class ItemMasterManager:ItemMasterController
         {
-
-        private UCommand UoW;
-        public ItemMasterManager(UCommand command) : base(command)
-        {
-            UoW = command;
-        }
-
-        public void Load( )
+        public ItemMasterManager(IUnitofWork command) : base(command)
+        {}
+        public void Load()
         {
             try
             {

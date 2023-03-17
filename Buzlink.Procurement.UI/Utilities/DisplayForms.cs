@@ -34,14 +34,21 @@ namespace Buzlink.Procurement.UI
         }
         public static DialogResult ViewFormDialog(Form frm, Form parent = null)
         {
-            frm.StartPosition = FormStartPosition.CenterScreen;
-            frm.KeyPreview = true;
-            frm.MaximizeBox = false;
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
-            (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
-            frm.FormBorderStyle = FormBorderStyle.FixedDialog;
-            if (parent == null) parent = Program.main;
-            return frm.ShowDialog(parent);
+            try
+            {
+                frm.StartPosition = FormStartPosition.CenterScreen;
+                frm.KeyPreview = true;
+                frm.MaximizeBox = false;
+                System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
+                (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                if (parent == null) parent = Program.main;
+                return frm.ShowDialog(parent);
+            }
+            catch (Exception ex)
+            {
+                return DialogResult.Cancel;
+            }
         }
     }
 }

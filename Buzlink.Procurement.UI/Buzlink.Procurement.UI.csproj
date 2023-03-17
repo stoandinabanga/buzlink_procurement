@@ -109,11 +109,6 @@
     <Compile Include="Configure\SystemSettings.Designer.cs">
       <DependentUpon>SystemSettings.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\DataHelpers\BranchManager.cs" />
-    <Compile Include="Helpers\DataHelpers\ItemMasterManager.cs" />
-    <Compile Include="Helpers\DataHelpers\ModelCreators.cs" />
-    <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
-    <Compile Include="Helpers\DataHelpers\UserManager.cs" />
     <Compile Include="ProcurementMainMenu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -407,7 +402,6 @@
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
-    <Compile Include="Helpers\DataHelpers\DataManager.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
@@ -638,6 +632,10 @@
       <Project>{23bc6cb7-d630-426c-8704-bd68b8b3761b}</Project>
       <Name>Buzlink.InfrastructureJDAO</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\DataManager\DataManager.csproj">
+      <Project>{71fa38aa-42f7-4176-a64a-804731672b8b}</Project>
+      <Name>DataManager</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\JDAO2\JDAO2.csproj">
       <Project>{691ce717-c47a-40df-a241-6961d80ab705}</Project>
       <Name>JDAO2</Name>
@@ -668,6 +666,7 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Helpers\" />
     <Folder Include="Printouts\" />
   </ItemGroup>
   <ItemGroup>

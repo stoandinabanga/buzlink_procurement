@@ -180,7 +180,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelControl2.Location = new System.Drawing.Point(0, 437);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(1045, 105);
+            this.panelControl2.Size = new System.Drawing.Size(1057, 105);
             this.panelControl2.TabIndex = 12;
             // 
             // approvername
@@ -263,7 +263,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(1045, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(1057, 28);
             // 
             // barDockControlBottom
             // 
@@ -271,7 +271,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 542);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(1045, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(1057, 18);
             // 
             // barDockControlLeft
             // 
@@ -285,7 +285,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl2.CausesValidation = false;
             this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl2.Location = new System.Drawing.Point(1045, 28);
+            this.barDockControl2.Location = new System.Drawing.Point(1057, 28);
             this.barDockControl2.Manager = this.barManager1;
             this.barDockControl2.Size = new System.Drawing.Size(0, 514);
             // 
@@ -481,7 +481,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(1045, 140);
+            this.panelControl1.Size = new System.Drawing.Size(1057, 140);
             this.panelControl1.TabIndex = 11;
             // 
             // prtxt
@@ -667,7 +667,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(1045, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(1057, 28);
             this.barDockControl1.Manager = null;
             this.barDockControl1.Size = new System.Drawing.Size(0, 514);
             // 
@@ -685,7 +685,7 @@ namespace Buzlink.Procurement.UI
             this.RepositoryItemCheckEdit2,
             this.RepositoryItemCheckEdit3,
             this.repositoryItemMemoEdit1});
-            this.GridControl3.Size = new System.Drawing.Size(1045, 269);
+            this.GridControl3.Size = new System.Drawing.Size(1057, 269);
             this.GridControl3.TabIndex = 1494;
             this.GridControl3.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.BandedGridView1});
@@ -819,11 +819,13 @@ namespace Buzlink.Procurement.UI
             // 
             // Qty
             // 
-            this.Qty.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.Qty.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             this.Qty.AppearanceCell.Options.UseBackColor = true;
             this.Qty.AppearanceHeader.Options.UseTextOptions = true;
             this.Qty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.Qty.Caption = "Qty";
+            this.Qty.DisplayFormat.FormatString = "{0:n1}";
+            this.Qty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.Qty.FieldName = "Qty";
             this.Qty.Name = "Qty";
             this.Qty.OptionsColumn.AllowEdit = false;
@@ -876,8 +878,12 @@ namespace Buzlink.Procurement.UI
             // 
             // colSupplier1Awarded
             // 
+            this.colSupplier1Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.colSupplier1Awarded.AppearanceCell.ForeColor = System.Drawing.Color.White;
+            this.colSupplier1Awarded.AppearanceCell.Options.UseBackColor = true;
+            this.colSupplier1Awarded.AppearanceCell.Options.UseForeColor = true;
             this.colSupplier1Awarded.Caption = "Awarded";
-            this.colSupplier1Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier1Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier1Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier1Awarded.FieldName = "Supplier1Awarded";
             this.colSupplier1Awarded.Name = "colSupplier1Awarded";
@@ -950,8 +956,12 @@ namespace Buzlink.Procurement.UI
             // 
             // colSupplier2Awarded
             // 
+            this.colSupplier2Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.colSupplier2Awarded.AppearanceCell.ForeColor = System.Drawing.Color.White;
+            this.colSupplier2Awarded.AppearanceCell.Options.UseBackColor = true;
+            this.colSupplier2Awarded.AppearanceCell.Options.UseForeColor = true;
             this.colSupplier2Awarded.Caption = "Awarded";
-            this.colSupplier2Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier2Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier2Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier2Awarded.FieldName = "Supplier2Awarded";
             this.colSupplier2Awarded.Name = "colSupplier2Awarded";
@@ -1019,8 +1029,12 @@ namespace Buzlink.Procurement.UI
             // 
             // colSupplier3Awarded
             // 
+            this.colSupplier3Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.colSupplier3Awarded.AppearanceCell.ForeColor = System.Drawing.Color.White;
+            this.colSupplier3Awarded.AppearanceCell.Options.UseBackColor = true;
+            this.colSupplier3Awarded.AppearanceCell.Options.UseForeColor = true;
             this.colSupplier3Awarded.Caption = "Awarded";
-            this.colSupplier3Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier3Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier3Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier3Awarded.FieldName = "Supplier3Awarded";
             this.colSupplier3Awarded.Name = "colSupplier3Awarded";
@@ -1082,7 +1096,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1045, 560);
+            this.ClientSize = new System.Drawing.Size(1057, 560);
             this.Controls.Add(this.GridControl3);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.panelControl1);

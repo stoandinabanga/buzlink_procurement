@@ -24,6 +24,7 @@ namespace Buzlink.Procurement.Business
             //SAVE DETAILS
             foreach (var item in model.Items)
             {
+                if (item.ReceivedQty == 0) continue;
                 item.MainId = main.Id;
                 service.repository.AddOrUpdate(item);
             }

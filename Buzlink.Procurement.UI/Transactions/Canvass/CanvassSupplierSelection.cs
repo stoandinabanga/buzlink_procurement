@@ -39,10 +39,13 @@ namespace Buzlink.Procurement.UI
 
         void loadSuppliers()
         {
-            globalInfo.dataManager.supplierManager.Load();
-            supplier1.Properties.DataSource = globalInfo.Suppliers;
-            supplier2.Properties.DataSource = globalInfo.Suppliers;
-            supplier3.Properties.DataSource = globalInfo.Suppliers;
+            using (var command=new UCommand())
+            {
+                new SupplierManager(command).Load();
+            }
+            supplier1.Properties.DataSource = globalInfo.Suppliers();
+            supplier2.Properties.DataSource = globalInfo.Suppliers();
+            supplier3.Properties.DataSource = globalInfo.Suppliers();
         }
         private void CanvassSupplierSelection_Load(object sender, EventArgs e)
         {

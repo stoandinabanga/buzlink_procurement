@@ -19,7 +19,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                branchEntityBindingSource.DataSource = new BranchController(command).FindAll(globalInfo.user.Branch.CompanyId);
+                branchEntityBindingSource.DataSource = new BranchController(command).FindAll(globalInfo.user().Branch.CompanyId);
             }
         }
 
@@ -35,7 +35,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    gridControl1.DataSource =  controller.FindByStatus(globalInfo.user.Branch.BranchId,"Approved");
+                    gridControl1.DataSource =  controller.FindPRForCanvass(globalInfo.user().Branch.BranchId);
                 }
             }
             catch (Exception ex)
@@ -71,7 +71,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    model.Items = controller.FindDetail(model.Id).ToList() ;
+                    model.Items = controller.FindPRForCanvassDetail(model.Id).ToList() ;
                 }
             }
             catch (Exception ex)

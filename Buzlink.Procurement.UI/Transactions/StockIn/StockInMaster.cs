@@ -48,19 +48,19 @@ namespace Buzlink.Procurement.UI
             }
             catch (Exception ex)
             {
-            }
-
-        }
-        private void bandedGridView1_Click(object sender, EventArgs e)
-        {
-            if (bandedGridView1.RowCount == 0) return;
-            FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
-        }
+            } 
+        } 
 
         private void gridView2_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            if (bandedGridView1.RowCount == 0) return;
-            FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         void UpdateStatus(StockInEntity model, STOCKINSTATUS status)
@@ -105,9 +105,17 @@ namespace Buzlink.Procurement.UI
             Cancel();
         }
 
-        private void StockInMaster_Load(object sender, EventArgs e)
+      
+        private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            }
+            catch (Exception ex)
+            {
+            }
         }
     }
 }

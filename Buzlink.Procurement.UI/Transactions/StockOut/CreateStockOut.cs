@@ -32,12 +32,48 @@ namespace Buzlink.Procurement.UI
         public CreateStockOut(StockOutEntity model)
         {
             InitializeComponent();
-            Clear();
-            this.model = model;
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
+            Clear();
+            this.model = model;
+            IsLock(!string.IsNullOrWhiteSpace(model.MRFId));
+            switch (model.StockOutType)
+            {
+                case 0:
+                    optiontransfer.Checked = true;
+                    break;
+                case 1:
+                    optionconsumption.Checked = true;
+                    break;
+                case 2:
+                    optionwastage.Checked = true;
+                    break;
+                case 3:
+                    optionexpired.Checked = true;
+                    break;
+                default:
+                    optiontransfer.Checked = true;
+                    break;
+            }
+            mrftxt.Text = model.MRF;
+            branch.EditValue = model.BranchId;
+            branch.Enabled = false;
+            reference.Text = model.Reference;
+            transDate.DateTime = model.TransDate;
+            remarks.Text = model.Remarks;
+            gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
+            preparedname.Text = model.PreparedBy;
+            preparedPosition.Text = model.PreparedPosition;
+            preparedDate.DateTime = model.PreparedDate;
+            approvername.EditValue = model.ApprovedById;
+            approverPosition.Text = model.ApprovedPosition;
+            approvedDate.DateTime = model.ApprovedDate;
+            if (model.Status == "Approved")
+            {
+                approvername.Enabled = false;
+                approverPosition.Enabled = false;
+            }
         }
-
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
         {
             try
@@ -47,6 +83,7 @@ namespace Buzlink.Procurement.UI
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
                 updateTotal(detail);
+
             }
             catch (Exception ex)
             {
@@ -60,17 +97,19 @@ namespace Buzlink.Procurement.UI
                 //new DataManager().InitializedAll();
                 model = new StockOutEntity();
                 gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
+                IsLock(false);
+                gridBand4.Visible = false;
                 preparedDate.DateTime = DateTime.Today;
                 transDate.DateTime = DateTime.Today;
                 branch.EditValue = "";
                 mrftxt.EditValue = "";
                 remarks.Text = "";
-                preparedname.Text = globalInfo.user.FullName;
-                preparedPosition.Text = globalInfo.user.Position;
-                approvername.Properties.DataSource = globalInfo.Users;
-                repoItemCode.DataSource = globalInfo.Items;
-                repoItemDescription.DataSource = globalInfo.Items;
-                branch.Properties.DataSource = globalInfo.Branches;
+                preparedname.Text = globalInfo.user().FullName;
+                preparedPosition.Text = globalInfo.user().Position;
+                approvername.Properties.DataSource = globalInfo.user();
+                repoItemCode.DataSource = globalInfo.Items();
+                repoItemDescription.DataSource = globalInfo.Items();
+                branch.Properties.DataSource = globalInfo.Branches();
                 approvedDate.DateTime = DateTime.Today;
                 approvername.Enabled = true;
                 approverPosition.Enabled = true;
@@ -97,7 +136,7 @@ namespace Buzlink.Procurement.UI
         void optionSelected()
         {
             branch.Enabled = optiontransfer.Checked;
-            branch.EditValue = globalInfo.user.Branch.BranchId;
+            branch.EditValue = globalInfo.user().Branch.BranchId;
         }
 
         private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
@@ -160,17 +199,17 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueSaving()) return;
-                var type =optiontransfer.Checked ? STOCKOUTTYPE.TRANSFER :  optionconsumption.Checked ? STOCKOUTTYPE.CONSUMPTION : optionwastage.Checked ?  STOCKOUTTYPE.WASTAGE : STOCKOUTTYPE.EXPIRED;
+                var type=optiontransfer.Checked ? STOCKOUTTYPE.TRANSFER :  optionconsumption.Checked ? STOCKOUTTYPE.CONSUMPTION : optionwastage.Checked ?  STOCKOUTTYPE.WASTAGE : STOCKOUTTYPE.EXPIRED;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
                 model.StockOutType = (int)type; 
-                model.FromBranchId = globalInfo.user.Branch.BranchId;
+                model.FromBranchId = globalInfo.user().Branch.BranchId;
                 model.BranchId = branch.EditValue.ToStringObject();
-                model.PreparedBy = globalInfo.user.FullName;
-                model.PreparedPosition = globalInfo.user.Position;
+                model.PreparedBy = globalInfo.user().FullName;
+                model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = preparedDate.DateTime;
-                model.PreparedById = globalInfo.user.Id;
+                model.PreparedById = globalInfo.user().Id;
 
                 if (approvername.ItemIndex > -1 && model.Status == "For Approval")
                 {
@@ -180,12 +219,12 @@ namespace Buzlink.Procurement.UI
                     model.ApprovedById = (string)approvername.EditValue;
                 }
 
-
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockOutController(command), model);
                     if (command.Commit()) Clear();
                 }
+
             }
             catch (Exception ex)
             {
@@ -213,6 +252,7 @@ namespace Buzlink.Procurement.UI
                 MRF_WINDOW.Close();
                 Clear();
                 IsLock(true);
+                gridBand4.Visible =  true;
                 branch.EditValue = MRF.BranchId;
                 branch.Enabled = false;
                 remarks.Text = MRF.Remarks;
@@ -231,13 +271,15 @@ namespace Buzlink.Procurement.UI
                         ItemId = item.ItemId,
                         ItemCode = item.ItemCode,
                         ItemName = item.ItemName,
+                        MRFQty=item.Qty,
+                        MRFUoM=item.UoM,
                         UoM = item.UoM,
                         Qty = item.Qty,
                         Price = item.Price,
                         Total =(decimal)item.Qty * item.Price,
                         ConversionFactor = item.ConversionFactor,
                         Converted = item.Converted,
-                        BaseUoM = item.UoM
+                        BaseUoM = item.BaseUoM
                     });
                 }
                 bandedGridView1.RefreshData();
@@ -261,7 +303,8 @@ namespace Buzlink.Procurement.UI
             //colMRFQty.OptionsColumn.AllowEdit = !locked;
             //colMRFUoM.OptionsColumn.AllowEdit = !locked;
             //colUoM.OptionsColumn.AllowEdit = true;
-            gridBand2.Visible = locked;
+
+            gridBand4.Visible = locked;
             branch.ReadOnly = locked;
             branch.Enabled = !locked;
         }
@@ -276,12 +319,11 @@ namespace Buzlink.Procurement.UI
         {
         }
 
-
         void updateTotal(StockOutDetailEntity detail)
         {
             if (detail == null) return;
-            detail.Total = 0;
-            if (!string.IsNullOrWhiteSpace(detail.UoM)) return;
+            //var qty = detail.MRFQty > 0 ? (decimal)detail.Converted : (decimal)detail.Qty;
+            //detail.Total = detail.Price * qty;
             detail.Total = detail.Price * (decimal)detail.Qty;
         }
 
@@ -292,7 +334,7 @@ namespace Buzlink.Procurement.UI
                 GridView view = sender as GridView;
                 if (e.Column.FieldName == nameof(StockOutDetailEntity.UoM))
                 {
-                    string ItemId = (string)view.GetRowCellValue(e.RowHandle, "ItemId");
+                    string ItemId = (string)view.GetRowCellValue(e.RowHandle,  nameof(StockOutDetailEntity.ItemId));
                     if (string.IsNullOrWhiteSpace(ItemId)) return;
                     e.RepositoryItem = uomManager.FindRepo(ItemId);
                 }
@@ -307,6 +349,7 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+
         }
 
 

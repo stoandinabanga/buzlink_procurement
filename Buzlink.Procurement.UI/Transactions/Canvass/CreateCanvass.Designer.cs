@@ -930,6 +930,8 @@ namespace Buzlink.Procurement.UI
             this.Qty.AppearanceHeader.Options.UseTextOptions = true;
             this.Qty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.Qty.Caption = "Qty";
+            this.Qty.DisplayFormat.FormatString = "{0:n1}";
+            this.Qty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.Qty.FieldName = "Qty";
             this.Qty.Name = "Qty";
             this.Qty.OptionsColumn.AllowEdit = false;
@@ -968,7 +970,7 @@ namespace Buzlink.Procurement.UI
             this.PPU1.AppearanceHeader.Options.UseTextOptions = true;
             this.PPU1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.PPU1.Caption = "Price";
-            this.PPU1.DisplayFormat.FormatString = "{0:n2}";
+            this.PPU1.DisplayFormat.FormatString = "{0:n1}";
             this.PPU1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.PPU1.FieldName = "PPU1";
             this.PPU1.Name = "PPU1";
@@ -982,7 +984,7 @@ namespace Buzlink.Procurement.UI
             this.Total1.AppearanceHeader.Options.UseTextOptions = true;
             this.Total1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.Total1.Caption = "Total";
-            this.Total1.DisplayFormat.FormatString = "{0:n2}";
+            this.Total1.DisplayFormat.FormatString = "{0:n1}";
             this.Total1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.Total1.FieldName = "Total1";
             this.Total1.Name = "Total1";
@@ -1023,7 +1025,7 @@ namespace Buzlink.Procurement.UI
             this.PPU2.AppearanceHeader.Options.UseTextOptions = true;
             this.PPU2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.PPU2.Caption = "Price";
-            this.PPU2.DisplayFormat.FormatString = "{0:n2}";
+            this.PPU2.DisplayFormat.FormatString = "{0:n1}";
             this.PPU2.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.PPU2.FieldName = "PPU2";
             this.PPU2.Name = "PPU2";
@@ -1037,7 +1039,7 @@ namespace Buzlink.Procurement.UI
             this.Total2.AppearanceHeader.Options.UseTextOptions = true;
             this.Total2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.Total2.Caption = "Total";
-            this.Total2.DisplayFormat.FormatString = "{0:n2}";
+            this.Total2.DisplayFormat.FormatString = "{0:n1}";
             this.Total2.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.Total2.FieldName = "Total2";
             this.Total2.Name = "Total2";
@@ -1074,7 +1076,7 @@ namespace Buzlink.Procurement.UI
             this.PPU3.AppearanceHeader.Options.UseTextOptions = true;
             this.PPU3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.PPU3.Caption = "Price";
-            this.PPU3.DisplayFormat.FormatString = "{0:n2}";
+            this.PPU3.DisplayFormat.FormatString = "{0:n1}";
             this.PPU3.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.PPU3.FieldName = "PPU3";
             this.PPU3.Name = "PPU3";
@@ -1088,7 +1090,7 @@ namespace Buzlink.Procurement.UI
             this.Total3.AppearanceHeader.Options.UseTextOptions = true;
             this.Total3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.Total3.Caption = "Total";
-            this.Total3.DisplayFormat.FormatString = "{0:n2}";
+            this.Total3.DisplayFormat.FormatString = "{0:n1}";
             this.Total3.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.Total3.FieldName = "Total3";
             this.Total3.Name = "Total3";
@@ -1256,6 +1258,8 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn3.AppearanceHeader.Options.UseTextOptions = true;
             this.bandedGridColumn3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.bandedGridColumn3.Caption = "Qty";
+            this.bandedGridColumn3.DisplayFormat.FormatString = "{0:n1}";
+            this.bandedGridColumn3.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.bandedGridColumn3.FieldName = "Qty";
             this.bandedGridColumn3.Name = "bandedGridColumn3";
             this.bandedGridColumn3.OptionsColumn.AllowEdit = false;
@@ -1311,7 +1315,7 @@ namespace Buzlink.Procurement.UI
             this.colSupplier1Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.colSupplier1Awarded.AppearanceCell.Options.UseBackColor = true;
             this.colSupplier1Awarded.Caption = "Awarded";
-            this.colSupplier1Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier1Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier1Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier1Awarded.FieldName = "Supplier1Awarded";
             this.colSupplier1Awarded.Name = "colSupplier1Awarded";
@@ -1387,7 +1391,7 @@ namespace Buzlink.Procurement.UI
             this.colSupplier2Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.colSupplier2Awarded.AppearanceCell.Options.UseBackColor = true;
             this.colSupplier2Awarded.Caption = "Awarded";
-            this.colSupplier2Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier2Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier2Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier2Awarded.FieldName = "Supplier2Awarded";
             this.colSupplier2Awarded.Name = "colSupplier2Awarded";
@@ -1458,7 +1462,7 @@ namespace Buzlink.Procurement.UI
             this.colSupplier3Awarded.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.colSupplier3Awarded.AppearanceCell.Options.UseBackColor = true;
             this.colSupplier3Awarded.Caption = "Awarded";
-            this.colSupplier3Awarded.DisplayFormat.FormatString = "{n:0}";
+            this.colSupplier3Awarded.DisplayFormat.FormatString = "{0:n1}";
             this.colSupplier3Awarded.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colSupplier3Awarded.FieldName = "Supplier3Awarded";
             this.colSupplier3Awarded.Name = "colSupplier3Awarded";

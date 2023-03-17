@@ -42,6 +42,8 @@ namespace Buzlink.Procurement.UI
             SEC.Text = model.SEC;
             Reg2303.Text = model.Reg2303;
             address.Text = model.Address;
+
+
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -72,12 +74,11 @@ namespace Buzlink.Procurement.UI
         { 
             try
             {
-
                 if (!dxValidationProvider1.Validate()) return;
                 if (!Msg.ContinueSaving()) return;
 
                 model.TradeName = tradename.Text;
-                model.BusinessName = businessName.Text;
+                model.BusinessName =  businessName.Text== "" ? model.TradeName : businessName.Text;
                 model.ContactName = contactName.Text;
                 model.ContactNo = contactNo.Text;
                 model.Email = email.Text;
@@ -126,11 +127,6 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        }
-
-        private void tradename_EditValueChanged(object sender, EventArgs e)
-        {
-            if (businessName.Text == "")  businessName.Text = tradename.Text;
         }
 
         private void CreateSupplier_KeyDown(object sender, KeyEventArgs e)

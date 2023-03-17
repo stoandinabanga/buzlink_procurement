@@ -83,6 +83,10 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(this.components);
+            this.branchLabel = new DevExpress.XtraBars.BarStaticItem();
+            this.timelabel = new DevExpress.XtraBars.BarButtonItem();
+            this.userlabel = new DevExpress.XtraBars.BarButtonItem();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemProgressBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabbedMdiManager1)).BeginInit();
@@ -159,9 +163,12 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem27,
             this.barButtonItem28,
             this.barButtonItem29,
-            this.barButtonItem30});
+            this.barButtonItem30,
+            this.branchLabel,
+            this.timelabel,
+            this.userlabel});
             this.barManager1.MainMenu = this.bar2;
-            this.barManager1.MaxItemId = 40;
+            this.barManager1.MaxItemId = 43;
             this.barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemProgressBar1});
             this.barManager1.StatusBar = this.bar5;
@@ -501,7 +508,10 @@ namespace Buzlink.Procurement.UI
             this.bar5.DockRow = 0;
             this.bar5.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
             this.bar5.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.barEditItem1)});
+            new DevExpress.XtraBars.LinkPersistInfo(this.barEditItem1),
+            new DevExpress.XtraBars.LinkPersistInfo(this.branchLabel),
+            new DevExpress.XtraBars.LinkPersistInfo(this.userlabel),
+            new DevExpress.XtraBars.LinkPersistInfo(this.timelabel)});
             this.bar5.OptionsBar.AllowQuickCustomization = false;
             this.bar5.OptionsBar.DrawDragBorder = false;
             this.bar5.OptionsBar.UseWholeRow = true;
@@ -531,9 +541,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 488);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 484);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(828, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(828, 22);
             // 
             // barDockControlLeft
             // 
@@ -541,7 +551,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 56);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 432);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 428);
             // 
             // barDockControlRight
             // 
@@ -549,7 +559,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
             this.barDockControlRight.Location = new System.Drawing.Point(828, 56);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 432);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 428);
             // 
             // barButtonItem5
             // 
@@ -588,6 +598,33 @@ namespace Buzlink.Procurement.UI
             this.xtraTabbedMdiManager1.PinPageButtonShowMode = DevExpress.XtraTab.PinPageButtonShowMode.InAllTabPageHeaders;
             this.xtraTabbedMdiManager1.PageAdded += new DevExpress.XtraTabbedMdi.MdiTabPageEventHandler(this.xtraTabbedMdiManager1_PageAdded);
             this.xtraTabbedMdiManager1.BeginFloating += new DevExpress.XtraTabbedMdi.FloatingCancelEventHandler(this.xtraTabbedMdiManager1_BeginFloating);
+            // 
+            // branchLabel
+            // 
+            this.branchLabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Left;
+            this.branchLabel.Caption = "Branch";
+            this.branchLabel.Id = 40;
+            this.branchLabel.Name = "branchLabel";
+            // 
+            // timelabel
+            // 
+            this.timelabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            this.timelabel.Caption = "Time";
+            this.timelabel.Id = 41;
+            this.timelabel.Name = "timelabel";
+            // 
+            // userlabel
+            // 
+            this.userlabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            this.userlabel.Caption = "User";
+            this.userlabel.Id = 42;
+            this.userlabel.Name = "userlabel";
+            // 
+            // timer1
+            // 
+            this.timer1.Enabled = true;
+            this.timer1.Interval = 1000;
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // ProcurementMainMenu
             // 
@@ -669,5 +706,9 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem barButtonItem27;
         private DevExpress.XtraBars.BarButtonItem barButtonItem29;
         private DevExpress.XtraBars.BarButtonItem barButtonItem30;
+        private DevExpress.XtraBars.BarButtonItem userlabel;
+        private DevExpress.XtraBars.BarStaticItem branchLabel;
+        private DevExpress.XtraBars.BarButtonItem timelabel;
+        private System.Windows.Forms.Timer timer1;
     }
 }

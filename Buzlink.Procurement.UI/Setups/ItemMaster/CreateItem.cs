@@ -66,11 +66,8 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
-                   
                     if (command.Commit()) clear();
-                }
-                if (isnew) globalInfo.dataManager.itemMasterManager.Add(model);
-                globalInfo.dataManager.itemMasterManager.Load();
+                } 
             }
             catch (Exception err)
             {
@@ -90,7 +87,7 @@ namespace Buzlink.Procurement.UI
             UoM.EditValue = model.UoM;
             UoM.Enabled = true;
             UoM.ReadOnly = false;
-            loadClassAndTypes();
+            InitializedData();
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -107,24 +104,27 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void loadClassAndTypes()
+        void InitializedData()
         {
-            var command = new UCommand();
-            classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
-            typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
-
-            var units= globalInfo.Items.Select(x => new
+            try
             {
-                UoM=x.UoM
-            }).Distinct();
-            var uoms = units;
-            UoM.Properties.DataSource = uoms;
+                using (var command = new UCommand())
+                {
+                    new ItemMasterManager(command).Load();
+                    classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
+                    typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
+                }
+                var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
+                var uoms = units;
+                UoM.Properties.DataSource = uoms;
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         private void CreateItem_Load(object sender, EventArgs e)
         {
- 
-
         }
 
         private void CreateItem_KeyDown(object sender, KeyEventArgs e)

@@ -134,6 +134,8 @@ namespace Buzlink.Procurement.UI
             this.colQty.AppearanceHeader.Options.UseTextOptions = true;
             this.colQty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colQty.Caption = "QUANTITY";
+            this.colQty.DisplayFormat.FormatString = "{0:n1}";
+            this.colQty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colQty.FieldName = "Qty";
             this.colQty.Name = "colQty";
             this.colQty.Visible = true;
@@ -179,6 +181,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand1,
             this.gridBand6,
             this.gridBand4});
+            this.bandedGridView1.ColumnPanelRowHeight = 40;
             this.bandedGridView1.Columns.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn[] {
             this.colReference,
             this.colRemarks,
@@ -192,6 +195,7 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.Name = "bandedGridView1";
             this.bandedGridView1.OptionsBehavior.Editable = false;
             this.bandedGridView1.OptionsBehavior.ReadOnly = true;
+            this.bandedGridView1.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.bandedGridView1_RowClick);
             this.bandedGridView1.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridView2_FocusedRowChanged);
             this.bandedGridView1.Click += new System.EventHandler(this.bandedGridView1_Click);
             // 
@@ -223,7 +227,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand6.Columns.Add(this.colRemarks);
             this.gridBand6.Name = "gridBand6";
             this.gridBand6.VisibleIndex = 1;
-            this.gridBand6.Width = 589;
+            this.gridBand6.Width = 519;
             // 
             // colStatus
             // 
@@ -248,10 +252,14 @@ namespace Buzlink.Procurement.UI
             // 
             // colStockOutType
             // 
+            this.colStockOutType.AppearanceCell.Options.UseTextOptions = true;
+            this.colStockOutType.AppearanceCell.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.colStockOutType.AppearanceHeader.Options.UseTextOptions = true;
+            this.colStockOutType.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colStockOutType.FieldName = "StockOutType";
             this.colStockOutType.Name = "colStockOutType";
             this.colStockOutType.Visible = true;
-            this.colStockOutType.Width = 133;
+            this.colStockOutType.Width = 63;
             // 
             // colRemarks
             // 
@@ -269,21 +277,21 @@ namespace Buzlink.Procurement.UI
             this.gridBand4.Columns.Add(this.colApprovedBy1);
             this.gridBand4.Name = "gridBand4";
             this.gridBand4.VisibleIndex = 2;
-            this.gridBand4.Width = 197;
+            this.gridBand4.Width = 267;
             // 
             // colPreparedBy1
             // 
             this.colPreparedBy1.FieldName = "PreparedBy";
             this.colPreparedBy1.Name = "colPreparedBy1";
             this.colPreparedBy1.Visible = true;
-            this.colPreparedBy1.Width = 96;
+            this.colPreparedBy1.Width = 128;
             // 
             // colApprovedBy1
             // 
             this.colApprovedBy1.FieldName = "ApprovedBy";
             this.colApprovedBy1.Name = "colApprovedBy1";
             this.colApprovedBy1.Visible = true;
-            this.colApprovedBy1.Width = 101;
+            this.colApprovedBy1.Width = 139;
             // 
             // gridView1
             // 
@@ -440,6 +448,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem3.Id = 1;
             this.barButtonItem3.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem3.ImageOptions.SvgImage")));
             this.barButtonItem3.Name = "barButtonItem3";
+            this.barButtonItem3.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem3_ItemClick);
             // 
             // barButtonItem11
             // 

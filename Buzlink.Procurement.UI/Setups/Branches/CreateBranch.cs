@@ -7,9 +7,8 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreateBranch : DevExpress.XtraEditors.XtraForm
     {
-        private BranchEntity model;
-        private BranchEntity mainBranch ;
-
+        private BranchEntity model; 
+        private BranchEntity mainBranch; 
         public CreateBranch()
         {
             InitializeComponent();
@@ -37,11 +36,20 @@ namespace Buzlink.Procurement.UI
 
         void loadInitData()
         {
-            using (var command = new UCommand())
+            try
             {
-                empHead.Properties.DataSource = command.repository.FindAll<Employee>("", "");
-                var branchController = new BranchController(command);
-                mainBranch = branchController.FindMain(globalInfo.user.Branch.CompanyId);
+                using (var command = new UCommand())
+                {
+
+                    var companyController = new CompanyController(command);
+                    companyLookup.Properties.DataSource = companyController.FindAll();
+                    empHead.Properties.DataSource = command.repository.FindAll<Employee>("", "");
+                }
+                companyLookup.EditValue = globalInfo.user().Branch.CompanyId;
+                companyLookup.Enabled = false;
+            }
+            catch (Exception ex)
+            {
             }
         }
         private void CreateBranch_Load(object sender, EventArgs e)
@@ -56,7 +64,6 @@ namespace Buzlink.Procurement.UI
         void save() {
             try
             {
-                
                 if (!Msg.ContinueSaving()) return;
                 model.Description = description.Text;
                 model.Code = code.Text;
@@ -65,19 +72,13 @@ namespace Buzlink.Procurement.UI
                 model.Contact = contact.Text;
                 model.Address = address.Text;
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
-
-                if (mainBranch!=null)
-                {
-                    model.ParentId = mainBranch.Id;
-                    model.CompanyId = mainBranch.CompanyId;
-                }
-            
+                model.CompanyId = companyLookup.EditValue.ToStringObject();
+                if (mainBranch!=null) model.ParentId = mainBranch.Id;
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new BranchController(command), model);
                     if (command.Commit()) clear();
                 }
-
             }
             catch (Exception ex)
             {
@@ -113,6 +114,21 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             clear();
+        }
+
+        private void companyLookup_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                using (var command=new UCommand())
+                {
+                    var branchController = new BranchController(command);
+                    mainBranch = branchController.FindMain(globalInfo.user().Branch.CompanyId);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
         }
     }
 }

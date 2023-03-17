@@ -19,7 +19,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new MaterialRequestController(command);
-                gridControl1.DataSource = controller.FindForPRORStockOut(globalInfo.user.Branch.BranchId);
+                gridControl1.DataSource = controller.FindForPRORStockOut(globalInfo.user().Branch.BranchId);
             }
         }
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -29,8 +29,14 @@ namespace Buzlink.Procurement.UI
 
         void SelectCommand()
         {
+            var data = gridView1.GetFocusedRow() as MaterialRequestEntity;
+           if(data.Items.Count==0)
+            {
+                Msg.Critical("Select item first");
+                return;
+            }
             if (gridView1.RowCount == 0)  return;
-            else OnFindMRF?.Invoke(gridView1.GetFocusedRow() as MaterialRequestEntity);
+            else OnFindMRF?.Invoke(data);
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

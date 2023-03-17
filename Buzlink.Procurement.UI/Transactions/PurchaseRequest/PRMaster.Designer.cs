@@ -52,13 +52,6 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn2 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.bandedGridColumn4 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.bandedGridColumn3 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.colPreparedBy = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colPreparedPosition = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colPreparedDate = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colApprovedBy = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colApprovedPosition = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colApprovedDate = new DevExpress.XtraGrid.Columns.GridColumn();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
             this.bar3 = new DevExpress.XtraBars.Bar();
@@ -89,7 +82,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.purchaseRequestEntityBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             this.SuspendLayout();
@@ -135,6 +127,8 @@ namespace Buzlink.Procurement.UI
             this.colQty.AppearanceHeader.Options.UseTextOptions = true;
             this.colQty.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colQty.Caption = "QUANTITY";
+            this.colQty.DisplayFormat.FormatString = "{0:n1}";
+            this.colQty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colQty.FieldName = "Qty";
             this.colQty.Name = "colQty";
             this.colQty.Visible = true;
@@ -167,7 +161,6 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.TabIndex = 23;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1,
-            this.gridView1,
             this.gridView2});
             this.gridControl1.Click += new System.EventHandler(this.gridControl1_Click);
             // 
@@ -323,60 +316,6 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn3.Name = "bandedGridColumn3";
             this.bandedGridColumn3.Visible = true;
             this.bandedGridColumn3.Width = 74;
-            // 
-            // gridView1
-            // 
-            this.gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-            this.colPreparedBy,
-            this.colPreparedPosition,
-            this.colPreparedDate,
-            this.colApprovedBy,
-            this.colApprovedPosition,
-            this.colApprovedDate});
-            this.gridView1.GridControl = this.gridControl1;
-            this.gridView1.Name = "gridView1";
-            // 
-            // colPreparedBy
-            // 
-            this.colPreparedBy.FieldName = "PreparedBy";
-            this.colPreparedBy.Name = "colPreparedBy";
-            this.colPreparedBy.Visible = true;
-            this.colPreparedBy.VisibleIndex = 0;
-            // 
-            // colPreparedPosition
-            // 
-            this.colPreparedPosition.FieldName = "PreparedPosition";
-            this.colPreparedPosition.Name = "colPreparedPosition";
-            this.colPreparedPosition.Visible = true;
-            this.colPreparedPosition.VisibleIndex = 1;
-            // 
-            // colPreparedDate
-            // 
-            this.colPreparedDate.FieldName = "PreparedDate";
-            this.colPreparedDate.Name = "colPreparedDate";
-            this.colPreparedDate.Visible = true;
-            this.colPreparedDate.VisibleIndex = 2;
-            // 
-            // colApprovedBy
-            // 
-            this.colApprovedBy.FieldName = "ApprovedBy";
-            this.colApprovedBy.Name = "colApprovedBy";
-            this.colApprovedBy.Visible = true;
-            this.colApprovedBy.VisibleIndex = 3;
-            // 
-            // colApprovedPosition
-            // 
-            this.colApprovedPosition.FieldName = "ApprovedPosition";
-            this.colApprovedPosition.Name = "colApprovedPosition";
-            this.colApprovedPosition.Visible = true;
-            this.colApprovedPosition.VisibleIndex = 4;
-            // 
-            // colApprovedDate
-            // 
-            this.colApprovedDate.FieldName = "ApprovedDate";
-            this.colApprovedDate.Name = "colApprovedDate";
-            this.colApprovedDate.Visible = true;
-            this.colApprovedDate.VisibleIndex = 5;
             // 
             // barButtonItem10
             // 
@@ -626,7 +565,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.purchaseRequestEntityBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             this.ResumeLayout(false);
@@ -675,13 +613,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Columns.GridColumn colItemName;
         private DevExpress.XtraGrid.Columns.GridColumn colQty;
         private DevExpress.XtraGrid.Columns.GridColumn colUoM;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
-        private DevExpress.XtraGrid.Columns.GridColumn colPreparedBy;
-        private DevExpress.XtraGrid.Columns.GridColumn colPreparedPosition;
-        private DevExpress.XtraGrid.Columns.GridColumn colPreparedDate;
-        private DevExpress.XtraGrid.Columns.GridColumn colApprovedBy;
-        private DevExpress.XtraGrid.Columns.GridColumn colApprovedPosition;
-        private DevExpress.XtraGrid.Columns.GridColumn colApprovedDate;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn bandedGridColumn1;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn bandedGridColumn2;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn bandedGridColumn4;

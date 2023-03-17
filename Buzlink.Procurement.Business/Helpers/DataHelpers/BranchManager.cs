@@ -1,32 +1,35 @@
 ﻿using Buzlink.Common.Domain;
+using DataManager;
+using Repository;
 using System;
 
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.Business
 {
     public class BranchManager:BranchController
     {
-        private UCommand UoW;
-        public BranchManager(UCommand command):base(command)
+        public BranchManager(IUnitofWork command):base(command)
         {
-            UoW = command;
         }
         public void Load()
         {
             try
             {
-                globalInfo.Branches = FindByType(globalInfo.user?.Branch?.CompanyId ?? "", "BRANCH");
+                globalInfo.Branches = FindByType(globalInfo.user?.Branch?.CompanyId ?? "", "Branch");
             }
             catch (Exception )
             {
             }
         }
-       public  void Add(BranchEntity model)
+        public  void Add(BranchEntity model)
         {
             globalInfo.Branches.Add(model);
         }
+
         public void Remove(BranchEntity model)
         {
             globalInfo.Branches.Remove(model);
         }
+
+
     }
 }

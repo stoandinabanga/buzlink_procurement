@@ -55,9 +55,49 @@ namespace Buzlink.Procurement.UI
 
         }
 
+        private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (model == null) return;
+                loadItems(model);
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
         private void gridView2_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (model == null) return;
+                loadItems(model);
+            }
+            catch (Exception ex)
+            {
+ 
+            }
+        }
+        void loadItems(StockOutEntity model)
+        {
+            try
+            {
+                if (model == null) return;
+                using (var command = new UCommand())
+                {
+                    var controller = new StockOutController(command);
+                    model.Items = controller.FindDetail(model.Id).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+            }
         }
 
         void UpdateStatus(StockOutEntity model, STOCKOUTSTATUS status)
@@ -115,5 +155,20 @@ namespace Buzlink.Procurement.UI
         {
 
         }
+
+        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                var frm = new CreateStockOut(model);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception ex)
+            {
+            }
+           
+        }
+
     }
 }

@@ -1,16 +1,16 @@
-﻿using Buzlink.Procurement.Business;
-using Buzlink.Procurement.Domain;
+﻿using Buzlink.Procurement.Domain;
+using DataManager;
+using Repository;
 
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.Business
 {
     public class SupplierManager :SupplierController
     {
-        private UCommand UoW;
-        public SupplierManager(UCommand command) : base(command)
+        public SupplierManager(IUnitofWork command) : base(command)
         {
-            UoW = command;
         }
-        public void Load( )
+
+        public void Load() 
         {
             try
             {
@@ -28,5 +28,6 @@ namespace Buzlink.Procurement.UI
         {
             globalInfo.Suppliers.Remove(model);
         }
+
     }
 }

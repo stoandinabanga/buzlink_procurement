@@ -1,11 +1,10 @@
 ﻿using Auth.Business;
 using Auth.Domain;
 using Buzlink.Common.Domain;
-using Buzlink.HR.Business;
-using Buzlink.HR.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI
 {
@@ -13,15 +12,15 @@ namespace Buzlink.Procurement.UI
 
     public partial class CompanySetup  : DevExpress.XtraEditors.XtraForm
     {
-        public delegate void CompanyHandler(Company company);
+        public delegate void CompanyHandler(bool success, BranchEntity company);
         public event CompanyHandler OnCompanyCreated ;
-        private Company model;
+        private BranchEntity model;
         public CompanySetup()
         {
             InitializeComponent();
             clear();
         }
-        public CompanySetup(Company model)
+        public CompanySetup(BranchEntity model)
         {
             try
             {
@@ -61,26 +60,26 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var branchController = new BranchController(command);
-                    var companyController  = new CompanyController(command);
                     var userController  = new UserController(command);
-                    Transaction.ValidateAndSaveEntity(companyController, model);
+                    Transaction.ValidateAndSaveEntity(new CompanyController(command), model);
 
                     //Create main branch 
                     var mainBranch = branchController.FindMain(model.Id);
                     if (mainBranch == null) mainBranch = new BranchEntity();
                     mainBranch.CompanyId =  model.Id;
-                    mainBranch.IsMain = true;
+                    mainBranch.ParentId = model.Id;
+
                     mainBranch.Code = "MAIN";
+                    mainBranch.Type = "BRANCH";
+                    mainBranch.IsMain = true;
+
                     mainBranch.Description = model.Description;
                     mainBranch.Address = model.Address;
                     mainBranch.Contact = model.Contact;
-                    mainBranch.Type = "BRANCH";
-                    mainBranch.ParentId =  model.Id;
                     Transaction.ValidateAndSaveEntity(branchController, mainBranch);
                     //Create Admin User 
                     command.repository.FindOne<User>("-1","");
                     command.repository.FindOne<UserBranch>("-1", "");
-
                     if (isNew)
                     {
                             var foundUser = new User();
@@ -99,10 +98,9 @@ namespace Buzlink.Procurement.UI
                             });
                             Transaction.ValidateAndSaveEntity(userController, foundUser);
                     }
-                    
                     if (command.Commit())
                     {
-                        OnCompanyCreated?.Invoke(model);
+                        OnCompanyCreated?.Invoke( true, model);
                     }
                 }
             }
@@ -112,7 +110,8 @@ namespace Buzlink.Procurement.UI
             }
         }
         void clear() {
-            model = new Company();
+            model = new BranchEntity();
+            model.Type = "Company";
             TIN.Text = "";
             email.Text = "";
             description.Text = "";
@@ -122,6 +121,19 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             clear();
+        }
+
+        private void CompanySetup_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
+        {
+
+        }
+
+        private void CompanySetup_FormClosed(object sender, System.Windows.Forms.FormClosedEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                OnCompanyCreated?.Invoke(false, null);
+            }
         }
     }
 }

@@ -1,0 +1,88 @@
+﻿using System;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Buzlink.Procurement.Business
+{
+    public  class Msg 
+    {
+        public static void Inform(string message)
+        {
+            MessageBox.Show(message, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        public  static void Critical(string msg)
+        { 
+            MessageBox.Show(msg ,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        public  static void Error (Exception ex)
+        {
+            if (ex is TaskCanceledException || ex is OperationCanceledException) return;
+            MessageBox.Show(ex.Message,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        public static bool ContinueSaving()
+        {
+            return YesNo("Are you sure you want to continue saving this data?");
+        }
+
+        public static bool  ContinueUpdating()
+        {
+            return YesNo("Are you sure you want to continue update this data?");
+        }
+
+        public static bool MessageWhat(string msg)
+        {
+            return YesNo(msg + "?");
+        }
+        public static  bool  ContinueCancelling ()
+        {
+            return YesNo("Are you sure to cancel this record?");
+        }
+        public static bool ContinueActivating ()
+        {
+            return YesNo("Are you sure to activate this record?");
+        }
+        public static bool ContinueDeActivating()
+        {
+            return YesNo("Are you sure to deactivate this record?");
+        }
+
+        public static bool  ContinueDeleting()
+        {
+            return YesNo("Are you sure to delete this data?");
+        }
+        public static bool  ContinueApproving()
+        {
+            return YesNo("Are you sure you want to approve this transaction?");
+        }
+        public static bool MessageBoxContinueUnApprove()
+        {
+            return  YesNo("Are you sure you want to un-approve this transaction?");
+        }
+
+         public static bool  YesNo(string msg )
+        {
+            DialogResult dialogResult = MessageBox.Show(msg, "Permission", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+                return true;
+                return false;
+        }
+
+        public static void Cancelled()
+        {
+            MessageBox.Show("Successfully Cancelled", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+         public static void Deleted()
+        {
+            MessageBox.Show("Successfully deleted", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+          public static void Approved()
+        {
+            MessageBox.Show("Successfully approved", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        public static void Saved()
+        {
+            MessageBox.Show("Transaction completed successfully.", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

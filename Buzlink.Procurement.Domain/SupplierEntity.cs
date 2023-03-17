@@ -40,7 +40,7 @@ namespace Buzlink.Procurement.Domain
 
         public SupplierEntity()
         {
-            Status = "Actve";
+            Status = "Active";
         }
 
     }

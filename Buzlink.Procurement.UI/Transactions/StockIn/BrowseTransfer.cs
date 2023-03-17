@@ -22,7 +22,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    gridControl1.DataSource =  controller.FindForStockIn(globalInfo.user.Branch.BranchId);
+                    gridControl1.DataSource =  controller.FindForStockIn(globalInfo.user().Branch.BranchId);
                 }
             }
             catch (Exception ex)
