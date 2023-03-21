@@ -100,14 +100,26 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Components\MenuComponent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Components\MenuComponent.Designer.cs">
+      <DependentUpon>MenuComponent.cs</DependentUpon>
+    </Compile>
     <Compile Include="Components\SupplierComponent.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Configure\SystemSettings.cs">
+    <Compile Include="Components\xxcomp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Components\xxcomp.Designer.cs">
+      <DependentUpon>xxcomp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configure\ProcurementAppSettings.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Configure\SystemSettings.Designer.cs">
-      <DependentUpon>SystemSettings.cs</DependentUpon>
+    <Compile Include="Configure\ProcurementAppSettings.Designer.cs">
+      <DependentUpon>ProcurementAppSettings.cs</DependentUpon>
     </Compile>
     <Compile Include="ProcurementMainMenu.cs">
       <SubType>Form</SubType>
@@ -408,8 +420,11 @@
     <Compile Include="Utilities\GlobalEnums.cs" />
     <Compile Include="Utilities\UCommand.cs" />
     <Compile Include="Utilities\UtilExtensions.cs" />
-    <EmbeddedResource Include="Configure\SystemSettings.resx">
-      <DependentUpon>SystemSettings.cs</DependentUpon>
+    <EmbeddedResource Include="Components\MenuComponent.resx">
+      <DependentUpon>MenuComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configure\ProcurementAppSettings.resx">
+      <DependentUpon>ProcurementAppSettings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProcurementMainMenu.resx">
       <DependentUpon>ProcurementMainMenu.cs</DependentUpon>

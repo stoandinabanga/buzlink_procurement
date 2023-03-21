@@ -9,11 +9,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.UI.Components
 {
-    public partial class SystemSettings : DevExpress.XtraEditors.XtraForm
+    public partial class xxcomp : DevExpress.XtraEditors.XtraUserControl
     {
-        public SystemSettings()
+        public xxcomp()
         {
             InitializeComponent();
         }

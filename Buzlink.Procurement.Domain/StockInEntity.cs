@@ -47,6 +47,11 @@ namespace Buzlink.Procurement.Domain
             Items = new List<StockInDetailEntity>();
             Status = "For Approval";
         }
+        public StockInEntity(string status="For Approval")
+        {
+            Items = new List<StockInDetailEntity>();
+            Status = status;
+        }
     }
 
     [Table("stockin_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]

@@ -74,6 +74,10 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+        public PurchaseOrderDetailEntity()
+        {
+
+        }
     }
 
     public class PurchaseOrderSignatoryEntity : BaseEntity
@@ -82,6 +86,11 @@ namespace Buzlink.Procurement.Domain
         public string Name { get; set; }
         public string Position { get; set; }
         public string SignDate { get; set; }
+
+        public PurchaseOrderSignatoryEntity()
+        {
+
+        }
     }
 
 }

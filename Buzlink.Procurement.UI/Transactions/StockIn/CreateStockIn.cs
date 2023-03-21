@@ -92,7 +92,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void updateTotal(StockInDetailEntity detail ,bool isBasePO)
+        void updateTotal(StockInDetailEntity detail  )
         {
             try
             {

@@ -1,0 +1,610 @@
+﻿
+namespace Buzlink.Procurement.UI
+{
+    partial class ProcurementAppSettings
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementAppSettings));
+            this.approval_MRF = new DevExpress.XtraEditors.ToggleSwitch();
+            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
+            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
+            this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
+            this.bar1 = new DevExpress.XtraBars.Bar();
+            this.bar2 = new DevExpress.XtraBars.Bar();
+            this.bar3 = new DevExpress.XtraBars.Bar();
+            this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
+            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
+            this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
+            this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl16 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl17 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl18 = new DevExpress.XtraEditors.LabelControl();
+            this.approval_PR = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_Canvass = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_PO = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_Stockin = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_Stockout = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_InventoryAdjustment = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_MRF = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_PR = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_Canvass = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_PO = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_Stockin = new DevExpress.XtraEditors.ToggleSwitch();
+            this.DirectEntry_Stockout = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_ItemMaster = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_Supplier = new DevExpress.XtraEditors.ToggleSwitch();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Canvass.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_PO.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockin.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockout.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_InventoryAdjustment.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_MRF.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PR.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Canvass.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PO.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockin.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockout.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_ItemMaster.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Supplier.Properties)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // approval_MRF
+            // 
+            this.approval_MRF.Location = new System.Drawing.Point(193, 113);
+            this.approval_MRF.Name = "approval_MRF";
+            this.approval_MRF.Properties.OffText = "No";
+            this.approval_MRF.Properties.OnText = "Yes";
+            this.approval_MRF.Size = new System.Drawing.Size(111, 20);
+            this.approval_MRF.TabIndex = 0;
+            // 
+            // labelControl1
+            // 
+            this.labelControl1.Location = new System.Drawing.Point(82, 115);
+            this.labelControl1.Name = "labelControl1";
+            this.labelControl1.Size = new System.Drawing.Size(21, 13);
+            this.labelControl1.TabIndex = 2;
+            this.labelControl1.Text = "MRF";
+            // 
+            // labelControl2
+            // 
+            this.labelControl2.Location = new System.Drawing.Point(82, 142);
+            this.labelControl2.Name = "labelControl2";
+            this.labelControl2.Size = new System.Drawing.Size(13, 13);
+            this.labelControl2.TabIndex = 2;
+            this.labelControl2.Text = "PR";
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Location = new System.Drawing.Point(82, 169);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(41, 13);
+            this.labelControl3.TabIndex = 2;
+            this.labelControl3.Text = "Canvass";
+            // 
+            // labelControl4
+            // 
+            this.labelControl4.Location = new System.Drawing.Point(82, 196);
+            this.labelControl4.Name = "labelControl4";
+            this.labelControl4.Size = new System.Drawing.Size(14, 13);
+            this.labelControl4.TabIndex = 2;
+            this.labelControl4.Text = "PO";
+            // 
+            // labelControl5
+            // 
+            this.labelControl5.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.labelControl5.Appearance.Options.UseFont = true;
+            this.labelControl5.Location = new System.Drawing.Point(52, 83);
+            this.labelControl5.Name = "labelControl5";
+            this.labelControl5.Size = new System.Drawing.Size(121, 13);
+            this.labelControl5.TabIndex = 2;
+            this.labelControl5.Text = "Transaction Approval";
+            // 
+            // labelControl6
+            // 
+            this.labelControl6.Location = new System.Drawing.Point(82, 222);
+            this.labelControl6.Name = "labelControl6";
+            this.labelControl6.Size = new System.Drawing.Size(40, 13);
+            this.labelControl6.TabIndex = 2;
+            this.labelControl6.Text = "Stock-In";
+            // 
+            // labelControl7
+            // 
+            this.labelControl7.Location = new System.Drawing.Point(82, 249);
+            this.labelControl7.Name = "labelControl7";
+            this.labelControl7.Size = new System.Drawing.Size(48, 13);
+            this.labelControl7.TabIndex = 2;
+            this.labelControl7.Text = "Stock-Out";
+            // 
+            // labelControl8
+            // 
+            this.labelControl8.Location = new System.Drawing.Point(91, 396);
+            this.labelControl8.Name = "labelControl8";
+            this.labelControl8.Size = new System.Drawing.Size(38, 13);
+            this.labelControl8.TabIndex = 2;
+            this.labelControl8.Text = "Supplier";
+            // 
+            // labelControl10
+            // 
+            this.labelControl10.Location = new System.Drawing.Point(91, 369);
+            this.labelControl10.Name = "labelControl10";
+            this.labelControl10.Size = new System.Drawing.Size(58, 13);
+            this.labelControl10.TabIndex = 2;
+            this.labelControl10.Text = "Item Master";
+            // 
+            // labelControl11
+            // 
+            this.labelControl11.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.labelControl11.Appearance.Options.UseFont = true;
+            this.labelControl11.Location = new System.Drawing.Point(52, 337);
+            this.labelControl11.Name = "labelControl11";
+            this.labelControl11.Size = new System.Drawing.Size(130, 13);
+            this.labelControl11.TabIndex = 2;
+            this.labelControl11.Text = "Configuration Approval";
+            // 
+            // labelControl9
+            // 
+            this.labelControl9.Location = new System.Drawing.Point(82, 277);
+            this.labelControl9.Name = "labelControl9";
+            this.labelControl9.Size = new System.Drawing.Size(106, 13);
+            this.labelControl9.TabIndex = 2;
+            this.labelControl9.Text = "Inventory Adjustment";
+            // 
+            // barManager1
+            // 
+            this.barManager1.Bars.AddRange(new DevExpress.XtraBars.Bar[] {
+            this.bar1,
+            this.bar2,
+            this.bar3});
+            this.barManager1.DockControls.Add(this.barDockControlTop);
+            this.barManager1.DockControls.Add(this.barDockControlBottom);
+            this.barManager1.DockControls.Add(this.barDockControlLeft);
+            this.barManager1.DockControls.Add(this.barDockControlRight);
+            this.barManager1.Form = this;
+            this.barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
+            this.barButtonItem1,
+            this.barSubItem1,
+            this.barButtonItem2});
+            this.barManager1.MainMenu = this.bar2;
+            this.barManager1.MaxItemId = 3;
+            this.barManager1.StatusBar = this.bar3;
+            // 
+            // barDockControlTop
+            // 
+            this.barDockControlTop.CausesValidation = false;
+            this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlTop.Manager = this.barManager1;
+            this.barDockControlTop.Size = new System.Drawing.Size(761, 52);
+            // 
+            // barDockControlBottom
+            // 
+            this.barDockControlBottom.CausesValidation = false;
+            this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 471);
+            this.barDockControlBottom.Manager = this.barManager1;
+            this.barDockControlBottom.Size = new System.Drawing.Size(761, 18);
+            // 
+            // barDockControlLeft
+            // 
+            this.barDockControlLeft.CausesValidation = false;
+            this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 52);
+            this.barDockControlLeft.Manager = this.barManager1;
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 419);
+            // 
+            // barDockControlRight
+            // 
+            this.barDockControlRight.CausesValidation = false;
+            this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
+            this.barDockControlRight.Location = new System.Drawing.Point(761, 52);
+            this.barDockControlRight.Manager = this.barManager1;
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 419);
+            // 
+            // bar1
+            // 
+            this.bar1.BarName = "Tools";
+            this.bar1.DockCol = 0;
+            this.bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.bar1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem2, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            this.bar1.Text = "Tools";
+            // 
+            // bar2
+            // 
+            this.bar2.BarName = "Main menu";
+            this.bar2.DockCol = 0;
+            this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.barSubItem1)});
+            this.bar2.OptionsBar.MultiLine = true;
+            this.bar2.OptionsBar.UseWholeRow = true;
+            this.bar2.Text = "Main menu";
+            // 
+            // bar3
+            // 
+            this.bar3.BarName = "Status bar";
+            this.bar3.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
+            this.bar3.DockCol = 0;
+            this.bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
+            this.bar3.OptionsBar.AllowQuickCustomization = false;
+            this.bar3.OptionsBar.DrawDragBorder = false;
+            this.bar3.OptionsBar.UseWholeRow = true;
+            this.bar3.Text = "Status bar";
+            // 
+            // barButtonItem1
+            // 
+            this.barButtonItem1.Caption = "Save";
+            this.barButtonItem1.Id = 0;
+            this.barButtonItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.Image")));
+            this.barButtonItem1.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.LargeImage")));
+            this.barButtonItem1.Name = "barButtonItem1";
+            this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
+            // 
+            // barSubItem1
+            // 
+            this.barSubItem1.Caption = "File";
+            this.barSubItem1.Id = 1;
+            this.barSubItem1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            this.barSubItem1.Name = "barSubItem1";
+            // 
+            // barButtonItem2
+            // 
+            this.barButtonItem2.Caption = "Save";
+            this.barButtonItem2.Id = 2;
+            this.barButtonItem2.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.Image")));
+            this.barButtonItem2.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.LargeImage")));
+            this.barButtonItem2.Name = "barButtonItem2";
+            this.barButtonItem2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
+            // 
+            // labelControl12
+            // 
+            this.labelControl12.Location = new System.Drawing.Point(430, 142);
+            this.labelControl12.Name = "labelControl12";
+            this.labelControl12.Size = new System.Drawing.Size(13, 13);
+            this.labelControl12.TabIndex = 2;
+            this.labelControl12.Text = "PR";
+            // 
+            // labelControl13
+            // 
+            this.labelControl13.Location = new System.Drawing.Point(430, 169);
+            this.labelControl13.Name = "labelControl13";
+            this.labelControl13.Size = new System.Drawing.Size(41, 13);
+            this.labelControl13.TabIndex = 2;
+            this.labelControl13.Text = "Canvass";
+            // 
+            // labelControl14
+            // 
+            this.labelControl14.Location = new System.Drawing.Point(430, 115);
+            this.labelControl14.Name = "labelControl14";
+            this.labelControl14.Size = new System.Drawing.Size(21, 13);
+            this.labelControl14.TabIndex = 2;
+            this.labelControl14.Text = "MRF";
+            // 
+            // labelControl15
+            // 
+            this.labelControl15.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.labelControl15.Appearance.Options.UseFont = true;
+            this.labelControl15.Location = new System.Drawing.Point(391, 83);
+            this.labelControl15.Name = "labelControl15";
+            this.labelControl15.Size = new System.Drawing.Size(100, 13);
+            this.labelControl15.TabIndex = 2;
+            this.labelControl15.Text = "Allow Direct Entry";
+            // 
+            // labelControl16
+            // 
+            this.labelControl16.Location = new System.Drawing.Point(430, 196);
+            this.labelControl16.Name = "labelControl16";
+            this.labelControl16.Size = new System.Drawing.Size(14, 13);
+            this.labelControl16.TabIndex = 2;
+            this.labelControl16.Text = "PO";
+            // 
+            // labelControl17
+            // 
+            this.labelControl17.Location = new System.Drawing.Point(430, 222);
+            this.labelControl17.Name = "labelControl17";
+            this.labelControl17.Size = new System.Drawing.Size(40, 13);
+            this.labelControl17.TabIndex = 2;
+            this.labelControl17.Text = "Stock-In";
+            // 
+            // labelControl18
+            // 
+            this.labelControl18.Location = new System.Drawing.Point(430, 249);
+            this.labelControl18.Name = "labelControl18";
+            this.labelControl18.Size = new System.Drawing.Size(48, 13);
+            this.labelControl18.TabIndex = 2;
+            this.labelControl18.Text = "Stock-Out";
+            // 
+            // approval_PR
+            // 
+            this.approval_PR.Location = new System.Drawing.Point(193, 139);
+            this.approval_PR.Name = "approval_PR";
+            this.approval_PR.Properties.OffText = "No";
+            this.approval_PR.Properties.OnText = "Yes";
+            this.approval_PR.Size = new System.Drawing.Size(111, 20);
+            this.approval_PR.TabIndex = 0;
+            // 
+            // approval_Canvass
+            // 
+            this.approval_Canvass.Location = new System.Drawing.Point(193, 166);
+            this.approval_Canvass.Name = "approval_Canvass";
+            this.approval_Canvass.Properties.OffText = "No";
+            this.approval_Canvass.Properties.OnText = "Yes";
+            this.approval_Canvass.Size = new System.Drawing.Size(111, 20);
+            this.approval_Canvass.TabIndex = 0;
+            // 
+            // approval_PO
+            // 
+            this.approval_PO.Location = new System.Drawing.Point(193, 193);
+            this.approval_PO.Name = "approval_PO";
+            this.approval_PO.Properties.OffText = "No";
+            this.approval_PO.Properties.OnText = "Yes";
+            this.approval_PO.Size = new System.Drawing.Size(111, 20);
+            this.approval_PO.TabIndex = 0;
+            // 
+            // approval_Stockin
+            // 
+            this.approval_Stockin.Location = new System.Drawing.Point(193, 219);
+            this.approval_Stockin.Name = "approval_Stockin";
+            this.approval_Stockin.Properties.OffText = "No";
+            this.approval_Stockin.Properties.OnText = "Yes";
+            this.approval_Stockin.Size = new System.Drawing.Size(111, 20);
+            this.approval_Stockin.TabIndex = 0;
+            // 
+            // approval_Stockout
+            // 
+            this.approval_Stockout.Location = new System.Drawing.Point(193, 246);
+            this.approval_Stockout.Name = "approval_Stockout";
+            this.approval_Stockout.Properties.OffText = "No";
+            this.approval_Stockout.Properties.OnText = "Yes";
+            this.approval_Stockout.Size = new System.Drawing.Size(111, 20);
+            this.approval_Stockout.TabIndex = 0;
+            // 
+            // approval_InventoryAdjustment
+            // 
+            this.approval_InventoryAdjustment.Location = new System.Drawing.Point(193, 274);
+            this.approval_InventoryAdjustment.Name = "approval_InventoryAdjustment";
+            this.approval_InventoryAdjustment.Properties.OffText = "No";
+            this.approval_InventoryAdjustment.Properties.OnText = "Yes";
+            this.approval_InventoryAdjustment.Size = new System.Drawing.Size(111, 20);
+            this.approval_InventoryAdjustment.TabIndex = 0;
+            // 
+            // DirectEntry_MRF
+            // 
+            this.DirectEntry_MRF.EditValue = true;
+            this.DirectEntry_MRF.Location = new System.Drawing.Point(536, 113);
+            this.DirectEntry_MRF.Name = "DirectEntry_MRF";
+            this.DirectEntry_MRF.Properties.OffText = "No";
+            this.DirectEntry_MRF.Properties.OnText = "Yes";
+            this.DirectEntry_MRF.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_MRF.TabIndex = 0;
+            // 
+            // DirectEntry_PR
+            // 
+            this.DirectEntry_PR.EditValue = true;
+            this.DirectEntry_PR.Location = new System.Drawing.Point(536, 139);
+            this.DirectEntry_PR.Name = "DirectEntry_PR";
+            this.DirectEntry_PR.Properties.OffText = "No";
+            this.DirectEntry_PR.Properties.OnText = "Yes";
+            this.DirectEntry_PR.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_PR.TabIndex = 0;
+            // 
+            // DirectEntry_Canvass
+            // 
+            this.DirectEntry_Canvass.EditValue = true;
+            this.DirectEntry_Canvass.Location = new System.Drawing.Point(536, 166);
+            this.DirectEntry_Canvass.Name = "DirectEntry_Canvass";
+            this.DirectEntry_Canvass.Properties.OffText = "No";
+            this.DirectEntry_Canvass.Properties.OnText = "Yes";
+            this.DirectEntry_Canvass.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_Canvass.TabIndex = 0;
+            // 
+            // DirectEntry_PO
+            // 
+            this.DirectEntry_PO.EditValue = true;
+            this.DirectEntry_PO.Location = new System.Drawing.Point(536, 193);
+            this.DirectEntry_PO.Name = "DirectEntry_PO";
+            this.DirectEntry_PO.Properties.OffText = "No";
+            this.DirectEntry_PO.Properties.OnText = "Yes";
+            this.DirectEntry_PO.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_PO.TabIndex = 0;
+            // 
+            // DirectEntry_Stockin
+            // 
+            this.DirectEntry_Stockin.EditValue = true;
+            this.DirectEntry_Stockin.Location = new System.Drawing.Point(536, 219);
+            this.DirectEntry_Stockin.Name = "DirectEntry_Stockin";
+            this.DirectEntry_Stockin.Properties.OffText = "No";
+            this.DirectEntry_Stockin.Properties.OnText = "Yes";
+            this.DirectEntry_Stockin.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_Stockin.TabIndex = 0;
+            // 
+            // DirectEntry_Stockout
+            // 
+            this.DirectEntry_Stockout.EditValue = true;
+            this.DirectEntry_Stockout.Location = new System.Drawing.Point(536, 246);
+            this.DirectEntry_Stockout.Name = "DirectEntry_Stockout";
+            this.DirectEntry_Stockout.Properties.OffText = "No";
+            this.DirectEntry_Stockout.Properties.OnText = "Yes";
+            this.DirectEntry_Stockout.Size = new System.Drawing.Size(111, 20);
+            this.DirectEntry_Stockout.TabIndex = 0;
+            // 
+            // approval_ItemMaster
+            // 
+            this.approval_ItemMaster.EditValue = true;
+            this.approval_ItemMaster.Location = new System.Drawing.Point(182, 366);
+            this.approval_ItemMaster.Name = "approval_ItemMaster";
+            this.approval_ItemMaster.Properties.OffText = "No";
+            this.approval_ItemMaster.Properties.OnText = "Yes";
+            this.approval_ItemMaster.Size = new System.Drawing.Size(111, 20);
+            this.approval_ItemMaster.TabIndex = 0;
+            // 
+            // approval_Supplier
+            // 
+            this.approval_Supplier.EditValue = true;
+            this.approval_Supplier.Location = new System.Drawing.Point(182, 394);
+            this.approval_Supplier.Name = "approval_Supplier";
+            this.approval_Supplier.Properties.OffText = "No";
+            this.approval_Supplier.Properties.OnText = "Yes";
+            this.approval_Supplier.Size = new System.Drawing.Size(111, 20);
+            this.approval_Supplier.TabIndex = 0;
+            // 
+            // SystemSettings
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(761, 489);
+            this.Controls.Add(this.labelControl9);
+            this.Controls.Add(this.labelControl18);
+            this.Controls.Add(this.labelControl7);
+            this.Controls.Add(this.labelControl17);
+            this.Controls.Add(this.labelControl6);
+            this.Controls.Add(this.labelControl16);
+            this.Controls.Add(this.labelControl4);
+            this.Controls.Add(this.approval_Supplier);
+            this.Controls.Add(this.approval_InventoryAdjustment);
+            this.Controls.Add(this.approval_ItemMaster);
+            this.Controls.Add(this.DirectEntry_Stockout);
+            this.Controls.Add(this.approval_Stockout);
+            this.Controls.Add(this.DirectEntry_Stockin);
+            this.Controls.Add(this.approval_Stockin);
+            this.Controls.Add(this.DirectEntry_PO);
+            this.Controls.Add(this.approval_PO);
+            this.Controls.Add(this.DirectEntry_Canvass);
+            this.Controls.Add(this.approval_Canvass);
+            this.Controls.Add(this.DirectEntry_PR);
+            this.Controls.Add(this.approval_PR);
+            this.Controls.Add(this.DirectEntry_MRF);
+            this.Controls.Add(this.approval_MRF);
+            this.Controls.Add(this.labelControl11);
+            this.Controls.Add(this.labelControl15);
+            this.Controls.Add(this.labelControl10);
+            this.Controls.Add(this.labelControl14);
+            this.Controls.Add(this.labelControl5);
+            this.Controls.Add(this.labelControl1);
+            this.Controls.Add(this.labelControl13);
+            this.Controls.Add(this.labelControl8);
+            this.Controls.Add(this.labelControl3);
+            this.Controls.Add(this.labelControl12);
+            this.Controls.Add(this.labelControl2);
+            this.Controls.Add(this.barDockControlLeft);
+            this.Controls.Add(this.barDockControlRight);
+            this.Controls.Add(this.barDockControlBottom);
+            this.Controls.Add(this.barDockControlTop);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Name = "SystemSettings";
+            this.Text = "Settings";
+            ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Canvass.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_PO.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockin.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockout.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_InventoryAdjustment.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_MRF.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PR.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Canvass.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PO.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockin.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockout.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_ItemMaster.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_Supplier.Properties)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private DevExpress.XtraEditors.ToggleSwitch approval_MRF;
+        private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl2;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.LabelControl labelControl5;
+        private DevExpress.XtraEditors.LabelControl labelControl6;
+        private DevExpress.XtraEditors.LabelControl labelControl7;
+        private DevExpress.XtraEditors.LabelControl labelControl8;
+        private DevExpress.XtraEditors.LabelControl labelControl10;
+        private DevExpress.XtraEditors.LabelControl labelControl11;
+        private DevExpress.XtraEditors.LabelControl labelControl9;
+        private DevExpress.XtraBars.BarManager barManager1;
+        private DevExpress.XtraBars.Bar bar1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem2;
+        private DevExpress.XtraBars.Bar bar2;
+        private DevExpress.XtraBars.BarSubItem barSubItem1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem1;
+        private DevExpress.XtraBars.Bar bar3;
+        private DevExpress.XtraBars.BarDockControl barDockControlTop;
+        private DevExpress.XtraBars.BarDockControl barDockControlBottom;
+        private DevExpress.XtraBars.BarDockControl barDockControlLeft;
+        private DevExpress.XtraBars.BarDockControl barDockControlRight;
+        private DevExpress.XtraEditors.LabelControl labelControl18;
+        private DevExpress.XtraEditors.LabelControl labelControl17;
+        private DevExpress.XtraEditors.LabelControl labelControl16;
+        private DevExpress.XtraEditors.ToggleSwitch approval_Supplier;
+        private DevExpress.XtraEditors.ToggleSwitch approval_InventoryAdjustment;
+        private DevExpress.XtraEditors.ToggleSwitch approval_ItemMaster;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Stockout;
+        private DevExpress.XtraEditors.ToggleSwitch approval_Stockout;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Stockin;
+        private DevExpress.XtraEditors.ToggleSwitch approval_Stockin;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_PO;
+        private DevExpress.XtraEditors.ToggleSwitch approval_PO;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Canvass;
+        private DevExpress.XtraEditors.ToggleSwitch approval_Canvass;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_PR;
+        private DevExpress.XtraEditors.ToggleSwitch approval_PR;
+        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_MRF;
+        private DevExpress.XtraEditors.LabelControl labelControl15;
+        private DevExpress.XtraEditors.LabelControl labelControl14;
+        private DevExpress.XtraEditors.LabelControl labelControl13;
+        private DevExpress.XtraEditors.LabelControl labelControl12;
+    }
+}

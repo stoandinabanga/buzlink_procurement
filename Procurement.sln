@@ -37,6 +37,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Extensions", "..\bu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProcurementTesting", "ProcurementTesting\ProcurementTesting.csproj", "{879B1E82-FC20-4029-A5BF-0326F3C9396B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sales.Domain", "..\Sales\Sales.Domain\Sales.Domain.csproj", "{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -146,6 +148,12 @@ Global
 		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

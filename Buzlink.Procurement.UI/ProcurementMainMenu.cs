@@ -15,7 +15,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Windows.Forms; 
 
 namespace Buzlink.Procurement.UI 
 {
@@ -90,16 +90,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-
-                if (!success) Application.Exit(new CancelEventArgs(false));
+                if (!success ||  user==null) Application.Exit(new CancelEventArgs(false));
                 ProcurementModelCreators.CreateEntities(globalInfo.ProcurementContext());
                 AuthModelCreators.CreateEntities(globalInfo.CommonContext());
                 new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
                 new AuthDataManager().InitializedAll(globalInfo.CommonContext());
-
-                userlabel.Caption = user.FullName;
-                branchLabel.Caption = user.Branch.BranchName;
-
+                userlabel.Caption = user?.FullName ?? "";
+                branchLabel.Caption = user?.Branch?.BranchName;
                 login.Hide();
             }
             catch (Exception ex)
@@ -117,6 +114,7 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(new TileMenu());
         }
 
+
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
         {
             string str = DevExpress.LookAndFeel.UserLookAndFeel.Default.ActiveSkinName;
@@ -124,6 +122,7 @@ namespace Buzlink.Procurement.UI
             Properties.Settings.Default.Save();
         }
          
+
 
         private void barButtonItem6_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -157,7 +156,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new  Buzlink.HR.UI.DepartmentUI();
+            var frm = new DepartmentUI();
             DisplayForms.ViewForm(frm);
         }
 
@@ -253,8 +252,13 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new SystemSettings ();
-            DisplayForms.ViewForm(frm);
+            using (var command=new UCommand())
+            {
+                var controller = new AppSettingsController(command);
+                var appsettings = controller.FindAll().ToList();
+                var frm = new  ProcurementAppSettings(appsettings);
+                DisplayForms.ViewForm(frm);
+            }
         }
 
         private void barButtonItem26_ItemClick(object sender, ItemClickEventArgs e)

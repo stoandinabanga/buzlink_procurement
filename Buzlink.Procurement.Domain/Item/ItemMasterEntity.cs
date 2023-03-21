@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.Domain
         }
     }
 
+    [Table("packingentity", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PackingEntity:BaseEntity
     {
         public bool isBase { get; set; } 
