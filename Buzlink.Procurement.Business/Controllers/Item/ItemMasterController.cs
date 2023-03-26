@@ -28,7 +28,6 @@ namespace Buzlink.Procurement.Business
         public void FindDetail(ItemMasterEntity model )
         {
             model.Packings = new BindingList<PackingEntity>(service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{model.Id}'", "", ""));
-            model.Beginning = new BindingList<BeginningEntity>(service.repository.Where<BeginningEntity>($"{nameof(BeginningEntity.ItemId)}='{model.Id}'", "", ""));
         }
 
         public ItemMasterEntity FindOne(string Id)
@@ -67,66 +66,19 @@ namespace Buzlink.Procurement.Business
             model.User = DataManager.globalInfo.user.FullName;
             model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model);
-            service.repository.Delete<BeginningEntity>($"{nameof(BeginningEntity.ItemId)}='{model.Id}'");
-           
+
             if (model.Packings.Count == 0)
             {
                 model.Packings = new BindingList<PackingEntity>();
                 model.Packings.Add(new PackingEntity { isBase = true, Qty = 1, UoM = model.UoM });
             }
-
             foreach (var packing in model.Packings)
             {
                 packing.ItemId = model.Id;
                 service.repository.AddOrUpdate(packing);
             }
-
-            foreach (var packing in model.Beginning)
-            {
-                packing.ItemId = model.Id;
-                service.repository.Add(packing);
-            }
-
-            saveInventory(model );
             return main as T;
-        }
-
-        private void saveInventory(ItemMasterEntity model )
-        { 
-            var invItems = model.Beginning.Select(x => new InventoryDetailEntity
-            {
-                ItemId = model.Id,
-                ItemCode = model.Code,
-                ItemName = model.Description,
-                Price = 0,
-                Qty = x.Qty,
-                UoM = x.Unit,
-                Total = 0,
-                Converted = x.Converted,
-                ConversionFactor = x.ConversionFactor,
-                BaseUoM = x.BaseUoM,
-                Lot = "",
-                Brand =model.Brand,
-                Model = model.Model,
-                Serial = model.Serial
-            }).ToList();
-
-            var controller = new InventoryController(service);
-            var InventoryModel = controller.FindByTransId(model.Id, "Beginning");
-            if (InventoryModel == null) InventoryModel = new InventoryEntity();
-            InventoryModel.TransDate = model.cat;
-            InventoryModel.BranchId =  DataManager.globalInfo.user.Branch.BranchId;
-            InventoryModel.Type = "Beginning";
-            InventoryModel.TransId = model.Id;
-            InventoryModel.Reference = "";
-            InventoryModel.UserId = model.UserId;
-            InventoryModel.User = model.User;
-            InventoryModel.Remarks = "";
-            InventoryModel.Items = invItems;
-            Transaction.ValidateAndSaveEntity(controller, InventoryModel);
-
-        }
-
+        } 
         private ItemMasterEntity FindByName(string name)
         {
             return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Description)}='{name.Trim().RSQ()}'", "", "").FirstOrDefault();

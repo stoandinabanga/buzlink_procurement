@@ -39,6 +39,9 @@ namespace Buzlink.Procurement.Domain
     public class InventoryDetailEntity:BaseEntity
     {
         public string MainId { get; set; }
+        public DateTime TransDate { get; set; }
+        public string Reference  { get; set; }
+        public string Type   { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
@@ -57,6 +60,8 @@ namespace Buzlink.Procurement.Domain
         public string Model { get; set; }
         public string Serial { get; set; }
         public int sorting { get; set; }
+        [NotMapped]
+        public double Running  { get; set; }
 
     }
 }

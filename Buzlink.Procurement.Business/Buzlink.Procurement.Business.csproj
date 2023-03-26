@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controllers\InventoryController.cs" />
+    <Compile Include="Controllers\Item\BeginningController.cs" />
     <Compile Include="Controllers\Item\PackingController.cs" />
     <Compile Include="Controllers\MaterialRequestController.cs" />
     <Compile Include="Controllers\StockOutController.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
     <Compile Include="Helpers\Msg.cs" />
     <Compile Include="Helpers\UoW.cs" />
+    <Compile Include="Interfaces\IBeginningController.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
     <Compile Include="Interfaces\IItemMasterController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />

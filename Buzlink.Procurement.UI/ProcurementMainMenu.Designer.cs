@@ -87,6 +87,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(this.components);
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.menuComponent1 = new Buzlink.Procurement.UI.Components.MenuComponent();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemProgressBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabbedMdiManager1)).BeginInit();
@@ -627,11 +628,21 @@ namespace Buzlink.Procurement.UI
             this.timer1.Interval = 1000;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
+            // menuComponent1
+            // 
+            this.menuComponent1.Label = "MRF";
+            this.menuComponent1.Location = new System.Drawing.Point(97, 172);
+            this.menuComponent1.Name = "menuComponent1";
+            this.menuComponent1.Picture = ((System.Drawing.Image)(resources.GetObject("menuComponent1.Picture")));
+            this.menuComponent1.Size = new System.Drawing.Size(152, 120);
+            this.menuComponent1.TabIndex = 5;
+            // 
             // ProcurementMainMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(828, 506);
+            this.Controls.Add(this.menuComponent1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
@@ -711,5 +722,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarStaticItem branchLabel;
         private DevExpress.XtraBars.BarButtonItem timelabel;
         private System.Windows.Forms.Timer timer1;
+        private Components.MenuComponent menuComponent1;
     }
 }

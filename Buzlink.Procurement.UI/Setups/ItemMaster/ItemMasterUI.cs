@@ -128,6 +128,7 @@ namespace Buzlink.Procurement.UI
             }
             var frm = new AddPacking(selectedModel);
             DisplayForms.ViewFormDialog(frm);
+
         }
 
         void findDetails()
@@ -172,6 +173,12 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+             var frm = new CreateBeginning(); 
+             DisplayForms.ViewForm(frm);
         }
 
         private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)

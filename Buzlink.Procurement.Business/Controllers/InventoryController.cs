@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Domain;
 using Repository;
 using System;
@@ -23,16 +24,19 @@ namespace Buzlink.Procurement.Business
             //var companyId = DataManager.globalInfo.user.Branch.CompanyId;
             return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.TransId)}='{transId}' and {nameof(InventoryEntity.Type)}='{type}'", "", "")
                 .FirstOrDefault();
-        }
-
-        public IList<InventoryEntity> FindAll( )
+        } 
+        public IList<InventoryReportModel> FindByBranch(string branchId)
         {
             var companyId = DataManager.globalInfo.user.Branch.CompanyId;
-            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.companyId)}='{companyId}'", "","");
+            var data = service.repository.Datasource($"CALL LoadItemInventory('{companyId}','{branchId}')");
+            return data.ToList<InventoryReportModel>();
         }
-        public IList<InventoryEntity> FindByBranch(string branchId)
+
+        public IList<InventoryDetailEntity> FindStockCard(string branchId,string itemId,int page,int take)
         {
-            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.BranchId)}='{branchId}'", "", "");
+            var companyId = DataManager.globalInfo.user.Branch.CompanyId;
+            var data = service.repository.Datasource($"CALL LoadStockCard('{companyId}','{branchId}','{itemId}','{page}','{take}')");
+            return data.ToList<InventoryDetailEntity>();
         }
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
@@ -49,11 +53,15 @@ namespace Buzlink.Procurement.Business
             foreach (var item in model.Items)
             {
                 item.MainId = main.Id;
+                item.TransDate = model.TransDate;
+                item.Reference = model.Reference;
+                item.Type = model.Type;
                 item.sorting = counter;
                 service.repository.Add(item);
                 counter += 1;
             }
             return main;
-        }  
+        }
+
     }
 }

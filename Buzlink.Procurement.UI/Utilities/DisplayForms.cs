@@ -20,8 +20,7 @@ namespace Buzlink.Procurement.UI
             if ( parent!=null)
                 frm.Show(parent);
             else
-                frm.Show();
-
+                frm.Show(); 
         }
         public static void ViewFormFloat(Form frm, Form parent = null)
         {

@@ -44,9 +44,7 @@ namespace Buzlink.Procurement.UI
             {
                 Msg.Error(ex);
             }
-
         }
-
         void clear() {
             model = new PackingEntity();
             spinEdit1.Value =0;
@@ -74,13 +72,14 @@ namespace Buzlink.Procurement.UI
                     Msg.Inform("You are not allowed to update this uom.");
                     return;
                 }
+
                 //check if this UoM is already Used
                 using (var command = new UCommand())
                 {
-                    var data = command.repository.FindOneWhere<InventoryDetailEntity>($"itemId='{SelectedModel.ItemId}' and BaseUoM='{SelectedModel.UoM}' or UoM='{SelectedModel.UoM}'", "BaseUoM,UoM");
-                    if (data!=null)
+                    var data = command.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.checkUsage('{SelectedModel.UoM.RSQ()}','{SelectedModel.ItemId}')");
+                    if (data.Rows.Count>0)
                     {
-                        Msg.Inform("UoM is already used cannot modify.");
+                        Msg.Inform("Unit is already used cannot modify.");
                         return;
                     }
                 }
@@ -105,7 +104,7 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command=new UCommand(false,false))
                 {
-                    var models = command.repository.Where<PackingEntity>($"itemId='{ItemModel.Id}' and isBase='False'", "", "");
+                    var models = command.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{ItemModel.Id}' and {nameof(PackingEntity.isBase)}='False'", "", "");
                     gridControl1.DataSource = models;
                 }
             }
@@ -117,17 +116,25 @@ namespace Buzlink.Procurement.UI
        void remove()
         {
             if (!Msg.ContinueDeleting()) return;
-            model = gridView1.GetFocusedRow() as PackingEntity;
-            if (model.isBase)
+           var  dataModel = gridView1.GetFocusedRow() as PackingEntity;
+            if (dataModel.isBase)
             {
                 Msg.Inform("You are not allowed to remove this uom.");
                 return;
             }
-            using (var command=new UCommand())
+
+            using (var command = new UCommand())
             {
-                command.repository.SoftDelete(model);
+                var data = command.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.checkUsage('{dataModel.UoM.RSQ()}','{dataModel.ItemId}')");
+                if (data.Rows.Count > 0)
+                {
+                    Msg.Inform("Unit is already used cannot remove.");
+                    return;
+                }
+
+                command.repository.SoftDelete(dataModel);
                 if (command.Commit()) clear();
-            }
+            } 
         }
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {

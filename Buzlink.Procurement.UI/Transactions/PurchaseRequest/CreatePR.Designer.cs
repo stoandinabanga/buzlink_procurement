@@ -490,6 +490,8 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.transDate.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.transDate.Properties.ReadOnly = true;
+            this.transDate.Properties.UseReadOnlyAppearance = false;
             this.transDate.Size = new System.Drawing.Size(291, 20);
             this.transDate.TabIndex = 1;
             // 
@@ -498,6 +500,8 @@ namespace Buzlink.Procurement.UI
             this.reference.Location = new System.Drawing.Point(101, 44);
             this.reference.MenuManager = this.barManager1;
             this.reference.Name = "reference";
+            this.reference.Properties.ReadOnly = true;
+            this.reference.Properties.UseReadOnlyAppearance = false;
             this.reference.Size = new System.Drawing.Size(291, 20);
             this.reference.TabIndex = 0;
             // 

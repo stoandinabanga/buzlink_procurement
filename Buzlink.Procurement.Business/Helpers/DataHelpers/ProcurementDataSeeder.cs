@@ -31,7 +31,7 @@ namespace Buzlink.Procurement.Business
                     {
                          new ItemTypeEntity(){  Description="Inventory"},
                          new ItemTypeEntity(){  Description="Non-Inventory"},
-                          new ItemTypeEntity(){  Description="Fixed Assets"},
+                         new ItemTypeEntity(){  Description="Fixed Assets"},
                     };
                     foreach (var item in types)
                     {

@@ -45,14 +45,23 @@ namespace Buzlink.Procurement.UI
             this.repoItemUoMEmty = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
+            this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colcode = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridColumn6 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colqty = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.coluom = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colrrqty = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colrruom = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.total = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.otherDetails = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.colLot = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colBrand = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colModel = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.colSerial = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colremarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.xcol = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
@@ -121,15 +130,6 @@ namespace Buzlink.Procurement.UI
             this.barDockControl1 = new DevExpress.XtraBars.BarDockControl();
             this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.colModel = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colSerial = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colBrand = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colLot = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.otherDetails = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockInDetailEntityBindingSource)).BeginInit();
@@ -278,6 +278,15 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.OptionsView.ShowGroupPanel = false;
             this.bandedGridView1.CustomRowCellEdit += new DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventHandler(this.bandedGridView1_CustomRowCellEdit);
             // 
+            // gridBand2
+            // 
+            this.gridBand2.Columns.Add(this.colcode);
+            this.gridBand2.Columns.Add(this.gridColumn2);
+            this.gridBand2.Columns.Add(this.gridColumn6);
+            this.gridBand2.Name = "gridBand2";
+            this.gridBand2.VisibleIndex = 0;
+            this.gridBand2.Width = 345;
+            // 
             // colcode
             // 
             this.colcode.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
@@ -318,6 +327,17 @@ namespace Buzlink.Procurement.UI
             this.gridColumn6.Visible = true;
             this.gridColumn6.Width = 73;
             // 
+            // gridBand1
+            // 
+            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand1.Caption = "Balance";
+            this.gridBand1.Columns.Add(this.colqty);
+            this.gridBand1.Columns.Add(this.coluom);
+            this.gridBand1.Name = "gridBand1";
+            this.gridBand1.VisibleIndex = 1;
+            this.gridBand1.Width = 202;
+            // 
             // colqty
             // 
             this.colqty.AppearanceCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
@@ -347,6 +367,18 @@ namespace Buzlink.Procurement.UI
             this.coluom.OptionsColumn.ReadOnly = true;
             this.coluom.Visible = true;
             this.coluom.Width = 123;
+            // 
+            // gridBand3
+            // 
+            this.gridBand3.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand3.Caption = "Received";
+            this.gridBand3.Columns.Add(this.colrrqty);
+            this.gridBand3.Columns.Add(this.colrruom);
+            this.gridBand3.Columns.Add(this.total);
+            this.gridBand3.Name = "gridBand3";
+            this.gridBand3.VisibleIndex = 2;
+            this.gridBand3.Width = 224;
             // 
             // colrrqty
             // 
@@ -382,6 +414,61 @@ namespace Buzlink.Procurement.UI
             this.total.OptionsColumn.AllowEdit = false;
             this.total.OptionsColumn.ReadOnly = true;
             this.total.Visible = true;
+            // 
+            // otherDetails
+            // 
+            this.otherDetails.AppearanceHeader.Options.UseTextOptions = true;
+            this.otherDetails.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.otherDetails.Caption = "Other Details";
+            this.otherDetails.Columns.Add(this.colLot);
+            this.otherDetails.Columns.Add(this.colBrand);
+            this.otherDetails.Columns.Add(this.colModel);
+            this.otherDetails.Columns.Add(this.colSerial);
+            this.otherDetails.Name = "otherDetails";
+            this.otherDetails.VisibleIndex = 3;
+            this.otherDetails.Width = 300;
+            // 
+            // colLot
+            // 
+            this.colLot.AppearanceHeader.Options.UseTextOptions = true;
+            this.colLot.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colLot.FieldName = "Lot";
+            this.colLot.Name = "colLot";
+            this.colLot.Visible = true;
+            // 
+            // colBrand
+            // 
+            this.colBrand.AppearanceHeader.Options.UseTextOptions = true;
+            this.colBrand.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colBrand.FieldName = "Brand";
+            this.colBrand.Name = "colBrand";
+            this.colBrand.Visible = true;
+            // 
+            // colModel
+            // 
+            this.colModel.AppearanceHeader.Options.UseTextOptions = true;
+            this.colModel.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colModel.FieldName = "Model";
+            this.colModel.Name = "colModel";
+            this.colModel.Visible = true;
+            // 
+            // colSerial
+            // 
+            this.colSerial.AppearanceHeader.Options.UseTextOptions = true;
+            this.colSerial.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colSerial.FieldName = "Serial";
+            this.colSerial.Name = "colSerial";
+            this.colSerial.Visible = true;
+            // 
+            // gridBand4
+            // 
+            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand4.Columns.Add(this.colremarks);
+            this.gridBand4.Columns.Add(this.xcol);
+            this.gridBand4.Name = "gridBand4";
+            this.gridBand4.VisibleIndex = 4;
+            this.gridBand4.Width = 149;
             // 
             // colremarks
             // 
@@ -836,6 +923,8 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.transDate.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.transDate.Properties.ReadOnly = true;
+            this.transDate.Properties.UseReadOnlyAppearance = false;
             this.transDate.Size = new System.Drawing.Size(315, 20);
             this.transDate.TabIndex = 1;
             // 
@@ -843,6 +932,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.reference.Location = new System.Drawing.Point(101, 45);
             this.reference.Name = "reference";
+            this.reference.Properties.ReadOnly = true;
+            this.reference.Properties.UseReadOnlyAppearance = false;
             this.reference.Size = new System.Drawing.Size(315, 20);
             this.reference.TabIndex = 0;
             // 
@@ -1066,93 +1157,6 @@ namespace Buzlink.Procurement.UI
             this.treeListColumn4.Name = "treeListColumn4";
             this.treeListColumn4.Visible = true;
             this.treeListColumn4.VisibleIndex = 1;
-            // 
-            // colModel
-            // 
-            this.colModel.AppearanceHeader.Options.UseTextOptions = true;
-            this.colModel.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colModel.FieldName = "Model";
-            this.colModel.Name = "colModel";
-            this.colModel.Visible = true;
-            // 
-            // colSerial
-            // 
-            this.colSerial.AppearanceHeader.Options.UseTextOptions = true;
-            this.colSerial.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colSerial.FieldName = "Serial";
-            this.colSerial.Name = "colSerial";
-            this.colSerial.Visible = true;
-            // 
-            // colBrand
-            // 
-            this.colBrand.AppearanceHeader.Options.UseTextOptions = true;
-            this.colBrand.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colBrand.FieldName = "Brand";
-            this.colBrand.Name = "colBrand";
-            this.colBrand.Visible = true;
-            // 
-            // colLot
-            // 
-            this.colLot.AppearanceHeader.Options.UseTextOptions = true;
-            this.colLot.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colLot.FieldName = "Lot";
-            this.colLot.Name = "colLot";
-            this.colLot.Visible = true;
-            // 
-            // gridBand2
-            // 
-            this.gridBand2.Columns.Add(this.colcode);
-            this.gridBand2.Columns.Add(this.gridColumn2);
-            this.gridBand2.Columns.Add(this.gridColumn6);
-            this.gridBand2.Name = "gridBand2";
-            this.gridBand2.VisibleIndex = 0;
-            this.gridBand2.Width = 345;
-            // 
-            // gridBand1
-            // 
-            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand1.Caption = "Balance";
-            this.gridBand1.Columns.Add(this.colqty);
-            this.gridBand1.Columns.Add(this.coluom);
-            this.gridBand1.Name = "gridBand1";
-            this.gridBand1.VisibleIndex = 1;
-            this.gridBand1.Width = 202;
-            // 
-            // gridBand3
-            // 
-            this.gridBand3.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand3.Caption = "Received";
-            this.gridBand3.Columns.Add(this.colrrqty);
-            this.gridBand3.Columns.Add(this.colrruom);
-            this.gridBand3.Columns.Add(this.total);
-            this.gridBand3.Name = "gridBand3";
-            this.gridBand3.VisibleIndex = 2;
-            this.gridBand3.Width = 224;
-            // 
-            // otherDetails
-            // 
-            this.otherDetails.AppearanceHeader.Options.UseTextOptions = true;
-            this.otherDetails.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.otherDetails.Caption = "Other Details";
-            this.otherDetails.Columns.Add(this.colLot);
-            this.otherDetails.Columns.Add(this.colBrand);
-            this.otherDetails.Columns.Add(this.colModel);
-            this.otherDetails.Columns.Add(this.colSerial);
-            this.otherDetails.Name = "otherDetails";
-            this.otherDetails.VisibleIndex = 3;
-            this.otherDetails.Width = 300;
-            // 
-            // gridBand4
-            // 
-            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand4.Columns.Add(this.colremarks);
-            this.gridBand4.Columns.Add(this.xcol);
-            this.gridBand4.Name = "gridBand4";
-            this.gridBand4.VisibleIndex = 4;
-            this.gridBand4.Width = 149;
             // 
             // CreateStockIn
             // 

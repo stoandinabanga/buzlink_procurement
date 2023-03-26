@@ -32,14 +32,10 @@ namespace Buzlink.Procurement.Domain
 
         public string UserId { get; set; }
         public string User { get; set; }
-
         public BindingList<PackingEntity> Packings  { get; set; }
-        public BindingList<BeginningEntity> Beginning   { get; set; }
-
         public ItemMasterEntity()
         {
             Packings = new BindingList<PackingEntity>();
-            Beginning = new BindingList<BeginningEntity>();
         }
     }
 
@@ -56,7 +52,12 @@ namespace Buzlink.Procurement.Domain
     [Table("beginning", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class BeginningEntity : BaseEntity
     {
+        public string Type  { get; set; }
+        public string Class   { get; set; }
+        public string branchId  { get; set; }
         public string ItemId  { get; set; }
+        public string Code  { get; set; }
+        public string Description   { get; set; }
         public double Qty { get; set; }
         public string Unit { get; set; }
         public double ConversionFactor { get; set; }

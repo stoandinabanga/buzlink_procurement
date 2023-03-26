@@ -1,15 +1,9 @@
 ﻿using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
-using DevExpress.XtraEditors;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI
@@ -17,7 +11,6 @@ namespace Buzlink.Procurement.UI
     public partial class CreateItem : DevExpress.XtraEditors.XtraForm
     {
         private ItemMasterEntity model;
-        private PackingEntity packingModel;
         public CreateItem()
         {
             InitializeComponent();
@@ -28,28 +21,24 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             clear();
             this.model = model;
-            gridControl2.DataSource = model.Packings;
             UoM.EditValue = model.UoM;
             UoM.Enabled = model.Packings.Count > 0 ? false : true;
             UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
             code.ReadOnly = !string.IsNullOrEmpty(model.Code);
             code.Text = model.Code;
-
             description.Text = model.Description;
             generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.TypeId;
-          
+
             //modeltxt.Text = model.Model;
             //brandtxt.Text = model.Brand;
             //serrialOption.Checked = model.Serialized;
             //serialTxt.Text = model.Serial;
-
             reorderChck.Checked = model.MonitorROP;
             reorderPoint.EditValue= model.ReorderPoint;
             withexpr.Checked = model.WithExpiry;
             statusToggle.IsOn = model.Status == "Active";
-            
         } 
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -154,11 +143,6 @@ namespace Buzlink.Procurement.UI
         {
             reorderPoint.Enabled = reorderChck.Checked;
             reorderPoint.Value = !reorderChck.Checked ? 0 : reorderPoint.Value;
-        }
-
-        private void repositoryItemButtonEdit1_ButtonClick_1(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
-        {
-
         }
     }
 }

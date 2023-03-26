@@ -139,16 +139,16 @@
     <Compile Include="Reports\IncomingStocks.Designer.cs">
       <DependentUpon>IncomingStocks.cs</DependentUpon>
     </Compile>
-    <Compile Include="Reports\InventoryForecast.cs">
+    <Compile Include="Reports\Inventory\InventoryForecast.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Reports\InventoryForecast.Designer.cs">
+    <Compile Include="Reports\Inventory\InventoryForecast.Designer.cs">
       <DependentUpon>InventoryForecast.cs</DependentUpon>
     </Compile>
-    <Compile Include="Reports\InventoryReport.cs">
+    <Compile Include="Reports\Inventory\InventoryReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Reports\InventoryReport.Designer.cs">
+    <Compile Include="Reports\Inventory\InventoryReport.Designer.cs">
       <DependentUpon>InventoryReport.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\ItemForReorder.cs">
@@ -198,6 +198,12 @@
     </Compile>
     <Compile Include="Setups\ItemMaster\AddPacking.Designer.cs">
       <DependentUpon>AddPacking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\ItemMaster\CreateBeginning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\ItemMaster\CreateBeginning.Designer.cs">
+      <DependentUpon>CreateBeginning.cs</DependentUpon>
     </Compile>
     <Compile Include="Setups\ItemMaster\CreateItem.cs">
       <SubType>Form</SubType>
@@ -441,14 +447,15 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="Reports\IncomingStocks.resx">
       <DependentUpon>IncomingStocks.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\InventoryForecast.resx">
+    <EmbeddedResource Include="Reports\Inventory\InventoryForecast.resx">
       <DependentUpon>InventoryForecast.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\InventoryReport.resx">
+    <EmbeddedResource Include="Reports\Inventory\InventoryReport.resx">
       <DependentUpon>InventoryReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\ItemForReorder.resx">
@@ -474,6 +481,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\AddPacking.resx">
       <DependentUpon>AddPacking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\ItemMaster\CreateBeginning.resx">
+      <DependentUpon>CreateBeginning.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\CreateItem.resx">
       <DependentUpon>CreateItem.cs</DependentUpon>
@@ -592,12 +602,14 @@
     <None Include="Properties\DataSources\Buzlink.Common.Domain.ProcurementAppSettings.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.SCHEMA.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.Transaction.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.BeginningEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPODetailModel.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPOMainModel.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryReportModel.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemClassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemMasterEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemTypeEntity.datasource" />
@@ -695,6 +707,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Notes.txt" />
+    <None Include="Resources\336171014_236315965429646_1539291486811631059_n.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
