@@ -14,6 +14,8 @@ namespace Buzlink.Procurement.Domain
     public  class SupplierEntity: BaseEntity
     {
         [MaxLength(100)]
+        public string Code { get; set; }
+        [MaxLength(100)]
         public string TradeName { get; set; }
         [MaxLength(100)]
         public string BusinessName  { get; set; }
@@ -37,6 +39,9 @@ namespace Buzlink.Procurement.Domain
         public string SEC { get; set; }
         [MaxLength(20)]
         public string Reg2303 { get; set; }
+
+        public string UserId { get; set; }
+        public string User { get; set; }
 
         public SupplierEntity()
         {

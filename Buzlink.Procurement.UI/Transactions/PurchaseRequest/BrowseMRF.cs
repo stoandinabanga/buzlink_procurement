@@ -1,6 +1,7 @@
 ﻿using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using System;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -75,7 +76,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new MaterialRequestController(command);
-                model.Items = controller.FindForPRORStockOutDetail(model.Id).ToList();
+                model.Items =    new  BindingList<MaterialRequestDetailEntity>(controller.FindForPRORStockOutDetail(model.Id));
             }
         }
 

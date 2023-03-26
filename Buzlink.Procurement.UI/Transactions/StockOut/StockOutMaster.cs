@@ -42,7 +42,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    model.Items = controller.FindDetail(model.Id).ToList();
+                    model.Items = new BindingList<StockOutDetailEntity>(controller.FindDetail(model.Id));
                 }
             }
             catch (Exception ex)
@@ -92,7 +92,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    model.Items = controller.FindDetail(model.Id).ToList();
+                    model.Items = new BindingList<StockOutDetailEntity>(controller.FindDetail(model.Id));
                 }
             }
             catch (Exception ex)

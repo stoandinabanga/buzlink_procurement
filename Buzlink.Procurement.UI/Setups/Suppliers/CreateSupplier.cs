@@ -26,7 +26,9 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
             clear();
+            barButtonItem5.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             this.model = model;
+            code.Text = model.Code;
             tradename.Text = model.TradeName;
             businessName.Text = model.BusinessName;
             contactName.Text = model.ContactName;
@@ -42,7 +44,6 @@ namespace Buzlink.Procurement.UI
             SEC.Text = model.SEC;
             Reg2303.Text = model.Reg2303;
             address.Text = model.Address;
-
 
         }
 
@@ -68,6 +69,12 @@ namespace Buzlink.Procurement.UI
             SEC.Text = "";
             Reg2303.Text = "";
             address.Text = "";
+            barButtonItem5.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+            using (var command=new UCommand())
+            {
+                var controller = new SupplierController(command);
+                code.Text = controller.getCode();
+            }
         }
 
         void save()
@@ -77,6 +84,7 @@ namespace Buzlink.Procurement.UI
                 if (!dxValidationProvider1.Validate()) return;
                 if (!Msg.ContinueSaving()) return;
 
+                model.Code = code.Text;
                 model.TradeName = tradename.Text;
                 model.BusinessName =  businessName.Text== "" ? model.TradeName : businessName.Text;
                 model.ContactName = contactName.Text;

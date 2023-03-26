@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -21,11 +22,24 @@ namespace Buzlink.Procurement.Domain
         public string Type { get; set; }
         public string Storage { get; set; }
         public bool WithExpiry { get; set; }
-        public List<PackingEntity> Packings  { get; set; }
+        public bool MonitorROP  { get; set; }
+        public bool Serialized   { get; set; }
+        public double ReorderPoint  { get; set; }
+
+        public string Brand { get; set; }
+        public string Model { get; set; }
+        public string Serial  { get; set; }
+
+        public string UserId { get; set; }
+        public string User { get; set; }
+
+        public BindingList<PackingEntity> Packings  { get; set; }
+        public BindingList<BeginningEntity> Beginning   { get; set; }
 
         public ItemMasterEntity()
         {
-            Packings = new List<PackingEntity>();
+            Packings = new BindingList<PackingEntity>();
+            Beginning = new BindingList<BeginningEntity>();
         }
     }
 
@@ -37,5 +51,16 @@ namespace Buzlink.Procurement.Domain
         public double Qty { get; set; }
         public string UoM  { get; set; }
         public decimal SellingPrice  { get; set; }
+    }
+
+    [Table("beginning", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public class BeginningEntity : BaseEntity
+    {
+        public string ItemId  { get; set; }
+        public double Qty { get; set; }
+        public string Unit { get; set; }
+        public double ConversionFactor { get; set; }
+        public double Converted { get; set; }
+        public string BaseUoM { get; set; }
     }
 }

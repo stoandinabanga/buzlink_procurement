@@ -13,6 +13,5 @@ namespace Buzlink.Procurement.Business
                new SupplierManager(command).Load();
             }
         }
-
     }
 }

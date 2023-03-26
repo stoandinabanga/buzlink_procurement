@@ -59,8 +59,9 @@
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
     <Compile Include="Helpers\DataHelpers\BranchManager.cs" />
+    <Compile Include="Helpers\DataHelpers\ProcurementDataSeeder.cs" />
     <Compile Include="Helpers\DataHelpers\ItemMasterManager.cs" />
-    <Compile Include="Helpers\ProcurementModelCreators.cs" />
+    <Compile Include="Helpers\DataHelpers\ProcurementModelCreators.cs" />
     <Compile Include="Helpers\DataHelpers\ProcurementDataManager.cs" />
     <Compile Include="Helpers\DataHelpers\SupplierManager.cs" />
     <Compile Include="Helpers\Msg.cs" />
@@ -85,7 +86,7 @@
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />
     <Compile Include="ObjectValidators\CanvassValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseRequestValidator.cs" />
-    <Compile Include="ObjectValidators\ItemMasterValidator.cs" />
+    <Compile Include="ObjectValidators\SupplierValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemClassValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemMasterValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemTypeValidator.cs" />

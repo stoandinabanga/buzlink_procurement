@@ -116,19 +116,7 @@ namespace Buzlink.Procurement.UI
 
         private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            try
-            {
-                var view = sender as GridView;
-                selectedModel = view.GetFocusedRow() as ItemMasterEntity;
-                using (var command = new UCommand())
-                {
-                    var loader = new ItemMasterController(command);
-                    selectedModel.Packings = loader.FindDetail(selectedModel.Id).ToList();
-                }
-            }
-            catch (Exception ex)
-            {
-            }
+            findDetails();
         }
 
         private void barButtonItem13_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -142,16 +130,43 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormDialog(frm);
         }
 
-        private void gridView1_RowCellClick(object sender, RowCellClickEventArgs e)
+        void findDetails()
         {
             try
             {
-                var view = sender as GridView;
+                var view = gridView1;
                 selectedModel = view.GetFocusedRow() as ItemMasterEntity;
                 using (var command = new UCommand())
                 {
-                    var loader = new ItemMasterController(command);
-                    selectedModel.Packings =loader.FindDetail(selectedModel.Id).ToList();
+                    new ItemMasterController(command).FindDetail(selectedModel);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+
+        }
+        private void gridView1_RowCellClick(object sender, RowCellClickEventArgs e)
+        {
+            findDetails();
+        }
+
+        private void gridView1_RowStyle(object sender, RowStyleEventArgs e)
+        {
+         try
+            {
+                GridView  view  = sender as GridView;
+                if (e.RowHandle < 0) return;
+                var status = view.GetRowCellValue(e.RowHandle, "Status").ToString();
+                if(status=="For Approval" || status == "For_Approval")
+                {
+                    e.Appearance.BackColor = Color.Pink;
+                    e.Appearance.ForeColor = Color.White;
+                }
+                else if (status != "Active")
+                {
+                    e.Appearance.BackColor = Color.Gray;
+                    e.Appearance.ForeColor = Color.White;
                 }
             }
             catch (Exception ex)

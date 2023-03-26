@@ -71,7 +71,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand()) 
             {
                 var  controller = new PurchaseRequestController(command);
-                prmodel.Items=controller.FindDetail(prmodel.Id).ToList();
+                prmodel.Items= new BindingList<PurchaseRequestDetailEntity>(controller.FindDetail(prmodel.Id));
             }
         }
 

@@ -40,8 +40,5 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.FindOne<ItemClassEntity>(Id, "");
         }
-
-
     }
-
 }

@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
@@ -49,13 +50,16 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
         public bool IsAwarded   { get; set; } 
-        public List<CanvassDetailEntity> Items { get; set; }
-        public List<CanvassDetailEntity> Awarded { get; set; }
+        public BindingList<CanvassDetailEntity> Items { get; set; }
+        public BindingList<CanvassDetailEntity> Awarded { get; set; }
+
+        public string UserId { get; set; }
+        public string User { get; set; }
 
         public CanvassEntity()
         {
-            Items = new List<CanvassDetailEntity>();
-            Awarded  = new List<CanvassDetailEntity>();
+            Items = new BindingList<CanvassDetailEntity>();
+            Awarded = new BindingList<CanvassDetailEntity>();
             Status = "For Approval";
         } 
     }
@@ -63,7 +67,7 @@ namespace Buzlink.Procurement.Domain
     [Table("canvass_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class CanvassDetailEntity : BaseEntity
     {
-        public string CanvassId  { get; set; } 
+        public string MainId  { get; set; } 
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
@@ -98,6 +102,8 @@ namespace Buzlink.Procurement.Domain
         public decimal AwardTotal1 { get; set; }
         public decimal AwardTotal2 { get; set; }
         public decimal AwardTotal3 { get; set; }
+
+        public int sorting { get; set; }
     }
 }
 

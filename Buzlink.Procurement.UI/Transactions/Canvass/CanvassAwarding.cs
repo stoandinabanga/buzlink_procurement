@@ -37,7 +37,7 @@ namespace Buzlink.Procurement.UI
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
                 this.model = model;
-                GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
+                GridControl3.DataSource = model.Items;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;

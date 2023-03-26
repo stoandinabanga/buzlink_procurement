@@ -14,8 +14,8 @@ namespace Buzlink.Procurement.UI
 {
     public partial class ProcurementAppSettings : DevExpress.XtraEditors.XtraForm
     {
-        private List<AppSettings> settings;
-        public ProcurementAppSettings(List<AppSettings> settings)
+        private List<AppSettingsEntity > settings;
+        public ProcurementAppSettings(List<AppSettingsEntity > settings)
         {
             InitializeComponent();
             clear();
@@ -24,24 +24,26 @@ namespace Buzlink.Procurement.UI
         }
         void clear()
         {
-            settings = new List<AppSettings>();
-            settings.Add(new AppSettings("Approval", "MRF", false));
-            settings.Add(new AppSettings("Approval", "PR", false));
-            settings.Add(new AppSettings("Approval", "Canvass", false));
-            settings.Add(new AppSettings("Approval", "PO", false));
-            settings.Add(new AppSettings("Approval", "StockIn", false));
-            settings.Add(new AppSettings("Approval", "StockOut", false));
-            settings.Add(new AppSettings("Approval", "InventoryAdjustment", false));
-            settings.Add(new AppSettings("Approval", "ItemMaster", false));
-            settings.Add(new AppSettings("Approval", "Supplier", false));
+            settings = new List<AppSettingsEntity >();
+            settings.Add(new AppSettingsEntity ("Approval", "MRF", false));
+            settings.Add(new AppSettingsEntity ("Approval", "PR", false));
+            settings.Add(new AppSettingsEntity ("Approval", "Canvass", false));
+            settings.Add(new AppSettingsEntity ("Approval", "PO", false));
+            settings.Add(new AppSettingsEntity ("Approval", "StockIn", false));
+            settings.Add(new AppSettingsEntity ("Approval", "StockOut", false));
+            settings.Add(new AppSettingsEntity ("Approval", "InventoryAdjustment", false));
+            settings.Add(new AppSettingsEntity ("Approval", "ItemMaster", false));
+            settings.Add(new AppSettingsEntity ("Approval", "Supplier", false));
 
-            settings.Add(new AppSettings("DirectEntry", "MRF", true));
-            settings.Add(new AppSettings("DirectEntry", "PR", true));
-            settings.Add(new AppSettings("DirectEntry", "Canvass", true));
-            settings.Add(new AppSettings("DirectEntry", "PO", true));
-            settings.Add(new AppSettings("DirectEntry", "StockIn", true));
-            settings.Add(new AppSettings("DirectEntry", "StockOut", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "MRF", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "PR", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "Canvass", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "PO", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "StockIn", true));
+            settings.Add(new AppSettingsEntity ("DirectEntry", "StockOut", true));
+            settings.Add(new AppSettingsEntity ("Other", "StockInSupplier", true));
             setComponent();
+
         }
         void setValue(string group,string description,bool value)
         {
@@ -49,7 +51,7 @@ namespace Buzlink.Procurement.UI
             if (item != null) item.value = value;
             if (item == null)
             {
-                item = new AppSettings() { group =  group, Description = description, value = value };
+                item = new AppSettingsEntity () { group =  group, Description = description, value = value };
                 settings.Add(item);
             }
         }
@@ -71,6 +73,8 @@ namespace Buzlink.Procurement.UI
             setValue("DirectEntry", "PO", DirectEntry_PO.IsOn);
             setValue("DirectEntry", "StockIn", DirectEntry_Stockin.IsOn);
             setValue("DirectEntry", "StockOut", DirectEntry_Stockout.IsOn);
+
+            setValue("Other", "StockInSupplier", StockInSupplierRequired.IsOn);
         }
         void setComponent()
         {
@@ -92,6 +96,9 @@ namespace Buzlink.Procurement.UI
                 DirectEntry_PO.IsOn = settings.FirstOrDefault(x => x.group == "DirectEntry" && x.Description == "PO")?.value ?? true;
                 DirectEntry_Stockin.IsOn = settings.FirstOrDefault(x => x.group == "DirectEntry" && x.Description == "StockIn")?.value ?? true;
                 DirectEntry_Stockout.IsOn = settings.FirstOrDefault(x => x.group == "DirectEntry" && x.Description == "StockOut")?.value ?? true;
+
+                StockInSupplierRequired.IsOn = settings.FirstOrDefault(x => x.group == "Other" && x.Description == "StockInSupplier")?.value ?? true;
+
             }
             catch (Exception ex)
             {

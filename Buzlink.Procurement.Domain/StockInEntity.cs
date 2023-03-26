@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -19,10 +20,11 @@ namespace Buzlink.Procurement.Domain
         public string PRReference     { get; set; }
         public string CanvassReference      { get; set; }
 
-        public int type { get; set; }//1=Direct|2=PO3=Transfer 
+        public int type { get; set; }//Direct:0,PO:1,TRANSFER:2 
         public string typeId  { get; set; }//PO/Transfer
         public string typeReference { get; set; }
-
+        public string UserId { get; set; }
+        public string User { get; set; }
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string  BranchId { get; set; } 
@@ -30,6 +32,7 @@ namespace Buzlink.Procurement.Domain
         public string SupplierId { get; set; }
         public string SupplierName { get; set; }
 
+      
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -41,17 +44,12 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
   
-        public List<StockInDetailEntity> Items { get; set; }
+        public BindingList<StockInDetailEntity> Items { get; set; }
         public StockInEntity()
         {
-            Items = new List<StockInDetailEntity>();
+            Items = new BindingList<StockInDetailEntity>();
             Status = "For Approval";
-        }
-        public StockInEntity(string status="For Approval")
-        {
-            Items = new List<StockInDetailEntity>();
-            Status = status;
-        }
+        } 
     }
 
     [Table("stockin_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
@@ -68,12 +66,20 @@ namespace Buzlink.Procurement.Domain
         public string Remarks  { get; set; }
         public bool IsOpen  { get; set; }
 
+        public string Lot { get; set; }
+        public string Brand { get; set; }
+        public string Model { get; set; }
+        public string Serial { get; set; }
+
+
         //Received Info
         public double ReceivedQty { get; set; }
+
         public string ReceivedUoM { get; set; }
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+        public int sorting { get; set; }
 
     }
 }

@@ -12,5 +12,6 @@ namespace Buzlink.Procurement.Domain
     public  class  ItemTypeEntity:BaseEntity
     {
         public string Description { get; set; }
+
     }
 }

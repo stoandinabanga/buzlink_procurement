@@ -10,7 +10,10 @@ namespace Buzlink.Procurement.Business
         {
             using (var command = new UoW(context))
             {
-                command.repository.FindOne<MaterialRequestEntity>("", "");
+
+                command.repository.FindOne<ItemTypeEntity>("", "");
+                command.repository.FindOne<ItemMasterEntity>("", "");
+                command.repository.FindOne<ItemClassEntity>("", "");
                 command.repository.FindOne<MaterialRequestDetailEntity>("", "");
                 command.repository.FindOne<PurchaseRequestEntity>("", "");
                 command.repository.FindOne<PurchaseRequestDetailEntity>("", "");

@@ -36,45 +36,44 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear();
-            this.model = model;
+
             switch (model.type)
             {
                 case 0:
-                    pooptions.Checked = true; 
+                    directOption.Checked = true;
                     break;
                 case 1:
-                    transferOption.Checked = true;
+                    pooptions.Checked = true;
                     break;
                 case 2:
-                    directOption.Checked = true;
+                    transferOption.Checked = true;
                     break;
                 default:
                     directOption.Checked = true;
                     break;
             }
-            optionSelected(); 
-            poReference.Text = model.typeReference;
+            this.model = model;
+            //var type = directOption.Checked ? STOCKINTYPE.DIRECT : pooptions.Checked ? STOCKINTYPE.PO : STOCKINTYPE.TRANSFER;
+
+            gridControl1.DataSource = model.Items;
             branch.EditValue = model.BranchId;
             branch.Enabled = false;
+            TransactionReference.Text = model.typeReference;
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             supplier.EditValue = model.SupplierId;
             remarks.Text = model.Remarks;
-            gridControl1.DataSource = new BindingList<StockInDetailEntity>(model.Items);
             preparedname.Text = model.PreparedBy;
             preparedPosition.Text = model.PreparedPosition;
             preparedDate.DateTime = model.PreparedDate;
             approvername.EditValue = model.ApprovedById;
             approverPosition.Text = model.ApprovedPosition;
             approvedDate.DateTime = model.ApprovedDate;
-
             if (model.Status == "Approved")
             {
                 approvername.Enabled = false;
                 approverPosition.Enabled = false;
             }
-
-
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
@@ -117,22 +116,29 @@ namespace Buzlink.Procurement.UI
 
         private void directOption_CheckedChanged(object sender, EventArgs e)
         {
-            clear();
+            if (directOption.Checked) clear();
         }
 
         void optionSelected()
-        { 
+        {
+            model.typeId = "";
+            model.typeReference = "";
+            TransactionReference.Text = "";
+
             bool isDirect = directOption.Checked;
             gridBand1.Visible = !isDirect;
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
             colqty.OptionsColumn.ShowInCustomizationForm = !isDirect;
             coluom.OptionsColumn.ShowInCustomizationForm = !isDirect;
+            barButtonItem17.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
             xcol.Visible = isDirect;
             branch.Enabled = isDirect;
             supplier.Enabled = isDirect;
+            supplier.ItemIndex = -1;
             bandedGridView1.OptionsView.NewItemRowPosition = isDirect ?  DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom : DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.None;
             gridBand1.Caption = isDirect ? "" : pooptions.Checked ? "PO" :  "Transfer";
-            gridBand1.Visible = !isDirect;
+            gridBand1.Visible = !isDirect; 
+            TransactionReference.Enabled = isDirect;  
             poNo.Text = pooptions.Checked ? "PO#" : transferOption.Checked ?  "Transfer#" : "--";
             for (int i = 0; i < bandedGridView1.Columns.Count-1; i++)
             {
@@ -145,17 +151,7 @@ namespace Buzlink.Procurement.UI
                 } 
                 currentCol.OptionsColumn.ReadOnly = !isDirect;
                 currentCol.OptionsColumn.AllowEdit = isDirect;
-            }
-            if (isDirect)
-            {
-                poReference.Enabled = false;
-                poReference.Text = "";
-                model.typeId =   "";
-                model.typeReference = "";
-                poReference.Text = model.typeReference; 
-            }
-            //if (pooptions.Checked || transferOption.Checked)
-            //    BrowseTransaction();
+            }  
         }
 
         void clear()
@@ -171,7 +167,7 @@ namespace Buzlink.Procurement.UI
                 transDate.DateTime = DateTime.Today;
                 branch.EditValue = "";
                 branch.Enabled =  true;
-
+                supplier.ItemIndex = -1;
                 total.OptionsColumn.ReadOnly = true;
                 total.OptionsColumn.AllowEdit = false;
                 colqty.OptionsColumn.ReadOnly = true;
@@ -179,7 +175,7 @@ namespace Buzlink.Procurement.UI
                 coluom.OptionsColumn.ReadOnly = true;
                 coluom.OptionsColumn.AllowEdit = false;
 
-                poReference.EditValue = "";
+                TransactionReference.Text = "";
                 remarks.Text = "";
                 preparedname.Text = globalInfo.user().FullName;
                 preparedPosition.Text = globalInfo.user().Position;
@@ -206,9 +202,7 @@ namespace Buzlink.Procurement.UI
 
         bool validateRR()
         {
-            if (directOption.Checked) return true;
             //model.Items.RemoveAll(x=>x.ReceivedQty==0);
-
             if (model.Items.Count==0)
             {
                 Msg.Critical("No items to receive");
@@ -219,7 +213,20 @@ namespace Buzlink.Procurement.UI
             {
                 Msg.Critical("Cannot proceed zero quantity.");
                 return false;
-            } 
+            }
+            //if ( pooptions.Checked &&  string.IsNullOrWhiteSpace(supplier.EditValue.ToStringObject()))
+            //{
+            //    Msg.Critical("Supplier is required");
+            //    return false;
+            //}
+
+            //var IsSupplierRequire =  DataManager.globalInfo.AppSettings.FirstOrDefault(x => x.group == "Other" && x.Description == "StockInSupplier")?.value ?? false;
+            //if (IsSupplierRequire && directOption.Checked  && string.IsNullOrWhiteSpace(supplier.EditValue.ToStringObject()))
+            //{
+            //    Msg.Critical("Supplier is required");
+            //    return false;
+            //}
+
             //foreach (var item in  model.Items)
             //{
             //    if(item.ReceivedQty> item.BalanceQty)
@@ -228,7 +235,8 @@ namespace Buzlink.Procurement.UI
             //        return false;
             //    }
             //}
-          return true;
+
+            return true;
 
         }
         void save()
@@ -241,13 +249,13 @@ namespace Buzlink.Procurement.UI
                 var type= directOption.Checked ? STOCKINTYPE.DIRECT : pooptions.Checked ? STOCKINTYPE.PO : STOCKINTYPE.TRANSFER;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
+                if(directOption.Checked) model.typeReference = TransactionReference.Text;
                 model.Remarks = remarks.Text;
-
                 model.type = (int)type;
+
                 model.BranchId = branch.EditValue.ToStringObject() ;
                 model.SupplierId = supplier.EditValue.ToStringObject();
                 model.SupplierName = supplier.Text;
-
 
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
@@ -303,7 +311,7 @@ namespace Buzlink.Procurement.UI
                 transferForm.Close();
                 transferOption.Checked = true;
                 remarks.Text = transfer.Remarks;
-                poReference.Text = transfer.Reference; 
+                TransactionReference.Text = transfer.Reference; 
                 branch.EditValue = transfer.BranchId;
                 branch.Enabled = false;
                 model.Remarks = transfer.Remarks;
@@ -355,7 +363,7 @@ namespace Buzlink.Procurement.UI
                 POFORM.Close();
                 pooptions.Checked = true;
                 remarks.Text = po.Remarks;
-                poReference.Text = po.Reference;
+                TransactionReference.Text = po.Reference;
                 supplier.EditValue = po.SupplierId;
                 branch.EditValue = po.BranchId;
                 branch.Enabled = false;
@@ -412,12 +420,12 @@ namespace Buzlink.Procurement.UI
 
         private void transferOption_CheckedChanged(object sender, EventArgs e)
         {
-            clear(); 
+            if(transferOption.Checked)  clear(); 
         }
 
         private void pooptions_CheckedChanged(object sender, EventArgs e)
         {
-            clear(); 
+            if (pooptions.Checked) clear();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

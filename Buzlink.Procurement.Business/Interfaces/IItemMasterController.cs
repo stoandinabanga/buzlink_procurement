@@ -7,9 +7,8 @@ using System.Linq;
 namespace Buzlink.Procurement.Business
 {
     public interface ISupplierController : IValidateAndSaveEntity,
-    IFind<SupplierEntity>,
+        IFind<SupplierEntity>,
         IUpdateStatus<SupplierEntity>
     { 
-    
     }
 }

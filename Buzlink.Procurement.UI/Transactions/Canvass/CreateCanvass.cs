@@ -302,7 +302,7 @@ namespace Buzlink.Procurement.UI
                 model.MRFReference = PR.MRFReference;
                 model.Remarks = PR.Remarks;
                 remarks.Text = model.Remarks;
-                PR.Items.ForEach(item =>
+                PR.Items.ToList().ForEach(item =>
                 {
                     model.Items.Add(new CanvassDetailEntity
                     {

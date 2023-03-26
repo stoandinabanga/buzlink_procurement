@@ -10,6 +10,8 @@ namespace Buzlink.Procurement.Business
 {
     public interface IInventoryController<T> : IValidateAndSaveEntity 
     {
-        IList<T> FindAll(string branchId);
+        IList<T> FindAll();
+        IList<T> FindByBranch(string branchId);
+
     }
 }

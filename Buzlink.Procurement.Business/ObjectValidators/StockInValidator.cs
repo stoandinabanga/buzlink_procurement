@@ -11,10 +11,10 @@ namespace Buzlink.Procurement.Business
     internal class StockInValidator : AbstractValidator<StockInEntity>
     {
         public StockInValidator()
-        { 
-             RuleFor(e => e.TransDate)
-            .NotEmpty()
-            .NotNull() ;
+        {
+            RuleFor(e => e.TransDate)
+           .NotEmpty()
+           .NotNull();
 
             RuleFor(e => e.Reference)
            .NotEmpty()
@@ -24,11 +24,19 @@ namespace Buzlink.Procurement.Business
            .NotEmpty()
            .NotNull();
 
+            //PO
+            When(e => e.type == 1, () => {
+                RuleFor(e => e.SupplierId)
+                .NotEmpty().WithMessage("Supplier is required")
+                .NotNull().WithMessage("Supplier is required");
+            });
 
-            RuleFor(e => e.SupplierId)
-           .NotEmpty()
-           .NotNull();
-
+            //Direct
+            When(e => e.type == 0 && DataManager.AppSettingsManager.GetAppSettingsValue("Other","StockInSupplier"), () => {
+                 RuleFor(e => e.SupplierId)
+                .NotEmpty().WithMessage("Supplier is required")
+                .NotNull().WithMessage("Supplier is required");
+            });
             RuleForEach(model => model.Items).SetValidator(new StockInChildValidator());
         }
     }

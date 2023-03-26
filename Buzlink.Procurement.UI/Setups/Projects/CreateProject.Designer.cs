@@ -418,6 +418,7 @@ namespace Buzlink.Procurement.UI
             // 
             // panelControl2
             // 
+            this.panelControl2.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panelControl2.Controls.Add(this.spinEdit3);
             this.panelControl2.Controls.Add(this.dateEdit2);
             this.panelControl2.Controls.Add(this.dateEdit1);

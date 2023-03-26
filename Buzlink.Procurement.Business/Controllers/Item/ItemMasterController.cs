@@ -1,7 +1,10 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.InfrastructureJDAO;
 using Buzlink.Procurement.Domain;
 using Repository;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace Buzlink.Procurement.Business
@@ -15,16 +18,19 @@ namespace Buzlink.Procurement.Business
         }
         public IList<ItemMasterEntity> FindAll( )
         {
-            return service.repository.FindAll<ItemMasterEntity>("", $" Code ASC,Description ASC");
+            return service.repository.FindAll<ItemMasterEntity>("", $"{nameof(ItemMasterEntity.Type)},{nameof(ItemMasterEntity.Code)},{nameof(ItemMasterEntity.Description)}");
         }
         public IList<ItemMasterEntity> FindAllActive()
         {
-            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Status)}='Active'", "",$" Code ASC,Description ASC");
+            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Status)}='Active'", "", $"{nameof(ItemMasterEntity.Type)},{nameof(ItemMasterEntity.Code)},{nameof(ItemMasterEntity.Description)}");
         }
-        public IList<PackingEntity> FindDetail(string mainId)
+
+        public void FindDetail(ItemMasterEntity model )
         {
-             return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
+            model.Packings = new BindingList<PackingEntity>(service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{model.Id}'", "", ""));
+            model.Beginning = new BindingList<BeginningEntity>(service.repository.Where<BeginningEntity>($"{nameof(BeginningEntity.ItemId)}='{model.Id}'", "", ""));
         }
+
         public ItemMasterEntity FindOne(string Id)
         {
             return service.repository.FindOne<ItemMasterEntity>(Id, "");
@@ -38,26 +44,96 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Where<ItemMasterEntity>(param, "", order);
         }
+
+       public string getCode()
+        {
+            var table = service.repository.GetSchema(new ItemMasterEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(ItemMasterEntity.Code)})+1 FROM {table}");
+            return $"{counter.ToString().PadLeft(6, '0')}";
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as ItemMasterEntity;
+            var model = entity as ItemMasterEntity; 
+            if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code)) 
+                model.Code = getCode();
+
             var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            
-            var checkItem = service.repository.Where<ItemMasterEntity>($"Id!='{model.Id}' and (Code='{model.Code.Trim().ToLower()}' or Description='{model.Description.Trim().ToLower()}')", "Code", "");
-            if (checkItem.Count > 0) throw new System.Exception("Code or Description is already exist", null);
-            
-            var main = service.repository.AddOrUpdate(entity);
+            var findName = FindByName(model.Description);
+            if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Description)} is already exist.", null);
+            var findCode  = FindByCode(model.Code);
+            if (findCode != null && model.Id != findCode.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Code)} is already exist.", null);
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model);
+            service.repository.Delete<BeginningEntity>($"{nameof(BeginningEntity.ItemId)}='{model.Id}'");
            
             if (model.Packings.Count == 0)
             {
-                model.Packings = new List<PackingEntity>();
-                model.Packings.Add(new PackingEntity { isBase = true, ItemId = model.Id, Qty = 1, UoM = model.UoM });
+                model.Packings = new BindingList<PackingEntity>();
+                model.Packings.Add(new PackingEntity { isBase = true, Qty = 1, UoM = model.UoM });
             }
-            model.Packings.ForEach(packing => service.repository.AddOrUpdate(packing));
-            return main;
 
-        } 
+            foreach (var packing in model.Packings)
+            {
+                packing.ItemId = model.Id;
+                service.repository.AddOrUpdate(packing);
+            }
 
+            foreach (var packing in model.Beginning)
+            {
+                packing.ItemId = model.Id;
+                service.repository.Add(packing);
+            }
+
+            saveInventory(model );
+            return main as T;
+        }
+
+        private void saveInventory(ItemMasterEntity model )
+        { 
+            var invItems = model.Beginning.Select(x => new InventoryDetailEntity
+            {
+                ItemId = model.Id,
+                ItemCode = model.Code,
+                ItemName = model.Description,
+                Price = 0,
+                Qty = x.Qty,
+                UoM = x.Unit,
+                Total = 0,
+                Converted = x.Converted,
+                ConversionFactor = x.ConversionFactor,
+                BaseUoM = x.BaseUoM,
+                Lot = "",
+                Brand =model.Brand,
+                Model = model.Model,
+                Serial = model.Serial
+            }).ToList();
+
+            var controller = new InventoryController(service);
+            var InventoryModel = controller.FindByTransId(model.Id, "Beginning");
+            if (InventoryModel == null) InventoryModel = new InventoryEntity();
+            InventoryModel.TransDate = model.cat;
+            InventoryModel.BranchId =  DataManager.globalInfo.user.Branch.BranchId;
+            InventoryModel.Type = "Beginning";
+            InventoryModel.TransId = model.Id;
+            InventoryModel.Reference = "";
+            InventoryModel.UserId = model.UserId;
+            InventoryModel.User = model.User;
+            InventoryModel.Remarks = "";
+            InventoryModel.Items = invItems;
+            Transaction.ValidateAndSaveEntity(controller, InventoryModel);
+
+        }
+
+        private ItemMasterEntity FindByName(string name)
+        {
+            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Description)}='{name.Trim().RSQ()}'", "", "").FirstOrDefault();
+        }
+        private ItemMasterEntity FindByCode(string code)
+        {
+            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Code)}='{code.Trim().RSQ()}'", "", "").FirstOrDefault();
+        }
     }
 }

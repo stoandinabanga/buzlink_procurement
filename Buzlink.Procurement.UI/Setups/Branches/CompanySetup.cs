@@ -50,12 +50,14 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueSaving()) return;
+                bool created = false;
                 var isNew = model.Id == "";
                 model.Description = description.Text;
                 model.TIN = TIN.Text;
                 model.Email = email.Text;
                 model.Contact = contact.Text;
                 model.Address = address.Text;
+                model.Type = "Company";
 
                 using (var command = new UCommand())
                 {
@@ -70,7 +72,7 @@ namespace Buzlink.Procurement.UI
                     mainBranch.ParentId = model.Id;
 
                     mainBranch.Code = "MAIN";
-                    mainBranch.Type = "BRANCH";
+                    mainBranch.Type = "Branch";
                     mainBranch.IsMain = true;
 
                     mainBranch.Description = model.Description;
@@ -82,26 +84,32 @@ namespace Buzlink.Procurement.UI
                     command.repository.FindOne<UserBranch>("-1", "");
                     if (isNew)
                     {
-                            var foundUser = new User();
-                            foundUser.EmployeeId = "-1";
-                            foundUser.Username = "Admin";
-                            foundUser.password = "Admin";
-                            foundUser.Position = "Admin";
-                            foundUser.FullName = "Admin";
-                            foundUser.IsHidden = true;
-                            foundUser.Branches = new  List<UserBranch>();
-                            foundUser.Branches.Add(new UserBranch
-                            {
-                                BranchId = mainBranch.Id,
-                                BranchName = mainBranch.Description,
-                                CompanyId = model.Id
-                            });
-                            Transaction.ValidateAndSaveEntity(userController, foundUser);
+                        var foundUser = new User();
+                        foundUser.EmployeeId = "-1";
+                        foundUser.Username = "Admin";
+                        foundUser.password = "BVfuDYhoUDURNw5NkmB2xg==";
+                        foundUser.password2 = "mNQXZh6ZHWVh+Jwnfis8dQTypou31+o=";
+                        foundUser.Position = "Admin";
+                        foundUser.FullName = "Admin";
+                        foundUser.IsHidden = true;
+                        foundUser.Branches = new  List<UserBranch>();
+                        foundUser.Branches.Add(new UserBranch
+                        {
+                            BranchId = mainBranch.Id,
+                            BranchName = mainBranch.Description,
+                            CompanyId = model.Id
+                        });
+
+                        //Transaction.ValidateAndSaveEntity(userController, foundUser);
+                        userController.AddDefault(foundUser);
                     }
-                    if (command.Commit())
-                    {
-                        OnCompanyCreated?.Invoke( true, model);
-                    }
+                    created = command.Commit(); 
+                }
+
+                if (created)
+                {
+                    OnCompanyCreated?.Invoke(true, model);
+                    DialogResult = DialogResult.OK;
                 }
             }
             catch (Exception ex)
@@ -134,6 +142,12 @@ namespace Buzlink.Procurement.UI
             {
                 OnCompanyCreated?.Invoke(false, null);
             }
+        }
+
+        private void CompanySetup_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+                SendKeys.Send("{TAB}");
         }
     }
 }

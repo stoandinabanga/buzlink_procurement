@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    internal class ItemMasterValidator : AbstractValidator<ItemMasterEntity>
+    public class ItemMasterValidator : AbstractValidator<ItemMasterEntity>
     {
         public ItemMasterValidator()
         {
@@ -36,8 +36,17 @@ namespace Buzlink.Procurement.Business
            .NotNull().NotNull().WithMessage("Invalid Type")
            ;
 
+            When(e => e.MonitorROP, () =>
+            {
+                RuleFor(e => e.ReorderPoint)
+                .NotEmpty().WithMessage("Enter Reorder Point value")
+                .NotNull().WithMessage("Enter Reorder Point value")
+                .GreaterThan(0).WithMessage("Enter Reorder Point value")
+                ;
+            });
+
             //RuleForEach(e => e.Packings)
-            //    .SetValidator(new PackingValidator());
+            // .SetValidator(new PackingValidator());
 
         }
     }

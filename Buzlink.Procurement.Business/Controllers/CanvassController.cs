@@ -1,5 +1,5 @@
 ﻿using Buzlink.Common.Domain;
-using Buzlink.Extensions;
+using Buzlink.Extensions; 
 using Buzlink.Procurement.Domain;
 using Repository;
 using System;
@@ -18,17 +18,26 @@ namespace Buzlink.Procurement.Business
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as CanvassEntity;
+            var model = entity as CanvassEntity; 
             var res = new CanvassValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main=service.repository.AddOrUpdate(entity);
-            service.repository.Delete<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.CanvassId)}='{model.Id}'");
+            
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id; 
+            var main =service.repository.AddOrUpdate(model);
+
+            service.repository.Delete<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.MainId)}='{model.Id}'");
+            var counter = 0;
             foreach (var item in model.Items)
             {
-                item.CanvassId = model.Id;
+                item.MainId = main.Id;
+                item.sorting = counter;
                 service.repository.Add(item);
+                counter += 1;
             }
 
+            //Close PR
             if (!string.IsNullOrWhiteSpace(model.PRId))
             {
                 var prController = new PurchaseRequestController(service);
@@ -39,7 +48,7 @@ namespace Buzlink.Procurement.Business
                     Transaction.ValidateAndSaveEntity(prController, pr);
                 }
             }
-            return main;
+            return main as T;
         }
 
         public IList<CanvassEntity> FindAll()
@@ -48,7 +57,9 @@ namespace Buzlink.Procurement.Business
         }
         public string GetReference()
         {
-            return "CN";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1   FROM canvass WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"CNVS{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
 
         public IList<CanvassEntity> FindByStatus(string branchId, string status)
@@ -78,13 +89,14 @@ namespace Buzlink.Procurement.Business
          
         public CanvassEntity UpdateStatus(CanvassEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
 
         public CanvassEntity FindDetails(CanvassEntity model)
         {
             if (model == null) return null;
-            model.Items =  service.repository.Where<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.CanvassId)}='{model.Id}'", "", "");
+            var items = service.repository.Where<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.MainId)}='{model.Id}'", "",  nameof(CanvassDetailEntity.sorting));
+            model.Items = new System.ComponentModel.BindingList<CanvassDetailEntity>(items);
             model.Awarded = model.Items;
             return model;
         }

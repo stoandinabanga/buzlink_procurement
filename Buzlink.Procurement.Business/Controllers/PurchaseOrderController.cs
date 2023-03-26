@@ -16,19 +16,26 @@ namespace Buzlink.Procurement.Business
         }
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as PurchaseOrderEntity;
+            var model = entity as PurchaseOrderEntity; 
             if (model.Id == "") model.Reference = GetReference();
             var res = new PurchaseOrderValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main= service.repository.AddOrUpdate(entity);
+
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model);
+             
             service.repository.Delete<PurchaseOrderDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{model.Id}'");
+            var counter = 0;
             foreach (var item in model.Items)
             {
-                item.Id = "";
-                item.MainId = model.Id;
+                item.MainId = main.Id;
+                item.sorting = counter;
                 service.repository.Add(item);
+                counter += 1;
             }
-            return main ;
+            return main as T ;
         }
         public IList<PurchaseOrderEntity> FindAll()
         {
@@ -37,7 +44,9 @@ namespace Buzlink.Procurement.Business
          
         public string GetReference()
         {
-            return "PO";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM po WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"PO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
 
         public IList<PurchaseOrderEntity> Where(string param, string order)
@@ -62,11 +71,11 @@ namespace Buzlink.Procurement.Business
 
         public IList<PurchaseOrderDetailEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<PurchaseOrderDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", "");
+            return service.repository.Where<PurchaseOrderDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
         }
         public PurchaseOrderEntity UpdateStatus(PurchaseOrderEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
 
         public List<PurchaseOrderEntity> FindByStatus(string branchId, string status)

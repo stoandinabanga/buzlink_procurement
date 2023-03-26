@@ -15,26 +15,64 @@ namespace Buzlink.Procurement.Business
         } 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as StockInEntity;
+            var model = entity as StockInEntity; 
             var res = new StockInValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main= service.repository.AddOrUpdate(model);
 
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model); 
+             
             service.repository.Delete<StockInDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{model.Id}'");
             //SAVE DETAILS
+            var counter = 0;
             foreach (var item in model.Items)
             {
-                if (item.ReceivedQty == 0) continue;
                 item.MainId = main.Id;
-                service.repository.AddOrUpdate(item);
+                item.sorting = counter;
+                service.repository.Add(item);
+                counter += 1;
             }
-
-            //TODO SAVE INVENTORY
-            //Database.ValidateAndSaveEntity(new InventoryController(service), new InventoryEntity
-            //{
-            //    ItemId = item.ItemId,
-            //})
+            saveInventory(model);
             return main as T;
+
+        } 
+
+        private void saveInventory(StockInEntity model)
+        {
+            var invItems = model.Items.Select(x => new InventoryDetailEntity
+            {
+                ItemId = x.ItemId,
+                ItemCode = x.ItemCode,
+                ItemName = x.ItemName,
+                Price = x.Price,
+                Qty = x.ReceivedQty,
+                UoM = x.ReceivedUoM,
+                Total = (decimal)x.ReceivedQty * x.Price,
+                Converted = x.Converted,
+                ConversionFactor = x.ConversionFactor,
+                BaseUoM = x.BaseUoM,
+                Lot=x.Lot,
+                Brand=x.Brand,
+                Model=x.Model,
+                Serial=x.Serial
+            }).ToList();
+
+            var invController = new InventoryController(service);
+            var InventoryModel =  invController.FindByTransId(model.Id, "StockIn");
+            if (InventoryModel == null) InventoryModel = new InventoryEntity();
+            InventoryModel.TransDate = model.TransDate;
+            InventoryModel.  BranchId =  model.BranchId;
+            InventoryModel.  Type = "StockIn";
+            InventoryModel.  TransId = model.Id;
+            InventoryModel.  Reference = model.Reference;
+            InventoryModel.  UserId = model.UserId;
+            InventoryModel.  User = model.User;
+            InventoryModel.  Remarks = "";
+            InventoryModel.Items = invItems;
+            Transaction.ValidateAndSaveEntity(invController, InventoryModel);
+
         }
 
         public IList<StockInEntity> FindAll()
@@ -43,7 +81,9 @@ namespace Buzlink.Procurement.Business
         }
         public string GetReference()
         {
-            return "REF";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM stock_in WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"STI{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
         public IList<StockInEntity> Where(string param, string order)
         {
@@ -63,16 +103,17 @@ namespace Buzlink.Procurement.Business
         }
         public IList<StockInDetailEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<StockInDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", "");
+            return service.repository.Where<StockInDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
         }
         public StockInEntity UpdateStatus(StockInEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
         public IList<StockInEntity> FindByStatus(string branchId, string status)
         {
             var models = service.repository.Where<StockInEntity>($"{nameof(StockInEntity.Status)}='{status}' and {nameof(StockInEntity.BranchId)} like '{branchId}'", "", "");
             return models;
         }
+
     }
 }

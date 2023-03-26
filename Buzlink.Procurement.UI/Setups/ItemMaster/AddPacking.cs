@@ -35,7 +35,7 @@ namespace Buzlink.Procurement.UI
                 model.UoM = textEdit1.Text;
                 model.ItemId = ItemModel.Id;
                 using (var command = new UCommand())
-                {
+                { 
                     Transaction.ValidateAndSaveEntity(new PackingController(command), model);
                     if (command.Commit()) clear();
                 }
@@ -67,13 +67,25 @@ namespace Buzlink.Procurement.UI
         private void gridView1_DoubleClick(object sender, EventArgs e)
         {
             try
-            {
-                model = gridView1.GetFocusedRow() as PackingEntity;
-                if (model.isBase)
+            { 
+                var SelectedModel = gridView1.GetFocusedRow() as PackingEntity;
+                if (SelectedModel.isBase)
                 {
                     Msg.Inform("You are not allowed to update this uom.");
                     return;
                 }
+                //check if this UoM is already Used
+                using (var command = new UCommand())
+                {
+                    var data = command.repository.FindOneWhere<InventoryDetailEntity>($"itemId='{SelectedModel.ItemId}' and BaseUoM='{SelectedModel.UoM}' or UoM='{SelectedModel.UoM}'", "BaseUoM,UoM");
+                    if (data!=null)
+                    {
+                        Msg.Inform("UoM is already used cannot modify.");
+                        return;
+                    }
+                }
+
+                model = SelectedModel;
                 textEdit1.Text = model.UoM;
                 spinEdit1.Value =(decimal)model.Qty;
             }
@@ -111,13 +123,11 @@ namespace Buzlink.Procurement.UI
                 Msg.Inform("You are not allowed to remove this uom.");
                 return;
             }
-
             using (var command=new UCommand())
             {
                 command.repository.SoftDelete(model);
                 if (command.Commit()) clear();
             }
-
         }
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {

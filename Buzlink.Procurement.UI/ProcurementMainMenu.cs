@@ -24,6 +24,7 @@ namespace Buzlink.Procurement.UI
         public delegate void progressHandler(int i);
         private progressHandler handler;
         private Login login;
+        private CompanySetup companySetup;
 
         private void UpdateProgressBar(int i)
         {
@@ -57,15 +58,15 @@ namespace Buzlink.Procurement.UI
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle(Properties.Settings.Default.theme);
             string str = Properties.Settings.Default.theme;
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
+          
             using (var command=new UCommand())
             {
-                var cc = new CompanyController(command);
-                var companies= cc.FindAll();
+                var companies= new CompanyController(command).FindAll();
                 if (companies.Count() == 0)
                 {
-                    var newc = new CompanySetup();
-                    newc.OnCompanyCreated += Newc_OnCompanyCreated; ;
-                    DisplayForms.ViewFormDialog(newc, this);
+                    companySetup = new CompanySetup();
+                    companySetup.OnCompanyCreated += companySetup_OnCompanyCreated; ;
+                    DisplayForms.ViewFormDialog(companySetup, this);
                     return;
                 }
             }
@@ -75,13 +76,13 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormDialog(login);
         }
 
-        private void Newc_OnCompanyCreated(bool success, BranchEntity company)
+        private void  companySetup_OnCompanyCreated(bool success, BranchEntity company)
         {
             if (!success) Application.Exit(new CancelEventArgs(false));
             if (company != null)
             {
                 login = new Login();
-                login.OnLogin += Login_OnLogin;
+                login.OnLogin += Login_OnLogin; 
                 DisplayForms.ViewFormDialog(login);
             }
         }
@@ -93,8 +94,10 @@ namespace Buzlink.Procurement.UI
                 if (!success ||  user==null) Application.Exit(new CancelEventArgs(false));
                 ProcurementModelCreators.CreateEntities(globalInfo.ProcurementContext());
                 AuthModelCreators.CreateEntities(globalInfo.CommonContext());
+                ProcurementDataSeeder.Seed(globalInfo.ProcurementContext());
                 new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
                 new AuthDataManager().InitializedAll(globalInfo.CommonContext());
+              
                 userlabel.Caption = user?.FullName ?? "";
                 branchLabel.Caption = user?.Branch?.BranchName;
                 login.Hide();
@@ -298,6 +301,11 @@ namespace Buzlink.Procurement.UI
         private void timer1_Tick(object sender, EventArgs e)
         {
             timelabel.Caption = DateTime.Now.ToString().ToUpper();
+        }
+
+        private void barButtonItem20_ItemClick(object sender, ItemClickEventArgs e)
+        {
+
         }
     }
 }

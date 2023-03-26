@@ -1,6 +1,7 @@
 ﻿using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -63,6 +64,23 @@ namespace Buzlink.Procurement.UI
         private void SuppliersMaster_Load(object sender, EventArgs e)
         {
             FinSuppliers();
+        }
+
+        private void bandedGridView1_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
+        {
+          try
+            {
+                GridView  view  = sender as GridView;
+                if (e.RowHandle < 0) return;
+                var status = view.GetRowCellValue(e.RowHandle, "Status").ToString();
+                if (status != "Active")
+                {
+                    e.Appearance.ForeColor = Color.OrangeRed;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
         }
     }
 }

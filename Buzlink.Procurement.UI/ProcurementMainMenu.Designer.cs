@@ -74,6 +74,9 @@ namespace Buzlink.Procurement.UI
             this.bar5 = new DevExpress.XtraBars.Bar();
             this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemProgressBar1 = new DevExpress.XtraEditors.Repository.RepositoryItemProgressBar();
+            this.branchLabel = new DevExpress.XtraBars.BarStaticItem();
+            this.userlabel = new DevExpress.XtraBars.BarButtonItem();
+            this.timelabel = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
@@ -83,9 +86,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(this.components);
-            this.branchLabel = new DevExpress.XtraBars.BarStaticItem();
-            this.timelabel = new DevExpress.XtraBars.BarButtonItem();
-            this.userlabel = new DevExpress.XtraBars.BarButtonItem();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemProgressBar1)).BeginInit();
@@ -487,6 +487,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem20.Caption = "Inventory Report";
             this.barButtonItem20.Id = 27;
             this.barButtonItem20.Name = "barButtonItem20";
+            this.barButtonItem20.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem20_ItemClick);
             // 
             // barButtonItem21
             // 
@@ -528,6 +529,27 @@ namespace Buzlink.Procurement.UI
             // repositoryItemProgressBar1
             // 
             this.repositoryItemProgressBar1.Name = "repositoryItemProgressBar1";
+            // 
+            // branchLabel
+            // 
+            this.branchLabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Left;
+            this.branchLabel.Caption = "Branch";
+            this.branchLabel.Id = 40;
+            this.branchLabel.Name = "branchLabel";
+            // 
+            // userlabel
+            // 
+            this.userlabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            this.userlabel.Caption = "User";
+            this.userlabel.Id = 42;
+            this.userlabel.Name = "userlabel";
+            // 
+            // timelabel
+            // 
+            this.timelabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            this.timelabel.Caption = "Time";
+            this.timelabel.Id = 41;
+            this.timelabel.Name = "timelabel";
             // 
             // barDockControlTop
             // 
@@ -598,27 +620,6 @@ namespace Buzlink.Procurement.UI
             this.xtraTabbedMdiManager1.PinPageButtonShowMode = DevExpress.XtraTab.PinPageButtonShowMode.InAllTabPageHeaders;
             this.xtraTabbedMdiManager1.PageAdded += new DevExpress.XtraTabbedMdi.MdiTabPageEventHandler(this.xtraTabbedMdiManager1_PageAdded);
             this.xtraTabbedMdiManager1.BeginFloating += new DevExpress.XtraTabbedMdi.FloatingCancelEventHandler(this.xtraTabbedMdiManager1_BeginFloating);
-            // 
-            // branchLabel
-            // 
-            this.branchLabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Left;
-            this.branchLabel.Caption = "Branch";
-            this.branchLabel.Id = 40;
-            this.branchLabel.Name = "branchLabel";
-            // 
-            // timelabel
-            // 
-            this.timelabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
-            this.timelabel.Caption = "Time";
-            this.timelabel.Id = 41;
-            this.timelabel.Name = "timelabel";
-            // 
-            // userlabel
-            // 
-            this.userlabel.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
-            this.userlabel.Caption = "User";
-            this.userlabel.Id = 42;
-            this.userlabel.Name = "userlabel";
             // 
             // timer1
             // 

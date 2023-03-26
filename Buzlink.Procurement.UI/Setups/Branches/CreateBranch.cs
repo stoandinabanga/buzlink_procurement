@@ -40,17 +40,20 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command = new UCommand())
                 {
-
                     var companyController = new CompanyController(command);
                     companyLookup.Properties.DataSource = companyController.FindAll();
                     empHead.Properties.DataSource = command.repository.FindAll<Employee>("", "");
+                    var branchController = new BranchController(command);
+                    DataManager.globalInfo.Branches = branchController.FindByType(DataManager.globalInfo.user.Branch.CompanyId, "BRANCH");
                 }
                 companyLookup.EditValue = globalInfo.user().Branch.CompanyId;
                 companyLookup.Enabled = false;
+
             }
             catch (Exception ex)
             {
             }
+
         }
         private void CreateBranch_Load(object sender, EventArgs e)
         {
@@ -67,6 +70,7 @@ namespace Buzlink.Procurement.UI
                 if (!Msg.ContinueSaving()) return;
                 model.Description = description.Text;
                 model.Code = code.Text;
+                model.Type = "Branch";
                 model.HeadId = (string)empHead.EditValue;
                 model.HeadName = empHead.Text;
                 model.Contact = contact.Text;
@@ -74,6 +78,7 @@ namespace Buzlink.Procurement.UI
                 model.Status = toggleSwitch1.IsOn ? "Active" : "Deactivated";
                 model.CompanyId = companyLookup.EditValue.ToStringObject();
                 if (mainBranch!=null) model.ParentId = mainBranch.Id;
+
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new BranchController(command), model);

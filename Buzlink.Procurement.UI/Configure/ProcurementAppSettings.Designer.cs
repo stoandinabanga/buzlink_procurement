@@ -44,16 +44,16 @@ namespace Buzlink.Procurement.UI
             this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
+            this.bar1 = new DevExpress.XtraBars.Bar();
+            this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
+            this.bar2 = new DevExpress.XtraBars.Bar();
+            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
+            this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
+            this.bar3 = new DevExpress.XtraBars.Bar();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
-            this.bar1 = new DevExpress.XtraBars.Bar();
-            this.bar2 = new DevExpress.XtraBars.Bar();
-            this.bar3 = new DevExpress.XtraBars.Bar();
-            this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
-            this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
-            this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
@@ -75,6 +75,8 @@ namespace Buzlink.Procurement.UI
             this.DirectEntry_Stockout = new DevExpress.XtraEditors.ToggleSwitch();
             this.approval_ItemMaster = new DevExpress.XtraEditors.ToggleSwitch();
             this.approval_Supplier = new DevExpress.XtraEditors.ToggleSwitch();
+            this.labelControl19 = new DevExpress.XtraEditors.LabelControl();
+            this.StockInSupplierRequired = new DevExpress.XtraEditors.ToggleSwitch();
             ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).BeginInit();
@@ -91,6 +93,7 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockout.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_ItemMaster.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Supplier.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.StockInSupplierRequired.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // approval_MRF
@@ -213,6 +216,66 @@ namespace Buzlink.Procurement.UI
             this.barManager1.MaxItemId = 3;
             this.barManager1.StatusBar = this.bar3;
             // 
+            // bar1
+            // 
+            this.bar1.BarName = "Tools";
+            this.bar1.DockCol = 0;
+            this.bar1.DockRow = 1;
+            this.bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.bar1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem2, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            this.bar1.Text = "Tools";
+            // 
+            // barButtonItem2
+            // 
+            this.barButtonItem2.Caption = "Save";
+            this.barButtonItem2.Id = 2;
+            this.barButtonItem2.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.Image")));
+            this.barButtonItem2.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.LargeImage")));
+            this.barButtonItem2.Name = "barButtonItem2";
+            this.barButtonItem2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
+            // 
+            // bar2
+            // 
+            this.bar2.BarName = "Main menu";
+            this.bar2.DockCol = 0;
+            this.bar2.DockRow = 0;
+            this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.barSubItem1)});
+            this.bar2.OptionsBar.MultiLine = true;
+            this.bar2.OptionsBar.UseWholeRow = true;
+            this.bar2.Text = "Main menu";
+            // 
+            // barSubItem1
+            // 
+            this.barSubItem1.Caption = "File";
+            this.barSubItem1.Id = 1;
+            this.barSubItem1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            this.barSubItem1.Name = "barSubItem1";
+            // 
+            // barButtonItem1
+            // 
+            this.barButtonItem1.Caption = "Save";
+            this.barButtonItem1.Id = 0;
+            this.barButtonItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.Image")));
+            this.barButtonItem1.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.LargeImage")));
+            this.barButtonItem1.Name = "barButtonItem1";
+            this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
+            // 
+            // bar3
+            // 
+            this.bar3.BarName = "Status bar";
+            this.bar3.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
+            this.bar3.DockCol = 0;
+            this.bar3.DockRow = 0;
+            this.bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
+            this.bar3.OptionsBar.AllowQuickCustomization = false;
+            this.bar3.OptionsBar.DrawDragBorder = false;
+            this.bar3.OptionsBar.UseWholeRow = true;
+            this.bar3.Text = "Status bar";
+            // 
             // barDockControlTop
             // 
             this.barDockControlTop.CausesValidation = false;
@@ -244,63 +307,6 @@ namespace Buzlink.Procurement.UI
             this.barDockControlRight.Location = new System.Drawing.Point(761, 52);
             this.barDockControlRight.Manager = this.barManager1;
             this.barDockControlRight.Size = new System.Drawing.Size(0, 419);
-            // 
-            // bar1
-            // 
-            this.bar1.BarName = "Tools";
-            this.bar1.DockCol = 0;
-            this.bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.bar1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem2, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
-            this.bar1.Text = "Tools";
-            // 
-            // bar2
-            // 
-            this.bar2.BarName = "Main menu";
-            this.bar2.DockCol = 0;
-            this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.barSubItem1)});
-            this.bar2.OptionsBar.MultiLine = true;
-            this.bar2.OptionsBar.UseWholeRow = true;
-            this.bar2.Text = "Main menu";
-            // 
-            // bar3
-            // 
-            this.bar3.BarName = "Status bar";
-            this.bar3.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
-            this.bar3.DockCol = 0;
-            this.bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
-            this.bar3.OptionsBar.AllowQuickCustomization = false;
-            this.bar3.OptionsBar.DrawDragBorder = false;
-            this.bar3.OptionsBar.UseWholeRow = true;
-            this.bar3.Text = "Status bar";
-            // 
-            // barButtonItem1
-            // 
-            this.barButtonItem1.Caption = "Save";
-            this.barButtonItem1.Id = 0;
-            this.barButtonItem1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.Image")));
-            this.barButtonItem1.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.LargeImage")));
-            this.barButtonItem1.Name = "barButtonItem1";
-            this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
-            // 
-            // barSubItem1
-            // 
-            this.barSubItem1.Caption = "File";
-            this.barSubItem1.Id = 1;
-            this.barSubItem1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
-            this.barSubItem1.Name = "barSubItem1";
-            // 
-            // barButtonItem2
-            // 
-            this.barButtonItem2.Caption = "Save";
-            this.barButtonItem2.Id = 2;
-            this.barButtonItem2.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.Image")));
-            this.barButtonItem2.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.LargeImage")));
-            this.barButtonItem2.Name = "barButtonItem2";
-            this.barButtonItem2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
             // 
             // labelControl12
             // 
@@ -481,7 +487,7 @@ namespace Buzlink.Procurement.UI
             this.approval_ItemMaster.Name = "approval_ItemMaster";
             this.approval_ItemMaster.Properties.OffText = "No";
             this.approval_ItemMaster.Properties.OnText = "Yes";
-            this.approval_ItemMaster.Size = new System.Drawing.Size(111, 20);
+            this.approval_ItemMaster.Size = new System.Drawing.Size(100, 20);
             this.approval_ItemMaster.TabIndex = 0;
             // 
             // approval_Supplier
@@ -491,10 +497,28 @@ namespace Buzlink.Procurement.UI
             this.approval_Supplier.Name = "approval_Supplier";
             this.approval_Supplier.Properties.OffText = "No";
             this.approval_Supplier.Properties.OnText = "Yes";
-            this.approval_Supplier.Size = new System.Drawing.Size(111, 20);
+            this.approval_Supplier.Size = new System.Drawing.Size(100, 20);
             this.approval_Supplier.TabIndex = 0;
             // 
-            // SystemSettings
+            // labelControl19
+            // 
+            this.labelControl19.Location = new System.Drawing.Point(391, 337);
+            this.labelControl19.Name = "labelControl19";
+            this.labelControl19.Size = new System.Drawing.Size(123, 13);
+            this.labelControl19.TabIndex = 2;
+            this.labelControl19.Text = "StockIn Supplier Required";
+            // 
+            // StockInSupplierRequired
+            // 
+            this.StockInSupplierRequired.EditValue = true;
+            this.StockInSupplierRequired.Location = new System.Drawing.Point(536, 334);
+            this.StockInSupplierRequired.Name = "StockInSupplierRequired";
+            this.StockInSupplierRequired.Properties.OffText = "No";
+            this.StockInSupplierRequired.Properties.OnText = "Yes";
+            this.StockInSupplierRequired.Size = new System.Drawing.Size(100, 20);
+            this.StockInSupplierRequired.TabIndex = 0;
+            // 
+            // ProcurementAppSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -506,6 +530,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.labelControl6);
             this.Controls.Add(this.labelControl16);
             this.Controls.Add(this.labelControl4);
+            this.Controls.Add(this.StockInSupplierRequired);
             this.Controls.Add(this.approval_Supplier);
             this.Controls.Add(this.approval_InventoryAdjustment);
             this.Controls.Add(this.approval_ItemMaster);
@@ -527,6 +552,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.labelControl14);
             this.Controls.Add(this.labelControl5);
             this.Controls.Add(this.labelControl1);
+            this.Controls.Add(this.labelControl19);
             this.Controls.Add(this.labelControl13);
             this.Controls.Add(this.labelControl8);
             this.Controls.Add(this.labelControl3);
@@ -537,7 +563,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Name = "SystemSettings";
+            this.Name = "ProcurementAppSettings";
             this.Text = "Settings";
             ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
@@ -555,6 +581,7 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Stockout.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_ItemMaster.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Supplier.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.StockInSupplierRequired.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -606,5 +633,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.LabelControl labelControl14;
         private DevExpress.XtraEditors.LabelControl labelControl13;
         private DevExpress.XtraEditors.LabelControl labelControl12;
+        private DevExpress.XtraEditors.ToggleSwitch StockInSupplierRequired;
+        private DevExpress.XtraEditors.LabelControl labelControl19;
     }
 }

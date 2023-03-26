@@ -43,7 +43,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new StockInController(command);
-                    model.Items = controller.FindDetail(model.Id).ToList();
+                    model.Items =  new BindingList<StockInDetailEntity>(controller.FindDetail(model.Id));
                 }
             }
             catch (Exception ex)
@@ -112,6 +112,19 @@ namespace Buzlink.Procurement.UI
             {
                 if (bandedGridView1.RowCount == 0) return;
                 FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                var frm = new CreateStockIn(model);
+                DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
             {

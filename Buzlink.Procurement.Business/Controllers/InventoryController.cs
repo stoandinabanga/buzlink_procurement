@@ -16,17 +16,44 @@ namespace Buzlink.Procurement.Business
         {
             this.service = service;
         }
-        public IList<InventoryEntity> FindAll(string branchId)
+
+        public InventoryEntity  FindByTransId(string transId,string type)
         {
-            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.BranchId)}='{branchId}'", "","");
+            if (string.IsNullOrWhiteSpace(transId)) return null;
+            //var companyId = DataManager.globalInfo.user.Branch.CompanyId;
+            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.TransId)}='{transId}' and {nameof(InventoryEntity.Type)}='{type}'", "", "")
+                .FirstOrDefault();
         }
+
+        public IList<InventoryEntity> FindAll( )
+        {
+            var companyId = DataManager.globalInfo.user.Branch.CompanyId;
+            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.companyId)}='{companyId}'", "","");
+        }
+        public IList<InventoryEntity> FindByBranch(string branchId)
+        {
+            return service.repository.Where<InventoryEntity>($"{nameof(InventoryEntity.BranchId)}='{branchId}'", "", "");
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model=entity as InventoryEntity ;
-            model.BaseQty = UnitConverter.ToBase(model.Quantity, model.ConversionFactor);
-            var res = new InventoryValidator().Validate(entity as InventoryEntity);
+            model.companyId = DataManager.globalInfo.user.Branch.CompanyId;
+            model.BranchName = DataManager.globalInfo.Branches.FirstOrDefault(x => x.Id == model.BranchId)?.Description ?? "";
+            var res = new InventoryValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return service.repository.AddOrUpdate(entity); 
+            var main = service.repository.AddOrUpdate(entity);
+           
+            service.repository.Delete<InventoryDetailEntity>($"{nameof(InventoryDetailEntity.MainId)}='{model.Id}'");
+            var counter = 0;
+            foreach (var item in model.Items)
+            {
+                item.MainId = main.Id;
+                item.sorting = counter;
+                service.repository.Add(item);
+                counter += 1;
+            }
+            return main;
         }  
     }
 }

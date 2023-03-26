@@ -2,6 +2,7 @@
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using System;
+using System.ComponentModel;
 using System.Linq;
 
 namespace Buzlink.Procurement.UI
@@ -71,7 +72,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    model.Items = controller.FindPRForCanvassDetail(model.Id).ToList() ;
+                    model.Items =  new BindingList<PurchaseRequestDetailEntity>(controller.FindPRForCanvassDetail(model.Id)) ;
                 }
             }
             catch (Exception ex)

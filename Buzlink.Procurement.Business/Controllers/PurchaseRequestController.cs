@@ -17,17 +17,25 @@ namespace Buzlink.Procurement.Business
         } 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as PurchaseRequestEntity;
+            var model = entity as PurchaseRequestEntity; 
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main= service.repository.AddOrUpdate(entity);
-            service.repository.Delete<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.PRId)}='{model.Id}'");
+
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model); 
+            service.repository.Delete<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.MainId)}='{model.Id}'");
+
+            var counter = 0;
             foreach (var item in model.Items)
             {
-                item.Id = "";
-                item.PRId = model.Id;
+                item.MainId = main.Id;
+                item.sorting = counter;
                 service.repository.Add(item);
+                counter += 1;
             }
+
             return main as T; 
         }
         public IList<PurchaseRequestEntity> FindAll()
@@ -36,7 +44,9 @@ namespace Buzlink.Procurement.Business
         }
         public string GetReference()
         {
-            return "REF";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM pr WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"PR{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
         public IList<PurchaseRequestEntity> Where(string param, string order)
         {
@@ -56,11 +66,11 @@ namespace Buzlink.Procurement.Business
         }
         public IList<PurchaseRequestDetailEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.PRId)}='{mainId}'", "", "");
+            return service.repository.Where<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseRequestDetailEntity.sorting));
         }
         public PurchaseRequestEntity UpdateStatus(PurchaseRequestEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
         public  List<PurchaseRequestEntity> FindByStatus(string branchId, string status)
         {

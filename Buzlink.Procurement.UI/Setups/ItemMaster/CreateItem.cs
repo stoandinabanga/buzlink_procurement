@@ -17,6 +17,7 @@ namespace Buzlink.Procurement.UI
     public partial class CreateItem : DevExpress.XtraEditors.XtraForm
     {
         private ItemMasterEntity model;
+        private PackingEntity packingModel;
         public CreateItem()
         {
             InitializeComponent();
@@ -27,18 +28,28 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             clear();
             this.model = model;
+            gridControl2.DataSource = model.Packings;
+            UoM.EditValue = model.UoM;
+            UoM.Enabled = model.Packings.Count > 0 ? false : true;
+            UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
+            code.ReadOnly = !string.IsNullOrEmpty(model.Code);
             code.Text = model.Code;
+
             description.Text = model.Description;
             generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.TypeId;
+          
+            //modeltxt.Text = model.Model;
+            //brandtxt.Text = model.Brand;
+            //serrialOption.Checked = model.Serialized;
+            //serialTxt.Text = model.Serial;
+
+            reorderChck.Checked = model.MonitorROP;
+            reorderPoint.EditValue= model.ReorderPoint;
             withexpr.Checked = model.WithExpiry;
-            discontinued.Checked = model.Status!="Active";
-            UoM.EditValue = model.UoM;
-            UoM.Enabled =  model.Packings.Count>0 ? false:true;
-            UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
-
-
+            statusToggle.IsOn = model.Status == "Active";
+            
         } 
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -61,8 +72,12 @@ namespace Buzlink.Procurement.UI
                 model.Type = (string)typeLookup.Text;
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
-                model.Status = !discontinued.Checked ? "Active" : "Deactivated";
-
+                model.MonitorROP = reorderChck.Checked;
+                model.ReorderPoint =(double) reorderPoint.Value;
+                model.Status = statusToggle.IsOn ? "Active" : "Deactivated";
+                //model.Brand = brandtxt.Text;
+                //model.Model = modeltxt.Text;
+                //model.Serial = serialTxt.Text;
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
@@ -77,16 +92,18 @@ namespace Buzlink.Procurement.UI
         void clear()
         {
             model = new ItemMasterEntity();
+            code.ReadOnly = false;
             code.Text = model.Code;
             description.Text = model.Description;
             generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
-            discontinued.Checked = false;
+            statusToggle.IsOn = true;
             UoM.EditValue = model.UoM;
             UoM.Enabled = true;
             UoM.ReadOnly = false;
+            //serrialOption.Checked = false;
             InitializedData();
         }
 
@@ -110,10 +127,13 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command = new UCommand())
                 {
-                    new ItemMasterManager(command).Load();
+                    var itemManager = new ItemMasterManager(command);
+                    itemManager.Load();//for UOM generation
+                    code.Text = itemManager.getCode();
                     classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
                     typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
                 }
+
                 var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
                 var uoms = units;
                 UoM.Properties.DataSource = uoms;
@@ -122,15 +142,23 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void CreateItem_Load(object sender, EventArgs e)
         {
         }
-
         private void CreateItem_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
-                SendKeys.Send("{TAB}");
+            if (e.KeyCode == Keys.Enter) SendKeys.Send("{TAB}");
+        }
+
+        private void reorderChck_CheckedChanged(object sender, EventArgs e)
+        {
+            reorderPoint.Enabled = reorderChck.Checked;
+            reorderPoint.Value = !reorderChck.Checked ? 0 : reorderPoint.Value;
+        }
+
+        private void repositoryItemButtonEdit1_ButtonClick_1(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+
         }
     }
 }

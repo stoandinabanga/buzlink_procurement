@@ -1,5 +1,5 @@
 ﻿using Buzlink.Common.Domain;
-using Buzlink.Extensions;
+using Buzlink.Extensions; 
 using Buzlink.Procurement.Domain;
 using Repository;
 using System;
@@ -19,18 +19,24 @@ namespace Buzlink.Procurement.Business
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as MaterialRequestEntity;
-            if (model.Id == "") model.Reference = GetReference();
-            var res = new MaterialRequestValidator().Validate(entity as MaterialRequestEntity);
+            var res = new MaterialRequestValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main = service.repository.AddOrUpdate(entity);
+
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model);
             service.repository.Delete<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{model.Id}'");
+
+            var counter = 0;
             foreach (var item in model.Items)
             {
-                item.Id = "";
-                item.MainId = model.Id;
+                item.MainId = main.Id;
+                item.sorting = counter;
                 service.repository.Add(item);
+                counter += 1;
             }
-            return main  ;
+            return main   as T;
         }
 
         public IList<MaterialRequestEntity> FindAll()
@@ -51,7 +57,9 @@ namespace Buzlink.Procurement.Business
 
         public string GetReference()
         {
-            return "REF";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1   FROM material_request WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"MRF{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
 
         public IList<MaterialRequestEntity> Where(string param, string order)
@@ -76,11 +84,11 @@ namespace Buzlink.Procurement.Business
 
         public IList<MaterialRequestDetailEntity> FindDetail(string mainId)
         {
-            return  service.repository.Where<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{mainId}'", "", "");
+            return  service.repository.Where<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{mainId}'", "", nameof(MaterialRequestDetailEntity.sorting));
         }
         public MaterialRequestEntity UpdateStatus(MaterialRequestEntity model)
         {
-           return service.repository.AddOrUpdate(model);
+           return service.repository.Update(model);
         }
 
         public  List<MaterialRequestEntity> FindByStatus(string branchId, string status)

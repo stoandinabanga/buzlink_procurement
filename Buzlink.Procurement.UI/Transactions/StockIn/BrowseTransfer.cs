@@ -2,6 +2,7 @@
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using System;
+using System.ComponentModel;
 using System.Linq;
 
 namespace Buzlink.Procurement.UI
@@ -58,7 +59,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    model.Items = controller.FindForStockInDetail(model.Id) ;
+                    model.Items = new  BindingList<StockOutDetailEntity>(controller.FindForStockInDetail(model.Id)) ;
                 }
             }
             catch (Exception ex)

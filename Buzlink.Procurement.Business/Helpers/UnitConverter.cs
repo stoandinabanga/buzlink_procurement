@@ -18,5 +18,6 @@ namespace Buzlink.Procurement.Business
             int BaseUoM = 1;
             return BaseUoM * unitQty * conversionFactor;
         }
+
     }
 }

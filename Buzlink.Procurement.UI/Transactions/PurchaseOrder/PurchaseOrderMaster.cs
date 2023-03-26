@@ -41,7 +41,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand())
             {
                 var Controller = new PurchaseOrderController(command);
-                model.Items = Controller.FindDetail(model.Id).ToList();
+                model.Items =  new BindingList<PurchaseOrderDetailEntity>(Controller.FindDetail(model.Id));
             }
         }
 

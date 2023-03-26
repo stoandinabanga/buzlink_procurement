@@ -580,14 +580,23 @@
       <DependentUpon>CreateItemPricing.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.AppSettingsController.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.AppSettingsEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.BaseEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchController.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.BranchEntity.datasource" />
-    <None Include="Properties\DataSources\Buzlink.Common.Domain.Company.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.CompanyController.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.IAppSettingController.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.IValidateAndSaveEntities.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.IValidateAndSaveEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.ProcurementAppSettings.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.SCHEMA.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Common.Domain.Transaction.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPODetailModel.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.CanvassForPOMainModel.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.InventoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemClassEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.ItemMasterEntity.datasource" />

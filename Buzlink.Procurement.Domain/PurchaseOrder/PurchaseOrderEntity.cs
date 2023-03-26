@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -48,13 +49,13 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
         public bool IsOpen { get; set; } = true;
-
-
-        public List<PurchaseOrderDetailEntity> Items { get; set; }
+        public string UserId { get; set; }
+        public string User { get; set; }
+        public BindingList<PurchaseOrderDetailEntity> Items { get; set; }
         public PurchaseOrderEntity()
         {
             Status = "For Approval";
-            Items = new List<PurchaseOrderDetailEntity>();
+            Items = new BindingList<PurchaseOrderDetailEntity>();
         }
     }
 
@@ -74,9 +75,10 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+        public int sorting { get; set; } 
+
         public PurchaseOrderDetailEntity()
         {
-
         }
     }
 

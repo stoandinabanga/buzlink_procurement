@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,9 @@ namespace Buzlink.Procurement.Domain
         public string MRFReference { get; set; }
         public string Remarks  { get; set; }
         public bool IsOpen { get; set; } = true;
+        public string UserId { get; set; }
+        public string User { get; set; }
+
 
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
@@ -28,19 +32,19 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
-
-        public List<PurchaseRequestDetailEntity> Items { get; set; }
+        public BindingList<PurchaseRequestDetailEntity> Items { get; set; }
+ 
         public PurchaseRequestEntity()
         {
             Status = "For Approval";
-            Items = new List<PurchaseRequestDetailEntity>();
+            Items = new BindingList<PurchaseRequestDetailEntity>();
         }
     }
 
     [Table("pr_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PurchaseRequestDetailEntity:BaseEntity
     {
-        public string PRId  { get; set; }
+        public string MainId   { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
@@ -54,6 +58,7 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor   { get; set; }
         public double Converted  { get; set; }
         public string BaseUoM  { get; set; }
+        public int sorting { get; set; }
     }
 }
 

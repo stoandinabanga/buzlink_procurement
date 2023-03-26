@@ -17,32 +17,73 @@ namespace Buzlink.Procurement.Business
         } 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-
-            var model = entity as StockOutEntity;
+            var model = entity as StockOutEntity; 
             var res = new StockOutValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            if (model.Id == "") model.Reference = GetReference();
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model);
+
             service.repository.Delete<StockOutDetailEntity>($"{nameof(StockOutDetailEntity.MainId)}='{model.Id}'");
             //SAVE DETAILS
+            var counter = 0;
             foreach (var item in model.Items)
             {
                 item.MainId = main.Id;
-                service.repository.AddOrUpdate(item);
+                item.sorting = counter; 
+                service.repository.Add(item);
+                counter += 1;
             }
-            //TODO SAVE INVENTORY
-            //Database.ValidateAndSaveEntity(new InventoryController(service), new InventoryEntity
-            //{
-            //    ItemId = item.ItemId,
-            //})
+            saveInventory(model);
             return main as T;
         }
+
+        private void saveInventory(StockOutEntity model)
+        {
+            var invItems = model.Items.Select(x => new InventoryDetailEntity
+            {
+                ItemId = x.ItemId,
+                ItemCode = x.ItemCode,
+                ItemName = x.ItemName,
+                Price = x.Price,
+                Qty = x.Qty,
+                UoM = x.UoM,
+                Total = (decimal)x.Qty * x.Price,
+                Converted = x.Converted,
+                ConversionFactor = x.ConversionFactor,
+                BaseUoM = x.BaseUoM,
+                Lot = x.Lot,
+                Brand = x.Brand,
+                Model = x.Model,
+                Serial = x.Serial
+            }).ToList();
+
+            var invController = new InventoryController(service);
+            var InventoryModel = invController.FindByTransId(model.Id, "StockOut");
+            if (InventoryModel == null) InventoryModel = new InventoryEntity();
+            InventoryModel.TransDate = model.TransDate;
+            InventoryModel.BranchId = model.BranchId;
+            InventoryModel.Type = "StockOut";
+            InventoryModel.TransId = model.Id;
+            InventoryModel.Reference = model.Reference;
+            InventoryModel.UserId = model.UserId;
+            InventoryModel.User = model.User;
+            InventoryModel.Remarks = "";
+            InventoryModel.Items = invItems;
+            Transaction.ValidateAndSaveEntity(invController, InventoryModel);
+        }
+
+
         public IList<StockOutEntity> FindAll()
         {
             return service.repository.FindAll<StockOutEntity>("", "");
         }
         public string GetReference()
         {
-            return "REF";
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM stock_out WHERE YEAR(TransDate)=YEAR(NOW());");
+            var date = service.repository.GetServerDate();
+            return $"STO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
         public IList<StockOutEntity> Where(string param, string order)
         {
@@ -66,7 +107,7 @@ namespace Buzlink.Procurement.Business
         }
         public StockOutEntity UpdateStatus(StockOutEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
         public  List<StockOutEntity> FindByStatus(string branchId, string status)
         {

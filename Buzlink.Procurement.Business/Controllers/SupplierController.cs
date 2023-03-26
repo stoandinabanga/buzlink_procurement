@@ -15,21 +15,39 @@ namespace Buzlink.Procurement.Business
         {
             this.service = service;
         }
+
+        public  string getCode()
+        {
+            var table = service.repository.GetSchema(new SupplierEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(SupplierEntity.Code)})+1 FROM {table}");
+            return $"S{counter.ToString().PadLeft(6, '0')}";
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as SupplierEntity;
-            var res = new SupplierValidator().Validate(model); 
+            var model = entity as SupplierEntity; 
+            if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code)) model.Code = getCode();
+            var res = new SupplierValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
 
-            var foundSupplier = this.FindByTradeName(model.TradeName);
-            if(foundSupplier!=null && model.Id!= foundSupplier.Id) throw new System.Exception("Supplier is already exist.", null);
-            return service.repository.AddOrUpdate(entity);
+            var findName  = FindByName(model.TradeName);
+            if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(SupplierEntity.TradeName)} is already exist.", null);
+            var findCode  = FindByCode(model.TradeName);
+            if (findCode != null && model.Id != findCode.Id) throw new System.Exception($"{nameof(SupplierEntity.Code)}  is already exist.", null);
+            model.User = DataManager.globalInfo.user.FullName;
+            model.UserId = DataManager.globalInfo.user.Id;
+            var main = service.repository.AddOrUpdate(model);
+            return  main as T; 
         }
-        private SupplierEntity FindByTradeName(string TradeName)
+        private SupplierEntity FindByName(string TradeName)
         {
             return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.TradeName)}='{TradeName.Trim().RSQ()}'","","").FirstOrDefault();
         }
-    
+        private SupplierEntity FindByCode(string code )
+        {
+            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.Code)}='{code.Trim().RSQ()}'", "", "").FirstOrDefault();
+        }
+
         public IList<SupplierEntity> Where(string param, string order)
         {
             return service.repository.Where<SupplierEntity>(param, "", order);
@@ -37,7 +55,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<SupplierEntity> FindAll()
         {
-            return service.repository.FindAll<SupplierEntity>("", "TradeName asc");
+            return service.repository.FindAll<SupplierEntity>("", $"{nameof(SupplierEntity.TradeName)} asc");
         }
 
         public IList<SupplierEntity> FindPage(string param, int skip, int take)
@@ -52,12 +70,12 @@ namespace Buzlink.Procurement.Business
 
         public IList<SupplierEntity> FindAllActive()
         {
-            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.Status)}='Active'","", "TradeName asc");
+            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.Status)}='Active'","", $"{nameof(SupplierEntity.TradeName)} asc");
         }
 
         public SupplierEntity UpdateStatus(SupplierEntity model)
         {
-            return service.repository.AddOrUpdate(model);
+            return service.repository.Update(model);
         }
     }
 }

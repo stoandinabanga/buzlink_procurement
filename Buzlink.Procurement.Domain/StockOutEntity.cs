@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Buzlink.Procurement.Domain
@@ -19,6 +20,10 @@ namespace Buzlink.Procurement.Domain
         public int  StockOutType   { get; set; }
         public bool IsOpen { get; set; } = true;
 
+
+        public string UserId { get; set; }
+        public string User { get; set; } 
+
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
         public string PreparedPosition { get; set; }
@@ -28,11 +33,11 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; } 
-        public List<StockOutDetailEntity> Items { get; set; }
+        public BindingList<StockOutDetailEntity> Items { get; set; }
 
         public StockOutEntity()
         {
-            Items = new List<StockOutDetailEntity>();
+            Items = new BindingList<StockOutDetailEntity>();
             Status = "For Approval";
         }
     }
@@ -57,5 +62,15 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+
+        public string Lot { get; set; }
+        public string Brand { get; set; }
+        public string Model { get; set; }
+        public string Serial { get; set; }
+
+
+
+        public int sorting { get; set; }
+
     }
 }

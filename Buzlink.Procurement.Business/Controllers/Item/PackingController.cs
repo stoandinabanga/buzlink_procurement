@@ -18,7 +18,7 @@ namespace Buzlink.Procurement.Business
             var model = entity as PackingEntity;
             var res = new PackingValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var checkItem = service.repository.Where<PackingEntity>($"Id!='{model.Id}'and itemId='{model.ItemId}' and UoM='{model.UoM}'", "UoM", "");
+            var checkItem = service.repository.Where<PackingEntity>($"{nameof(PackingEntity.Id)}!='{model.Id}'and {nameof(PackingEntity.ItemId)}='{model.ItemId}' and {nameof(PackingEntity.UoM)}='{model.UoM}'", $"{nameof(PackingEntity.UoM)}", "");
             if (checkItem.Count > 0) throw new System.Exception("UoM is already exist", null);
             return service.repository.AddOrUpdate(entity);
         }
