@@ -115,11 +115,23 @@
     <Compile Include="Components\xxcomp.Designer.cs">
       <DependentUpon>xxcomp.cs</DependentUpon>
     </Compile>
-    <Compile Include="Configure\ProcurementAppSettings.cs">
+    <Compile Include="Configure\AppSettingsFrm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Configure\ProcurementAppSettings.Designer.cs">
-      <DependentUpon>ProcurementAppSettings.cs</DependentUpon>
+    <Compile Include="Configure\AppSettingsFrm.Designer.cs">
+      <DependentUpon>AppSettingsFrm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\ReportViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Printouts\ReportViewer.Designer.cs">
+      <DependentUpon>ReportViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\StockInRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\StockInRpt.Designer.cs">
+      <DependentUpon>StockInRpt.cs</DependentUpon>
     </Compile>
     <Compile Include="ProcurementMainMenu.cs">
       <SubType>Form</SubType>
@@ -175,24 +187,6 @@
     <Compile Include="Reports\PurchasesPerItem.Designer.cs">
       <DependentUpon>PurchasesPerItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="Setups\Branches\BranchesMaster.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\Branches\BranchesMaster.Designer.cs">
-      <DependentUpon>BranchesMaster.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Setups\Branches\CompanySetup.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\Branches\CompanySetup.Designer.cs">
-      <DependentUpon>CompanySetup.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Setups\Branches\CreateBranch.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\Branches\CreateBranch.Designer.cs">
-      <DependentUpon>CreateBranch.cs</DependentUpon>
-    </Compile>
     <Compile Include="Setups\ItemMaster\AddPacking.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -211,17 +205,17 @@
     <Compile Include="Setups\ItemMaster\CreateItem.Designer.cs">
       <DependentUpon>CreateItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="Setups\Projects\CreateProject.cs">
+    <Compile Include="Setups\ItemMaster\ItemClass.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Setups\Projects\CreateProject.Designer.cs">
-      <DependentUpon>CreateProject.cs</DependentUpon>
+    <Compile Include="Setups\ItemMaster\ItemClass.Designer.cs">
+      <DependentUpon>ItemClass.cs</DependentUpon>
     </Compile>
-    <Compile Include="Setups\Projects\ProjectMaster.cs">
+    <Compile Include="Setups\ItemMaster\ItemMasterUI.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Setups\Projects\ProjectMaster.Designer.cs">
-      <DependentUpon>ProjectMaster.cs</DependentUpon>
+    <Compile Include="Setups\ItemMaster\ItemMasterUI.Designer.cs">
+      <DependentUpon>ItemMasterUI.cs</DependentUpon>
     </Compile>
     <Compile Include="Setups\Suppliers\CreateSupplier.cs">
       <SubType>Form</SubType>
@@ -240,18 +234,6 @@
     <Compile Include="Configure\RegisterDependencyModule.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Setups\ItemMaster\ItemMasterUI.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\ItemMaster\ItemMasterUI.Designer.cs">
-      <DependentUpon>ItemMasterUI.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Setups\ItemMaster\ItemClass.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\ItemMaster\ItemClass.Designer.cs">
-      <DependentUpon>ItemClass.cs</DependentUpon>
-    </Compile>
     <Compile Include="TileMenu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -409,17 +391,12 @@
     <Compile Include="Transactions\StockOut\StockOutMaster.Designer.cs">
       <DependentUpon>StockOutMaster.cs</DependentUpon>
     </Compile>
-    <Compile Include="Setups\CreateItemPricing.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Setups\CreateItemPricing.Designer.cs">
-      <DependentUpon>CreateItemPricing.cs</DependentUpon>
-    </Compile>
     <Compile Include="Utilities\ControlExtensions.cs" />
     <Compile Include="Utilities\CreateDynmicUOMRepo.cs" />
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
+    <Compile Include="Utilities\Library.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />
@@ -429,8 +406,14 @@
     <EmbeddedResource Include="Components\MenuComponent.resx">
       <DependentUpon>MenuComponent.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Configure\ProcurementAppSettings.resx">
-      <DependentUpon>ProcurementAppSettings.cs</DependentUpon>
+    <EmbeddedResource Include="Configure\AppSettingsFrm.resx">
+      <DependentUpon>AppSettingsFrm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\ReportViewer.resx">
+      <DependentUpon>ReportViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\StockInRpt.resx">
+      <DependentUpon>StockInRpt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProcurementMainMenu.resx">
       <DependentUpon>ProcurementMainMenu.cs</DependentUpon>
@@ -470,15 +453,6 @@
     <EmbeddedResource Include="Reports\PurchasesPerItem.resx">
       <DependentUpon>PurchasesPerItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Branches\BranchesMaster.resx">
-      <DependentUpon>BranchesMaster.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Branches\CompanySetup.resx">
-      <DependentUpon>CompanySetup.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Branches\CreateBranch.resx">
-      <DependentUpon>CreateBranch.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\AddPacking.resx">
       <DependentUpon>AddPacking.cs</DependentUpon>
     </EmbeddedResource>
@@ -488,17 +462,11 @@
     <EmbeddedResource Include="Setups\ItemMaster\CreateItem.resx">
       <DependentUpon>CreateItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Setups\ItemMaster\ItemMasterUI.resx">
-      <DependentUpon>ItemMasterUI.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\ItemClass.resx">
       <DependentUpon>ItemClass.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Projects\CreateProject.resx">
-      <DependentUpon>CreateProject.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Setups\Projects\ProjectMaster.resx">
-      <DependentUpon>ProjectMaster.cs</DependentUpon>
+    <EmbeddedResource Include="Setups\ItemMaster\ItemMasterUI.resx">
+      <DependentUpon>ItemMasterUI.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\Suppliers\CreateSupplier.resx">
       <DependentUpon>CreateSupplier.cs</DependentUpon>
@@ -586,9 +554,6 @@
     <EmbeddedResource Include="Transactions\StockOut\StockOutMaster.resx">
       <DependentUpon>StockOutMaster.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Setups\CreateItemPricing.resx">
-      <DependentUpon>CreateItemPricing.cs</DependentUpon>
-    </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.AppSettingsController.datasource" />
     <None Include="Properties\DataSources\Buzlink.Common.Domain.AppSettingsEntity.datasource" />
@@ -621,6 +586,7 @@
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseOrderSignatoryEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.PurchaseRequestEntity.datasource" />
+    <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockAdjustmentEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInDetailEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockInEntity.datasource" />
     <None Include="Properties\DataSources\Buzlink.Procurement.Domain.StockOutDetailEntity.datasource" />
@@ -640,14 +606,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\buzlinkHR\Buzlink.HR.Business\Buzlink.HR.Business.csproj">
-      <Project>{B5467541-0181-4DF2-94DA-67B0DC4003D5}</Project>
-      <Name>Buzlink.HR.Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\buzlinkHR\Buzlink.HR.UI\Buzlink.HR.UI.csproj">
-      <Project>{55950085-9cf3-482e-9bfd-31f2279d6a21}</Project>
-      <Name>Buzlink.HR.UI</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Auth.Business\Auth.Business.csproj">
       <Project>{386865A3-524A-4B99-82FF-1289D017D2E9}</Project>
       <Name>Auth.Business</Name>
@@ -667,6 +625,10 @@
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj">
       <Project>{23bc6cb7-d630-426c-8704-bd68b8b3761b}</Project>
       <Name>Buzlink.InfrastructureJDAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\CommonUI\CommonUI.csproj">
+      <Project>{5CBABB57-2715-4AEA-B36C-1286277CECC8}</Project>
+      <Name>CommonUI</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\DataManager\DataManager.csproj">
       <Project>{71fa38aa-42f7-4176-a64a-804731672b8b}</Project>
@@ -702,11 +664,12 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Configure\Signatories\" />
     <Folder Include="Helpers\" />
-    <Folder Include="Printouts\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Notes.txt" />
+    <None Include="Resources\icons8-services-188.png" />
     <None Include="Resources\336171014_236315965429646_1539291486811631059_n.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

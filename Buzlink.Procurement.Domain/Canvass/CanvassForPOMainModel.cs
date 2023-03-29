@@ -16,7 +16,7 @@ namespace Buzlink.Procurement.Domain
         public string CanvassId  { get; set; }
         public string BranchId  { get; set; } 
         public string MRFReference { get; set; }
-        public string PRReference  { get; set; }
+        public string PRReference { get; set; }
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string SupplierName { get; set; }

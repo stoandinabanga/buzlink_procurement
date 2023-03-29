@@ -14,13 +14,13 @@ namespace Buzlink.Procurement.Domain
     {
         public DateTime TransDate { get; set; }
         public string companyId    { get; set; }
+        public string WarehouseId    { get; set; }
         public string BranchId   { get; set; }
         public string BranchName    { get; set; }
         public string Type { get; set; } 
 
         public string TransId { get; set; }
         public string Reference { get; set; }
-
    
         public string UserId { get; set; }
         public string User { get; set; }
@@ -33,7 +33,6 @@ namespace Buzlink.Procurement.Domain
             Items = new List<InventoryDetailEntity>();
         }
     }
-
 
     [Table("inventory_detail", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class InventoryDetailEntity:BaseEntity
@@ -62,6 +61,5 @@ namespace Buzlink.Procurement.Domain
         public int sorting { get; set; }
         [NotMapped]
         public double Running  { get; set; }
-
     }
 }

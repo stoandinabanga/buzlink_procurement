@@ -49,6 +49,10 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
+
+        public string AwardingProcessById { get; set; }
+        public string AwardingProcessBy  { get; set; }
+
         public bool IsAwarded   { get; set; } 
         public BindingList<CanvassDetailEntity> Items { get; set; }
         public BindingList<CanvassDetailEntity> Awarded { get; set; }

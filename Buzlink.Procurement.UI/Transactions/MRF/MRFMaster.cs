@@ -44,7 +44,7 @@ namespace Buzlink.Procurement.UI
             {
                 var pr = bandedGridView1.GetFocusedRow() as  MaterialRequestEntity;
                 loadItems(pr);
-                var frm = new CreateMRF(pr);
+                var frm = new CreateMRF(pr,ENTRY_TYPE.EDIT);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
@@ -64,8 +64,23 @@ namespace Buzlink.Procurement.UI
             loadItems(pr);
         }
 
+        void EnableMenu(MaterialRequestEntity prmodel)
+        {
+            if (prmodel.Status == "Approved" || prmodel.Status == "Active")
+            {
+                approvalMenu.Enabled = false;
+                editMenu.Caption = "View";
+            }
+            else
+            {
+                approvalMenu.Enabled = false;
+                editMenu.Caption = "View";
+            }
+        }
        void  loadItems(MaterialRequestEntity prmodel)
         {
+            EnableMenu(prmodel);
+
             using (var command = new UCommand()) 
             {
                 var  controller = new MaterialRequestController(command);
@@ -81,6 +96,20 @@ namespace Buzlink.Procurement.UI
 
         private void gridControl1_Click(object sender, EventArgs e)
         {
+        }
+
+        private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
+                loadItems(pr);
+                var frm = new CreateMRF(pr, ENTRY_TYPE.APPROVAL);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception ex)
+            {
+            }
         }
     }
 }

@@ -32,9 +32,9 @@ namespace Buzlink.Procurement.UI
 
     public enum STOCKINTYPE
     {
-        DIRECT,
         PO,
-        TRANSFER
+        TRANSFER,
+        DIRECT,
     }
     public enum STOCKOUTTYPE
     {
@@ -43,4 +43,12 @@ namespace Buzlink.Procurement.UI
         WASTAGE,
         EXPIRED,
     }
+
+    public enum ENTRY_TYPE
+    {
+        CREATE,
+        EDIT,
+        APPROVAL 
+    }
+
 }

@@ -358,9 +358,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueCancelling()) return;
-                if (model.Status != "For Approval")
-                    Msg.Critical("Only for approval transaction can be cancelled");
-
+                if (model.Status != "For Approval") Msg.Critical("Only for approval transaction can be cancelled");
                 UpdateStatus(STOCKOUTSTATUS.Cancelled);
             }
             catch (Exception ex)

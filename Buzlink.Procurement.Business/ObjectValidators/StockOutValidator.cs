@@ -19,6 +19,11 @@ namespace Buzlink.Procurement.Business
             RuleFor(e => e.Reference)
            .NotEmpty()
            .NotNull();
+
+         RuleFor(e => e.BranchId)
+        .NotEmpty().WithMessage("Branch is required")
+        .NotNull().WithMessage("Branch is required");
+
             RuleForEach(model => model.Items).SetValidator(new StockOutChildValidator());
         }
     }

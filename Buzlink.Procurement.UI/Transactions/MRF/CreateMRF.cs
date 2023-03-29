@@ -29,16 +29,16 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
         }
-        public  CreateMRF(MaterialRequestEntity model)
+     
+        public  CreateMRF(MaterialRequestEntity model, ENTRY_TYPE  type)
         {
             try
             {
                 InitializeComponent();
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
-               
                 clear();
-
+                ShowHideMenu(type);
                 this.model = model;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
@@ -64,7 +64,6 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void UomManager_UoMSelectedItemChangedEvent(PackingEntity packing, PackingEntity basePacking, Repository.IEntity row)
         {
             try
@@ -78,12 +77,10 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-        
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             save();
         }
-
         void save() {
             try
             {
@@ -106,26 +103,24 @@ namespace Buzlink.Procurement.UI
                     model.ApprovedById = (string) approvername.EditValue;
                 }
 
-
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new MaterialRequestController(command), model);
-                    if (command.Commit()) clear();
+                    if (command.Commit()) Close();
                 }
-
             }
             catch (Exception ex)
             {
                 Msg.Error(ex);
             }
         }
-
         void clear() {
+            ShowHideMenu(ENTRY_TYPE.CREATE);
             model = new MaterialRequestEntity();
             gridControl1.DataSource = new BindingList<MaterialRequestDetailEntity>(model.Items);
             preparedDate.DateTime = DateTime.Today;
             branch.EditValue = ""; 
-            transDate.DateTime = DateTime.Today;
+            
             Remarks.Text = ""; 
             preparedname.Text = globalInfo.user().FullName;
             preparedPosition.Text = globalInfo.user().Position;
@@ -138,12 +133,11 @@ namespace Buzlink.Procurement.UI
             approverPosition.Enabled = true;
             using (var command=new UCommand() )
             {
+                transDate.DateTime = command.repository.GetServerDate();
                 var controller  = new MaterialRequestController(command);
                 reference.EditValue = controller. GetReference();
             }
-
         }
-
         private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
         {
             try
@@ -172,8 +166,37 @@ namespace Buzlink.Procurement.UI
         }
 
         private void CreatePR_Load(object sender, EventArgs e)
-        {
+        { 
+        }
 
+        void ShowHideMenu(ENTRY_TYPE et)
+        {
+            if (et == ENTRY_TYPE.CREATE)
+            {
+                approvalMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
+                browseMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Always;
+                CancelMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
+                saveMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Always;
+                newMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Always;
+            }
+            else if (et == ENTRY_TYPE.EDIT)
+            {
+                approvalMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+               
+                CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+            }
+            else if (et == ENTRY_TYPE.APPROVAL)
+            {
+                approvalMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+
+                CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+            }
         }
         private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
         {
@@ -269,17 +292,11 @@ namespace Buzlink.Procurement.UI
             Approve();
         }
 
-        private void gridView1_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            
+
         }
 
-        private void gridView1_ValidateRow(object sender, DevExpress.XtraGrid.Views.Base.ValidateRowEventArgs e)
-        {
-        }
-
-        private void gridView1_InvalidRowException(object sender, DevExpress.XtraGrid.Views.Base.InvalidRowExceptionEventArgs e)
-        {
-        }
     }
 }

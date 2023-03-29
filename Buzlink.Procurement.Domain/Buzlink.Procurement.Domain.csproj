@@ -46,6 +46,7 @@
     <Compile Include="InventoryEntity.cs" />
     <Compile Include="InventoryReportModel.cs" />
     <Compile Include="MaterialRequestEntity.cs" />
+    <Compile Include="StockAdjustmentEntity.cs" />
     <Compile Include="StockOutEntity.cs" />
     <Compile Include="StockInEntity.cs" />
     <Compile Include="Canvass\CanvassEntity.cs" />

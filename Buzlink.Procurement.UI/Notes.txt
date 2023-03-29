@@ -1,9 +1,58 @@
-﻿TODO
-	Auto Generate reference
-
-
+﻿TODO 
 	ITem Master Tab order
-	
 	all grid= cell validation for quantity
-
 	Allow Direct PO for PR if no need canvass
+	hide all approval by default
+
+	BarManager Menus
+		Create Entry
+			MRF
+			PR
+			CANVASS
+			PO
+			STOCKIN
+			STOCKOUT
+		Master List
+			MRF
+			PR
+			CANVASS
+			PO
+			STOCKIN
+			STOCKOUT
+
+	All Master List
+		* Order cat Descending
+		* Display only last 20 Records
+		* Add Approval Menu to Approval Redirection
+		* Limit form list to approver or creator only? or
+			setup form roles
+		* 
+	All Entry Form
+		* Add Approver name upon saving
+			- If Approval is required
+			- If Specific Approver is Not Setup
+			- Hide Approver Selection if approver is settup
+		* Limit editing to Document owner Only
+		* Approver cannot Edit Transaction
+		* Order details to sorting column
+
+
+	Approver Columns
+		|Form | Specific User    | Per Branch   | User FullName | 
+				Head  | All Branches
+
+  * If Approver is Required
+   Approver Print Out Display
+		FORM	| Approved User	| FullName	| Position	| Date
+				| Specific		| FullName	| Position	| Date
+
+        
+
+
+
+				
+				
+		
+
+		
+

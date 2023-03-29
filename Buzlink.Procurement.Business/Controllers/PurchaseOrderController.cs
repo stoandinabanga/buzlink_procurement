@@ -44,7 +44,9 @@ namespace Buzlink.Procurement.Business
          
         public string GetReference()
         {
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM po WHERE YEAR(TransDate)=YEAR(NOW());");
+            var schema = service.repository.GetSchema(new PurchaseOrderEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseOrderEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+
             var date = service.repository.GetServerDate();
             return $"PO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }

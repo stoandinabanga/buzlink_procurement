@@ -10,12 +10,12 @@ namespace Buzlink.Procurement.Business
         {
             using (var command = new UoW(context))
             {
-
                 command.repository.FindOne<ItemTypeEntity>("", "");
                 command.repository.FindOne<PackingEntity>("", "");
                 command.repository.FindOne<BeginningEntity>("", "");
                 command.repository.FindOne<ItemMasterEntity>("", "");
                 command.repository.FindOne<ItemClassEntity>("", "");
+                command.repository.FindOne<MaterialRequestEntity>("", "");
                 command.repository.FindOne<MaterialRequestDetailEntity>("", "");
                 command.repository.FindOne<PurchaseRequestEntity>("", "");
                 command.repository.FindOne<PurchaseRequestDetailEntity>("", "");
@@ -30,6 +30,8 @@ namespace Buzlink.Procurement.Business
 
                 command.repository.FindOne<InventoryEntity>("", "");
                 command.repository.FindOne<InventoryDetailEntity>("", "");
+
+                command.repository.FindOne<StockAdjustmentEntity>("", "");
 
             }
         }

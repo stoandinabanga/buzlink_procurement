@@ -1,5 +1,4 @@
 ﻿using Buzlink.Common.Domain;
-using Buzlink.HR.Business;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
@@ -194,7 +193,6 @@ namespace Buzlink.Procurement.UI
             {
                 var branchController = new BranchController(command);
                 var supplierController  = new SupplierController(command);
-                var empController  = new EmployeeController(command);
                 var controller   = new PurchaseOrderController(command);
                 reference.EditValue = controller.GetReference();
                 model.Reference = reference.Text;

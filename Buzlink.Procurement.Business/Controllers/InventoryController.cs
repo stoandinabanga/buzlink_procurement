@@ -28,14 +28,14 @@ namespace Buzlink.Procurement.Business
         public IList<InventoryReportModel> FindByBranch(string branchId)
         {
             var companyId = DataManager.globalInfo.user.Branch.CompanyId;
-            var data = service.repository.Datasource($"CALL LoadItemInventory('{companyId}','{branchId}')");
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.LoadItemInventory('{companyId}','{branchId}')");
             return data.ToList<InventoryReportModel>();
         }
 
         public IList<InventoryDetailEntity> FindStockCard(string branchId,string itemId,int page,int take)
         {
             var companyId = DataManager.globalInfo.user.Branch.CompanyId;
-            var data = service.repository.Datasource($"CALL LoadStockCard('{companyId}','{branchId}','{itemId}','{page}','{take}')");
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.LoadStockCard('{companyId}','{branchId}','{itemId}','{page}','{take}')");
             return data.ToList<InventoryDetailEntity>();
         }
 
@@ -63,5 +63,13 @@ namespace Buzlink.Procurement.Business
             return main;
         }
 
+        public double GetCurrentInventory(string ItemId)
+        {
+            var mainSchema  = service.repository.GetSchema(new InventoryEntity());
+            var detailSchema  = service.repository.GetSchema(new InventoryDetailEntity());
+            var data = service.repository.ExecuteScalar($"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {detailSchema} detail INNER JOIN {mainSchema} inv ON inv.Id=detail.MainId WHERE inv.dat IS NULL AND  ItemId='{ItemId.RSQ()}'");
+            if (string.IsNullOrWhiteSpace(data.ToString())) return 0;
+            return double.Parse( data.ToString());
+        }
     }
 }

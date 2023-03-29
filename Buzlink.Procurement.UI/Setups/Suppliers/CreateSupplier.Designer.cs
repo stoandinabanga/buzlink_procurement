@@ -1,5 +1,5 @@
 ﻿
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.UI 
 {
     partial class CreateSupplier
     {

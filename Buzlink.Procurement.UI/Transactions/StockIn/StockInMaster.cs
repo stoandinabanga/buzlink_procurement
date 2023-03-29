@@ -130,5 +130,10 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Library.PrintReport(new StockInRpt());
+        }
     }
 }

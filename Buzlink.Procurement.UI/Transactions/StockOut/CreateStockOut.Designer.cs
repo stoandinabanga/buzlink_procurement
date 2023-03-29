@@ -218,7 +218,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelControl2.Location = new System.Drawing.Point(0, 409);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(843, 126);
+            this.panelControl2.Size = new System.Drawing.Size(852, 126);
             this.panelControl2.TabIndex = 23;
             // 
             // approvername
@@ -356,7 +356,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(843, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(852, 28);
             // 
             // barDockControlBottom
             // 
@@ -364,7 +364,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 535);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(843, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(852, 18);
             // 
             // barDockControlLeft
             // 
@@ -378,7 +378,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl2.CausesValidation = false;
             this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl2.Location = new System.Drawing.Point(843, 28);
+            this.barDockControl2.Location = new System.Drawing.Point(852, 28);
             this.barDockControl2.Manager = this.barManager1;
             this.barDockControl2.Size = new System.Drawing.Size(0, 507);
             // 
@@ -541,7 +541,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(843, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(852, 28);
             this.barDockControl1.Manager = null;
             this.barDockControl1.Size = new System.Drawing.Size(0, 507);
             // 
@@ -604,7 +604,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(843, 138);
+            this.panelControl1.Size = new System.Drawing.Size(852, 138);
             this.panelControl1.TabIndex = 22;
             // 
             // mrftxt
@@ -795,7 +795,7 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemMemoEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(843, 243);
+            this.gridControl1.Size = new System.Drawing.Size(852, 243);
             this.gridControl1.TabIndex = 25;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1});
@@ -898,7 +898,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand1.Columns.Add(this.gridColumn2);
             this.gridBand1.Name = "gridBand1";
             this.gridBand1.VisibleIndex = 0;
-            this.gridBand1.Width = 344;
+            this.gridBand1.Width = 249;
             // 
             // gridColumn1
             // 
@@ -909,7 +909,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.FieldName = "ItemId";
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
-            this.gridColumn1.Width = 144;
+            this.gridColumn1.Width = 103;
             // 
             // gridColumn2
             // 
@@ -920,7 +920,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2.FieldName = "ItemId";
             this.gridColumn2.Name = "gridColumn2";
             this.gridColumn2.Visible = true;
-            this.gridColumn2.Width = 200;
+            this.gridColumn2.Width = 146;
             // 
             // gridBand4
             // 
@@ -931,7 +931,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand4.Columns.Add(this.colMRFUoM);
             this.gridBand4.Name = "gridBand4";
             this.gridBand4.VisibleIndex = 1;
-            this.gridBand4.Width = 148;
+            this.gridBand4.Width = 110;
             // 
             // colMRFQty
             // 
@@ -945,7 +945,7 @@ namespace Buzlink.Procurement.UI
             this.colMRFQty.OptionsColumn.AllowEdit = false;
             this.colMRFQty.OptionsColumn.ReadOnly = true;
             this.colMRFQty.Visible = true;
-            this.colMRFQty.Width = 71;
+            this.colMRFQty.Width = 52;
             // 
             // colMRFUoM
             // 
@@ -957,7 +957,7 @@ namespace Buzlink.Procurement.UI
             this.colMRFUoM.OptionsColumn.AllowEdit = false;
             this.colMRFUoM.OptionsColumn.ReadOnly = true;
             this.colMRFUoM.Visible = true;
-            this.colMRFUoM.Width = 77;
+            this.colMRFUoM.Width = 58;
             // 
             // gridBand2
             // 
@@ -967,7 +967,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand2.Columns.Add(this.colTotal);
             this.gridBand2.Name = "gridBand2";
             this.gridBand2.VisibleIndex = 2;
-            this.gridBand2.Width = 287;
+            this.gridBand2.Width = 215;
             // 
             // gridColumn9
             // 
@@ -979,7 +979,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn9.FieldName = "Qty";
             this.gridColumn9.Name = "gridColumn9";
             this.gridColumn9.Visible = true;
-            this.gridColumn9.Width = 66;
+            this.gridColumn9.Width = 48;
             // 
             // gridColumn8
             // 
@@ -989,7 +989,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn8.FieldName = "UoM";
             this.gridColumn8.Name = "gridColumn8";
             this.gridColumn8.Visible = true;
-            this.gridColumn8.Width = 69;
+            this.gridColumn8.Width = 51;
             // 
             // colPrice
             // 
@@ -1001,7 +1001,7 @@ namespace Buzlink.Procurement.UI
             this.colPrice.FieldName = "Price";
             this.colPrice.Name = "colPrice";
             this.colPrice.Visible = true;
-            this.colPrice.Width = 59;
+            this.colPrice.Width = 43;
             // 
             // colTotal
             // 
@@ -1017,7 +1017,7 @@ namespace Buzlink.Procurement.UI
             this.colTotal.OptionsColumn.AllowEdit = false;
             this.colTotal.OptionsColumn.ReadOnly = true;
             this.colTotal.Visible = true;
-            this.colTotal.Width = 93;
+            this.colTotal.Width = 73;
             // 
             // gridBand5
             // 
@@ -1030,7 +1030,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand5.Columns.Add(this.colSerial);
             this.gridBand5.Name = "gridBand5";
             this.gridBand5.VisibleIndex = 3;
-            this.gridBand5.Width = 300;
+            this.gridBand5.Width = 220;
             // 
             // colLot
             // 
@@ -1039,6 +1039,7 @@ namespace Buzlink.Procurement.UI
             this.colLot.FieldName = "Lot";
             this.colLot.Name = "colLot";
             this.colLot.Visible = true;
+            this.colLot.Width = 54;
             // 
             // colBrand
             // 
@@ -1047,6 +1048,7 @@ namespace Buzlink.Procurement.UI
             this.colBrand.FieldName = "Brand";
             this.colBrand.Name = "colBrand";
             this.colBrand.Visible = true;
+            this.colBrand.Width = 54;
             // 
             // colModel
             // 
@@ -1055,6 +1057,7 @@ namespace Buzlink.Procurement.UI
             this.colModel.FieldName = "Model";
             this.colModel.Name = "colModel";
             this.colModel.Visible = true;
+            this.colModel.Width = 54;
             // 
             // colSerial
             // 
@@ -1063,13 +1066,14 @@ namespace Buzlink.Procurement.UI
             this.colSerial.FieldName = "Serial";
             this.colSerial.Name = "colSerial";
             this.colSerial.Visible = true;
+            this.colSerial.Width = 58;
             // 
             // gridBand3
             // 
             this.gridBand3.Columns.Add(this.gridColumn3);
             this.gridBand3.Name = "gridBand3";
             this.gridBand3.VisibleIndex = 4;
-            this.gridBand3.Width = 32;
+            this.gridBand3.Width = 31;
             // 
             // gridColumn3
             // 
@@ -1080,13 +1084,13 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.MinWidth = 30;
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
-            this.gridColumn3.Width = 32;
+            this.gridColumn3.Width = 31;
             // 
             // CreateStockOut
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(843, 553);
+            this.ClientSize = new System.Drawing.Size(852, 553);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.panelControl1);

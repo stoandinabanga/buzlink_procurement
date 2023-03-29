@@ -33,7 +33,6 @@ namespace Buzlink.Procurement.UI
             {
                 InitializeComponent();
                 clear();
-
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
                 this.model = model;
@@ -45,18 +44,7 @@ namespace Buzlink.Procurement.UI
                 remarks.Text = model.Remarks;
                 prtxt.Text = model.PRReference;
                 mrftxt.Text = model.MRFReference;
-                preparedname.Text = model.PreparedBy;
-                preparedPosition.Text = model.PreparedPosition;
-                preparedDate.DateTime = model.PreparedDate;
-                approvername.EditValue = model.ApprovedById;
-                approverPosition.Text = model.ApprovedPosition;
-                approvedDate.DateTime = model.ApprovedDate;
-              
-                if (model.Status == "Approved")
-                {
-                    approvername.Enabled = false;
-                    approverPosition.Enabled = false;
-                }
+
                 if (!string.IsNullOrWhiteSpace(model.Supplier1Id))
                 {
                     suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier1Id, SupplierName = model.Supplier1Name });
@@ -69,9 +57,7 @@ namespace Buzlink.Procurement.UI
                 {
                     suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier3Id, SupplierName = model.Supplier3Name });
                 }
-
                 setSupplier();
-
             }
             catch (Exception ex)
             {
@@ -106,15 +92,9 @@ namespace Buzlink.Procurement.UI
             prtxt.Text = "";
             mrftxt.Text = "";
             remarks.Text = "";
-            preparedname.Text = globalInfo.user().FullName;
-            preparedPosition.Text = globalInfo.user().Position;
-            approvername.Properties.DataSource = globalInfo.user();
             repoItemCode.DataSource = globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
             branch.Properties.DataSource = globalInfo.Branches();
-            approvedDate.DateTime = DateTime.Today;
-            approvername.Enabled = true;
-            approverPosition.Enabled = true;
             IsLocked(); 
 
         }
@@ -125,22 +105,21 @@ namespace Buzlink.Procurement.UI
         void setModelForSaving()
         {
             model.IsAwarded = true;
-            model.Reference = reference.Text;
-            model.TransDate = transDate.DateTime;
-            model.BranchId = (string)branch.EditValue;
-            model.Remarks = remarks.Text;
+            model.AwardingProcessBy = globalInfo.user().FullName;
+            model.AwardingProcessById = globalInfo.user().Id;
 
-            model.Supplier1Id = gridBand1.Tag.ToStringObject();
-            model.Supplier1Name = gridBand1.Caption;
-            model.Supplier2Id = gridBand2.Tag.ToStringObject();
-            model.Supplier2Name = gridBand2.Caption;
-            model.Supplier3Id = gridBand3.Tag.ToStringObject();
-            model.Supplier3Name = gridBand3.Caption;
 
-            model.PreparedBy = globalInfo.user().FullName;
-            model.PreparedPosition = globalInfo.user().Position;
-            model.PreparedDate = preparedDate.DateTime;
-            model.PreparedById = globalInfo.user().Id;
+            //model.Reference = reference.Text;
+            //model.TransDate = transDate.DateTime;
+            //model.BranchId = (string)branch.EditValue;
+            //model.Remarks = remarks.Text;
+            //model.Supplier1Id = gridBand1.Tag.ToStringObject();
+            //model.Supplier1Name = gridBand1.Caption;
+            //model.Supplier2Id = gridBand2.Tag.ToStringObject();
+            //model.Supplier2Name = gridBand2.Caption;
+            //model.Supplier3Id = gridBand3.Tag.ToStringObject();
+            //model.Supplier3Name = gridBand3.Caption;
+
             foreach (var item in model.Items)
             {
                 item.PPU1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.PPU1;
@@ -157,9 +136,7 @@ namespace Buzlink.Procurement.UI
                 item.Total3 = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Total3;
                 item.Supplier3Awarded = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Supplier3Awarded;
                 item.Supplier3Remarks = string.IsNullOrWhiteSpace(model.Supplier3Id) ? "" : item.Supplier3Remarks;
-
             }
-
         }
         bool validation()
         {

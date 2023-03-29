@@ -40,13 +40,13 @@ namespace Buzlink.Procurement.UI
             switch (model.type)
             {
                 case 0:
-                    directOption.Checked = true;
-                    break;
-                case 1:
                     pooptions.Checked = true;
                     break;
-                case 2:
+                case 1:
                     transferOption.Checked = true;
+                    break;
+                case 2:
+                    directOption.Checked = true;
                     break;
                 default:
                     directOption.Checked = true;
@@ -91,19 +91,33 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void updateTotal(StockInDetailEntity detail  )
+        void updateTotal(StockInDetailEntity detail   )
         {
             try
             {
                 if (detail == null) return;
                 detail.Total = 0;
                 if (string.IsNullOrWhiteSpace(detail.ReceivedUoM)) return;
-                if (!string.IsNullOrWhiteSpace(detail.ReceivedUoM))
+                if (detail.ReceivedUoM == detail.UoM || detail.BalanceQty==0)
                 {
-                    //var qty = detail.BalanceQty >0 ? (decimal)detail.Converted : (decimal)detail.ReceivedQty;
-                    var qty = (decimal)detail.ReceivedQty;
-                    detail.Total = detail.Price * qty;
+                    detail.Total = detail.Price * (decimal)detail.ReceivedQty;
                 }
+                else
+                {
+                    detail.Total = detail.Price * (decimal)detail.Converted;
+                }
+
+                //for Direct StockIn or Not base Qty
+                //if (!isBase || detail.BalanceQty == 0) detail.Total = detail.Price * (decimal)detail.ReceivedQty;
+                //if (detail.BalanceQty != 0)
+                //{
+                //    if (isBase) detail.Total = detail.Price * (decimal)detail.ReceivedQty;
+                //}
+                //else 
+                //{
+                //    detail.Total = detail.Price * (decimal)detail.ReceivedQty;
+                //}
+
             }
             catch (Exception ex)
             {

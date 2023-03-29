@@ -23,7 +23,6 @@ namespace Buzlink.Procurement.Business
         {
             var data = service.repository.Datasource($"call  ");
             return data.ToList<BeginningEntity>();
-
         }
 
         public List<BeginningEntity> FindByBranch(string branchId)

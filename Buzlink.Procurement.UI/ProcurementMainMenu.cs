@@ -3,9 +3,9 @@ using Auth.Domain;
 using AuthUI;
 using AuthUI.Security;
 using Buzlink.Common.Domain;
-using Buzlink.HR.UI;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.UI.UI.Common;
+using CommonUI;
 using DevExpress.XtraBars;
 using System;
 using System.Collections.Generic; 
@@ -13,6 +13,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms; 
@@ -106,6 +107,7 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
+         
 
         private void ProcurementMainMenu_Load(object sender, EventArgs e)
         {
@@ -114,7 +116,7 @@ namespace Buzlink.Procurement.UI
             {
                 new TaskRunnder(handler).Looper();
             });
-            DisplayForms.ViewForm(new TileMenu());
+            DisplayForms.ViewForm(new TileMenu()); 
         }
 
 
@@ -156,12 +158,7 @@ namespace Buzlink.Procurement.UI
             var frm = new PRMaster();
             DisplayForms.ViewForm(frm);
         }
-
-        private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            var frm = new DepartmentUI();
-            DisplayForms.ViewForm(frm);
-        }
+   
 
         private void barButtonItem10_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -251,6 +248,8 @@ namespace Buzlink.Procurement.UI
         {
             //var frm = new WarehouseMaster();
             //DisplayForms.ViewForm(frm);
+            var frm = new WarehousesMaster();
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
@@ -259,7 +258,7 @@ namespace Buzlink.Procurement.UI
             {
                 var controller = new AppSettingsController(command);
                 var appsettings = controller.FindAll().ToList();
-                var frm = new  ProcurementAppSettings(appsettings);
+                var frm = new  AppSettingsFrm(appsettings);
                 DisplayForms.ViewForm(frm);
             }
         }
@@ -283,11 +282,6 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormFloat(new CompanySetup());
         }
 
-        private void barButtonItem30_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            DisplayForms.ViewFormFloat(new EmployeeMasterList());
-        }
-
         private void barButtonItem28_ItemClick(object sender, ItemClickEventArgs e)
         {
             DisplayForms.ViewForm(new MRFMaster());
@@ -306,6 +300,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem20_ItemClick(object sender, ItemClickEventArgs e)
         {
 
+        }
+
+        private void barButtonItem33_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new AdjustmentsMaster());
         }
     }
 }

@@ -12,10 +12,10 @@ using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI
 {
-    public partial class ProcurementAppSettings : DevExpress.XtraEditors.XtraForm
+    public partial class AppSettingsFrm : DevExpress.XtraEditors.XtraForm
     {
         private List<AppSettingsEntity > settings;
-        public ProcurementAppSettings(List<AppSettingsEntity > settings)
+        public AppSettingsFrm(List<AppSettingsEntity > settings)
         {
             InitializeComponent();
             clear();

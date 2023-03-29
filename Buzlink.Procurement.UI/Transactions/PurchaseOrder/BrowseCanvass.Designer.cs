@@ -228,7 +228,7 @@ namespace Buzlink.Procurement.UI
             this.colPRReference.AppearanceHeader.Options.UseTextOptions = true;
             this.colPRReference.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colPRReference.Caption = "PR";
-            this.colPRReference.FieldName = "PRRererence";
+            this.colPRReference.FieldName = "PRReference";
             this.colPRReference.Name = "colPRReference";
             this.colPRReference.Visible = true;
             this.colPRReference.Width = 133;

@@ -12,7 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Buzlink.Procurement.UI
+namespace Buzlink.Procurement.UI 
 {
     public partial class CreateSupplier : DevExpress.XtraEditors.XtraForm
     {

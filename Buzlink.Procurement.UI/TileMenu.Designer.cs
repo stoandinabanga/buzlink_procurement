@@ -42,7 +42,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.pictureEdit3.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.pictureEdit3.EditValue = ((object)(resources.GetObject("pictureEdit3.EditValue")));
-            this.pictureEdit3.Location = new System.Drawing.Point(590, 149);
+            this.pictureEdit3.Location = new System.Drawing.Point(532, 77);
             this.pictureEdit3.Name = "pictureEdit3";
             this.pictureEdit3.Properties.AllowFocused = false;
             this.pictureEdit3.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
@@ -57,7 +57,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.pictureEdit2.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.pictureEdit2.EditValue = ((object)(resources.GetObject("pictureEdit2.EditValue")));
-            this.pictureEdit2.Location = new System.Drawing.Point(416, 149);
+            this.pictureEdit2.Location = new System.Drawing.Point(330, 77);
             this.pictureEdit2.Name = "pictureEdit2";
             this.pictureEdit2.Properties.AllowFocused = false;
             this.pictureEdit2.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
@@ -65,6 +65,7 @@ namespace Buzlink.Procurement.UI
             this.pictureEdit2.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.pictureEdit2.Properties.ContextButtonOptions.HoverStateOpacity = 0.8F;
             this.pictureEdit2.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
+            this.pictureEdit2.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
             this.pictureEdit2.Size = new System.Drawing.Size(71, 62);
             this.pictureEdit2.TabIndex = 10;
             // 
@@ -72,7 +73,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.pictureEdit1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.pictureEdit1.EditValue = ((object)(resources.GetObject("pictureEdit1.EditValue")));
-            this.pictureEdit1.Location = new System.Drawing.Point(237, 149);
+            this.pictureEdit1.Location = new System.Drawing.Point(118, 77);
             this.pictureEdit1.Name = "pictureEdit1";
             this.pictureEdit1.Properties.AllowFocused = false;
             this.pictureEdit1.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;

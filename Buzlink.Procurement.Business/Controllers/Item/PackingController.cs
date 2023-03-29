@@ -32,7 +32,6 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.FindAll<PackingEntity>($"", "");
         }
-
         public IList<PackingEntity> FindAllActive()
         {
             return FindAll();
@@ -49,7 +48,7 @@ namespace Buzlink.Procurement.Business
         }
         public IList<PackingEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<PackingEntity>($"{{nameof(PackingEntity.ItemId)}}='{mainId}'", "", "");
+            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
         }
 
     }

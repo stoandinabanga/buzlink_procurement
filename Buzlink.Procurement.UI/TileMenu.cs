@@ -78,5 +78,10 @@ namespace Buzlink.Procurement.UI
         {
             Msg.Inform("x");
         }
+
+        private void simpleButton1_Click(object sender, EventArgs e)
+        {
+             
+        }
     }
 }

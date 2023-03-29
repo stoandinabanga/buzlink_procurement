@@ -50,6 +50,7 @@
     <Compile Include="Controllers\Item\BeginningController.cs" />
     <Compile Include="Controllers\Item\PackingController.cs" />
     <Compile Include="Controllers\MaterialRequestController.cs" />
+    <Compile Include="Controllers\StockAdjustmentController.cs" />
     <Compile Include="Controllers\StockOutController.cs" />
     <Compile Include="Controllers\StockInController.cs" />
     <Compile Include="Controllers\PurchaseOrderController.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="Interfaces\IItemMasterController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
     <Compile Include="Interfaces\IMaterialRequestController.cs" />
+    <Compile Include="Interfaces\IStockInController - Copy.cs" />
     <Compile Include="Interfaces\Item\IItemClassController.cs" />
     <Compile Include="Interfaces\Item\IItemMasterController.cs" />
     <Compile Include="Interfaces\Item\IItemTypeController.cs" />
@@ -83,6 +85,7 @@
     <Compile Include="Interfaces\IStockOutController.cs" />
     <Compile Include="ObjectValidators\InventoryValidator.cs" />
     <Compile Include="ObjectValidators\MaterialRequestValidator.cs" />
+    <Compile Include="ObjectValidators\StockAdjustmentValidator.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />

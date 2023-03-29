@@ -9,8 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Procurement.Domain"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Procurement.Business", "Buzlink.Procurement.Business\Buzlink.Procurement.Business.csproj", "{B23E16E5-B1E1-4C0C-A247-86EAEF799C36}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.HR.Business", "..\buzlinkHR\Buzlink.HR.Business\Buzlink.HR.Business.csproj", "{B5467541-0181-4DF2-94DA-67B0DC4003D5}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Common.Domain", "..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj", "{3530AA65-5DB9-4D97-BAB5-A52E3273C744}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.InfrastructureJDAO", "..\buzlink_common\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj", "{23BC6CB7-D630-426C-8704-BD68B8B3761B}"
@@ -19,15 +17,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JDAO2", "..\buzlink_common\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "..\buzlink_common\Repository\Repository.csproj", "{324BD5ED-3377-45FD-AD99-32B5014A3B75}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.HR.UI", "..\buzlinkHR\Buzlink.HR.UI\Buzlink.HR.UI.csproj", "{55950085-9CF3-482E-9BFD-31F2279D6A21}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Business", "..\buzlink_common\Auth.Business\Auth.Business.csproj", "{386865A3-524A-4B99-82FF-1289D017D2E9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Domain", "..\buzlink_common\Auth.Domain\Auth.Domain.csproj", "{78EE14B1-C894-470C-932C-5149D4536B1B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthUI", "..\buzlink_common\AuthUI\AuthUI.csproj", "{79213529-FEA5-45FB-AF91-83FD54729F8E}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.HR.Domain", "..\buzlinkHR\Buzlink.HR.Domain\Buzlink.HR.Domain.csproj", "{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Encryption", "..\buzlink_common\Encryption\Encryption.csproj", "{0A7559E2-EF08-47A3-9F0E-C3A700E94185}"
 EndProject
@@ -35,9 +29,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataManager", "..\buzlink_c
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buzlink.Extensions", "..\buzlink_common\Buzlink.Extensions\Buzlink.Extensions.csproj", "{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProcurementTesting", "ProcurementTesting\ProcurementTesting.csproj", "{879B1E82-FC20-4029-A5BF-0326F3C9396B}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sales.Domain", "..\Sales\Sales.Domain\Sales.Domain.csproj", "{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUI", "..\buzlink_common\CommonUI\CommonUI.csproj", "{5CBABB57-2715-4AEA-B36C-1286277CECC8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -64,12 +58,6 @@ Global
 		{B23E16E5-B1E1-4C0C-A247-86EAEF799C36}.EasyTest|Any CPU.Build.0 = Release|Any CPU
 		{B23E16E5-B1E1-4C0C-A247-86EAEF799C36}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B23E16E5-B1E1-4C0C-A247-86EAEF799C36}.Release|Any CPU.Build.0 = Release|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.EasyTest|Any CPU.ActiveCfg = Release|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.EasyTest|Any CPU.Build.0 = Release|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B5467541-0181-4DF2-94DA-67B0DC4003D5}.Release|Any CPU.Build.0 = Release|Any CPU
 		{3530AA65-5DB9-4D97-BAB5-A52E3273C744}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3530AA65-5DB9-4D97-BAB5-A52E3273C744}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3530AA65-5DB9-4D97-BAB5-A52E3273C744}.EasyTest|Any CPU.ActiveCfg = Release|Any CPU
@@ -94,12 +82,6 @@ Global
 		{324BD5ED-3377-45FD-AD99-32B5014A3B75}.EasyTest|Any CPU.Build.0 = Release|Any CPU
 		{324BD5ED-3377-45FD-AD99-32B5014A3B75}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{324BD5ED-3377-45FD-AD99-32B5014A3B75}.Release|Any CPU.Build.0 = Release|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.EasyTest|Any CPU.ActiveCfg = Release|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.EasyTest|Any CPU.Build.0 = Release|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{55950085-9CF3-482E-9BFD-31F2279D6A21}.Release|Any CPU.Build.0 = Release|Any CPU
 		{386865A3-524A-4B99-82FF-1289D017D2E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{386865A3-524A-4B99-82FF-1289D017D2E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{386865A3-524A-4B99-82FF-1289D017D2E9}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
@@ -118,12 +100,6 @@ Global
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{79213529-FEA5-45FB-AF91-83FD54729F8E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CFE6748F-AA24-4C8F-AE24-3BB61BFD15CC}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A7559E2-EF08-47A3-9F0E-C3A700E94185}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
@@ -142,18 +118,18 @@ Global
 		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D846E24E-AE3D-46E2-902E-5F3582EBB0BA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{879B1E82-FC20-4029-A5BF-0326F3C9396B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1B48B36A-ABDF-4C6D-8CFB-A991D6A58219}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CBABB57-2715-4AEA-B36C-1286277CECC8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

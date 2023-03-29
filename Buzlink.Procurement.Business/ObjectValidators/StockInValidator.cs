@@ -21,8 +21,8 @@ namespace Buzlink.Procurement.Business
            .NotNull();
 
             RuleFor(e => e.BranchId)
-           .NotEmpty()
-           .NotNull();
+            .NotEmpty().WithMessage("Branch is required")
+            .NotNull().WithMessage("Branch is required");
 
             //PO
             When(e => e.type == 1, () => {

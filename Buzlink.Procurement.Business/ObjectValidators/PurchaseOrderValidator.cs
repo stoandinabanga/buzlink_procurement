@@ -25,12 +25,12 @@ namespace Buzlink.Procurement.Business
            .NotNull();
 
             RuleFor(e => e.SupplierId)
-           .NotEmpty()
-           .NotNull();
+           .NotEmpty().WithMessage("Supplier is required")
+           .NotNull().WithMessage("Supplier is required");
 
             RuleFor(e => e.TermName)
-            .NotEmpty()
-            .NotNull();
+            .NotEmpty().WithMessage("Term is required")
+            .NotNull().WithMessage("Term is required");
 
             RuleForEach(model => model.Items).SetValidator(new PurchaseOrderChildValidator());
         }

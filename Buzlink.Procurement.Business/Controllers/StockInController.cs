@@ -81,7 +81,10 @@ namespace Buzlink.Procurement.Business
         }
         public string GetReference()
         {
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT reference)+1 FROM stock_in WHERE YEAR(TransDate)=YEAR(NOW());");
+
+            var schema = service.repository.GetSchema(new StockInEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockInEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+
             var date = service.repository.GetServerDate();
             return $"STI{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
