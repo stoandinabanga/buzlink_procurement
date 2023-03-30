@@ -755,7 +755,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand1.Name = "gridBand1";
             this.gridBand1.OptionsBand.AllowMove = false;
             this.gridBand1.VisibleIndex = 0;
-            this.gridBand1.Width = 386;
+            this.gridBand1.Width = 387;
             // 
             // colItemCode
             // 
@@ -767,7 +767,7 @@ namespace Buzlink.Procurement.UI
             this.colItemCode.Name = "colItemCode";
             this.colItemCode.OptionsColumn.AllowMove = false;
             this.colItemCode.Visible = true;
-            this.colItemCode.Width = 133;
+            this.colItemCode.Width = 132;
             // 
             // colItemDescription
             // 
@@ -779,7 +779,7 @@ namespace Buzlink.Procurement.UI
             this.colItemDescription.Name = "colItemDescription";
             this.colItemDescription.OptionsColumn.AllowMove = false;
             this.colItemDescription.Visible = true;
-            this.colItemDescription.Width = 253;
+            this.colItemDescription.Width = 255;
             // 
             // gridBand2
             // 
@@ -791,7 +791,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand2.Name = "gridBand2";
             this.gridBand2.OptionsBand.AllowMove = false;
             this.gridBand2.VisibleIndex = 1;
-            this.gridBand2.Width = 168;
+            this.gridBand2.Width = 164;
             // 
             // colMRFQty
             // 
@@ -806,7 +806,7 @@ namespace Buzlink.Procurement.UI
             this.colMRFQty.OptionsColumn.AllowMove = false;
             this.colMRFQty.OptionsColumn.ReadOnly = true;
             this.colMRFQty.Visible = true;
-            this.colMRFQty.Width = 84;
+            this.colMRFQty.Width = 81;
             // 
             // colMRFUoM
             // 
@@ -819,7 +819,7 @@ namespace Buzlink.Procurement.UI
             this.colMRFUoM.OptionsColumn.AllowMove = false;
             this.colMRFUoM.OptionsColumn.ReadOnly = true;
             this.colMRFUoM.Visible = true;
-            this.colMRFUoM.Width = 84;
+            this.colMRFUoM.Width = 83;
             // 
             // gridBand3
             // 
@@ -831,7 +831,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand3.Name = "gridBand3";
             this.gridBand3.OptionsBand.AllowMove = false;
             this.gridBand3.VisibleIndex = 2;
-            this.gridBand3.Width = 201;
+            this.gridBand3.Width = 209;
             // 
             // colQty
             // 
@@ -844,7 +844,7 @@ namespace Buzlink.Procurement.UI
             this.colQty.Name = "colQty";
             this.colQty.OptionsColumn.AllowMove = false;
             this.colQty.Visible = true;
-            this.colQty.Width = 106;
+            this.colQty.Width = 109;
             // 
             // colUoM
             // 
@@ -855,14 +855,14 @@ namespace Buzlink.Procurement.UI
             this.colUoM.Name = "colUoM";
             this.colUoM.OptionsColumn.AllowMove = false;
             this.colUoM.Visible = true;
-            this.colUoM.Width = 95;
+            this.colUoM.Width = 100;
             // 
             // gridBand4
             // 
             this.gridBand4.Columns.Add(this.gridColumn1);
             this.gridBand4.Name = "gridBand4";
             this.gridBand4.VisibleIndex = 3;
-            this.gridBand4.Width = 44;
+            this.gridBand4.Width = 49;
             // 
             // gridColumn1
             // 
@@ -873,7 +873,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.OptionsColumn.AllowMove = false;
             this.gridColumn1.Visible = true;
-            this.gridColumn1.Width = 44;
+            this.gridColumn1.Width = 49;
             // 
             // repositoryItemButtonEdit1
             // 

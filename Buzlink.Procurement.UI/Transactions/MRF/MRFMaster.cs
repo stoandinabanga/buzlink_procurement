@@ -66,17 +66,10 @@ namespace Buzlink.Procurement.UI
 
         void EnableMenu(MaterialRequestEntity prmodel)
         {
-            if (prmodel.Status == "Approved" || prmodel.Status == "Active")
-            {
-                approvalMenu.Enabled = false;
-                editMenu.Caption = "View";
-            }
-            else
-            {
-                approvalMenu.Enabled = false;
-                editMenu.Caption = "View";
-            }
+            approvalMenu.Enabled =!(prmodel.Status == "Approved" || prmodel.Status == "Active");
+            editMenu.Caption = prmodel.Status == "Approved" || prmodel.Status == "Active" ? "View" : "Edit";
         }
+
        void  loadItems(MaterialRequestEntity prmodel)
         {
             EnableMenu(prmodel);

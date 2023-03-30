@@ -384,9 +384,14 @@ namespace Buzlink.Procurement.UI
                 model.Remarks = po.Remarks;
                 model.MRFId = po.MRFId;
                 model.PRId = po.MRFId;
-                model.CanvassId = po.MRFId; 
+                model.CanvassId = po.MRFId;  
                 model.typeId = po.Id;
+
+                model.MRFReference = po.MRFReference;
+                model.PRReference = po.PRReference;
+                model.CanvassReference = po.CanvassReference;
                 model.typeReference = po.Reference;
+
                 model.BranchId = po.BranchId;
                 model.SupplierId = po.SupplierId;
                 model.SupplierName = po.SupplierName;

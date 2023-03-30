@@ -283,7 +283,7 @@ namespace Buzlink.Procurement.UI
             this.colMRF.AppearanceHeader.Options.UseTextOptions = true;
             this.colMRF.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colMRF.Caption = "MRF";
-            this.colMRF.FieldName = "MRF";
+            this.colMRF.FieldName = "MRFReference";
             this.colMRF.Name = "colMRF";
             this.colMRF.Visible = true;
             this.colMRF.Width = 81;
@@ -293,7 +293,7 @@ namespace Buzlink.Procurement.UI
             this.colPR.AppearanceHeader.Options.UseTextOptions = true;
             this.colPR.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colPR.Caption = "PR";
-            this.colPR.FieldName = "PR";
+            this.colPR.FieldName = "PRReference";
             this.colPR.Name = "colPR";
             this.colPR.Visible = true;
             this.colPR.Width = 65;
@@ -303,7 +303,7 @@ namespace Buzlink.Procurement.UI
             this.colCanvass.AppearanceHeader.Options.UseTextOptions = true;
             this.colCanvass.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colCanvass.Caption = "Canvass";
-            this.colCanvass.FieldName = "Canvass";
+            this.colCanvass.FieldName = "CanvassReference";
             this.colCanvass.Name = "colCanvass";
             this.colCanvass.Visible = true;
             this.colCanvass.Width = 91;

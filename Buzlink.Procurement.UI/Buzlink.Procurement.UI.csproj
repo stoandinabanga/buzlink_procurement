@@ -127,6 +127,30 @@
     <Compile Include="Printouts\ReportViewer.Designer.cs">
       <DependentUpon>ReportViewer.cs</DependentUpon>
     </Compile>
+    <Compile Include="Printouts\MRFRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\MRFRpt.Designer.cs">
+      <DependentUpon>MRFRpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\PRRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\PRRpt.Designer.cs">
+      <DependentUpon>PRRpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\CanvassAwardedRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\CanvassAwardedRpt.Designer.cs">
+      <DependentUpon>CanvassAwardedRpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\CanvassBlankRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\CanvassBlankRpt.Designer.cs">
+      <DependentUpon>CanvassBlankRpt.cs</DependentUpon>
+    </Compile>
     <Compile Include="Printouts\StockInRpt.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -411,6 +435,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\ReportViewer.resx">
       <DependentUpon>ReportViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\MRFRpt.resx">
+      <DependentUpon>MRFRpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\PRRpt.resx">
+      <DependentUpon>PRRpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\CanvassAwardedRpt.resx">
+      <DependentUpon>CanvassAwardedRpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\CanvassBlankRpt.resx">
+      <DependentUpon>CanvassBlankRpt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\StockInRpt.resx">
       <DependentUpon>StockInRpt.cs</DependentUpon>
