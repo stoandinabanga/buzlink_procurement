@@ -21,17 +21,20 @@ namespace Buzlink.Procurement.UI
         private StockOutEntity model;
         private DynamicUoMRepoManager uomManager;
         private BrowseMRF MRF_WINDOW;
+        private STOCKOUTTYPE type;
 
-        public CreateStockOut()
+        public CreateStockOut(STOCKOUTTYPE type)
         {
             InitializeComponent();
+            this.type = type;
             Clear();
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
         }
-        public CreateStockOut(StockOutEntity model)
+        public CreateStockOut(STOCKOUTTYPE type,StockOutEntity model)
         {
             InitializeComponent();
+            this.type = type;
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             Clear();
@@ -56,8 +59,12 @@ namespace Buzlink.Procurement.UI
                     break;
             }
             mrftxt.Text = model.MRF;
-            branch.EditValue = model.BranchId;
-            branch.Enabled = false;
+
+            fromBranch.EditValue = model.FromBranchId;
+            toBranch.EditValue = model.ToBranchId;
+            fromBranch.Enabled = false;
+            toBranch.Enabled = false;
+
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
@@ -101,19 +108,33 @@ namespace Buzlink.Procurement.UI
                 gridBand4.Visible = false;
                 preparedDate.DateTime = DateTime.Today;
                 transDate.DateTime = DateTime.Today;
-                branch.EditValue = "";
                 mrftxt.EditValue = "";
                 remarks.Text = "";
+                approvedDate.DateTime = DateTime.Today;
+                approvername.Enabled = true;
+                approverPosition.Enabled = true;
+
                 preparedname.Text = globalInfo.user().FullName;
                 preparedPosition.Text = globalInfo.user().Position;
                 approvername.Properties.DataSource = globalInfo.user();
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
-                branch.Properties.DataSource = globalInfo.Branches();
-                approvedDate.DateTime = DateTime.Today;
-                approvername.Enabled = true;
-                approverPosition.Enabled = true;
-                optionSelected();
+                fromBranch.Properties.DataSource = globalInfo.Branches();
+                toBranch.Properties.DataSource = globalInfo.Branches();
+
+                fromBranch.EditValue = globalInfo.user().Branch.BranchId;
+                toBranch.EditValue = globalInfo.user().Branch.BranchId;
+
+                labelControl12.Text = type == STOCKOUTTYPE.TRANSFER ? "From" : "Branch";
+                labelControl4.Visible= type == STOCKOUTTYPE.TRANSFER ;
+                toBranch.Visible= type == STOCKOUTTYPE.TRANSFER ;
+            
+                labelControl4.Text = optiontransfer.Checked ? "To Branch" : "Branch";
+                optiontransfer.Checked = type == STOCKOUTTYPE.TRANSFER;
+                optionconsumption.Checked = type == STOCKOUTTYPE.CONSUMPTION;
+                optionwastage.Checked = type == STOCKOUTTYPE.WASTAGE;
+                optionexpired.Checked = type == STOCKOUTTYPE.EXPIRED;
+
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
@@ -124,20 +145,7 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
-
-
-        private void checkEdit4_CheckedChanged(object sender, EventArgs e)
-        {
-            //TODO set branch to destination branch except current User Branch
-            //else set to current User Branch
-            optionSelected();
-        }
-        void optionSelected()
-        {
-            branch.Enabled = optiontransfer.Checked;
-            branch.EditValue = globalInfo.user().Branch.BranchId;
-        }
+         
 
         private void repoItemDescription_EditValueChanged(object sender, EventArgs e)
         {
@@ -198,14 +206,19 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                if(type==STOCKOUTTYPE.TRANSFER && fromBranch.EditValue == toBranch.EditValue)
+                {
+                    Msg.Critical("Destination branch cannot be thesame with the source.");
+                    return;
+                }
                 if (!Msg.ContinueSaving()) return;
-                var type=optiontransfer.Checked ? STOCKOUTTYPE.TRANSFER :  optionconsumption.Checked ? STOCKOUTTYPE.CONSUMPTION : optionwastage.Checked ?  STOCKOUTTYPE.WASTAGE : STOCKOUTTYPE.EXPIRED;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
-                model.StockOutType = (int)type; 
-                model.FromBranchId = globalInfo.user().Branch.BranchId;
-                model.BranchId = branch.EditValue.ToStringObject();
+                model.StockOutType = (int)type;
+                model.FromBranchId = fromBranch.EditValue.ToStringObject();
+                model.ToBranchId = toBranch.EditValue.ToStringObject();
+                
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = preparedDate.DateTime;
@@ -253,8 +266,10 @@ namespace Buzlink.Procurement.UI
                 Clear();
                 IsLock(true);
                 gridBand4.Visible =  true;
+
                 branch.EditValue = MRF.BranchId;
                 branch.Enabled = false;
+
                 remarks.Text = MRF.Remarks;
                 mrftxt.Text = MRF.Reference;
 
@@ -419,19 +434,10 @@ namespace Buzlink.Procurement.UI
             Cancel();
         }
 
-        private void optionconsumption_CheckedChanged(object sender, EventArgs e)
+        private void fromBranch_EditValueChanged(object sender, EventArgs e)
         {
-            optionSelected();
-        }
-
-        private void optionwastage_CheckedChanged(object sender, EventArgs e)
-        {
-            optionSelected();
-        }
-
-        private void optionexpired_CheckedChanged(object sender, EventArgs e)
-        {
-            optionSelected();
+            toBranch.EditValue = fromBranch.EditValue;
+            toBranch.Enabled = type != STOCKOUTTYPE.TRANSFER;
         }
     }
 }

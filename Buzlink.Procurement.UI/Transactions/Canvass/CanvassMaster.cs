@@ -156,5 +156,41 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            print();
+        }
+        void print()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
+                var rpt = new CanvassRpt();
+                rpt.DataSource = new List<CanvassEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem16_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            printQoute();
+        }
+        void printQoute()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
+                var rpt = new CanvassBlankRpt();
+                rpt.DataSource = new List<CanvassEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

@@ -12,7 +12,7 @@ namespace Buzlink.Procurement.Domain
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string FromBranchId  { get; set; }
-        public string BranchId  { get; set; }//To BranchId 
+        public string ToBranchId  { get; set; } 
         public string MRFId  { get; set; }
         public string MRF  { get; set; } 
          

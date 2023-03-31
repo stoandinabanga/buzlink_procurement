@@ -66,5 +66,23 @@ namespace Buzlink.Procurement.UI
             var frm = new CreatePurchaseOrder(model);
             DisplayForms.ViewFormFloat(frm);
         }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            print();
+        }
+        void print()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                var rpt = new PORpt();
+                rpt.DataSource = new List<PurchaseOrderEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
     }
+}
 }

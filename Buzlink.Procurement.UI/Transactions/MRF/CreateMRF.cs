@@ -127,7 +127,8 @@ namespace Buzlink.Procurement.UI
             approvername.Properties.DataSource = globalInfo.user();
             repoItemCode.DataSource =  globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
-            branch.Properties.DataSource = globalInfo.Branches();
+            branch.Properties.DataSource = globalInfo.user().Branches;
+            //.Branches();
             approvedDate.DateTime = DateTime.Today;
             approvername.Enabled = true;
             approverPosition.Enabled = true;

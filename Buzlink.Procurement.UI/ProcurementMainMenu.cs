@@ -299,12 +299,22 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem20_ItemClick(object sender, ItemClickEventArgs e)
         {
-
+            DisplayForms.ViewForm(new  InventoryReport());
         }
 
         private void barButtonItem33_ItemClick(object sender, ItemClickEventArgs e)
         {
             DisplayForms.ViewForm(new AdjustmentsMaster());
+        }
+
+        private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewFormDialog(new Connection("proc"));
+        }
+
+        private void barButtonItem32_ItemClick(object sender, ItemClickEventArgs e)
+        {
+
         }
     }
 }

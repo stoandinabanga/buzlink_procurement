@@ -15,7 +15,7 @@ namespace Buzlink.Procurement.UI
 
         private void StockInRpt_DataSourceDemanded(object sender, EventArgs e)
         {
-            companyName.Text = globalInfo.user().Branch.CompanyName.ToUpper();
+            //companyName.Text = globalInfo.user().Branch.CompanyName.ToUpper();
         }
     }
 }

@@ -151,6 +151,18 @@
     <Compile Include="Printouts\CanvassBlankRpt.Designer.cs">
       <DependentUpon>CanvassBlankRpt.cs</DependentUpon>
     </Compile>
+    <Compile Include="Printouts\PORpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\PORpt.Designer.cs">
+      <DependentUpon>PORpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\StockoutRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\StockoutRpt.Designer.cs">
+      <DependentUpon>StockoutRpt.cs</DependentUpon>
+    </Compile>
     <Compile Include="Printouts\StockInRpt.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -447,6 +459,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\CanvassBlankRpt.resx">
       <DependentUpon>CanvassBlankRpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\PORpt.resx">
+      <DependentUpon>PORpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\StockoutRpt.resx">
+      <DependentUpon>StockoutRpt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\StockInRpt.resx">
       <DependentUpon>StockInRpt.cs</DependentUpon>

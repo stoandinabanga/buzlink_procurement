@@ -15,9 +15,11 @@ namespace Buzlink.Procurement.UI
 {
     public partial class StockOutMaster : DevExpress.XtraEditors.XtraForm
     {
-        public StockOutMaster()
+        private STOCKOUTTYPE type;
+        public StockOutMaster(STOCKOUTTYPE type)
         {
             InitializeComponent();
+            this.type = type;
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -170,5 +172,22 @@ namespace Buzlink.Procurement.UI
            
         }
 
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            print();
+        }
+        void print()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                var rpt = new StockoutRpt();
+                rpt.DataSource = new List<StockOutEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

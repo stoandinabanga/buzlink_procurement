@@ -28,8 +28,6 @@ namespace Buzlink.Procurement.UI
             clear();
         }
 
-      
-
         public CreatePurchaseOrder(PurchaseOrderEntity model)
         {
             InitializeComponent();
@@ -42,9 +40,9 @@ namespace Buzlink.Procurement.UI
             branch.Enabled = false;
             supplier.Enabled = false;
             supplier.EditValue = model.SupplierId;
-            supplierAddress.Text = model.SupplierAddress;
-            suppliercontact.Text = model.SupplierContact;
-            tin.Text = model.SupplierTIN;
+            deliveryDate.DateTime = model.DeliveryDate;
+            deliveryVia.Text = model.DeliveryVia;
+            specialInstruction.Text = model.SpecialInstruction;
             termType.Text = model.TermName;
             TermDays.Value = model.TermDays;
             transDate.DateTime = model.TransDate;
@@ -166,12 +164,10 @@ namespace Buzlink.Procurement.UI
             canvassReference.Text = "";
             transDate.DateTime = DateTime.Today;
             remarks.Text = "";
-
+            specialInstruction.Text = "";
+            deliveryVia.Text = "";
+            deliveryDate.DateTime =  DateTime.MinValue;
             supplier.ItemIndex  = -1;
-            tin.Text = "";
-            suppliercontact.Text = "";
-            supplierAddress.Text = "";
-            
             preparedname.Text = globalInfo.user().FullName;
             preparedPosition.Text = globalInfo.user().Position;
             approvername.Properties.DataSource = globalInfo.user();
@@ -221,9 +217,9 @@ namespace Buzlink.Procurement.UI
                 var vendor = supplier.GetSelectedDataRow() as SupplierEntity;
                 termType.Text = vendor?.TermType ??  "";
                 TermDays.EditValue = vendor?.TermDays ?? 0;
-                supplierAddress.Text = vendor?.Address ?? "";
-                tin.Text = vendor?.TIN ?? "";
-                suppliercontact.Text = vendor?.ContactNo ?? "";
+                model.SupplierAddress = vendor.Address;
+                model.SupplierTIN = vendor.TIN;
+                model.SupplierContact = vendor.ContactNo;
             }
             catch (Exception ex)
             {
@@ -242,10 +238,6 @@ namespace Buzlink.Procurement.UI
                 model.SupplierId = supplier.EditValue.ToStringObject();
                 model.BranchId = branch.EditValue.ToStringObject();
             }
-
-            model.SupplierAddress = supplierAddress.Text;
-            model.SupplierContact = suppliercontact.Text; 
-            model.SupplierTIN = tin.Text;
             model.TermName = termType.Text;
             model.TermDays = (int) TermDays.Value;
             model.Remarks = remarks.Text;
@@ -416,5 +408,19 @@ namespace Buzlink.Procurement.UI
             UpDateStatus();
         }
 
+        private void branch_EditValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var branchModel = branch.GetSelectedDataRow() as BranchEntity;
+                if (branchModel == null) return;
+                deliveryName.Text = branchModel.HeadName;
+                deliveryAddress.Text = branchModel.Address;
+                DeliveryContact.Text = branchModel.Contact;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

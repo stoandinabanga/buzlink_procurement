@@ -95,21 +95,17 @@ namespace Buzlink.Procurement.UI
             this.persistentRepository1 = new DevExpress.XtraEditors.Repository.PersistentRepository(this.components);
             this.repoItemUoMEmty = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.reference = new DevExpress.XtraEditors.TextEdit();
-            this.tin = new DevExpress.XtraEditors.TextEdit();
             this.transDate = new DevExpress.XtraEditors.DateEdit();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl18 = new DevExpress.XtraEditors.LabelControl();
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
             this.canvassReference = new DevExpress.XtraEditors.ButtonEdit();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.deliveryAddress = new DevExpress.XtraEditors.MemoEdit();
-            this.supplierAddress = new DevExpress.XtraEditors.MemoEdit();
             this.termType = new DevExpress.XtraEditors.ComboBoxEdit();
             this.TermDays = new DevExpress.XtraEditors.SpinEdit();
             this.deliveryName = new DevExpress.XtraEditors.TextEdit();
@@ -121,11 +117,16 @@ namespace Buzlink.Procurement.UI
             this.labelControl25 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl21 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl19 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl26 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl27 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
-            this.suppliercontact = new DevExpress.XtraEditors.TextEdit();
             this.DeliveryContact = new DevExpress.XtraEditors.TextEdit();
+            this.specialInstruction = new DevExpress.XtraEditors.MemoEdit();
+            this.labelControl17 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl20 = new DevExpress.XtraEditors.LabelControl();
+            this.deliveryVia = new DevExpress.XtraEditors.TextEdit();
+            this.deliveryDate = new DevExpress.XtraEditors.DateEdit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
@@ -146,7 +147,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.purchaseOrderDetailEntityBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.reference.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tin.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).BeginInit();
@@ -154,15 +154,17 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryName.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplier.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.suppliercontact.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DeliveryContact.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.specialInstruction.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryVia.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryDate.Properties.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryDate.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // bar1
@@ -714,10 +716,10 @@ namespace Buzlink.Procurement.UI
             this.PoGrid.DataSource = this.purchaseOrderDetailEntityBindingSource;
             this.PoGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PoGrid.ExternalRepository = this.persistentRepository1;
-            this.PoGrid.Location = new System.Drawing.Point(0, 223);
+            this.PoGrid.Location = new System.Drawing.Point(0, 250);
             this.PoGrid.MainView = this.gridView1;
             this.PoGrid.Name = "PoGrid";
-            this.PoGrid.Size = new System.Drawing.Size(882, 270);
+            this.PoGrid.Size = new System.Drawing.Size(882, 243);
             this.PoGrid.TabIndex = 17;
             this.PoGrid.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -746,24 +748,17 @@ namespace Buzlink.Procurement.UI
             // 
             // reference
             // 
-            this.reference.Location = new System.Drawing.Point(98, 41);
+            this.reference.Location = new System.Drawing.Point(98, 39);
             this.reference.Name = "reference";
             this.reference.Properties.ReadOnly = true;
             this.reference.Properties.UseReadOnlyAppearance = false;
-            this.reference.Size = new System.Drawing.Size(125, 20);
+            this.reference.Size = new System.Drawing.Size(335, 20);
             this.reference.TabIndex = 0;
-            // 
-            // tin
-            // 
-            this.tin.Location = new System.Drawing.Point(98, 89);
-            this.tin.Name = "tin";
-            this.tin.Size = new System.Drawing.Size(125, 20);
-            this.tin.TabIndex = 0;
             // 
             // transDate
             // 
             this.transDate.EditValue = null;
-            this.transDate.Location = new System.Drawing.Point(98, 19);
+            this.transDate.Location = new System.Drawing.Point(98, 17);
             this.transDate.Name = "transDate";
             this.transDate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -771,12 +766,12 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.transDate.Properties.ReadOnly = true;
             this.transDate.Properties.UseReadOnlyAppearance = false;
-            this.transDate.Size = new System.Drawing.Size(309, 20);
+            this.transDate.Size = new System.Drawing.Size(335, 20);
             this.transDate.TabIndex = 1;
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(26, 21);
+            this.labelControl1.Location = new System.Drawing.Point(26, 19);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(53, 13);
             this.labelControl1.TabIndex = 3;
@@ -784,7 +779,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl5
             // 
-            this.labelControl5.Location = new System.Drawing.Point(26, 148);
+            this.labelControl5.Location = new System.Drawing.Point(26, 143);
             this.labelControl5.Name = "labelControl5";
             this.labelControl5.Size = new System.Drawing.Size(41, 13);
             this.labelControl5.TabIndex = 3;
@@ -792,7 +787,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(26, 45);
+            this.labelControl2.Location = new System.Drawing.Point(26, 43);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(50, 13);
             this.labelControl2.TabIndex = 3;
@@ -800,7 +795,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl14
             // 
-            this.labelControl14.Location = new System.Drawing.Point(466, 22);
+            this.labelControl14.Location = new System.Drawing.Point(466, 20);
             this.labelControl14.Name = "labelControl14";
             this.labelControl14.Size = new System.Drawing.Size(57, 13);
             this.labelControl14.TabIndex = 3;
@@ -808,33 +803,17 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl13
             // 
-            this.labelControl13.Location = new System.Drawing.Point(26, 68);
+            this.labelControl13.Location = new System.Drawing.Point(26, 66);
             this.labelControl13.Name = "labelControl13";
             this.labelControl13.Size = new System.Drawing.Size(38, 13);
             this.labelControl13.TabIndex = 3;
             this.labelControl13.Text = "Supplier";
             // 
-            // labelControl4
-            // 
-            this.labelControl4.Location = new System.Drawing.Point(26, 95);
-            this.labelControl4.Name = "labelControl4";
-            this.labelControl4.Size = new System.Drawing.Size(17, 13);
-            this.labelControl4.TabIndex = 3;
-            this.labelControl4.Text = "TIN";
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Location = new System.Drawing.Point(26, 118);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(39, 13);
-            this.labelControl3.TabIndex = 3;
-            this.labelControl3.Text = "Address";
-            // 
             // labelControl18
             // 
             this.labelControl18.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.labelControl18.Appearance.Options.UseFont = true;
-            this.labelControl18.Location = new System.Drawing.Point(467, 74);
+            this.labelControl18.Location = new System.Drawing.Point(467, 72);
             this.labelControl18.Name = "labelControl18";
             this.labelControl18.Size = new System.Drawing.Size(96, 13);
             this.labelControl18.TabIndex = 3;
@@ -842,16 +821,16 @@ namespace Buzlink.Procurement.UI
             // 
             // remarks
             // 
-            this.remarks.Location = new System.Drawing.Point(98, 149);
+            this.remarks.Location = new System.Drawing.Point(98, 141);
             this.remarks.Name = "remarks";
             this.remarks.Properties.ReadOnly = true;
             this.remarks.Properties.UseReadOnlyAppearance = false;
-            this.remarks.Size = new System.Drawing.Size(309, 31);
+            this.remarks.Size = new System.Drawing.Size(335, 31);
             this.remarks.TabIndex = 4;
             // 
             // canvassReference
             // 
-            this.canvassReference.Location = new System.Drawing.Point(548, 19);
+            this.canvassReference.Location = new System.Drawing.Point(548, 17);
             this.canvassReference.MenuManager = this.barManager1;
             this.canvassReference.Name = "canvassReference";
             this.canvassReference.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -865,8 +844,11 @@ namespace Buzlink.Procurement.UI
             // 
             // panelControl1
             // 
+            this.panelControl1.Controls.Add(this.deliveryDate);
+            this.panelControl1.Controls.Add(this.deliveryVia);
+            this.panelControl1.Controls.Add(this.specialInstruction);
+            this.panelControl1.Controls.Add(this.labelControl17);
             this.panelControl1.Controls.Add(this.deliveryAddress);
-            this.panelControl1.Controls.Add(this.supplierAddress);
             this.panelControl1.Controls.Add(this.termType);
             this.panelControl1.Controls.Add(this.TermDays);
             this.panelControl1.Controls.Add(this.deliveryName);
@@ -877,47 +859,37 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.remarks);
             this.panelControl1.Controls.Add(this.labelControl18);
             this.panelControl1.Controls.Add(this.labelControl21);
+            this.panelControl1.Controls.Add(this.labelControl20);
             this.panelControl1.Controls.Add(this.labelControl19);
             this.panelControl1.Controls.Add(this.labelControl3);
-            this.panelControl1.Controls.Add(this.labelControl26);
-            this.panelControl1.Controls.Add(this.labelControl4);
             this.panelControl1.Controls.Add(this.labelControl13);
             this.panelControl1.Controls.Add(this.labelControl14);
+            this.panelControl1.Controls.Add(this.labelControl4);
             this.panelControl1.Controls.Add(this.labelControl27);
             this.panelControl1.Controls.Add(this.labelControl2);
             this.panelControl1.Controls.Add(this.labelControl12);
             this.panelControl1.Controls.Add(this.labelControl5);
             this.panelControl1.Controls.Add(this.labelControl1);
             this.panelControl1.Controls.Add(this.transDate);
-            this.panelControl1.Controls.Add(this.suppliercontact);
-            this.panelControl1.Controls.Add(this.tin);
             this.panelControl1.Controls.Add(this.DeliveryContact);
             this.panelControl1.Controls.Add(this.reference);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(882, 195);
+            this.panelControl1.Size = new System.Drawing.Size(882, 222);
             this.panelControl1.TabIndex = 15;
             // 
             // deliveryAddress
             // 
-            this.deliveryAddress.Location = new System.Drawing.Point(548, 120);
+            this.deliveryAddress.Location = new System.Drawing.Point(548, 118);
             this.deliveryAddress.Name = "deliveryAddress";
             this.deliveryAddress.Size = new System.Drawing.Size(309, 39);
             this.deliveryAddress.TabIndex = 18;
             // 
-            // supplierAddress
-            // 
-            this.supplierAddress.Location = new System.Drawing.Point(98, 115);
-            this.supplierAddress.MenuManager = this.barManager1;
-            this.supplierAddress.Name = "supplierAddress";
-            this.supplierAddress.Size = new System.Drawing.Size(309, 28);
-            this.supplierAddress.TabIndex = 18;
-            // 
             // termType
             // 
             this.termType.EditValue = "In-Days";
-            this.termType.Location = new System.Drawing.Point(267, 41);
+            this.termType.Location = new System.Drawing.Point(99, 87);
             this.termType.MenuManager = this.barManager1;
             this.termType.Name = "termType";
             this.termType.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -925,7 +897,7 @@ namespace Buzlink.Procurement.UI
             this.termType.Properties.Items.AddRange(new object[] {
             "COD",
             "In-Days"});
-            this.termType.Size = new System.Drawing.Size(82, 20);
+            this.termType.Size = new System.Drawing.Size(110, 20);
             this.termType.TabIndex = 17;
             // 
             // TermDays
@@ -935,17 +907,17 @@ namespace Buzlink.Procurement.UI
             0,
             0,
             0});
-            this.TermDays.Location = new System.Drawing.Point(355, 41);
+            this.TermDays.Location = new System.Drawing.Point(288, 88);
             this.TermDays.Name = "TermDays";
             this.TermDays.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.TermDays.Size = new System.Drawing.Size(52, 20);
+            this.TermDays.Size = new System.Drawing.Size(145, 20);
             this.TermDays.TabIndex = 16;
             this.TermDays.ToolTip = "Term Days";
             // 
             // deliveryName
             // 
-            this.deliveryName.Location = new System.Drawing.Point(548, 93);
+            this.deliveryName.Location = new System.Drawing.Point(548, 91);
             this.deliveryName.Name = "deliveryName";
             this.deliveryName.Size = new System.Drawing.Size(306, 20);
             this.deliveryName.TabIndex = 14;
@@ -953,7 +925,7 @@ namespace Buzlink.Procurement.UI
             // branch
             // 
             this.branch.EditValue = "";
-            this.branch.Location = new System.Drawing.Point(548, 43);
+            this.branch.Location = new System.Drawing.Point(548, 41);
             this.branch.MenuManager = this.barManager1;
             this.branch.Name = "branch";
             this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -964,6 +936,7 @@ namespace Buzlink.Procurement.UI
             this.branch.Properties.ValueMember = "Id";
             this.branch.Size = new System.Drawing.Size(306, 20);
             this.branch.TabIndex = 13;
+            this.branch.EditValueChanged += new System.EventHandler(this.branch_EditValueChanged);
             // 
             // treeListLookUpEdit1TreeList
             // 
@@ -997,7 +970,7 @@ namespace Buzlink.Procurement.UI
             // supplier
             // 
             this.supplier.EditValue = "";
-            this.supplier.Location = new System.Drawing.Point(98, 64);
+            this.supplier.Location = new System.Drawing.Point(98, 62);
             this.supplier.Name = "supplier";
             this.supplier.Properties.AutoSearchColumnIndex = 1;
             this.supplier.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -1010,13 +983,13 @@ namespace Buzlink.Procurement.UI
             this.supplier.Properties.SearchMode = DevExpress.XtraEditors.Controls.SearchMode.AutoComplete;
             this.supplier.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.supplier.Properties.ValueMember = "Id";
-            this.supplier.Size = new System.Drawing.Size(309, 20);
+            this.supplier.Size = new System.Drawing.Size(335, 20);
             this.supplier.TabIndex = 12;
             this.supplier.EditValueChanged += new System.EventHandler(this.supplier_EditValueChanged);
             // 
             // labelControl25
             // 
-            this.labelControl25.Location = new System.Drawing.Point(466, 45);
+            this.labelControl25.Location = new System.Drawing.Point(466, 43);
             this.labelControl25.Name = "labelControl25";
             this.labelControl25.Size = new System.Drawing.Size(33, 13);
             this.labelControl25.TabIndex = 10;
@@ -1024,7 +997,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl21
             // 
-            this.labelControl21.Location = new System.Drawing.Point(467, 168);
+            this.labelControl21.Location = new System.Drawing.Point(466, 165);
             this.labelControl21.Name = "labelControl21";
             this.labelControl21.Size = new System.Drawing.Size(38, 13);
             this.labelControl21.TabIndex = 3;
@@ -1032,23 +1005,15 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl19
             // 
-            this.labelControl19.Location = new System.Drawing.Point(467, 97);
+            this.labelControl19.Location = new System.Drawing.Point(467, 94);
             this.labelControl19.Name = "labelControl19";
             this.labelControl19.Size = new System.Drawing.Size(27, 13);
             this.labelControl19.TabIndex = 3;
             this.labelControl19.Text = "Name";
             // 
-            // labelControl26
-            // 
-            this.labelControl26.Location = new System.Drawing.Point(237, 93);
-            this.labelControl26.Name = "labelControl26";
-            this.labelControl26.Size = new System.Drawing.Size(38, 13);
-            this.labelControl26.TabIndex = 3;
-            this.labelControl26.Text = "Contact";
-            // 
             // labelControl27
             // 
-            this.labelControl27.Location = new System.Drawing.Point(237, 44);
+            this.labelControl27.Location = new System.Drawing.Point(26, 90);
             this.labelControl27.Name = "labelControl27";
             this.labelControl27.Size = new System.Drawing.Size(24, 13);
             this.labelControl27.TabIndex = 3;
@@ -1056,25 +1021,82 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl12
             // 
-            this.labelControl12.Location = new System.Drawing.Point(467, 121);
+            this.labelControl12.Location = new System.Drawing.Point(467, 118);
             this.labelControl12.Name = "labelControl12";
             this.labelControl12.Size = new System.Drawing.Size(39, 13);
             this.labelControl12.TabIndex = 3;
             this.labelControl12.Text = "Address";
             // 
-            // suppliercontact
-            // 
-            this.suppliercontact.Location = new System.Drawing.Point(285, 89);
-            this.suppliercontact.Name = "suppliercontact";
-            this.suppliercontact.Size = new System.Drawing.Size(122, 20);
-            this.suppliercontact.TabIndex = 0;
-            // 
             // DeliveryContact
             // 
-            this.DeliveryContact.Location = new System.Drawing.Point(548, 165);
+            this.DeliveryContact.Location = new System.Drawing.Point(548, 163);
             this.DeliveryContact.Name = "DeliveryContact";
             this.DeliveryContact.Size = new System.Drawing.Size(306, 20);
             this.DeliveryContact.TabIndex = 0;
+            // 
+            // specialInstruction
+            // 
+            this.specialInstruction.Location = new System.Drawing.Point(98, 178);
+            this.specialInstruction.Name = "specialInstruction";
+            this.specialInstruction.Properties.ReadOnly = true;
+            this.specialInstruction.Properties.UseReadOnlyAppearance = false;
+            this.specialInstruction.Size = new System.Drawing.Size(335, 31);
+            this.specialInstruction.TabIndex = 20;
+            // 
+            // labelControl17
+            // 
+            this.labelControl17.Appearance.Options.UseTextOptions = true;
+            this.labelControl17.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.labelControl17.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.labelControl17.Location = new System.Drawing.Point(26, 180);
+            this.labelControl17.Name = "labelControl17";
+            this.labelControl17.Size = new System.Drawing.Size(66, 29);
+            this.labelControl17.TabIndex = 19;
+            this.labelControl17.Text = "Special Instruction";
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Location = new System.Drawing.Point(26, 114);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(65, 13);
+            this.labelControl3.TabIndex = 3;
+            this.labelControl3.Text = "Delivery Date";
+            // 
+            // labelControl4
+            // 
+            this.labelControl4.Location = new System.Drawing.Point(226, 90);
+            this.labelControl4.Name = "labelControl4";
+            this.labelControl4.Size = new System.Drawing.Size(24, 13);
+            this.labelControl4.TabIndex = 3;
+            this.labelControl4.Text = "Days";
+            // 
+            // labelControl20
+            // 
+            this.labelControl20.Location = new System.Drawing.Point(226, 118);
+            this.labelControl20.Name = "labelControl20";
+            this.labelControl20.Size = new System.Drawing.Size(56, 13);
+            this.labelControl20.TabIndex = 3;
+            this.labelControl20.Text = "Delivery Via";
+            // 
+            // deliveryVia
+            // 
+            this.deliveryVia.Location = new System.Drawing.Point(288, 115);
+            this.deliveryVia.Name = "deliveryVia";
+            this.deliveryVia.Size = new System.Drawing.Size(145, 20);
+            this.deliveryVia.TabIndex = 21;
+            // 
+            // deliveryDate
+            // 
+            this.deliveryDate.EditValue = null;
+            this.deliveryDate.Location = new System.Drawing.Point(99, 111);
+            this.deliveryDate.MenuManager = this.barManager1;
+            this.deliveryDate.Name = "deliveryDate";
+            this.deliveryDate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.deliveryDate.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.deliveryDate.Size = new System.Drawing.Size(110, 20);
+            this.deliveryDate.TabIndex = 22;
             // 
             // CreatePurchaseOrder
             // 
@@ -1112,7 +1134,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.purchaseOrderDetailEntityBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.reference.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tin.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).EndInit();
@@ -1121,15 +1142,17 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryAddress.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.supplierAddress.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.termType.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TermDays.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.deliveryName.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplier.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.suppliercontact.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DeliveryContact.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.specialInstruction.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryVia.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryDate.Properties.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.deliveryDate.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1172,21 +1195,16 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.ButtonEdit canvassReference;
         private DevExpress.XtraEditors.MemoEdit remarks;
         private DevExpress.XtraEditors.LabelControl labelControl18;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.LabelControl labelControl4;
         private DevExpress.XtraEditors.LabelControl labelControl13;
         private DevExpress.XtraEditors.LabelControl labelControl14;
         private DevExpress.XtraEditors.LabelControl labelControl2;
         private DevExpress.XtraEditors.LabelControl labelControl5;
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.DateEdit transDate;
-        private DevExpress.XtraEditors.TextEdit tin;
         private DevExpress.XtraEditors.TextEdit reference;
         private DevExpress.XtraEditors.TextEdit DeliveryContact;
         private DevExpress.XtraEditors.LabelControl labelControl21;
         private DevExpress.XtraEditors.LabelControl labelControl19;
-        private DevExpress.XtraEditors.LabelControl labelControl26;
-        private DevExpress.XtraEditors.TextEdit suppliercontact;
         private DevExpress.XtraEditors.LabelControl labelControl27;
         private DevExpress.XtraEditors.LabelControl labelControl25;
         private DevExpress.XtraEditors.LookUpEdit supplier;
@@ -1226,6 +1244,12 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Columns.GridColumn colx;
         private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit repositoryItemButtonEdit2;
         private DevExpress.XtraEditors.MemoEdit deliveryAddress;
-        private DevExpress.XtraEditors.MemoEdit supplierAddress;
+        private DevExpress.XtraEditors.MemoEdit specialInstruction;
+        private DevExpress.XtraEditors.LabelControl labelControl17;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.DateEdit deliveryDate;
+        private DevExpress.XtraEditors.TextEdit deliveryVia;
+        private DevExpress.XtraEditors.LabelControl labelControl20;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
     }
 }

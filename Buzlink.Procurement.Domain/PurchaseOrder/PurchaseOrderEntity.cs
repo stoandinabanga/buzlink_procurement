@@ -13,6 +13,9 @@ namespace Buzlink.Procurement.Domain
     public class PurchaseOrderEntity:BaseEntity
     { 
         public string BranchId { get; set; }
+        [NotMapped]
+        public string BranchName  { get; set; }
+
         public string MRFId { get; set; }
         public string PRId { get; set; } 
         public string CanvassId { get; set; } 
@@ -27,6 +30,10 @@ namespace Buzlink.Procurement.Domain
 
         public string TermName { get; set; }
         public int  TermDays  { get; set; }
+        public DateTime DeliveryDate { get; set; }
+        public string DeliveryVia { get; set; }
+        public string SpecialInstruction  { get; set; }
+
         public string SupplierId { get; set; }
         public string SupplierName { get; set; }
         public string SupplierAddress { get; set; }

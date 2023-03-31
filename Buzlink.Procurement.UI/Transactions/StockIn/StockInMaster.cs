@@ -133,6 +133,10 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            print();
+        }
+        void print()
+        {
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockInEntity;

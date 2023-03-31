@@ -84,5 +84,23 @@ namespace Buzlink.Procurement.UI
         private void gridControl1_Click(object sender, EventArgs e)
         {
         }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            print();
+        }
+        void print()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as  PurchaseRequestEntity;
+                var rpt = new PRRpt();
+                rpt.DataSource = new List<PurchaseRequestEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }
