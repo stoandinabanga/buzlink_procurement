@@ -21,10 +21,11 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             clear();
             this.model = model;
+
             UoM.EditValue = model.UoM;
             UoM.Enabled = model.Packings.Count > 0 ? false : true;
             UoM.ReadOnly = model.Packings.Count > 0 ? true : false;
-            code.ReadOnly = !string.IsNullOrEmpty(model.Code);
+            //code.ReadOnly = !string.IsNullOrEmpty(model.Code);
             code.Text = model.Code;
             description.Text = model.Description;
             generic.Text = model.Generic;
@@ -35,10 +36,12 @@ namespace Buzlink.Procurement.UI
             //brandtxt.Text = model.Brand;
             //serrialOption.Checked = model.Serialized;
             //serialTxt.Text = model.Serial;
+
             reorderChck.Checked = model.MonitorROP;
             reorderPoint.EditValue= model.ReorderPoint;
             withexpr.Checked = model.WithExpiry;
             statusToggle.IsOn = model.Status == "Active";
+
         } 
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -67,6 +70,7 @@ namespace Buzlink.Procurement.UI
                 //model.Brand = brandtxt.Text;
                 //model.Model = modeltxt.Text;
                 //model.Serial = serialTxt.Text;
+
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
@@ -108,24 +112,28 @@ namespace Buzlink.Procurement.UI
                 var frm = new ItemClass();
                 DisplayForms.ViewFormDialog(frm);
             }
-        }
-
+        } 
         void InitializedData()
         {
             try
             {
                 using (var command = new UCommand())
                 {
-                    var itemManager = new ItemMasterManager(command);
-                    itemManager.Load();//for UOM generation
-                    code.Text = itemManager.getCode();
+                    var packingController = new PackingController(command);
+                    var packingSchema = command.repository.GetSchema(new PackingEntity());
+                    //var itemManager = new ItemMasterManager(command);
+                    //itemManager.Load(); //for UOM generation
+                    code.Text = packingController.getCode();
                     classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
                     typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
+                    var UoMs = command.repository.Datasource($"SELECT DISTINCT UoM FROM {packingSchema}");
+                    UoM.Properties.DataSource = UoMs;
                 }
 
-                var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
-                var uoms = units;
-                UoM.Properties.DataSource = uoms;
+                //var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
+                //var uoms = units; 
+                //UoM.Properties.DataSource = uoms;
+
             }
             catch (Exception ex)
             {

@@ -19,7 +19,6 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
         }
-
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var frm = new CreateMRF();
@@ -62,18 +61,11 @@ namespace Buzlink.Procurement.UI
         {
             var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
             loadItems(pr);
-        }
-
-        void EnableMenu(MaterialRequestEntity prmodel)
-        {
-            approvalMenu.Enabled =!(prmodel.Status == "Approved" || prmodel.Status == "Active");
-            editMenu.Caption = prmodel.Status == "Approved" || prmodel.Status == "Active" ? "View" : "Edit";
-        }
+        } 
 
        void  loadItems(MaterialRequestEntity prmodel)
-        {
-            EnableMenu(prmodel);
-
+        { 
+            enableControls(prmodel);
             using (var command = new UCommand()) 
             {
                 var  controller = new MaterialRequestController(command);
@@ -81,12 +73,18 @@ namespace Buzlink.Procurement.UI
             }
         }
 
+        void enableControls(MaterialRequestEntity model)
+        {
+            if (model == null) return;
+            approvalMenu.Enabled = !(model.Status == "Approved" );
+            barButtonItem5.Enabled = !(model.Status == "Approved" );
+            editMenu.Caption = model.Status == "Approved" ? "View" : "Edit";
+        }
         private void PRMaster_Load(object sender, EventArgs e)
         {
             gridView2.BestFitColumns();
             gridView2.OptionsView.ColumnAutoWidth = false;
         }
-
         private void gridControl1_Click(object sender, EventArgs e)
         {
         }
@@ -121,6 +119,11 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl1,"MRF");
         }
     }
 }

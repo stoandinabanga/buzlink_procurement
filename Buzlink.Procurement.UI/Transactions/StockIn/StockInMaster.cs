@@ -16,14 +16,14 @@ namespace Buzlink.Procurement.UI
 {
     public partial class StockInMaster : DevExpress.XtraEditors.XtraForm
     {
-        public StockInMaster()
+        public StockInMaster( )
         {
             InitializeComponent();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            var frm = new CreateStockIn();
+            var frm = new CreateStockIn( );
             DisplayForms.ViewFormFloat(frm);
         }
 

@@ -24,7 +24,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            var frm = new CreateStockOut();
+            var frm = new CreateStockOut(type);
             DisplayForms.ViewFormFloat(frm);
         }
 
@@ -163,7 +163,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
-                var frm = new CreateStockOut(model);
+                var frm = new CreateStockOut(type,model);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)

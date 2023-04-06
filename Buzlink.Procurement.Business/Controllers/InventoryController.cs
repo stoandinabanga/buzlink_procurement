@@ -65,11 +65,18 @@ namespace Buzlink.Procurement.Business
 
         public double GetCurrentInventory(string ItemId)
         {
-            var mainSchema  = service.repository.GetSchema(new InventoryEntity());
-            var detailSchema  = service.repository.GetSchema(new InventoryDetailEntity());
-            var data = service.repository.ExecuteScalar($"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {detailSchema} detail INNER JOIN {mainSchema} inv ON inv.Id=detail.MainId WHERE inv.dat IS NULL AND  ItemId='{ItemId.RSQ()}'");
-            if (string.IsNullOrWhiteSpace(data.ToString())) return 0;
-            return double.Parse( data.ToString());
+            try
+            {
+                var mainSchema = service.repository.GetSchema(new InventoryEntity());
+                var detailSchema = service.repository.GetSchema(new InventoryDetailEntity());
+                var data = service.repository.ExecuteScalar($"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {detailSchema} detail INNER JOIN {mainSchema} inv ON inv.Id={nameof(InventoryDetailEntity.MainId)} WHERE inv.dat IS NULL AND  {nameof(InventoryDetailEntity.ItemId)}='{ItemId.RSQ()}'");
+                if (string.IsNullOrWhiteSpace(data.ToString())) return 0;
+                return double.Parse(data.ToString());
+            }
+            catch (Exception )
+            {
+                return 0;
+            }
         }
     }
 }

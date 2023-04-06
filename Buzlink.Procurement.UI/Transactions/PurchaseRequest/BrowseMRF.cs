@@ -20,7 +20,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new MaterialRequestController(command);
-                gridControl1.DataSource = controller.FindForPRORStockOut(globalInfo.user().Branch.BranchId);
+                gridControl1.DataSource = controller.FindForPRORStockOut(globalInfo.user().Branch.Id);
             }
         }
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

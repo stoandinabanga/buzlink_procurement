@@ -29,20 +29,20 @@ namespace Buzlink.Procurement.UI
         Declined,
         Cancelled 
     }
-
     public enum STOCKINTYPE
     {
         PO,
-        TRANSFER,
         DIRECT,
     }
+
     public enum STOCKOUTTYPE
     {
-        TRANSFER,
         CONSUMPTION,
         WASTAGE,
         EXPIRED,
+        RETURNTOSUPPLIER,
     }
+
 
     public enum ENTRY_TYPE
     {

@@ -98,10 +98,10 @@ namespace Buzlink.Procurement.UI
                 ProcurementDataSeeder.Seed(globalInfo.ProcurementContext());
                 new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
                 new AuthDataManager().InitializedAll(globalInfo.CommonContext());
-              
                 userlabel.Caption = user?.FullName ?? "";
-                branchLabel.Caption = user?.Branch?.BranchName;
+                branchLabel.Caption = user?.Branch?.Description;
                 login.Hide();
+
             }
             catch (Exception ex)
             {
@@ -178,15 +178,21 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(frm);
         }
 
-        private void barButtonItem13_ItemClick(object sender, ItemClickEventArgs e)
+        private void barButtonItem4_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new StockInMaster();
             DisplayForms.ViewForm(frm);
         }
 
+        private void barButtonItem13_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockInMaster( );
+            DisplayForms.ViewForm(frm);
+        }
+
         private void barButtonItem14_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new StockOutMaster();
+            var frm = new StockOutMaster(STOCKOUTTYPE.CONSUMPTION);
             DisplayForms.ViewForm(frm);
         }
 
@@ -220,15 +226,11 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(frm);
         }
 
-        private void barButtonItem4_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            var frm = new StockInMaster();
-            DisplayForms.ViewForm(frm);
-        }
+    
 
         private void barButtonItem24_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new StockOutMaster();
+            var frm = new StockOutMaster(STOCKOUTTYPE.CONSUMPTION);
             DisplayForms.ViewForm(frm);
         }
 
@@ -292,10 +294,6 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(new MRFMaster());
         }
 
-        private void timer1_Tick(object sender, EventArgs e)
-        {
-            timelabel.Caption = DateTime.Now.ToString().ToUpper();
-        }
 
         private void barButtonItem20_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -315,6 +313,78 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem32_ItemClick(object sender, ItemClickEventArgs e)
         {
 
+        }
+
+        private void barButtonItem32_ItemClick_1(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.WASTAGE);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem34_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.EXPIRED);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem38_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.RETURNTOSUPPLIER);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem35_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new ReceiveTransferMaster( );
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem36_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new ReceiveTransferMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem37_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockTransferRequestMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem39_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockTransferRequestMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem40_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockTransferMaster();
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem30_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.WASTAGE);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem31_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.EXPIRED);
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem41_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockTransferMaster( );
+            DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem42_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var frm = new StockOutMaster(STOCKOUTTYPE.RETURNTOSUPPLIER);
+            DisplayForms.ViewForm(frm);
         }
     }
 }

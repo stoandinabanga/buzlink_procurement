@@ -83,19 +83,20 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
+            this.treeList1 = new DevExpress.XtraTreeList.TreeList();
+            this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.mrftxt = new DevExpress.XtraEditors.ButtonEdit();
-            this.optionconsumption = new DevExpress.XtraEditors.CheckEdit();
-            this.optionexpired = new DevExpress.XtraEditors.CheckEdit();
-            this.optionwastage = new DevExpress.XtraEditors.CheckEdit();
-            this.optiontransfer = new DevExpress.XtraEditors.CheckEdit();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.transDate = new DevExpress.XtraEditors.DateEdit();
             this.reference = new DevExpress.XtraEditors.TextEdit();
+            this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.stockOutDetailEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.persistentRepository1 = new DevExpress.XtraEditors.Repository.PersistentRepository(this.components);
@@ -122,15 +123,11 @@ namespace Buzlink.Procurement.UI
             this.colSerial = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.gridColumn3 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.fromBranch = new DevExpress.XtraEditors.TreeListLookUpEdit();
-            this.treeList1 = new DevExpress.XtraTreeList.TreeList();
-            this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.treeListColumn4 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
-            this.toBranch = new DevExpress.XtraEditors.TreeListLookUpEdit();
-            this.treeList2 = new DevExpress.XtraTreeList.TreeList();
-            this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
-            this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.optionconsumption = new DevExpress.XtraEditors.CheckEdit();
+            this.optionexpired = new DevExpress.XtraEditors.CheckEdit();
+            this.optionwastage = new DevExpress.XtraEditors.CheckEdit();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.optionReturn = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
@@ -146,11 +143,9 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.treeList1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optiontransfer.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties)).BeginInit();
@@ -162,10 +157,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fromBranch.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeList1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.toBranch.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeList2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barButtonItem14
@@ -200,11 +195,11 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl25
             // 
-            this.labelControl25.Location = new System.Drawing.Point(439, 83);
+            this.labelControl25.Location = new System.Drawing.Point(441, 77);
             this.labelControl25.Name = "labelControl25";
-            this.labelControl25.Size = new System.Drawing.Size(21, 13);
+            this.labelControl25.Size = new System.Drawing.Size(40, 13);
             this.labelControl25.TabIndex = 12;
-            this.labelControl25.Text = "MRF";
+            this.labelControl25.Text = "Request";
             // 
             // panelControl2
             // 
@@ -593,16 +588,14 @@ namespace Buzlink.Procurement.UI
             // 
             // panelControl1
             // 
-            this.panelControl1.Controls.Add(this.toBranch);
-            this.panelControl1.Controls.Add(this.fromBranch);
-            this.panelControl1.Controls.Add(this.labelControl12);
-            this.panelControl1.Controls.Add(this.mrftxt);
+            this.panelControl1.Controls.Add(this.optionReturn);
             this.panelControl1.Controls.Add(this.optionconsumption);
             this.panelControl1.Controls.Add(this.optionexpired);
             this.panelControl1.Controls.Add(this.optionwastage);
-            this.panelControl1.Controls.Add(this.optiontransfer);
             this.panelControl1.Controls.Add(this.labelControl3);
-            this.panelControl1.Controls.Add(this.labelControl4);
+            this.panelControl1.Controls.Add(this.branch);
+            this.panelControl1.Controls.Add(this.labelControl12);
+            this.panelControl1.Controls.Add(this.mrftxt);
             this.panelControl1.Controls.Add(this.labelControl25);
             this.panelControl1.Controls.Add(this.remarks);
             this.panelControl1.Controls.Add(this.labelControl2);
@@ -613,12 +606,64 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(852, 161);
+            this.panelControl1.Size = new System.Drawing.Size(852, 142);
             this.panelControl1.TabIndex = 22;
+            // 
+            // branch
+            // 
+            this.branch.EditValue = "";
+            this.branch.Location = new System.Drawing.Point(494, 98);
+            this.branch.MenuManager = this.barManager1;
+            this.branch.Name = "branch";
+            this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.branch.Properties.DisplayMember = "Description";
+            this.branch.Properties.NullText = "";
+            this.branch.Properties.TreeList = this.treeList1;
+            this.branch.Properties.ValueMember = "Id";
+            this.branch.Size = new System.Drawing.Size(321, 20);
+            this.branch.TabIndex = 17;
+            // 
+            // treeList1
+            // 
+            this.treeList1.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
+            this.treeListColumn3,
+            this.treeListColumn4});
+            this.treeList1.KeyFieldName = "Id";
+            this.treeList1.Location = new System.Drawing.Point(86, 21);
+            this.treeList1.Name = "treeList1";
+            this.treeList1.OptionsView.ShowIndentAsRowStyle = true;
+            this.treeList1.ParentFieldName = "ParentId";
+            this.treeList1.Size = new System.Drawing.Size(419, 200);
+            this.treeList1.TabIndex = 0;
+            // 
+            // treeListColumn3
+            // 
+            this.treeListColumn3.Caption = "Code";
+            this.treeListColumn3.FieldName = "Code";
+            this.treeListColumn3.Name = "treeListColumn3";
+            this.treeListColumn3.Visible = true;
+            this.treeListColumn3.VisibleIndex = 0;
+            // 
+            // treeListColumn4
+            // 
+            this.treeListColumn4.Caption = "Description";
+            this.treeListColumn4.FieldName = "Description";
+            this.treeListColumn4.Name = "treeListColumn4";
+            this.treeListColumn4.Visible = true;
+            this.treeListColumn4.VisibleIndex = 1;
+            // 
+            // labelControl12
+            // 
+            this.labelControl12.Location = new System.Drawing.Point(441, 101);
+            this.labelControl12.Name = "labelControl12";
+            this.labelControl12.Size = new System.Drawing.Size(33, 13);
+            this.labelControl12.TabIndex = 16;
+            this.labelControl12.Text = "Branch";
             // 
             // mrftxt
             // 
-            this.mrftxt.Location = new System.Drawing.Point(492, 79);
+            this.mrftxt.Location = new System.Drawing.Point(494, 73);
             this.mrftxt.MenuManager = this.barManager1;
             this.mrftxt.Name = "mrftxt";
             this.mrftxt.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -627,72 +672,6 @@ namespace Buzlink.Procurement.UI
             this.mrftxt.Properties.UseReadOnlyAppearance = false;
             this.mrftxt.Size = new System.Drawing.Size(321, 20);
             this.mrftxt.TabIndex = 15;
-            this.mrftxt.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.mrftxt_ButtonClick);
-            // 
-            // optionconsumption
-            // 
-            this.optionconsumption.Location = new System.Drawing.Point(493, 49);
-            this.optionconsumption.Name = "optionconsumption";
-            this.optionconsumption.Properties.Caption = "Office Consumption";
-            this.optionconsumption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionconsumption.Properties.RadioGroupIndex = 0;
-            this.optionconsumption.Properties.ReadOnly = true;
-            this.optionconsumption.Size = new System.Drawing.Size(129, 22);
-            this.optionconsumption.TabIndex = 13;
-            this.optionconsumption.TabStop = false;
-            // 
-            // optionexpired
-            // 
-            this.optionexpired.Location = new System.Drawing.Point(653, 49);
-            this.optionexpired.Name = "optionexpired";
-            this.optionexpired.Properties.Caption = "Expired";
-            this.optionexpired.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionexpired.Properties.RadioGroupIndex = 0;
-            this.optionexpired.Properties.ReadOnly = true;
-            this.optionexpired.Size = new System.Drawing.Size(94, 22);
-            this.optionexpired.TabIndex = 13;
-            this.optionexpired.TabStop = false;
-            // 
-            // optionwastage
-            // 
-            this.optionwastage.Location = new System.Drawing.Point(653, 26);
-            this.optionwastage.MenuManager = this.barManager1;
-            this.optionwastage.Name = "optionwastage";
-            this.optionwastage.Properties.Caption = "Wastage/Damage";
-            this.optionwastage.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionwastage.Properties.RadioGroupIndex = 0;
-            this.optionwastage.Properties.ReadOnly = true;
-            this.optionwastage.Size = new System.Drawing.Size(121, 22);
-            this.optionwastage.TabIndex = 13;
-            this.optionwastage.TabStop = false;
-            // 
-            // optiontransfer
-            // 
-            this.optiontransfer.EditValue = true;
-            this.optiontransfer.Location = new System.Drawing.Point(493, 26);
-            this.optiontransfer.Name = "optiontransfer";
-            this.optiontransfer.Properties.Caption = "Transfer to Branch";
-            this.optiontransfer.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optiontransfer.Properties.RadioGroupIndex = 0;
-            this.optiontransfer.Properties.ReadOnly = true;
-            this.optiontransfer.Size = new System.Drawing.Size(115, 22);
-            this.optiontransfer.TabIndex = 13;
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Location = new System.Drawing.Point(444, 29);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(24, 13);
-            this.labelControl3.TabIndex = 12;
-            this.labelControl3.Text = "Type";
-            // 
-            // labelControl4
-            // 
-            this.labelControl4.Location = new System.Drawing.Point(438, 133);
-            this.labelControl4.Name = "labelControl4";
-            this.labelControl4.Size = new System.Drawing.Size(48, 13);
-            this.labelControl4.TabIndex = 12;
-            this.labelControl4.Text = "To Branch";
             // 
             // remarks
             // 
@@ -750,17 +729,33 @@ namespace Buzlink.Procurement.UI
             this.reference.Size = new System.Drawing.Size(306, 20);
             this.reference.TabIndex = 0;
             // 
+            // treeListColumn1
+            // 
+            this.treeListColumn1.Caption = "Code";
+            this.treeListColumn1.FieldName = "Code";
+            this.treeListColumn1.Name = "treeListColumn1";
+            this.treeListColumn1.Visible = true;
+            this.treeListColumn1.VisibleIndex = 0;
+            // 
+            // treeListColumn2
+            // 
+            this.treeListColumn2.Caption = "Description";
+            this.treeListColumn2.FieldName = "Description";
+            this.treeListColumn2.Name = "treeListColumn2";
+            this.treeListColumn2.Visible = true;
+            this.treeListColumn2.VisibleIndex = 1;
+            // 
             // gridControl1
             // 
             this.gridControl1.DataSource = this.stockOutDetailEntityBindingSource;
             this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridControl1.ExternalRepository = this.persistentRepository1;
-            this.gridControl1.Location = new System.Drawing.Point(0, 189);
+            this.gridControl1.Location = new System.Drawing.Point(0, 170);
             this.gridControl1.MainView = this.bandedGridView1;
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemMemoEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(852, 220);
+            this.gridControl1.Size = new System.Drawing.Size(852, 239);
             this.gridControl1.TabIndex = 25;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1});
@@ -1051,102 +1046,62 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.Visible = true;
             this.gridColumn3.Width = 31;
             // 
-            // fromBranch
+            // optionconsumption
             // 
-            this.fromBranch.EditValue = "";
-            this.fromBranch.Location = new System.Drawing.Point(492, 104);
-            this.fromBranch.MenuManager = this.barManager1;
-            this.fromBranch.Name = "fromBranch";
-            this.fromBranch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.fromBranch.Properties.DisplayMember = "Description";
-            this.fromBranch.Properties.NullText = "";
-            this.fromBranch.Properties.TreeList = this.treeList1;
-            this.fromBranch.Properties.ValueMember = "Id";
-            this.fromBranch.Size = new System.Drawing.Size(321, 20);
-            this.fromBranch.TabIndex = 17;
-            this.fromBranch.EditValueChanged += new System.EventHandler(this.fromBranch_EditValueChanged);
+            this.optionconsumption.EditValue = true;
+            this.optionconsumption.Location = new System.Drawing.Point(495, 18);
+            this.optionconsumption.Name = "optionconsumption";
+            this.optionconsumption.Properties.Caption = "Office Consumption";
+            this.optionconsumption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionconsumption.Properties.RadioGroupIndex = 0;
+            this.optionconsumption.Properties.ReadOnly = true;
+            this.optionconsumption.Size = new System.Drawing.Size(129, 22);
+            this.optionconsumption.TabIndex = 19;
             // 
-            // treeList1
+            // optionexpired
             // 
-            this.treeList1.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
-            this.treeListColumn3,
-            this.treeListColumn4});
-            this.treeList1.KeyFieldName = "Id";
-            this.treeList1.Location = new System.Drawing.Point(86, 21);
-            this.treeList1.Name = "treeList1";
-            this.treeList1.OptionsView.ShowIndentAsRowStyle = true;
-            this.treeList1.ParentFieldName = "ParentId";
-            this.treeList1.Size = new System.Drawing.Size(419, 200);
-            this.treeList1.TabIndex = 0;
+            this.optionexpired.Location = new System.Drawing.Point(653, 41);
+            this.optionexpired.Name = "optionexpired";
+            this.optionexpired.Properties.Caption = "Expired";
+            this.optionexpired.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionexpired.Properties.RadioGroupIndex = 0;
+            this.optionexpired.Properties.ReadOnly = true;
+            this.optionexpired.Size = new System.Drawing.Size(94, 22);
+            this.optionexpired.TabIndex = 20;
+            this.optionexpired.TabStop = false;
             // 
-            // treeListColumn3
+            // optionwastage
             // 
-            this.treeListColumn3.Caption = "Code";
-            this.treeListColumn3.FieldName = "Code";
-            this.treeListColumn3.Name = "treeListColumn3";
-            this.treeListColumn3.Visible = true;
-            this.treeListColumn3.VisibleIndex = 0;
+            this.optionwastage.Location = new System.Drawing.Point(653, 18);
+            this.optionwastage.MenuManager = this.barManager1;
+            this.optionwastage.Name = "optionwastage";
+            this.optionwastage.Properties.Caption = "Wastage/Damage";
+            this.optionwastage.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionwastage.Properties.RadioGroupIndex = 0;
+            this.optionwastage.Properties.ReadOnly = true;
+            this.optionwastage.Size = new System.Drawing.Size(121, 22);
+            this.optionwastage.TabIndex = 21;
+            this.optionwastage.TabStop = false;
             // 
-            // treeListColumn4
+            // labelControl3
             // 
-            this.treeListColumn4.Caption = "Description";
-            this.treeListColumn4.FieldName = "Description";
-            this.treeListColumn4.Name = "treeListColumn4";
-            this.treeListColumn4.Visible = true;
-            this.treeListColumn4.VisibleIndex = 1;
+            this.labelControl3.Location = new System.Drawing.Point(444, 21);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(24, 13);
+            this.labelControl3.TabIndex = 18;
+            this.labelControl3.Text = "Type";
             // 
-            // labelControl12
+            // optionReturn
             // 
-            this.labelControl12.Location = new System.Drawing.Point(439, 107);
-            this.labelControl12.Name = "labelControl12";
-            this.labelControl12.Size = new System.Drawing.Size(24, 13);
-            this.labelControl12.TabIndex = 16;
-            this.labelControl12.Text = "From";
-            // 
-            // toBranch
-            // 
-            this.toBranch.EditValue = "";
-            this.toBranch.Location = new System.Drawing.Point(492, 128);
-            this.toBranch.MenuManager = this.barManager1;
-            this.toBranch.Name = "toBranch";
-            this.toBranch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.toBranch.Properties.DisplayMember = "Description";
-            this.toBranch.Properties.NullText = "";
-            this.toBranch.Properties.TreeList = this.treeList2;
-            this.toBranch.Properties.ValueMember = "Id";
-            this.toBranch.Size = new System.Drawing.Size(321, 20);
-            this.toBranch.TabIndex = 18;
-            // 
-            // treeList2
-            // 
-            this.treeList2.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
-            this.treeListColumn1,
-            this.treeListColumn2});
-            this.treeList2.KeyFieldName = "Id";
-            this.treeList2.Location = new System.Drawing.Point(61, -22);
-            this.treeList2.Name = "treeList2";
-            this.treeList2.OptionsView.ShowIndentAsRowStyle = true;
-            this.treeList2.ParentFieldName = "ParentId";
-            this.treeList2.Size = new System.Drawing.Size(419, 200);
-            this.treeList2.TabIndex = 0;
-            // 
-            // treeListColumn1
-            // 
-            this.treeListColumn1.Caption = "Code";
-            this.treeListColumn1.FieldName = "Code";
-            this.treeListColumn1.Name = "treeListColumn1";
-            this.treeListColumn1.Visible = true;
-            this.treeListColumn1.VisibleIndex = 0;
-            // 
-            // treeListColumn2
-            // 
-            this.treeListColumn2.Caption = "Description";
-            this.treeListColumn2.FieldName = "Description";
-            this.treeListColumn2.Name = "treeListColumn2";
-            this.treeListColumn2.Visible = true;
-            this.treeListColumn2.VisibleIndex = 1;
+            this.optionReturn.Location = new System.Drawing.Point(495, 46);
+            this.optionReturn.Name = "optionReturn";
+            this.optionReturn.Properties.Caption = "Return to Supplier";
+            this.optionReturn.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionReturn.Properties.RadioGroupIndex = 0;
+            this.optionReturn.Properties.ReadOnly = true;
+            this.optionReturn.Size = new System.Drawing.Size(129, 22);
+            this.optionReturn.TabIndex = 22;
+            this.optionReturn.TabStop = false;
             // 
             // CreateStockOut
             // 
@@ -1163,7 +1118,7 @@ namespace Buzlink.Procurement.UI
             this.Controls.Add(this.barDockControlTop);
             this.Name = "CreateStockOut";
             this.Text = "Stock Out Entry";
-            this.Load += new System.EventHandler(this.CreateStockOut_Load);
+            this.Load += new System.EventHandler(this.CreateStockOut_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
             this.panelControl2.ResumeLayout(false);
@@ -1181,11 +1136,9 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.treeList1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optiontransfer.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties)).EndInit();
@@ -1197,10 +1150,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fromBranch.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeList1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.toBranch.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.treeList2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1248,11 +1201,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarHeaderItem barHeaderItem1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem13;
         private DevExpress.XtraBars.BarButtonItem barButtonItem10;
-        private DevExpress.XtraEditors.CheckEdit optionconsumption;
-        private DevExpress.XtraEditors.CheckEdit optionexpired;
-        private DevExpress.XtraEditors.CheckEdit optiontransfer;
-        private DevExpress.XtraEditors.CheckEdit optionwastage;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.LookUpEdit approvername;
         private DevExpress.XtraEditors.DateEdit approvedDate;
         private DevExpress.XtraEditors.DateEdit preparedDate;
@@ -1272,7 +1220,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repoItemDescription;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repoItemUoMEmty;
         private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit repositoryItemButtonEdit1;
-        private DevExpress.XtraEditors.LabelControl labelControl4;
         private DevExpress.XtraEditors.ButtonEdit mrftxt;
         private System.Windows.Forms.BindingSource stockOutDetailEntityBindingSource;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridView bandedGridView1;
@@ -1294,14 +1241,17 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colModel;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colSerial;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
-        private DevExpress.XtraEditors.TreeListLookUpEdit fromBranch;
+        private DevExpress.XtraEditors.TreeListLookUpEdit branch;
         private DevExpress.XtraTreeList.TreeList treeList1;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn3;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn4;
         private DevExpress.XtraEditors.LabelControl labelControl12;
-        private DevExpress.XtraEditors.TreeListLookUpEdit toBranch;
-        private DevExpress.XtraTreeList.TreeList treeList2;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn1;
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
+        private DevExpress.XtraEditors.CheckEdit optionReturn;
+        private DevExpress.XtraEditors.CheckEdit optionconsumption;
+        private DevExpress.XtraEditors.CheckEdit optionexpired;
+        private DevExpress.XtraEditors.CheckEdit optionwastage;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
     }
 }

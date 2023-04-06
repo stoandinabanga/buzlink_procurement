@@ -27,7 +27,7 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             branch.Properties.DataSource = globalInfo.Branches();
             branch.Enabled = true;
-            branch.EditValue = globalInfo.user().Branch.BranchId;
+            branch.EditValue = globalInfo.user().Branch.Id;
         }
 
         void initializedData()

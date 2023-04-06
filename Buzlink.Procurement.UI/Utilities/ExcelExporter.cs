@@ -26,8 +26,8 @@ namespace Buzlink.Procurement.UI
             dlg.FileName = fileName;
             if (dlg.ShowDialog()== DialogResult.OK)
             {
-                gridcontrol.ExportToXlsx(fileName);
-                Process.Start(fileName);
+                gridcontrol.ExportToXlsx(dlg.FileName);
+                Process.Start(dlg.FileName);
             }
         }
         public static void Export(this GridView view, string fileName)
@@ -42,8 +42,8 @@ namespace Buzlink.Procurement.UI
             dlg.FileName = fileName;
             if (dlg.ShowDialog() == DialogResult.OK)
             {
-                view.ExportToXlsx(fileName);
-                Process.Start(fileName);
+                view.ExportToXlsx(dlg.FileName);
+                Process.Start(dlg.FileName);
             }
         }
         public static void Export(this BandedGridView view, string fileName)
@@ -58,8 +58,8 @@ namespace Buzlink.Procurement.UI
             dlg.FileName = fileName;
             if (dlg.ShowDialog() == DialogResult.OK)
             {
-                view.ExportToXlsx(fileName);
-                Process.Start(fileName);
+                view.ExportToXlsx(dlg.FileName);
+                Process.Start(dlg.FileName);
             }
         }
     }

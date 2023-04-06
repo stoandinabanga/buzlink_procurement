@@ -41,7 +41,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<MaterialRequestEntity> FindAll()
         {
-            return service.repository.FindAll<MaterialRequestEntity>("", "");
+            return service.repository.FindAll<MaterialRequestEntity>("", "cat desc");
         }
  
         /// <summary>
@@ -88,8 +88,9 @@ namespace Buzlink.Procurement.Business
 
         public IList<MaterialRequestDetailEntity> FindDetail(string mainId)
         {
-            return  service.repository.Where<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{mainId}'", "", nameof(MaterialRequestDetailEntity.sorting));
+            return  service.repository.Where<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{mainId}'", "", $"{nameof(MaterialRequestDetailEntity.sorting)} asc");
         }
+
         public MaterialRequestEntity UpdateStatus(MaterialRequestEntity model)
         {
            return service.repository.Update(model);

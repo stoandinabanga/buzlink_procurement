@@ -83,6 +83,7 @@
     <Reference Include="DevExpress.XtraRichEdit.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraSpreadsheet.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraTreeList.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v20.1, Version=20.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
       <HintPath>..\packages\FluentValidation.8.6.3\lib\net45\FluentValidation.dll</HintPath>
     </Reference>
@@ -253,6 +254,7 @@
     <Compile Include="Setups\ItemMaster\ItemMasterUI.Designer.cs">
       <DependentUpon>ItemMasterUI.cs</DependentUpon>
     </Compile>
+    <Compile Include="Setups\ItemMaster\UnitModel.cs" />
     <Compile Include="Setups\Suppliers\CreateSupplier.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -343,6 +345,48 @@
     <Compile Include="Transactions\ItemReturn\ReturnItemMaster.Designer.cs">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\CreateStockTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\CreateStockTransfer.Designer.cs">
+      <DependentUpon>CreateStockTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\StockTransferMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\StockTransferMaster.Designer.cs">
+      <DependentUpon>StockTransferMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\BrowseTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\BrowseTransfer.Designer.cs">
+      <DependentUpon>BrowseTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.Designer.cs">
+      <DependentUpon>CreateReceiveTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.Designer.cs">
+      <DependentUpon>ReceiveTransferMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.Designer.cs">
+      <DependentUpon>StockTransferRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequestMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequestMaster.Designer.cs">
+      <DependentUpon>StockTransferRequestMaster.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\MRF\CreateMRF.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -390,12 +434,6 @@
     </Compile>
     <Compile Include="Transactions\PurchaseRequest\PRMaster.Designer.cs">
       <DependentUpon>PRMaster.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Transactions\StockIn\BrowseTransfer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Transactions\StockIn\BrowseTransfer.Designer.cs">
-      <DependentUpon>BrowseTransfer.cs</DependentUpon>
     </Compile>
     <Compile Include="Transactions\StockIn\BrowsePO.cs">
       <SubType>Form</SubType>
@@ -566,6 +604,27 @@
     <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransfer\CreateStockTransfer.resx">
+      <DependentUpon>CreateStockTransfer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransfer\StockTransferMaster.resx">
+      <DependentUpon>StockTransferMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\BrowseTransfer.resx">
+      <DependentUpon>BrowseTransfer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.resx">
+      <DependentUpon>CreateReceiveTransfer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.resx">
+      <DependentUpon>ReceiveTransferMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.resx">
+      <DependentUpon>StockTransferRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequestMaster.resx">
+      <DependentUpon>StockTransferRequestMaster.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\MRF\CreateMRF.resx">
       <DependentUpon>CreateMRF.cs</DependentUpon>
     </EmbeddedResource>
@@ -589,9 +648,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\PurchaseRequest\PRMaster.resx">
       <DependentUpon>PRMaster.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Transactions\StockIn\BrowseTransfer.resx">
-      <DependentUpon>BrowseTransfer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\StockIn\BrowsePO.resx">
       <DependentUpon>BrowsePO.cs</DependentUpon>
@@ -675,6 +731,10 @@
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Common.Domain\Buzlink.Common.Domain.csproj">
       <Project>{3530aa65-5db9-4d97-bab5-a52e3273c744}</Project>
       <Name>Buzlink.Common.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\buzlink_common\Buzlink.Extensions\Buzlink.Extensions.csproj">
+      <Project>{d846e24e-ae3d-46e2-902e-5f3582ebb0ba}</Project>
+      <Name>Buzlink.Extensions</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\buzlink_common\Buzlink.Infrastructure\Buzlink.InfrastructureJDAO.csproj">
       <Project>{23bc6cb7-d630-426c-8704-bd68b8b3761b}</Project>

@@ -84,5 +84,24 @@ namespace Buzlink.Procurement.UI
             {
             }
     }
-}
+
+        private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                if (!Msg.MessageWhat("Are you sure you want to close this PO?")) return;
+                var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                using (var command=new UCommand())
+                {
+                    model.IsOpen = false;
+                    new PurchaseOrderController(command).UpdateStatus(model);
+                    command.Commit();
+                } 
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+    }
 }

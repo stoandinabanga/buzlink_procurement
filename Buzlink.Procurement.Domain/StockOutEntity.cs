@@ -11,8 +11,7 @@ namespace Buzlink.Procurement.Domain
     {
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
-        public string FromBranchId  { get; set; }
-        public string ToBranchId  { get; set; } 
+        public string BranchId   { get; set; }
         public string MRFId  { get; set; }
         public string MRF  { get; set; } 
          
@@ -67,10 +66,6 @@ namespace Buzlink.Procurement.Domain
         public string Brand { get; set; }
         public string Model { get; set; }
         public string Serial { get; set; }
-
-
-
         public int sorting { get; set; }
-
     }
 }

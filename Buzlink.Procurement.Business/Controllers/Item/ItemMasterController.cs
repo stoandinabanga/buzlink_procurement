@@ -44,25 +44,25 @@ namespace Buzlink.Procurement.Business
             return service.repository.Where<ItemMasterEntity>(param, "", order);
         }
 
-       public string getCode()
-        {
-            var table = service.repository.GetSchema(new ItemMasterEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(ItemMasterEntity.Code)})+1 FROM {table}");
-            return $"{counter.ToString().PadLeft(6, '0')}";
-        }
-
+      
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
+            var packingController = new PackingController(service);
             var model = entity as ItemMasterEntity; 
-            if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code)) 
-                model.Code = getCode();
+            if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code))
+            {
+                model.Code = packingController.getCode();
+            }
 
             var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+          
             var findName = FindByName(model.Description);
             if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Description)} is already exist.", null);
-            var findCode  = FindByCode(model.Code);
-            if (findCode != null && model.Id != findCode.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Code)} is already exist.", null);
+
+            var findCode  = packingController.FindUnitCode(model.Code);
+            if (findCode != null && model.Id != findCode.ItemId) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
+
             model.User = DataManager.globalInfo.user.FullName;
             model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model);
@@ -70,11 +70,12 @@ namespace Buzlink.Procurement.Business
             if (model.Packings.Count == 0)
             {
                 model.Packings = new BindingList<PackingEntity>();
-                model.Packings.Add(new PackingEntity { isBase = true, Qty = 1, UoM = model.UoM });
+                model.Packings.Add(new PackingEntity { UnitCode=model.Code, isBase = true, Qty = 1, UoM = model.UoM });
             }
+
             foreach (var packing in model.Packings)
             {
-                packing.ItemId = model.Id;
+                packing.ItemId = model.Id; 
                 service.repository.AddOrUpdate(packing);
             }
             return main as T;
@@ -83,9 +84,6 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Description)}='{name.Trim().RSQ()}'", "", "").FirstOrDefault();
         }
-        private ItemMasterEntity FindByCode(string code)
-        {
-            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Code)}='{code.Trim().RSQ()}'", "", "").FirstOrDefault();
-        }
+        
     }
 }

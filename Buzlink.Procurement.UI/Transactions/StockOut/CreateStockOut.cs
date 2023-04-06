@@ -43,28 +43,24 @@ namespace Buzlink.Procurement.UI
             switch (model.StockOutType)
             {
                 case 0:
-                    optiontransfer.Checked = true;
-                    break;
-                case 1:
                     optionconsumption.Checked = true;
                     break;
-                case 2:
+                case 1:
                     optionwastage.Checked = true;
                     break;
-                case 3:
+                case 2:
                     optionexpired.Checked = true;
                     break;
+                case 3:
+                    optionReturn.Checked = true;
+                    break;
                 default:
-                    optiontransfer.Checked = true;
+                    optionconsumption.Checked = true;
                     break;
             }
             mrftxt.Text = model.MRF;
-
-            fromBranch.EditValue = model.FromBranchId;
-            toBranch.EditValue = model.ToBranchId;
-            fromBranch.Enabled = false;
-            toBranch.Enabled = false;
-
+            branch.EditValue = model.BranchId; 
+            branch.Enabled = false;
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
@@ -119,18 +115,8 @@ namespace Buzlink.Procurement.UI
                 approvername.Properties.DataSource = globalInfo.user();
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
-                fromBranch.Properties.DataSource = globalInfo.Branches();
-                toBranch.Properties.DataSource = globalInfo.Branches();
-
-                fromBranch.EditValue = globalInfo.user().Branch.BranchId;
-                toBranch.EditValue = globalInfo.user().Branch.BranchId;
-
-                labelControl12.Text = type == STOCKOUTTYPE.TRANSFER ? "From" : "Branch";
-                labelControl4.Visible= type == STOCKOUTTYPE.TRANSFER ;
-                toBranch.Visible= type == STOCKOUTTYPE.TRANSFER ;
-            
-                labelControl4.Text = optiontransfer.Checked ? "To Branch" : "Branch";
-                optiontransfer.Checked = type == STOCKOUTTYPE.TRANSFER;
+                branch.Properties.DataSource = globalInfo.Branches();
+                branch.EditValue = globalInfo.user().Branch.Id;
                 optionconsumption.Checked = type == STOCKOUTTYPE.CONSUMPTION;
                 optionwastage.Checked = type == STOCKOUTTYPE.WASTAGE;
                 optionexpired.Checked = type == STOCKOUTTYPE.EXPIRED;
@@ -206,19 +192,12 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if(type==STOCKOUTTYPE.TRANSFER && fromBranch.EditValue == toBranch.EditValue)
-                {
-                    Msg.Critical("Destination branch cannot be thesame with the source.");
-                    return;
-                }
                 if (!Msg.ContinueSaving()) return;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
                 model.StockOutType = (int)type;
-                model.FromBranchId = fromBranch.EditValue.ToStringObject();
-                model.ToBranchId = toBranch.EditValue.ToStringObject();
-                
+                model.BranchId = branch.EditValue.ToStringObject();
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = preparedDate.DateTime;
@@ -231,13 +210,11 @@ namespace Buzlink.Procurement.UI
                     model.ApprovedDate = approvedDate.DateTime;
                     model.ApprovedById = (string)approvername.EditValue;
                 }
-
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockOutController(command), model);
                     if (command.Commit()) Clear();
                 }
-
             }
             catch (Exception ex)
             {
@@ -251,11 +228,9 @@ namespace Buzlink.Procurement.UI
         }
          void BrowseTransaction()
         {
-
             MRF_WINDOW = new BrowseMRF();
             MRF_WINDOW.OnFindMRF += BrowseMRF_OnFindMRF;
             DisplayForms.ViewFormDialog(MRF_WINDOW);
-
         }
 
         private void BrowseMRF_OnFindMRF(MaterialRequestEntity MRF)
@@ -269,15 +244,14 @@ namespace Buzlink.Procurement.UI
 
                 branch.EditValue = MRF.BranchId;
                 branch.Enabled = false;
-
                 remarks.Text = MRF.Remarks;
                 mrftxt.Text = MRF.Reference;
+
 
                 model.MRFId = MRF.Id;
                 model.MRF = MRF.Reference;
                 model.BranchId = MRF.BranchId;
                 model.Remarks = MRF.Remarks;
-
 
                 foreach (var item in MRF.Items)
                 {
@@ -312,16 +286,14 @@ namespace Buzlink.Procurement.UI
             //colMRFQty.OptionsColumn.ReadOnly = locked;
             //colMRFUoM.OptionsColumn.ReadOnly = locked;
             //colUoM.OptionsColumn.ReadOnly = false;
-
             //colItemCode.OptionsColumn.AllowEdit = !locked;
             //colItemDescription.OptionsColumn.AllowEdit = !locked;
             //colMRFQty.OptionsColumn.AllowEdit = !locked;
             //colMRFUoM.OptionsColumn.AllowEdit = !locked;
             //colUoM.OptionsColumn.AllowEdit = true;
-
             gridBand4.Visible = locked;
-            branch.ReadOnly = locked;
-            branch.Enabled = !locked;
+            //branch.ReadOnly = locked;
+            //branch.Enabled = !locked;
         }
 
 
@@ -434,10 +406,9 @@ namespace Buzlink.Procurement.UI
             Cancel();
         }
 
-        private void fromBranch_EditValueChanged(object sender, EventArgs e)
+        private void CreateStockOut_Load_1(object sender, EventArgs e)
         {
-            toBranch.EditValue = fromBranch.EditValue;
-            toBranch.Enabled = type != STOCKOUTTYPE.TRANSFER;
+
         }
     }
 }

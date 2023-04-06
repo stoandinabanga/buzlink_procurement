@@ -39,14 +39,14 @@ namespace Buzlink.Procurement.Domain
         }
     }
 
-    [Table("packingentity", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    [Table("packing", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
     public class PackingEntity:BaseEntity
     {
-        public bool isBase { get; set; } 
+        public string UnitCode { get; set; }
+        public bool isBase { get; set; }  
         public string ItemId { get; set; }
         public double Qty { get; set; }
         public string UoM  { get; set; }
-        public decimal SellingPrice  { get; set; }
     }
 
     [Table("beginning", Schema = SCHEMA.PROCUREMENT_SCHEMA)]

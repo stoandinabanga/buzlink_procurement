@@ -67,6 +67,5 @@ namespace Buzlink.Procurement.Business
                 Msg.Error(ex);
             }
         }
-
     }
 }

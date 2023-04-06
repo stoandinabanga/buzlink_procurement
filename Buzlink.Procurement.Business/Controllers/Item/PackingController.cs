@@ -13,13 +13,30 @@ namespace Buzlink.Procurement.Business
         {
             this.service = service;
         }
+
+        public string getCode()
+        {
+            var table = service.repository.GetSchema(new PackingEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PackingEntity.UnitCode)})+1 FROM {table}");
+            return $"{counter.ToString().PadLeft(6, '0')}";
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as PackingEntity;
+            if (model.Id == "" && string.IsNullOrWhiteSpace(model.UnitCode))
+            {
+                model.UnitCode = getCode();
+            }
+
             var res = new PackingValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            var findCode = FindByCode(model.UnitCode);
+            if (findCode != null && model.Id != findCode.Id) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
+
             var checkItem = service.repository.Where<PackingEntity>($"{nameof(PackingEntity.Id)}!='{model.Id}'and {nameof(PackingEntity.ItemId)}='{model.ItemId}' and {nameof(PackingEntity.UoM)}='{model.UoM}'", $"{nameof(PackingEntity.UoM)}", "");
             if (checkItem.Count > 0) throw new System.Exception("UoM is already exist", null);
+
             return service.repository.AddOrUpdate(entity);
         }
          
@@ -50,6 +67,14 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
         }
-
+        protected  internal PackingEntity FindUnitCode(string code)
+        {
+            //called from the ItemController
+            return FindByCode(code);
+        }
+        private PackingEntity FindByCode(string code)
+        {
+            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.UnitCode)}='{code.Trim().RSQ()}'", "", "").FirstOrDefault();
+        }
     }
 }

@@ -17,11 +17,8 @@ namespace Buzlink.Procurement.Domain
         public string BranchId { get; set; }
         public string Remarks { get; set; }
         public bool IsOpen   { get; set; } = true;
-
         public string UserId { get; set; }
         public string User { get; set; }
-
-
         public string PreparedById { get; set; }
         public string PreparedBy { get; set; }
         public string PreparedPosition { get; set; }
@@ -31,7 +28,6 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
-
 
         public BindingList<MaterialRequestDetailEntity> Items { get; set; }
         public MaterialRequestEntity()

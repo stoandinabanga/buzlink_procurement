@@ -32,7 +32,7 @@ namespace Buzlink.Procurement.Business
             });
 
             //Direct
-            When(e => e.type == 0 && DataManager.AppSettingsManager.GetAppSettingsValue("Other","StockInSupplier"), () => {
+            When(e => e.type == 0 && DataManager.AppSettingsManager.GetAppSettingsValue( Common.Domain.APP_SETTING_GROUP.OTHER, Common.Domain.APP_SETTING_DESCRIPTION.STOCKIN_SUPPLIER), () => {
                  RuleFor(e => e.SupplierId)
                 .NotEmpty().WithMessage("Supplier is required")
                 .NotNull().WithMessage("Supplier is required");

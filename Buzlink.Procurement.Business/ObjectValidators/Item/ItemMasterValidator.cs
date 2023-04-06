@@ -56,7 +56,13 @@ namespace Buzlink.Procurement.Business
         public PackingValidator()
         {
 
-         RuleFor(e => e.ItemId)
+            RuleFor(e => e.UnitCode)
+           .NotEmpty().WithMessage("Unit Code is required")
+           .NotNull().WithMessage("Unit Code is required")
+           ;
+
+
+            RuleFor(e => e.ItemId)
         .NotEmpty().WithMessage("Item not set for qty of packing")
         .NotNull().WithMessage("Item not set for qty of packing")
         ;
@@ -68,11 +74,10 @@ namespace Buzlink.Procurement.Business
             .GreaterThan(0)
          ;
 
-            RuleFor(e => e.UoM)
-            .NotEmpty()
-            .NotNull()
-            ;
-
+         RuleFor(e => e.UoM)
+        .NotEmpty()
+        .NotNull()
+        ; 
 
         }
     }

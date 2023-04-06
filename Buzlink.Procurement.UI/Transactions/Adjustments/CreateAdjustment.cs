@@ -57,7 +57,7 @@ namespace Buzlink.Procurement.UI
                 codeLk.Properties.DataSource = globalInfo.Items();
                 ItemNameLk.Properties.DataSource = globalInfo.Items();
                 branch.Properties.DataSource = globalInfo.Branches();
-                branch.EditValue = globalInfo.user().Branch.BranchId;
+                branch.EditValue = globalInfo.user().Branch.Id;
                 remarks.Text = "";
                 branch.Enabled = true;
 

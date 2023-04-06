@@ -96,7 +96,6 @@ namespace Buzlink.Procurement.UI
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.labelControl25 = new DevExpress.XtraEditors.LabelControl();
             this.directOption = new DevExpress.XtraEditors.CheckEdit();
-            this.transferOption = new DevExpress.XtraEditors.CheckEdit();
             this.pooptions = new DevExpress.XtraEditors.CheckEdit();
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
             this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
@@ -147,7 +146,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.directOption.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.transferOption.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pooptions.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).BeginInit();
@@ -502,7 +500,6 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.branch);
             this.panelControl1.Controls.Add(this.labelControl25);
             this.panelControl1.Controls.Add(this.directOption);
-            this.panelControl1.Controls.Add(this.transferOption);
             this.panelControl1.Controls.Add(this.pooptions);
             this.panelControl1.Controls.Add(this.remarks);
             this.panelControl1.Controls.Add(this.labelControl13);
@@ -625,7 +622,7 @@ namespace Buzlink.Procurement.UI
             // 
             // barButtonItem17
             // 
-            this.barButtonItem17.Caption = "Browse";
+            this.barButtonItem17.Caption = "Browse PO";
             this.barButtonItem17.Id = 16;
             this.barButtonItem17.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.Image")));
             this.barButtonItem17.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.LargeImage")));
@@ -823,26 +820,15 @@ namespace Buzlink.Procurement.UI
             // directOption
             // 
             this.directOption.EditValue = true;
-            this.directOption.Location = new System.Drawing.Point(704, 18);
+            this.directOption.Location = new System.Drawing.Point(609, 17);
             this.directOption.Name = "directOption";
             this.directOption.Properties.Caption = "Direct Stock-In";
             this.directOption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
             this.directOption.Properties.RadioGroupIndex = 0;
+            this.directOption.Properties.ReadOnly = true;
             this.directOption.Size = new System.Drawing.Size(107, 22);
             this.directOption.TabIndex = 7;
             this.directOption.CheckedChanged += new System.EventHandler(this.directOption_CheckedChanged);
-            // 
-            // transferOption
-            // 
-            this.transferOption.Location = new System.Drawing.Point(609, 18);
-            this.transferOption.Name = "transferOption";
-            this.transferOption.Properties.Caption = "Transfer";
-            this.transferOption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.transferOption.Properties.RadioGroupIndex = 0;
-            this.transferOption.Size = new System.Drawing.Size(79, 22);
-            this.transferOption.TabIndex = 7;
-            this.transferOption.TabStop = false;
-            this.transferOption.CheckedChanged += new System.EventHandler(this.transferOption_CheckedChanged);
             // 
             // pooptions
             // 
@@ -852,6 +838,7 @@ namespace Buzlink.Procurement.UI
             this.pooptions.Properties.Caption = "PO";
             this.pooptions.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
             this.pooptions.Properties.RadioGroupIndex = 0;
+            this.pooptions.Properties.ReadOnly = true;
             this.pooptions.Size = new System.Drawing.Size(56, 22);
             this.pooptions.TabIndex = 7;
             this.pooptions.TabStop = false;
@@ -1192,7 +1179,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.directOption.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.transferOption.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pooptions.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.transDate.Properties.CalendarTimeProperties)).EndInit();
@@ -1254,7 +1240,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem barButtonItem10;
         private DevExpress.XtraBars.BarButtonItem barButtonItem11;
         private DevExpress.XtraBars.BarButtonItem barButtonItem5;
-        private DevExpress.XtraEditors.CheckEdit transferOption;
         private DevExpress.XtraEditors.CheckEdit pooptions;
         private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraBars.BarButtonItem barButtonItem17;

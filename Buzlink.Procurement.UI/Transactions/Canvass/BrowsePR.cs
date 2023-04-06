@@ -36,7 +36,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    gridControl1.DataSource =  controller.FindPRForCanvass(globalInfo.user().Branch.BranchId);
+                    gridControl1.DataSource =  controller.FindPRForCanvass(globalInfo.user().Branch.Id);
                 }
             }
             catch (Exception ex)

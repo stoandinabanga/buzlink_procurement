@@ -13,4 +13,5 @@ namespace Buzlink.Procurement.Business
     {
       string GetReference();
     }
+
 }

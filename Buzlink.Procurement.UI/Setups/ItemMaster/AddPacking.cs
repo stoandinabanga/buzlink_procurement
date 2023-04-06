@@ -17,11 +17,11 @@ namespace Buzlink.Procurement.UI
     public partial class AddPacking : DevExpress.XtraEditors.XtraForm
     {
         private PackingEntity model;
-        private ItemMasterEntity ItemModel;
+        private ItemMasterEntity ItemMaster;
         public AddPacking(ItemMasterEntity itemModel)
         {
             InitializeComponent();
-            ItemModel = itemModel;
+            ItemMaster = itemModel;
             Text = $"{itemModel.Code.ToUpper()} / {itemModel.Description.ToUpper()}";
             clear();
         }
@@ -31,9 +31,10 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueSaving()) return;
-                model.Qty = double.Parse(spinEdit1.Text);
+                model.Qty = double.Parse(qty.Text);
                 model.UoM = textEdit1.Text;
-                model.ItemId = ItemModel.Id;
+                model.ItemId = ItemMaster.Id;
+                model.UnitCode = unitCode.Text.Trim();
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new PackingController(command), model);
@@ -47,8 +48,10 @@ namespace Buzlink.Procurement.UI
         }
         void clear() {
             model = new PackingEntity();
-            spinEdit1.Value =0;
+            qty.Value =0;
             textEdit1.Text = "";
+            qty.ReadOnly = false;
+            unitCode.Text = "";
             LoadData();
         }
 
@@ -62,14 +65,14 @@ namespace Buzlink.Procurement.UI
             save();
         }
 
-        private void gridView1_DoubleClick(object sender, EventArgs e)
+        void edit()
         {
             try
-            { 
+            {
                 var SelectedModel = gridView1.GetFocusedRow() as PackingEntity;
                 if (SelectedModel.isBase)
                 {
-                    Msg.Inform("You are not allowed to update this uom.");
+                    Msg.Inform("You cannot modify this unit.");
                     return;
                 }
 
@@ -77,20 +80,27 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var data = command.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.checkUsage('{SelectedModel.UoM.RSQ()}','{SelectedModel.ItemId}')");
-                    if (data.Rows.Count>0)
+                    if (data.Rows.Count > 0)
                     {
-                        Msg.Inform("Unit is already used cannot modify.");
-                        return;
+                        qty.ReadOnly = true;
+                        //Msg.Inform("Unit is already used cannot Qty.");
+                        //return;
                     }
                 }
 
                 model = SelectedModel;
                 textEdit1.Text = model.UoM;
-                spinEdit1.Value =(decimal)model.Qty;
+                qty.Value = (decimal)model.Qty;
+                unitCode.Text = model.UnitCode;
+
             }
             catch (Exception ex)
             {
             }
+        }
+        private void gridView1_DoubleClick(object sender, EventArgs e)
+        {
+            edit();
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -104,8 +114,14 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command=new UCommand(false,false))
                 {
-                    var models = command.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{ItemModel.Id}' and {nameof(PackingEntity.isBase)}='False'", "", "");
+                    
+                    var controller = new PackingController(command);
+                    var models = controller.FindDetail(ItemMaster.Id).ToList();
+                    //models.RemoveAll(x => x.isBase == true);
+
                     gridControl1.DataSource = models;
+                    unitCode.Text = controller.getCode();
+
                 }
             }
             catch (Exception ex)
@@ -115,11 +131,12 @@ namespace Buzlink.Procurement.UI
 
        void remove()
         {
+
             if (!Msg.ContinueDeleting()) return;
-           var  dataModel = gridView1.GetFocusedRow() as PackingEntity;
+            var  dataModel = gridView1.GetFocusedRow() as PackingEntity;
             if (dataModel.isBase)
             {
-                Msg.Inform("You are not allowed to remove this uom.");
+                Msg.Inform("You cannot remove this unit.");
                 return;
             }
 
@@ -139,6 +156,16 @@ namespace Buzlink.Procurement.UI
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             remove();
+        }
+
+        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            edit();
+        }
+
+        private void AddPacking_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

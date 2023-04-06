@@ -49,8 +49,10 @@
     <Compile Include="Controllers\InventoryController.cs" />
     <Compile Include="Controllers\Item\BeginningController.cs" />
     <Compile Include="Controllers\Item\PackingController.cs" />
+    <Compile Include="Controllers\StockTransferRequestController.cs" />
     <Compile Include="Controllers\MaterialRequestController.cs" />
     <Compile Include="Controllers\StockAdjustmentController.cs" />
+    <Compile Include="Controllers\StockTransferController.cs" />
     <Compile Include="Controllers\StockOutController.cs" />
     <Compile Include="Controllers\StockInController.cs" />
     <Compile Include="Controllers\PurchaseOrderController.cs" />
@@ -71,9 +73,11 @@
     <Compile Include="Interfaces\IBeginningController.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
     <Compile Include="Interfaces\IItemMasterController.cs" />
+    <Compile Include="Interfaces\IStockTransferRequestController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
     <Compile Include="Interfaces\IMaterialRequestController.cs" />
-    <Compile Include="Interfaces\IStockInController - Copy.cs" />
+    <Compile Include="Interfaces\IStockAdjustmentController.cs" />
+    <Compile Include="Interfaces\IStockTransferController.cs" />
     <Compile Include="Interfaces\Item\IItemClassController.cs" />
     <Compile Include="Interfaces\Item\IItemMasterController.cs" />
     <Compile Include="Interfaces\Item\IItemTypeController.cs" />
@@ -84,8 +88,10 @@
     <Compile Include="Interfaces\IStockInController.cs" />
     <Compile Include="Interfaces\IStockOutController.cs" />
     <Compile Include="ObjectValidators\InventoryValidator.cs" />
+    <Compile Include="ObjectValidators\StockTransferRequestValidator.cs" />
     <Compile Include="ObjectValidators\MaterialRequestValidator.cs" />
     <Compile Include="ObjectValidators\StockAdjustmentValidator.cs" />
+    <Compile Include="ObjectValidators\StockTransferValidator.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />

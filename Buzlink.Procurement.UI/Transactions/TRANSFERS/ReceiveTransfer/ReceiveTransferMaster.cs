@@ -1,0 +1,152 @@
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
+using DevExpress.XtraEditors;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text; 
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Buzlink.Procurement.UI 
+{
+    public partial class ReceiveTransferMaster  : DevExpress.XtraEditors.XtraForm
+    {
+        public ReceiveTransferMaster()
+        {
+            InitializeComponent();
+        }
+
+        private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var frm = new CreateReceiveTransfer();
+            DisplayForms.ViewFormFloat(frm);
+        }
+
+        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (var command=new UCommand())
+            {
+                var controller = new StockInController(command);
+                gridControl1.DataSource = controller.FindAll(); 
+            }
+        }
+
+        void FindDetail(StockInEntity model)
+        {
+            try
+            {
+                using (var command=new UCommand())
+                {
+                    var controller = new StockInController(command);
+                    model.Items =  new BindingList<StockInDetailEntity>(controller.FindDetail(model.Id));
+                }
+            }
+            catch (Exception ex)
+            {
+            } 
+        } 
+
+        private void gridView2_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        void UpdateStatus(StockInEntity model, STOCKINSTATUS status)
+        {
+            try
+            { 
+                if (model.Id == "") return;
+                if (!Msg.ContinueApproving()) return;
+                using (var command = new UCommand())
+                {
+                    var controller = new StockInController(command);
+                    model.Status = Enum.GetName(typeof(STOCKINSTATUS), status);
+                    controller.UpdateStatus(model);
+                    command.Commit();
+                }
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+
+        void Cancel()
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                if (!Msg.ContinueCancelling()) return;
+                if (model.Status != "For Approval")  
+                    Msg.Critical("Only for approval transaction can be cancelled");
+                UpdateStatus(model,STOCKINSTATUS.Cancelled);
+            }
+            catch (Exception ex)
+            {
+                Msg.Error(ex);
+            }
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Cancel();
+        }
+
+      
+        private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+        {
+            try
+            {
+                if (bandedGridView1.RowCount == 0) return;
+                FindDetail(bandedGridView1.GetFocusedRow() as StockInEntity);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                var frm = new CreateReceiveTransfer(model);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            print();
+        }
+        void print()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                var rpt = new StockInRpt();
+                rpt.DataSource = new List<StockInEntity>() { model };
+                Library.PrintReport(rpt);
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+    }
+}

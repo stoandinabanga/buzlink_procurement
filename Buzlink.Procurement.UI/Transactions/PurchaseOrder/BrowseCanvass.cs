@@ -22,7 +22,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new CanvassController(command);
-                    gridControl1.DataSource =  controller.FindCanvassForPOMain(globalInfo.user().Branch.BranchId);
+                    gridControl1.DataSource =  controller.FindCanvassForPOMain(globalInfo.user().Branch.Id);
                 }
             }
             catch (Exception ex)

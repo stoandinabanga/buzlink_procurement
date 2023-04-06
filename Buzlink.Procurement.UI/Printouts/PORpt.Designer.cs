@@ -305,8 +305,8 @@ namespace Buzlink.Procurement.UI
             // xrLabel12
             // 
             this.xrLabel12.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Notes]")});
-            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(0F, 292F);
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SpecialInstruction]")});
+            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(0.0003662109F, 292F);
             this.xrLabel12.Multiline = true;
             this.xrLabel12.Name = "xrLabel12";
             this.xrLabel12.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);

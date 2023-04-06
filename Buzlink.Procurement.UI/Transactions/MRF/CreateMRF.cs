@@ -3,6 +3,7 @@ using Auth.Domain;
 using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
@@ -29,7 +30,6 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
         }
-     
         public  CreateMRF(MaterialRequestEntity model, ENTRY_TYPE  type)
         {
             try
@@ -38,7 +38,7 @@ namespace Buzlink.Procurement.UI
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
                 clear();
-                ShowHideMenu(type);
+                EnableControls(type);
                 this.model = model;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
@@ -115,12 +115,11 @@ namespace Buzlink.Procurement.UI
             }
         }
         void clear() {
-            ShowHideMenu(ENTRY_TYPE.CREATE);
+            EnableControls(ENTRY_TYPE.CREATE);
             model = new MaterialRequestEntity();
             gridControl1.DataSource = new BindingList<MaterialRequestDetailEntity>(model.Items);
             preparedDate.DateTime = DateTime.Today;
             branch.EditValue = ""; 
-            
             Remarks.Text = ""; 
             preparedname.Text = globalInfo.user().FullName;
             preparedPosition.Text = globalInfo.user().Position;
@@ -167,14 +166,18 @@ namespace Buzlink.Procurement.UI
         }
 
         private void CreatePR_Load(object sender, EventArgs e)
-        { 
+        {
+            
         }
 
-        void ShowHideMenu(ENTRY_TYPE et)
+        void EnableControls(ENTRY_TYPE et)
         {
+            var app = AppSettingsManager.GetAppSettingsValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.MRF);
+
             if (et == ENTRY_TYPE.CREATE)
             {
-                approvalMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
+                barButtonItem10.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
+                barButtonItem11.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
                 browseMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Always;
                 CancelMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Never;
                 saveMenu.Visibility =  DevExpress.XtraBars.BarItemVisibility.Always;
@@ -182,18 +185,18 @@ namespace Buzlink.Procurement.UI
             }
             else if (et == ENTRY_TYPE.EDIT)
             {
-                approvalMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                 browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-               
                 CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                 saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                 newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             }
-            else if (et == ENTRY_TYPE.APPROVAL)
+            else if (et == ENTRY_TYPE.APPROVAL && app )
             {
-                approvalMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                 browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-
                 CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                 saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                 newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
@@ -261,11 +264,12 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void UpDateStatus()
+        void UpDateStatus(string status)
         { 
             if (model == null) return;
-            if (!Msg.ContinueApproving()) return;
-            model.Status = "Approved";
+            if (!Msg.ContinueApproving(status)) return;
+            model.Status = status;
+            model.IsOpen = false;
             model.ApprovedBy = globalInfo.user().FullName;
             model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;
@@ -278,26 +282,23 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void Approve()
+        void Approve(string status)
         {
             if(model.Status!="For Approval")
             {
-                Msg.Critical("Only for approval transaction can be approve");
+                Msg.Critical("Transaction is not for approval");
                 return;
             }
-            UpDateStatus();
+            UpDateStatus(status);
         }
 
         private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Approve();
+            Approve("Approved");
         }
-
-
         private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-
+            Approve("Declined");
         }
-
     }
 }

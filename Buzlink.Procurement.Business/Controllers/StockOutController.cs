@@ -35,11 +35,13 @@ namespace Buzlink.Procurement.Business
                 service.repository.Add(item);
                 counter += 1;
             }
-            saveInventory(model);
+
+            SaveInventory(model);
             return main as T;
+
         }
 
-        private void saveInventory(StockOutEntity model)
+        private void SaveInventory (StockOutEntity model)
         {
             var invItems = model.Items.Select(x => new InventoryDetailEntity
             {
@@ -47,10 +49,10 @@ namespace Buzlink.Procurement.Business
                 ItemCode = x.ItemCode,
                 ItemName = x.ItemName,
                 Price = x.Price,
-                Qty = x.Qty,
+                Qty = x.Qty*-1,
                 UoM = x.UoM,
                 Total = (decimal)x.Qty * x.Price,
-                Converted = x.Converted,
+                Converted = x.Converted * -1,
                 ConversionFactor = x.ConversionFactor,
                 BaseUoM = x.BaseUoM,
                 Lot = x.Lot,
@@ -73,7 +75,6 @@ namespace Buzlink.Procurement.Business
             InventoryModel.Items = invItems;
             Transaction.ValidateAndSaveEntity(invController, InventoryModel);
         }
-
 
         public IList<StockOutEntity> FindAll()
         {
@@ -117,7 +118,6 @@ namespace Buzlink.Procurement.Business
             return models;
         }
          
-
         public List<StockOutEntity> FindForStockIn(string branchId)
         {
             return service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.IsOpen)}='True' and {nameof(StockOutEntity.BranchId)}='{branchId}'", "", "");
@@ -125,7 +125,7 @@ namespace Buzlink.Procurement.Business
 
         public List<StockOutDetailEntity> FindForStockInDetail(string mainId)
         {
-            var data = service.repository.Datasource($"call Transfer_forStockIn_details('{mainId}')");
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.Transfer_forStockIn_details('{mainId}')");
             return data.ToList<StockOutDetailEntity>();
         }
 

@@ -19,33 +19,28 @@ namespace Buzlink.Procurement.UI
     {
         private BrowsePO POFORM;
         private BrowseTransfer  transferForm ;
-
         private StockInEntity model;
         private DynamicUoMRepoManager uomManager;
 
-        public CreateStockIn()
+        public CreateStockIn( )
         {
             InitializeComponent();
             clear();
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
         }
-        public CreateStockIn(StockInEntity model)
+        public CreateStockIn( StockInEntity model)
         {
             InitializeComponent();
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear();
-
             switch (model.type)
             {
                 case 0:
                     pooptions.Checked = true;
                     break;
                 case 1:
-                    transferOption.Checked = true;
-                    break;
-                case 2:
                     directOption.Checked = true;
                     break;
                 default:
@@ -138,7 +133,6 @@ namespace Buzlink.Procurement.UI
             model.typeId = "";
             model.typeReference = "";
             TransactionReference.Text = "";
-
             bool isDirect = directOption.Checked;
             gridBand1.Visible = !isDirect;
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
@@ -153,7 +147,6 @@ namespace Buzlink.Procurement.UI
             gridBand1.Caption = isDirect ? "" : pooptions.Checked ? "PO" :  "Transfer";
             gridBand1.Visible = !isDirect; 
             TransactionReference.Enabled = isDirect;  
-            poNo.Text = pooptions.Checked ? "PO#" : transferOption.Checked ?  "Transfer#" : "--";
             for (int i = 0; i < bandedGridView1.Columns.Count-1; i++)
             {
                 var currentCol = bandedGridView1.Columns[i];
@@ -172,8 +165,6 @@ namespace Buzlink.Procurement.UI
         { 
             try
             {
-                //new DataManager().InitializedAll();
-             
                 model = new StockInEntity();
                 gridControl1.DataSource = new BindingList<StockInDetailEntity>(model.Items);
                 optionSelected();
@@ -197,7 +188,7 @@ namespace Buzlink.Procurement.UI
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
                 branch.Properties.DataSource = globalInfo.Branches();
-                branch.EditValue = globalInfo.user().Branch.BranchId;
+                branch.EditValue = globalInfo.user().Branch.Id;
                 supplier.Properties.DataSource = globalInfo.Suppliers();
                 approvedDate.DateTime = DateTime.Today;
                 approvername.Enabled = true;
@@ -260,7 +251,7 @@ namespace Buzlink.Procurement.UI
                 bandedGridView1.EndEdit();
                 if (!validateRR()) return;
                 if (!Msg.ContinueSaving()) return;
-                var type= directOption.Checked ? STOCKINTYPE.DIRECT : pooptions.Checked ? STOCKINTYPE.PO : STOCKINTYPE.TRANSFER;
+                var type= directOption.Checked ? STOCKINTYPE.DIRECT :  STOCKINTYPE.PO  ;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 if(directOption.Checked) model.typeReference = TransactionReference.Text;
@@ -303,18 +294,9 @@ namespace Buzlink.Procurement.UI
 
         void BrowseTransaction()
         {
-            if (pooptions.Checked)//PO
-            {
-                POFORM = new BrowsePO();
-                POFORM.OnBrowseSelection += POFORM_OnBrowseSelection; ;
-                DisplayForms.ViewFormDialog(POFORM);
-            }
-            else if (transferOption.Checked)
-            {
-                transferForm = new  BrowseTransfer();
-                transferForm.OnBrowseSelection += TransferForm_OnBrowseSelection; 
-                DisplayForms.ViewFormDialog(transferForm);
-            }
+            POFORM = new BrowsePO();
+            POFORM.OnBrowseSelection += POFORM_OnBrowseSelection; ;
+            DisplayForms.ViewFormDialog(POFORM);
         }
 
         private void TransferForm_OnBrowseSelection(StockOutEntity transfer)
@@ -323,7 +305,6 @@ namespace Buzlink.Procurement.UI
             {
                 clear();
                 transferForm.Close();
-                transferOption.Checked = true;
                 remarks.Text = transfer.Remarks;
                 TransactionReference.Text = transfer.Reference; 
                 branch.EditValue = transfer.BranchId;
@@ -436,12 +417,7 @@ namespace Buzlink.Procurement.UI
         {
             bandedGridView1.DeleteSelectedRows();
         }
-
-        private void transferOption_CheckedChanged(object sender, EventArgs e)
-        {
-            if(transferOption.Checked)  clear(); 
-        }
-
+        
         private void pooptions_CheckedChanged(object sender, EventArgs e)
         {
             if (pooptions.Checked) clear();

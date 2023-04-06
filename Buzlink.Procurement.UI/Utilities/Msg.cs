@@ -54,9 +54,9 @@ namespace Buzlink.Procurement.UI
         {
             return YesNo("Are you sure to delete this data?");
         }
-        public static bool  ContinueApproving()
+        public static bool  ContinueApproving(string status= "approve")
         {
-            return YesNo("Are you sure you want to approve this transaction?");
+            return YesNo($"Are you sure you want to {status.Replace("d","").ToLower()} this transaction?");
         }
         public static bool ContinueDeclining()
         {

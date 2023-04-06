@@ -37,12 +37,10 @@ namespace Buzlink.Procurement.UI
             this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
@@ -56,7 +54,6 @@ namespace Buzlink.Procurement.UI
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl13 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl16 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl17 = new DevExpress.XtraEditors.LabelControl();
@@ -64,10 +61,7 @@ namespace Buzlink.Procurement.UI
             this.approval_PR = new DevExpress.XtraEditors.ToggleSwitch();
             this.approval_Canvass = new DevExpress.XtraEditors.ToggleSwitch();
             this.approval_PO = new DevExpress.XtraEditors.ToggleSwitch();
-            this.approval_Stockin = new DevExpress.XtraEditors.ToggleSwitch();
             this.approval_Stockout = new DevExpress.XtraEditors.ToggleSwitch();
-            this.approval_InventoryAdjustment = new DevExpress.XtraEditors.ToggleSwitch();
-            this.DirectEntry_MRF = new DevExpress.XtraEditors.ToggleSwitch();
             this.DirectEntry_PR = new DevExpress.XtraEditors.ToggleSwitch();
             this.DirectEntry_Canvass = new DevExpress.XtraEditors.ToggleSwitch();
             this.DirectEntry_PO = new DevExpress.XtraEditors.ToggleSwitch();
@@ -82,18 +76,21 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl2 = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage5 = new DevExpress.XtraTab.XtraTabPage();
             this.xtraTabPage4 = new DevExpress.XtraTab.XtraTabPage();
+            this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl21 = new DevExpress.XtraEditors.LabelControl();
+            this.approval_stockTransfer = new DevExpress.XtraEditors.ToggleSwitch();
+            this.approval_stockTransfer_request = new DevExpress.XtraEditors.ToggleSwitch();
             this.xtraTabPage2 = new DevExpress.XtraTab.XtraTabPage();
-            this.xtraTabPage3 = new DevExpress.XtraTab.XtraTabPage();
-            this.hyperlinkLabelControl1 = new DevExpress.XtraEditors.HyperlinkLabelControl();
+            this.labelControl20 = new DevExpress.XtraEditors.LabelControl();
+            this.direct_transferReceiving = new DevExpress.XtraEditors.ToggleSwitch();
+            this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
+            this.Direct_StockTransfer = new DevExpress.XtraEditors.ToggleSwitch();
             ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Canvass.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PO.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockin.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Stockout.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.approval_InventoryAdjustment.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_MRF.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PR.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Canvass.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PO.Properties)).BeginInit();
@@ -109,12 +106,16 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl2.SuspendLayout();
             this.xtraTabPage5.SuspendLayout();
             this.xtraTabPage4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_stockTransfer.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_stockTransfer_request.Properties)).BeginInit();
             this.xtraTabPage2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.direct_transferReceiving.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Direct_StockTransfer.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // approval_MRF
             // 
-            this.approval_MRF.Location = new System.Drawing.Point(248, 75);
+            this.approval_MRF.Location = new System.Drawing.Point(245, 66);
             this.approval_MRF.Name = "approval_MRF";
             this.approval_MRF.Properties.OffText = "No";
             this.approval_MRF.Properties.OnText = "Yes";
@@ -123,7 +124,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(109, 78);
+            this.labelControl1.Location = new System.Drawing.Point(106, 69);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(21, 13);
             this.labelControl1.TabIndex = 2;
@@ -131,7 +132,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(109, 105);
+            this.labelControl2.Location = new System.Drawing.Point(106, 96);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(13, 13);
             this.labelControl2.TabIndex = 2;
@@ -139,7 +140,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl3
             // 
-            this.labelControl3.Location = new System.Drawing.Point(109, 132);
+            this.labelControl3.Location = new System.Drawing.Point(106, 123);
             this.labelControl3.Name = "labelControl3";
             this.labelControl3.Size = new System.Drawing.Size(41, 13);
             this.labelControl3.TabIndex = 2;
@@ -147,7 +148,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl4
             // 
-            this.labelControl4.Location = new System.Drawing.Point(109, 159);
+            this.labelControl4.Location = new System.Drawing.Point(106, 150);
             this.labelControl4.Name = "labelControl4";
             this.labelControl4.Size = new System.Drawing.Size(14, 13);
             this.labelControl4.TabIndex = 2;
@@ -157,23 +158,15 @@ namespace Buzlink.Procurement.UI
             // 
             this.labelControl5.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.labelControl5.Appearance.Options.UseFont = true;
-            this.labelControl5.Location = new System.Drawing.Point(79, 46);
+            this.labelControl5.Location = new System.Drawing.Point(76, 37);
             this.labelControl5.Name = "labelControl5";
             this.labelControl5.Size = new System.Drawing.Size(121, 13);
             this.labelControl5.TabIndex = 2;
             this.labelControl5.Text = "Transaction Approval";
             // 
-            // labelControl6
-            // 
-            this.labelControl6.Location = new System.Drawing.Point(109, 185);
-            this.labelControl6.Name = "labelControl6";
-            this.labelControl6.Size = new System.Drawing.Size(40, 13);
-            this.labelControl6.TabIndex = 2;
-            this.labelControl6.Text = "Stock-In";
-            // 
             // labelControl7
             // 
-            this.labelControl7.Location = new System.Drawing.Point(109, 212);
+            this.labelControl7.Location = new System.Drawing.Point(106, 178);
             this.labelControl7.Name = "labelControl7";
             this.labelControl7.Size = new System.Drawing.Size(48, 13);
             this.labelControl7.TabIndex = 2;
@@ -189,7 +182,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl10
             // 
-            this.labelControl10.Location = new System.Drawing.Point(71, 83);
+            this.labelControl10.Location = new System.Drawing.Point(71, 81);
             this.labelControl10.Name = "labelControl10";
             this.labelControl10.Size = new System.Drawing.Size(58, 13);
             this.labelControl10.TabIndex = 2;
@@ -204,14 +197,6 @@ namespace Buzlink.Procurement.UI
             this.labelControl11.Size = new System.Drawing.Size(130, 13);
             this.labelControl11.TabIndex = 2;
             this.labelControl11.Text = "Configuration Approval";
-            // 
-            // labelControl9
-            // 
-            this.labelControl9.Location = new System.Drawing.Point(109, 240);
-            this.labelControl9.Name = "labelControl9";
-            this.labelControl9.Size = new System.Drawing.Size(106, 13);
-            this.labelControl9.TabIndex = 2;
-            this.labelControl9.Text = "Inventory Adjustment";
             // 
             // barManager1
             // 
@@ -298,15 +283,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(823, 52);
+            this.barDockControlTop.Size = new System.Drawing.Size(628, 52);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 468);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 569);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(823, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(628, 18);
             // 
             // barDockControlLeft
             // 
@@ -314,19 +299,19 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 52);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 416);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 517);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(823, 52);
+            this.barDockControlRight.Location = new System.Drawing.Point(628, 52);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 416);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 517);
             // 
             // labelControl12
             // 
-            this.labelControl12.Location = new System.Drawing.Point(76, 76);
+            this.labelControl12.Location = new System.Drawing.Point(76, 52);
             this.labelControl12.Name = "labelControl12";
             this.labelControl12.Size = new System.Drawing.Size(13, 13);
             this.labelControl12.TabIndex = 2;
@@ -334,25 +319,17 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl13
             // 
-            this.labelControl13.Location = new System.Drawing.Point(76, 103);
+            this.labelControl13.Location = new System.Drawing.Point(76, 79);
             this.labelControl13.Name = "labelControl13";
             this.labelControl13.Size = new System.Drawing.Size(41, 13);
             this.labelControl13.TabIndex = 2;
             this.labelControl13.Text = "Canvass";
             // 
-            // labelControl14
-            // 
-            this.labelControl14.Location = new System.Drawing.Point(76, 49);
-            this.labelControl14.Name = "labelControl14";
-            this.labelControl14.Size = new System.Drawing.Size(21, 13);
-            this.labelControl14.TabIndex = 2;
-            this.labelControl14.Text = "MRF";
-            // 
             // labelControl15
             // 
             this.labelControl15.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.labelControl15.Appearance.Options.UseFont = true;
-            this.labelControl15.Location = new System.Drawing.Point(37, 17);
+            this.labelControl15.Location = new System.Drawing.Point(46, 19);
             this.labelControl15.Name = "labelControl15";
             this.labelControl15.Size = new System.Drawing.Size(100, 13);
             this.labelControl15.TabIndex = 2;
@@ -360,7 +337,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl16
             // 
-            this.labelControl16.Location = new System.Drawing.Point(76, 130);
+            this.labelControl16.Location = new System.Drawing.Point(76, 106);
             this.labelControl16.Name = "labelControl16";
             this.labelControl16.Size = new System.Drawing.Size(14, 13);
             this.labelControl16.TabIndex = 2;
@@ -368,7 +345,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl17
             // 
-            this.labelControl17.Location = new System.Drawing.Point(76, 156);
+            this.labelControl17.Location = new System.Drawing.Point(76, 132);
             this.labelControl17.Name = "labelControl17";
             this.labelControl17.Size = new System.Drawing.Size(40, 13);
             this.labelControl17.TabIndex = 2;
@@ -376,7 +353,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl18
             // 
-            this.labelControl18.Location = new System.Drawing.Point(76, 183);
+            this.labelControl18.Location = new System.Drawing.Point(76, 159);
             this.labelControl18.Name = "labelControl18";
             this.labelControl18.Size = new System.Drawing.Size(48, 13);
             this.labelControl18.TabIndex = 2;
@@ -384,7 +361,7 @@ namespace Buzlink.Procurement.UI
             // 
             // approval_PR
             // 
-            this.approval_PR.Location = new System.Drawing.Point(248, 101);
+            this.approval_PR.Location = new System.Drawing.Point(245, 92);
             this.approval_PR.Name = "approval_PR";
             this.approval_PR.Properties.OffText = "No";
             this.approval_PR.Properties.OnText = "Yes";
@@ -393,7 +370,7 @@ namespace Buzlink.Procurement.UI
             // 
             // approval_Canvass
             // 
-            this.approval_Canvass.Location = new System.Drawing.Point(248, 128);
+            this.approval_Canvass.Location = new System.Drawing.Point(245, 119);
             this.approval_Canvass.Name = "approval_Canvass";
             this.approval_Canvass.Properties.OffText = "No";
             this.approval_Canvass.Properties.OnText = "Yes";
@@ -402,54 +379,26 @@ namespace Buzlink.Procurement.UI
             // 
             // approval_PO
             // 
-            this.approval_PO.Location = new System.Drawing.Point(248, 155);
+            this.approval_PO.Location = new System.Drawing.Point(245, 146);
             this.approval_PO.Name = "approval_PO";
             this.approval_PO.Properties.OffText = "No";
             this.approval_PO.Properties.OnText = "Yes";
             this.approval_PO.Size = new System.Drawing.Size(111, 20);
             this.approval_PO.TabIndex = 0;
             // 
-            // approval_Stockin
-            // 
-            this.approval_Stockin.Location = new System.Drawing.Point(248, 181);
-            this.approval_Stockin.Name = "approval_Stockin";
-            this.approval_Stockin.Properties.OffText = "No";
-            this.approval_Stockin.Properties.OnText = "Yes";
-            this.approval_Stockin.Size = new System.Drawing.Size(111, 20);
-            this.approval_Stockin.TabIndex = 0;
-            // 
             // approval_Stockout
             // 
-            this.approval_Stockout.Location = new System.Drawing.Point(248, 208);
+            this.approval_Stockout.Location = new System.Drawing.Point(245, 175);
             this.approval_Stockout.Name = "approval_Stockout";
             this.approval_Stockout.Properties.OffText = "No";
             this.approval_Stockout.Properties.OnText = "Yes";
             this.approval_Stockout.Size = new System.Drawing.Size(111, 20);
             this.approval_Stockout.TabIndex = 0;
             // 
-            // approval_InventoryAdjustment
-            // 
-            this.approval_InventoryAdjustment.Location = new System.Drawing.Point(248, 236);
-            this.approval_InventoryAdjustment.Name = "approval_InventoryAdjustment";
-            this.approval_InventoryAdjustment.Properties.OffText = "No";
-            this.approval_InventoryAdjustment.Properties.OnText = "Yes";
-            this.approval_InventoryAdjustment.Size = new System.Drawing.Size(111, 20);
-            this.approval_InventoryAdjustment.TabIndex = 0;
-            // 
-            // DirectEntry_MRF
-            // 
-            this.DirectEntry_MRF.EditValue = true;
-            this.DirectEntry_MRF.Location = new System.Drawing.Point(182, 47);
-            this.DirectEntry_MRF.Name = "DirectEntry_MRF";
-            this.DirectEntry_MRF.Properties.OffText = "No";
-            this.DirectEntry_MRF.Properties.OnText = "Yes";
-            this.DirectEntry_MRF.Size = new System.Drawing.Size(111, 20);
-            this.DirectEntry_MRF.TabIndex = 0;
-            // 
             // DirectEntry_PR
             // 
             this.DirectEntry_PR.EditValue = true;
-            this.DirectEntry_PR.Location = new System.Drawing.Point(182, 73);
+            this.DirectEntry_PR.Location = new System.Drawing.Point(223, 49);
             this.DirectEntry_PR.Name = "DirectEntry_PR";
             this.DirectEntry_PR.Properties.OffText = "No";
             this.DirectEntry_PR.Properties.OnText = "Yes";
@@ -459,7 +408,7 @@ namespace Buzlink.Procurement.UI
             // DirectEntry_Canvass
             // 
             this.DirectEntry_Canvass.EditValue = true;
-            this.DirectEntry_Canvass.Location = new System.Drawing.Point(182, 100);
+            this.DirectEntry_Canvass.Location = new System.Drawing.Point(223, 76);
             this.DirectEntry_Canvass.Name = "DirectEntry_Canvass";
             this.DirectEntry_Canvass.Properties.OffText = "No";
             this.DirectEntry_Canvass.Properties.OnText = "Yes";
@@ -469,7 +418,7 @@ namespace Buzlink.Procurement.UI
             // DirectEntry_PO
             // 
             this.DirectEntry_PO.EditValue = true;
-            this.DirectEntry_PO.Location = new System.Drawing.Point(182, 127);
+            this.DirectEntry_PO.Location = new System.Drawing.Point(223, 103);
             this.DirectEntry_PO.Name = "DirectEntry_PO";
             this.DirectEntry_PO.Properties.OffText = "No";
             this.DirectEntry_PO.Properties.OnText = "Yes";
@@ -479,7 +428,7 @@ namespace Buzlink.Procurement.UI
             // DirectEntry_Stockin
             // 
             this.DirectEntry_Stockin.EditValue = true;
-            this.DirectEntry_Stockin.Location = new System.Drawing.Point(182, 153);
+            this.DirectEntry_Stockin.Location = new System.Drawing.Point(223, 129);
             this.DirectEntry_Stockin.Name = "DirectEntry_Stockin";
             this.DirectEntry_Stockin.Properties.OffText = "No";
             this.DirectEntry_Stockin.Properties.OnText = "Yes";
@@ -489,7 +438,7 @@ namespace Buzlink.Procurement.UI
             // DirectEntry_Stockout
             // 
             this.DirectEntry_Stockout.EditValue = true;
-            this.DirectEntry_Stockout.Location = new System.Drawing.Point(182, 180);
+            this.DirectEntry_Stockout.Location = new System.Drawing.Point(223, 156);
             this.DirectEntry_Stockout.Name = "DirectEntry_Stockout";
             this.DirectEntry_Stockout.Properties.OffText = "No";
             this.DirectEntry_Stockout.Properties.OnText = "Yes";
@@ -499,7 +448,7 @@ namespace Buzlink.Procurement.UI
             // approval_ItemMaster
             // 
             this.approval_ItemMaster.EditValue = true;
-            this.approval_ItemMaster.Location = new System.Drawing.Point(162, 80);
+            this.approval_ItemMaster.Location = new System.Drawing.Point(216, 78);
             this.approval_ItemMaster.Name = "approval_ItemMaster";
             this.approval_ItemMaster.Properties.OffText = "No";
             this.approval_ItemMaster.Properties.OnText = "Yes";
@@ -509,7 +458,7 @@ namespace Buzlink.Procurement.UI
             // approval_Supplier
             // 
             this.approval_Supplier.EditValue = true;
-            this.approval_Supplier.Location = new System.Drawing.Point(162, 106);
+            this.approval_Supplier.Location = new System.Drawing.Point(216, 106);
             this.approval_Supplier.Name = "approval_Supplier";
             this.approval_Supplier.Properties.OffText = "No";
             this.approval_Supplier.Properties.OnText = "Yes";
@@ -518,7 +467,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl19
             // 
-            this.labelControl19.Location = new System.Drawing.Point(37, 242);
+            this.labelControl19.Location = new System.Drawing.Point(71, 141);
             this.labelControl19.Name = "labelControl19";
             this.labelControl19.Size = new System.Drawing.Size(123, 13);
             this.labelControl19.TabIndex = 2;
@@ -527,7 +476,7 @@ namespace Buzlink.Procurement.UI
             // StockInSupplierRequired
             // 
             this.StockInSupplierRequired.EditValue = true;
-            this.StockInSupplierRequired.Location = new System.Drawing.Point(182, 239);
+            this.StockInSupplierRequired.Location = new System.Drawing.Point(216, 138);
             this.StockInSupplierRequired.Name = "StockInSupplierRequired";
             this.StockInSupplierRequired.Properties.OffText = "No";
             this.StockInSupplierRequired.Properties.OnText = "Yes";
@@ -540,18 +489,17 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl1.Location = new System.Drawing.Point(0, 52);
             this.xtraTabControl1.Name = "xtraTabControl1";
             this.xtraTabControl1.SelectedTabPage = this.xtraTabPage1;
-            this.xtraTabControl1.Size = new System.Drawing.Size(823, 416);
+            this.xtraTabControl1.Size = new System.Drawing.Size(628, 517);
             this.xtraTabControl1.TabIndex = 7;
             this.xtraTabControl1.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
-            this.xtraTabPage1,
-            this.xtraTabPage3,
-            this.xtraTabPage2});
+            this.xtraTabPage2,
+            this.xtraTabPage1});
             // 
             // xtraTabPage1
             // 
             this.xtraTabPage1.Controls.Add(this.xtraTabControl2);
             this.xtraTabPage1.Name = "xtraTabPage1";
-            this.xtraTabPage1.Size = new System.Drawing.Size(821, 387);
+            this.xtraTabPage1.Size = new System.Drawing.Size(626, 488);
             this.xtraTabPage1.Text = "Approval Settings";
             // 
             // xtraTabControl2
@@ -560,7 +508,7 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl2.Location = new System.Drawing.Point(0, 0);
             this.xtraTabControl2.Name = "xtraTabControl2";
             this.xtraTabControl2.SelectedTabPage = this.xtraTabPage5;
-            this.xtraTabControl2.Size = new System.Drawing.Size(821, 387);
+            this.xtraTabControl2.Size = new System.Drawing.Size(626, 488);
             this.xtraTabControl2.TabIndex = 0;
             this.xtraTabControl2.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
             this.xtraTabPage4,
@@ -569,77 +517,133 @@ namespace Buzlink.Procurement.UI
             // xtraTabPage5
             // 
             this.xtraTabPage5.Controls.Add(this.labelControl11);
+            this.xtraTabPage5.Controls.Add(this.labelControl19);
             this.xtraTabPage5.Controls.Add(this.labelControl8);
+            this.xtraTabPage5.Controls.Add(this.StockInSupplierRequired);
             this.xtraTabPage5.Controls.Add(this.labelControl10);
             this.xtraTabPage5.Controls.Add(this.approval_ItemMaster);
             this.xtraTabPage5.Controls.Add(this.approval_Supplier);
             this.xtraTabPage5.Name = "xtraTabPage5";
-            this.xtraTabPage5.Size = new System.Drawing.Size(819, 358);
+            this.xtraTabPage5.Size = new System.Drawing.Size(624, 459);
             this.xtraTabPage5.Text = "Setups";
             // 
             // xtraTabPage4
             // 
-            this.xtraTabPage4.Controls.Add(this.hyperlinkLabelControl1);
-            this.xtraTabPage4.Controls.Add(this.labelControl5);
             this.xtraTabPage4.Controls.Add(this.labelControl9);
+            this.xtraTabPage4.Controls.Add(this.labelControl21);
+            this.xtraTabPage4.Controls.Add(this.approval_stockTransfer);
+            this.xtraTabPage4.Controls.Add(this.approval_stockTransfer_request);
+            this.xtraTabPage4.Controls.Add(this.labelControl5);
             this.xtraTabPage4.Controls.Add(this.labelControl2);
             this.xtraTabPage4.Controls.Add(this.labelControl3);
             this.xtraTabPage4.Controls.Add(this.labelControl7);
             this.xtraTabPage4.Controls.Add(this.labelControl1);
             this.xtraTabPage4.Controls.Add(this.approval_MRF);
-            this.xtraTabPage4.Controls.Add(this.labelControl6);
             this.xtraTabPage4.Controls.Add(this.approval_PR);
             this.xtraTabPage4.Controls.Add(this.approval_Canvass);
             this.xtraTabPage4.Controls.Add(this.labelControl4);
             this.xtraTabPage4.Controls.Add(this.approval_PO);
-            this.xtraTabPage4.Controls.Add(this.approval_Stockin);
             this.xtraTabPage4.Controls.Add(this.approval_Stockout);
-            this.xtraTabPage4.Controls.Add(this.approval_InventoryAdjustment);
             this.xtraTabPage4.Name = "xtraTabPage4";
-            this.xtraTabPage4.Size = new System.Drawing.Size(819, 358);
+            this.xtraTabPage4.Size = new System.Drawing.Size(624, 459);
             this.xtraTabPage4.Text = "Transaction";
+            // 
+            // labelControl9
+            // 
+            this.labelControl9.Location = new System.Drawing.Point(106, 231);
+            this.labelControl9.Name = "labelControl9";
+            this.labelControl9.Size = new System.Drawing.Size(70, 13);
+            this.labelControl9.TabIndex = 5;
+            this.labelControl9.Text = "Stock Transfer";
+            // 
+            // labelControl21
+            // 
+            this.labelControl21.Location = new System.Drawing.Point(106, 205);
+            this.labelControl21.Name = "labelControl21";
+            this.labelControl21.Size = new System.Drawing.Size(69, 13);
+            this.labelControl21.TabIndex = 5;
+            this.labelControl21.Text = "Stock Request";
+            // 
+            // approval_stockTransfer
+            // 
+            this.approval_stockTransfer.Location = new System.Drawing.Point(245, 227);
+            this.approval_stockTransfer.Name = "approval_stockTransfer";
+            this.approval_stockTransfer.Properties.OffText = "No";
+            this.approval_stockTransfer.Properties.OnText = "Yes";
+            this.approval_stockTransfer.Size = new System.Drawing.Size(111, 20);
+            this.approval_stockTransfer.TabIndex = 4;
+            // 
+            // approval_stockTransfer_request
+            // 
+            this.approval_stockTransfer_request.Location = new System.Drawing.Point(245, 201);
+            this.approval_stockTransfer_request.Name = "approval_stockTransfer_request";
+            this.approval_stockTransfer_request.Properties.OffText = "No";
+            this.approval_stockTransfer_request.Properties.OnText = "Yes";
+            this.approval_stockTransfer_request.Size = new System.Drawing.Size(111, 20);
+            this.approval_stockTransfer_request.TabIndex = 4;
             // 
             // xtraTabPage2
             // 
+            this.xtraTabPage2.Controls.Add(this.labelControl20);
+            this.xtraTabPage2.Controls.Add(this.direct_transferReceiving);
+            this.xtraTabPage2.Controls.Add(this.labelControl14);
+            this.xtraTabPage2.Controls.Add(this.Direct_StockTransfer);
             this.xtraTabPage2.Controls.Add(this.labelControl15);
-            this.xtraTabPage2.Controls.Add(this.StockInSupplierRequired);
             this.xtraTabPage2.Controls.Add(this.labelControl18);
-            this.xtraTabPage2.Controls.Add(this.labelControl19);
             this.xtraTabPage2.Controls.Add(this.labelControl12);
             this.xtraTabPage2.Controls.Add(this.labelControl17);
             this.xtraTabPage2.Controls.Add(this.labelControl13);
             this.xtraTabPage2.Controls.Add(this.labelControl16);
-            this.xtraTabPage2.Controls.Add(this.labelControl14);
-            this.xtraTabPage2.Controls.Add(this.DirectEntry_MRF);
             this.xtraTabPage2.Controls.Add(this.DirectEntry_Stockout);
             this.xtraTabPage2.Controls.Add(this.DirectEntry_PR);
             this.xtraTabPage2.Controls.Add(this.DirectEntry_Stockin);
             this.xtraTabPage2.Controls.Add(this.DirectEntry_Canvass);
             this.xtraTabPage2.Controls.Add(this.DirectEntry_PO);
             this.xtraTabPage2.Name = "xtraTabPage2";
-            this.xtraTabPage2.Size = new System.Drawing.Size(743, 430);
+            this.xtraTabPage2.Size = new System.Drawing.Size(626, 488);
             this.xtraTabPage2.Text = "Direct Entry";
             // 
-            // xtraTabPage3
+            // labelControl20
             // 
-            this.xtraTabPage3.Name = "xtraTabPage3";
-            this.xtraTabPage3.Size = new System.Drawing.Size(821, 387);
-            this.xtraTabPage3.Text = "Approval Signatory";
+            this.labelControl20.Location = new System.Drawing.Point(76, 211);
+            this.labelControl20.Name = "labelControl20";
+            this.labelControl20.Size = new System.Drawing.Size(90, 13);
+            this.labelControl20.TabIndex = 6;
+            this.labelControl20.Text = "Transfer Receiving";
             // 
-            // hyperlinkLabelControl1
+            // direct_transferReceiving
             // 
-            this.hyperlinkLabelControl1.AccessibleName = "PO";
-            this.hyperlinkLabelControl1.Location = new System.Drawing.Point(365, 159);
-            this.hyperlinkLabelControl1.Name = "hyperlinkLabelControl1";
-            this.hyperlinkLabelControl1.Size = new System.Drawing.Size(46, 13);
-            this.hyperlinkLabelControl1.TabIndex = 3;
-            this.hyperlinkLabelControl1.Text = "Signatory";
+            this.direct_transferReceiving.EditValue = true;
+            this.direct_transferReceiving.Location = new System.Drawing.Point(223, 208);
+            this.direct_transferReceiving.Name = "direct_transferReceiving";
+            this.direct_transferReceiving.Properties.OffText = "No";
+            this.direct_transferReceiving.Properties.OnText = "Yes";
+            this.direct_transferReceiving.Size = new System.Drawing.Size(111, 20);
+            this.direct_transferReceiving.TabIndex = 5;
+            // 
+            // labelControl14
+            // 
+            this.labelControl14.Location = new System.Drawing.Point(76, 185);
+            this.labelControl14.Name = "labelControl14";
+            this.labelControl14.Size = new System.Drawing.Size(70, 13);
+            this.labelControl14.TabIndex = 4;
+            this.labelControl14.Text = "Stock Transfer";
+            // 
+            // Direct_StockTransfer
+            // 
+            this.Direct_StockTransfer.EditValue = true;
+            this.Direct_StockTransfer.Location = new System.Drawing.Point(223, 182);
+            this.Direct_StockTransfer.Name = "Direct_StockTransfer";
+            this.Direct_StockTransfer.Properties.OffText = "No";
+            this.Direct_StockTransfer.Properties.OnText = "Yes";
+            this.Direct_StockTransfer.Size = new System.Drawing.Size(111, 20);
+            this.Direct_StockTransfer.TabIndex = 3;
             // 
             // AppSettingsFrm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(823, 486);
+            this.ClientSize = new System.Drawing.Size(628, 587);
             this.Controls.Add(this.xtraTabControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
@@ -653,10 +657,7 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Canvass.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PO.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.approval_Stockin.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_Stockout.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.approval_InventoryAdjustment.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_MRF.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PR.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_Canvass.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DirectEntry_PO.Properties)).EndInit();
@@ -674,8 +675,12 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage5.PerformLayout();
             this.xtraTabPage4.ResumeLayout(false);
             this.xtraTabPage4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_stockTransfer.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approval_stockTransfer_request.Properties)).EndInit();
             this.xtraTabPage2.ResumeLayout(false);
             this.xtraTabPage2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.direct_transferReceiving.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Direct_StockTransfer.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -689,12 +694,10 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.LabelControl labelControl4;
         private DevExpress.XtraEditors.LabelControl labelControl5;
-        private DevExpress.XtraEditors.LabelControl labelControl6;
         private DevExpress.XtraEditors.LabelControl labelControl7;
         private DevExpress.XtraEditors.LabelControl labelControl8;
         private DevExpress.XtraEditors.LabelControl labelControl10;
         private DevExpress.XtraEditors.LabelControl labelControl11;
-        private DevExpress.XtraEditors.LabelControl labelControl9;
         private DevExpress.XtraBars.BarManager barManager1;
         private DevExpress.XtraBars.Bar bar1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem2;
@@ -710,21 +713,17 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.LabelControl labelControl17;
         private DevExpress.XtraEditors.LabelControl labelControl16;
         private DevExpress.XtraEditors.ToggleSwitch approval_Supplier;
-        private DevExpress.XtraEditors.ToggleSwitch approval_InventoryAdjustment;
         private DevExpress.XtraEditors.ToggleSwitch approval_ItemMaster;
         private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Stockout;
         private DevExpress.XtraEditors.ToggleSwitch approval_Stockout;
         private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Stockin;
-        private DevExpress.XtraEditors.ToggleSwitch approval_Stockin;
         private DevExpress.XtraEditors.ToggleSwitch DirectEntry_PO;
         private DevExpress.XtraEditors.ToggleSwitch approval_PO;
         private DevExpress.XtraEditors.ToggleSwitch DirectEntry_Canvass;
         private DevExpress.XtraEditors.ToggleSwitch approval_Canvass;
         private DevExpress.XtraEditors.ToggleSwitch DirectEntry_PR;
         private DevExpress.XtraEditors.ToggleSwitch approval_PR;
-        private DevExpress.XtraEditors.ToggleSwitch DirectEntry_MRF;
         private DevExpress.XtraEditors.LabelControl labelControl15;
-        private DevExpress.XtraEditors.LabelControl labelControl14;
         private DevExpress.XtraEditors.LabelControl labelControl13;
         private DevExpress.XtraEditors.LabelControl labelControl12;
         private DevExpress.XtraEditors.ToggleSwitch StockInSupplierRequired;
@@ -735,7 +734,13 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTab.XtraTabPage xtraTabPage5;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage4;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage2;
-        private DevExpress.XtraTab.XtraTabPage xtraTabPage3;
-        private DevExpress.XtraEditors.HyperlinkLabelControl hyperlinkLabelControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl21;
+        private DevExpress.XtraEditors.ToggleSwitch approval_stockTransfer_request;
+        private DevExpress.XtraEditors.LabelControl labelControl20;
+        private DevExpress.XtraEditors.ToggleSwitch direct_transferReceiving;
+        private DevExpress.XtraEditors.LabelControl labelControl14;
+        private DevExpress.XtraEditors.ToggleSwitch Direct_StockTransfer;
+        private DevExpress.XtraEditors.LabelControl labelControl9;
+        private DevExpress.XtraEditors.ToggleSwitch approval_stockTransfer;
     }
 }
