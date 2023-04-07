@@ -24,10 +24,16 @@ namespace Buzlink.Procurement.Domain
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
-        public double Qty { get; set; }
-        public string UoM { get; set; }
+      
         public decimal Price { get; set; }
         public decimal Total { get; set; }
+
+        public double Qty { get; set; }
+        public string UoM { get; set; }
+        public double ConvertedQty { get; set; }
+        public string ConvertedUoM { get; set; }
+        public double VarianceQty { get; set; }
+        public string VarianceUoM { get; set; }
 
 
         public double ConversionFactor { get; set; }

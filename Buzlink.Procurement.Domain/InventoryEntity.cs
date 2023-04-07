@@ -18,16 +18,12 @@ namespace Buzlink.Procurement.Domain
         public string BranchId   { get; set; }
         public string BranchName    { get; set; }
         public string Type { get; set; } 
-
         public string TransId { get; set; }
         public string Reference { get; set; }
-   
         public string UserId { get; set; }
         public string User { get; set; }
         public string Remarks { get; set; }
-
         public List<InventoryDetailEntity> Items  { get; set; }
-
         public InventoryEntity()
         {
             Items = new List<InventoryDetailEntity>();
@@ -49,11 +45,9 @@ namespace Buzlink.Procurement.Domain
         public double Qty { get; set; }
         public decimal Total { get; set; }
         public string Remarks { get; set; }
-
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
-
         public string Lot { get; set; }
         public string Brand { get; set; }
         public string Model { get; set; }

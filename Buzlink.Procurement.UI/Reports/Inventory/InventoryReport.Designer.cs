@@ -256,6 +256,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem5.Id = 4;
             this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
             this.barButtonItem5.Name = "barButtonItem5";
+            this.barButtonItem5.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             // 
             // barButtonItem9
             // 
@@ -432,7 +433,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.colStocks.AppearanceHeader.Options.UseTextOptions = true;
             this.colStocks.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colStocks.DisplayFormat.FormatString = "{0:n1}";
+            this.colStocks.DisplayFormat.FormatString = "{0:n4}";
             this.colStocks.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colStocks.FieldName = "Stocks";
             this.colStocks.Name = "colStocks";
@@ -526,7 +527,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.gridControl2.DataSource = this.inventoryDetailEntityBindingSource;
             this.gridControl2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridControl2.Location = new System.Drawing.Point(484, 81);
+            this.gridControl2.Location = new System.Drawing.Point(484, 121);
             this.gridControl2.MainView = this.bandedGridView2;
             this.gridControl2.MenuManager = this.barManager1;
             this.gridControl2.Name = "gridControl2";
@@ -647,7 +648,7 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn1.AppearanceHeader.Options.UseTextOptions = true;
             this.bandedGridColumn1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.bandedGridColumn1.Caption = "Converted";
-            this.bandedGridColumn1.DisplayFormat.FormatString = "{0:n1}";
+            this.bandedGridColumn1.DisplayFormat.FormatString = "{0:n4}";
             this.bandedGridColumn1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.bandedGridColumn1.FieldName = "Converted";
             this.bandedGridColumn1.Name = "bandedGridColumn1";
@@ -669,7 +670,7 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn3.AppearanceHeader.Options.UseTextOptions = true;
             this.bandedGridColumn3.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.bandedGridColumn3.Caption = "Running";
-            this.bandedGridColumn3.DisplayFormat.FormatString = "{0:n1}";
+            this.bandedGridColumn3.DisplayFormat.FormatString = "{0:n4}";
             this.bandedGridColumn3.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.bandedGridColumn3.FieldName = "Running";
             this.bandedGridColumn3.Name = "bandedGridColumn3";
@@ -680,8 +681,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.panelControl2.Controls.Add(this.simpleButton2);
             this.panelControl2.Controls.Add(this.simpleButton1);
-            this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(484, 474);
+            this.panelControl2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelControl2.Location = new System.Drawing.Point(484, 81);
             this.panelControl2.Name = "panelControl2";
             this.panelControl2.Size = new System.Drawing.Size(512, 40);
             this.panelControl2.TabIndex = 46;

@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
@@ -34,16 +35,15 @@ namespace Buzlink.Procurement.UI
             branch.EditValue = model.BranchId;
             codeLk .EditValue = model.ItemId;
             ItemNameLk .EditValue = model.ItemId;
-            spinEdit1.EditValue = model.Qty;
-            UoMLk.EditValue = model.UoM;
+            ActualInvqty.EditValue = model.Qty;
+            ActualUoMLk.EditValue = model.UoM;
             remarks.Text = model.Remarks;
-
 
         }
 
         double GetCurrentSystemInventory(string ItemId )
         {
-            using (var command=new UCommand())
+            using (var command=new UCommand(true,false))
             {
               return new InventoryController(command).GetCurrentInventory(ItemId);
             }
@@ -60,14 +60,14 @@ namespace Buzlink.Procurement.UI
                 branch.EditValue = globalInfo.user().Branch.Id;
                 remarks.Text = "";
                 branch.Enabled = true;
+                barButtonItem5.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                barButtonItem1.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
 
                 using (var command = new UCommand())
                 {
                     reference.Text = new StockAdjustmentController(command).GetReference();
                     transDate.DateTime = command.repository.GetServerDate();
                 }
-                barButtonItem5.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-                barButtonItem1.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             }
             catch (Exception ex)
             {
@@ -92,12 +92,12 @@ namespace Buzlink.Procurement.UI
                 Msg.Critical("Select Item First");
                 return false;
             }
-            else if (spinEdit1.Value == 0)
+            else if (ActualInvqty.Value == 0)
             {
                 Msg.Critical("Invalid quantity");
                 return false;
             }
-            else if (string.IsNullOrWhiteSpace(UoMLk.Text))
+            else if (string.IsNullOrWhiteSpace(ActualUoMLk.Text))
             {
                 Msg.Critical("Invalid Unit");
                 return false;
@@ -116,23 +116,54 @@ namespace Buzlink.Procurement.UI
         {
             if (!validation()) return;
             if (!Msg.ContinueSaving()) return;
+            var itemModel = codeLk.GetSelectedDataRow() as ItemMasterEntity;
+            var factor = ActualUoMLk.GetSelectedDataRow() as PackingEntity;
+            var BaseQtyConverted = UnitConverter.ToBase((double)ActualInvqty.Value, factor.Qty);
+
             model.TransDate = transDate.DateTime;
             model.Reference = reference.Text;
             model.BranchId = branch.EditValue.ToStringObject();
             model.BranchName = branch.Text;
-            model.ItemCode = codeLk.Text;
-            model.ItemName = ItemNameLk.Text;
-            model.ItemId = codeLk.EditValue.ToStringObject();
-            model.Qty = (double)spinEdit1.Value;
-            model.UoM = UoMLk.Text;
+            model.IsActualInventory = ActualInv.Checked;
+            model.ItemCode = itemModel.Code;
+            model.ItemName = itemModel.Description;
+            model.ItemId = itemModel.Id;
+            model.Qty = (double)ActualInvqty.Value;
+            model.UoM = ActualUoMLk.Text;
+            model.ConvertedQty = BaseQtyConverted;
+            model.ConvertedUoM = itemModel.UoM;
 
+            if (QtyToAdjust.Checked)
+            {
+                model.ConversionFactor = factor.Qty;
+                model.Converted = BaseQtyConverted;
+                model.BaseUoM = itemModel.UoM;
+                //model.VarianceQty = BaseQtyConverted-(double)systemCount.Value;
+                //model.VarianceUoM = itemModel.UoM;
+                model.VarianceQty = 0;
+                model.VarianceUoM =  "";
+            }
+            else
+            {
+                //convert to base Unit
+                //after getting the variance
+                double variance =  BaseQtyConverted - (double) systemCount.Value;
+                //var toUnit = UnitConverter.ToUnit(variance, factor.Qty);
+                //model.ConvertedQty = toUnit;
+                //model.ConvertedUoM = itemModel.UoM; 
+
+                model.ConversionFactor = factor.Qty;
+                model.Converted = variance;
+                model.BaseUoM = itemModel.UoM;
+                model.VarianceQty = variance;
+                model.VarianceUoM = itemModel.UoM;
+            }
 
             using (var command=new UCommand())
             {
                 Transaction.ValidateAndSaveEntity(new StockAdjustmentController(command), model);
                 if (command.Commit()) clear();
             }
-
         }
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -162,8 +193,8 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(UoMLk.Text)) return;
-                model.Converted = UnitConverter.ToBase((double)spinEdit1.Value, model.ConversionFactor);
+                if (string.IsNullOrWhiteSpace(ActualUoMLk.Text)) return;
+                model.Converted = UnitConverter.ToBase((double)ActualInvqty.Value, model.ConversionFactor);
             }
             catch (Exception ex)
             {
@@ -175,19 +206,32 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var packings = new PackingController(command).FindDetail(item.Id);
-                UoMLk.Properties.DataSource = packings;
-
+                ActualUoMLk.Properties.DataSource = packings;
+                var basePacking = packings.FirstOrDefault(x => x.isBase);
+                ActualUoMLk.EditValue = basePacking.Id;
             }
         }
 
+        void LoadSystemInventory(ItemMasterEntity item)
+        {
+            try
+            { 
+                
+                var inventory = GetCurrentSystemInventory(item.Id);
+                systemCount.Value =(decimal) inventory;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
         private void codeLk_EditValueChanged(object sender, EventArgs e)
         {
             try
             {
-                if (!codeLk.IsEditorActive) return;
-                ItemNameLk.EditValue = codeLk.EditValue;
-                loadPacking((sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity);
-               var inventory= GetCurrentSystemInventory(ItemNameLk.EditValue.ToStringObject());
+                var model = codeLk.GetSelectedDataRow() as ItemMasterEntity;
+                ItemNameLk.EditValue = model.Id;
+                loadPacking(model);
+                LoadSystemInventory(model);
             }
             catch (Exception ex)
             {
@@ -198,10 +242,11 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if (!ItemNameLk.IsEditorActive) return;
-                codeLk.EditValue = ItemNameLk.EditValue;
-                loadPacking((sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity);
-                var inventory = GetCurrentSystemInventory(ItemNameLk.EditValue.ToStringObject());
+                var model = ItemNameLk.GetSelectedDataRow() as ItemMasterEntity;
+                codeLk.EditValue = model.Id;
+                systemUoM.Text = model.UoM;
+                loadPacking(model);
+                LoadSystemInventory(model);
             }
             catch (Exception ex)
             {
@@ -212,12 +257,12 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(UoMLk.Text)) return;
+                if (string.IsNullOrWhiteSpace(ActualUoMLk.Text)) return;
                 var packControl = (sender as LookUpEdit);
                 var pack = packControl.GetSelectedDataRow() as PackingEntity;
 
                 model.ConversionFactor = pack.Qty;
-                model.Converted = UnitConverter.ToBase((double)spinEdit1.Value, pack.Qty);
+                model.Converted = UnitConverter.ToBase((double)ActualInvqty.Value, pack.Qty);
                 var ds =  packControl.Properties.DataSource as List<PackingEntity> ;
                 model.BaseUoM = ds?.FirstOrDefault(x=>x.isBase==true)?.UoM ?? "";
             }

@@ -58,37 +58,23 @@ namespace Buzlink.Procurement.Business
             Transaction.ValidateAndSaveEntity(invController, InventoryModel);
         }
 
-        public IList<StockAdjustmentEntity> FindAll()
+        public  List<StockAdjustmentEntity> FindPage(int page,int take,string branchId="%")
         {
-              return service.repository.FindAll<StockAdjustmentEntity>("", "");
+              return service.repository.Where<StockAdjustmentEntity>(page,take, $"{nameof(StockAdjustmentEntity.BranchId)} like '{branchId}'","", "cat desc");
         }
-
         public string GetReference()
         {
-
-            var schema = service.repository.GetSchema(new StockAdjustmentEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockAdjustmentEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
-
-            var date = service.repository.GetServerDate();
-            return $"ADJ{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
-        }
-
-        public IList<StockAdjustmentEntity> Where(string param, string order)
-        {
-            return service.repository.Where<StockAdjustmentEntity>(param, "", "");
-        }
-         
-        public IList<StockAdjustmentEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<StockAdjustmentEntity>(skip, take, $"{nameof(StockAdjustmentEntity.Status)}!='Cancelled'", "", "");
-        }
-        public StockAdjustmentEntity FindOne(string Id)
-        {
-            return service.repository.FindOne<StockAdjustmentEntity>(Id, "");
-        }
-        public IList<StockAdjustmentEntity> FindAllActive()
-        {
-            return service.repository.Where<StockAdjustmentEntity>($"{nameof(StockAdjustmentEntity.Status)} IN('Active','Approved')", "", "");
-        }
+            try
+            {
+                var schema = service.repository.GetSchema(new StockAdjustmentEntity());
+                var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockAdjustmentEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+                var date = service.repository.GetServerDate();
+                return $"ADJ{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
+            }
+            catch (System.Exception ex)
+            {
+                return "";
+            }
+        } 
     }
 }

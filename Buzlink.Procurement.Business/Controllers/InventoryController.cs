@@ -69,7 +69,13 @@ namespace Buzlink.Procurement.Business
             {
                 var mainSchema = service.repository.GetSchema(new InventoryEntity());
                 var detailSchema = service.repository.GetSchema(new InventoryDetailEntity());
-                var data = service.repository.ExecuteScalar($"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {detailSchema} detail INNER JOIN {mainSchema} inv ON inv.Id={nameof(InventoryDetailEntity.MainId)} WHERE inv.dat IS NULL AND  {nameof(InventoryDetailEntity.ItemId)}='{ItemId.RSQ()}'");
+
+                var main = $"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {mainSchema} inv";
+                var detail = $" INNER JOIN {detailSchema} dtl  ON inv.Id={nameof(InventoryDetailEntity.MainId)} ";
+                var conditions = $"  WHERE inv.dat IS NULL AND  {nameof(InventoryDetailEntity.ItemId)}='{ItemId.RSQ()}'";
+                
+                var data = service.repository.ExecuteScalar( main + detail + conditions);
+                //var data = service.repository.ExecuteScalar($"SELECT SUM({nameof(InventoryDetailEntity.Converted)}) FROM {detailSchema} detail INNER JOIN {mainSchema} inv ON inv.Id={nameof(InventoryDetailEntity.MainId)} WHERE inv.dat IS NULL AND  {nameof(InventoryDetailEntity.ItemId)}='{ItemId.RSQ()}'");
                 if (string.IsNullOrWhiteSpace(data.ToString())) return 0;
                 return double.Parse(data.ToString());
             }

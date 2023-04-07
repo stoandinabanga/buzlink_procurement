@@ -15,14 +15,25 @@ namespace Buzlink.Procurement.UI
 {
     public partial class AdjustmentsMaster : DevExpress.XtraEditors.XtraForm
     {
+        private int page=0;
+        private int take = 50;
         public AdjustmentsMaster()
         {
             InitializeComponent();
         }
 
+        void LoadInitialData()
+        {
+            using (var command = new UCommand())
+            {
+                branch.Properties.DataSource = DataManager.globalInfo.Branches;
+                branch.EditValue = globalInfo.user().Branch.Id;
+            }
+        }
+
         private void AdjustmentsMaster_Load(object sender, EventArgs e)
         {
-
+            LoadInitialData();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -39,8 +50,14 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                var data = new StockAdjustmentController(command).FindAll();
+                var branchId = checkEdit1.Checked || string.IsNullOrWhiteSpace(branch.EditValue.ToString()) ? "%" : branch.EditValue.ToString();
+                var data = new StockAdjustmentController(command).FindPage(page,take, branchId);
                 gridControl2.DataSource = data;
+                if (bandedGridView1.RowCount < take)
+                {
+                    page -= take;
+                    barHeaderItem1.Caption = (int.Parse(barHeaderItem1.Caption) - 1).ToString();
+                }
             }
         }
 
@@ -67,7 +84,24 @@ namespace Buzlink.Procurement.UI
         private void bandedGridView1_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
         {
 
+        }
 
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page -= take;
+            barHeaderItem1.Caption =  ((int)(page / take) + 1).ToString();
+            if (page < 0) {
+                page = 0;
+                barHeaderItem1.Caption = "1";
+            }
+            FindAll();
+        }
+
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page += take;
+            barHeaderItem1.Caption = (int.Parse(barHeaderItem1.Caption) + 1).ToString();
+            FindAll();
         }
     }
 }

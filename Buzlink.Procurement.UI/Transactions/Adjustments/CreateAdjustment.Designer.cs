@@ -66,16 +66,19 @@ namespace Buzlink.Procurement.UI
             this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
             this.xtraTabControl1 = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage1 = new DevExpress.XtraTab.XtraTabPage();
-            this.spinEdit2 = new DevExpress.XtraEditors.SpinEdit();
+            this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
+            this.QtyToAdjust = new DevExpress.XtraEditors.CheckEdit();
+            this.ActualInv = new DevExpress.XtraEditors.CheckEdit();
+            this.ActualInvqty = new DevExpress.XtraEditors.SpinEdit();
+            this.ActualUoMLk = new DevExpress.XtraEditors.LookUpEdit();
+            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
+            this.systemUoM = new DevExpress.XtraEditors.TextEdit();
+            this.systemCount = new DevExpress.XtraEditors.SpinEdit();
             this.ItemNameLk = new DevExpress.XtraEditors.LookUpEdit();
             this.codeLk = new DevExpress.XtraEditors.LookUpEdit();
-            this.checkEdit2 = new DevExpress.XtraEditors.CheckEdit();
-            this.checkEdit1 = new DevExpress.XtraEditors.CheckEdit();
-            this.spinEdit1 = new DevExpress.XtraEditors.SpinEdit();
-            this.UoMLk = new DevExpress.XtraEditors.LookUpEdit();
-            this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl11 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemMasterEntityBindingSource)).BeginInit();
@@ -88,13 +91,16 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl1)).BeginInit();
             this.xtraTabControl1.SuspendLayout();
             this.xtraTabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit2.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
+            this.groupControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.QtyToAdjust.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualInv.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualInvqty.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualUoMLk.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.systemUoM.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.systemCount.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ItemNameLk.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.codeLk.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit2.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.UoMLk.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -179,15 +185,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(604, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(588, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 387);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 492);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(604, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(588, 0);
             // 
             // barDockControlLeft
             // 
@@ -195,15 +201,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 359);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 464);
             // 
             // barDockControl1
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(604, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(588, 28);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 359);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 464);
             // 
             // barButtonItem2
             // 
@@ -408,20 +414,18 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl1.Location = new System.Drawing.Point(0, 28);
             this.xtraTabControl1.Name = "xtraTabControl1";
             this.xtraTabControl1.SelectedTabPage = this.xtraTabPage1;
-            this.xtraTabControl1.Size = new System.Drawing.Size(604, 359);
+            this.xtraTabControl1.Size = new System.Drawing.Size(588, 464);
             this.xtraTabControl1.TabIndex = 23;
             this.xtraTabControl1.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
             this.xtraTabPage1});
             // 
             // xtraTabPage1
             // 
-            this.xtraTabPage1.Controls.Add(this.spinEdit2);
+            this.xtraTabPage1.Controls.Add(this.groupControl1);
+            this.xtraTabPage1.Controls.Add(this.systemUoM);
+            this.xtraTabPage1.Controls.Add(this.systemCount);
             this.xtraTabPage1.Controls.Add(this.ItemNameLk);
             this.xtraTabPage1.Controls.Add(this.codeLk);
-            this.xtraTabPage1.Controls.Add(this.checkEdit2);
-            this.xtraTabPage1.Controls.Add(this.checkEdit1);
-            this.xtraTabPage1.Controls.Add(this.spinEdit1);
-            this.xtraTabPage1.Controls.Add(this.UoMLk);
             this.xtraTabPage1.Controls.Add(this.labelControl1);
             this.xtraTabPage1.Controls.Add(this.remarks);
             this.xtraTabPage1.Controls.Add(this.reference);
@@ -431,32 +435,129 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage1.Controls.Add(this.labelControl2);
             this.xtraTabPage1.Controls.Add(this.labelControl5);
             this.xtraTabPage1.Controls.Add(this.labelControl3);
-            this.xtraTabPage1.Controls.Add(this.labelControl9);
-            this.xtraTabPage1.Controls.Add(this.labelControl7);
-            this.xtraTabPage1.Controls.Add(this.labelControl8);
+            this.xtraTabPage1.Controls.Add(this.labelControl11);
+            this.xtraTabPage1.Controls.Add(this.labelControl10);
             this.xtraTabPage1.Controls.Add(this.labelControl4);
             this.xtraTabPage1.Name = "xtraTabPage1";
-            this.xtraTabPage1.Size = new System.Drawing.Size(602, 330);
+            this.xtraTabPage1.Size = new System.Drawing.Size(586, 435);
             this.xtraTabPage1.Text = "Adjustment Entry";
             // 
-            // spinEdit2
+            // groupControl1
             // 
-            this.spinEdit2.EditValue = new decimal(new int[] {
+            this.groupControl1.Controls.Add(this.QtyToAdjust);
+            this.groupControl1.Controls.Add(this.ActualInv);
+            this.groupControl1.Controls.Add(this.ActualInvqty);
+            this.groupControl1.Controls.Add(this.ActualUoMLk);
+            this.groupControl1.Controls.Add(this.labelControl8);
+            this.groupControl1.Controls.Add(this.labelControl7);
+            this.groupControl1.Location = new System.Drawing.Point(35, 276);
+            this.groupControl1.Name = "groupControl1";
+            this.groupControl1.Size = new System.Drawing.Size(529, 137);
+            this.groupControl1.TabIndex = 24;
+            this.groupControl1.Text = "Inventory Count";
+            // 
+            // QtyToAdjust
+            // 
+            this.QtyToAdjust.Location = new System.Drawing.Point(259, 49);
+            this.QtyToAdjust.Name = "QtyToAdjust";
+            this.QtyToAdjust.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.QtyToAdjust.Properties.Appearance.Options.UseFont = true;
+            this.QtyToAdjust.Properties.Caption = "Quantity to Adjust";
+            this.QtyToAdjust.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
+            this.QtyToAdjust.Properties.RadioGroupIndex = 0;
+            this.QtyToAdjust.Size = new System.Drawing.Size(146, 20);
+            this.QtyToAdjust.TabIndex = 9;
+            this.QtyToAdjust.TabStop = false;
+            // 
+            // ActualInv
+            // 
+            this.ActualInv.EditValue = true;
+            this.ActualInv.Location = new System.Drawing.Point(121, 48);
+            this.ActualInv.MenuManager = this.barManager1;
+            this.ActualInv.Name = "ActualInv";
+            this.ActualInv.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.ActualInv.Properties.Appearance.Options.UseFont = true;
+            this.ActualInv.Properties.Caption = "Actual Inventory";
+            this.ActualInv.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
+            this.ActualInv.Properties.RadioGroupIndex = 0;
+            this.ActualInv.Size = new System.Drawing.Size(132, 20);
+            this.ActualInv.TabIndex = 8;
+            // 
+            // ActualInvqty
+            // 
+            this.ActualInvqty.EditValue = new decimal(new int[] {
             0,
             0,
             0,
             0});
-            this.spinEdit2.Location = new System.Drawing.Point(442, 248);
-            this.spinEdit2.MenuManager = this.barManager1;
-            this.spinEdit2.Name = "spinEdit2";
-            this.spinEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            this.ActualInvqty.Location = new System.Drawing.Point(121, 88);
+            this.ActualInvqty.MenuManager = this.barManager1;
+            this.ActualInvqty.Name = "ActualInvqty";
+            this.ActualInvqty.Properties.Mask.EditMask = "n1";
+            this.ActualInvqty.Properties.Mask.UseMaskAsDisplayFormat = true;
+            this.ActualInvqty.Size = new System.Drawing.Size(122, 20);
+            this.ActualInvqty.TabIndex = 6;
+            this.ActualInvqty.EditValueChanged += new System.EventHandler(this.spinEdit1_EditValueChanged);
+            // 
+            // ActualUoMLk
+            // 
+            this.ActualUoMLk.Location = new System.Drawing.Point(259, 87);
+            this.ActualUoMLk.MenuManager = this.barManager1;
+            this.ActualUoMLk.Name = "ActualUoMLk";
+            this.ActualUoMLk.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.spinEdit2.Properties.Mask.EditMask = "n1";
-            this.spinEdit2.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.spinEdit2.Properties.ReadOnly = true;
-            this.spinEdit2.Properties.UseReadOnlyAppearance = false;
-            this.spinEdit2.Size = new System.Drawing.Size(122, 20);
-            this.spinEdit2.TabIndex = 21;
+            this.ActualUoMLk.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("UoM", "Unit")});
+            this.ActualUoMLk.Properties.DisplayMember = "UoM";
+            this.ActualUoMLk.Properties.NullText = "";
+            this.ActualUoMLk.Properties.ValueMember = "Id";
+            this.ActualUoMLk.Size = new System.Drawing.Size(146, 20);
+            this.ActualUoMLk.TabIndex = 7;
+            this.ActualUoMLk.EditValueChanged += new System.EventHandler(this.UoMLk_EditValueChanged);
+            // 
+            // labelControl8
+            // 
+            this.labelControl8.Location = new System.Drawing.Point(25, 52);
+            this.labelControl8.Name = "labelControl8";
+            this.labelControl8.Size = new System.Drawing.Size(83, 13);
+            this.labelControl8.TabIndex = 17;
+            this.labelControl8.Text = "Enter Quantity Is";
+            // 
+            // labelControl7
+            // 
+            this.labelControl7.Location = new System.Drawing.Point(25, 91);
+            this.labelControl7.Name = "labelControl7";
+            this.labelControl7.Size = new System.Drawing.Size(65, 13);
+            this.labelControl7.TabIndex = 17;
+            this.labelControl7.Text = "Quantity( +-)";
+            // 
+            // systemUoM
+            // 
+            this.systemUoM.Location = new System.Drawing.Point(308, 250);
+            this.systemUoM.MenuManager = this.barManager1;
+            this.systemUoM.Name = "systemUoM";
+            this.systemUoM.Properties.AllowFocused = false;
+            this.systemUoM.Properties.ReadOnly = true;
+            this.systemUoM.Properties.UseReadOnlyAppearance = false;
+            this.systemUoM.Size = new System.Drawing.Size(144, 20);
+            this.systemUoM.TabIndex = 23;
+            // 
+            // systemCount
+            // 
+            this.systemCount.EditValue = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.systemCount.Location = new System.Drawing.Point(124, 250);
+            this.systemCount.MenuManager = this.barManager1;
+            this.systemCount.Name = "systemCount";
+            this.systemCount.Properties.Mask.EditMask = "n3";
+            this.systemCount.Properties.Mask.UseMaskAsDisplayFormat = true;
+            this.systemCount.Properties.ReadOnly = true;
+            this.systemCount.Properties.UseReadOnlyAppearance = false;
+            this.systemCount.Size = new System.Drawing.Size(122, 20);
+            this.systemCount.TabIndex = 22;
             // 
             // ItemNameLk
             // 
@@ -497,92 +598,29 @@ namespace Buzlink.Procurement.UI
             this.codeLk.TabIndex = 4;
             this.codeLk.EditValueChanged += new System.EventHandler(this.codeLk_EditValueChanged);
             // 
-            // checkEdit2
+            // labelControl11
             // 
-            this.checkEdit2.Location = new System.Drawing.Point(256, 283);
-            this.checkEdit2.Name = "checkEdit2";
-            this.checkEdit2.Properties.Caption = "Quantity to Adjust";
-            this.checkEdit2.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
-            this.checkEdit2.Properties.RadioGroupIndex = 0;
-            this.checkEdit2.Size = new System.Drawing.Size(120, 20);
-            this.checkEdit2.TabIndex = 9;
-            this.checkEdit2.TabStop = false;
+            this.labelControl11.Location = new System.Drawing.Point(270, 254);
+            this.labelControl11.Name = "labelControl11";
+            this.labelControl11.Size = new System.Drawing.Size(19, 13);
+            this.labelControl11.TabIndex = 17;
+            this.labelControl11.Text = "Unit";
             // 
-            // checkEdit1
+            // labelControl10
             // 
-            this.checkEdit1.EditValue = true;
-            this.checkEdit1.Location = new System.Drawing.Point(124, 283);
-            this.checkEdit1.MenuManager = this.barManager1;
-            this.checkEdit1.Name = "checkEdit1";
-            this.checkEdit1.Properties.Caption = "Actual Inventory";
-            this.checkEdit1.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.Radio;
-            this.checkEdit1.Properties.RadioGroupIndex = 0;
-            this.checkEdit1.Size = new System.Drawing.Size(119, 20);
-            this.checkEdit1.TabIndex = 8;
-            // 
-            // spinEdit1
-            // 
-            this.spinEdit1.EditValue = new decimal(new int[] {
-            0,
-            0,
-            0,
-            0});
-            this.spinEdit1.Location = new System.Drawing.Point(124, 248);
-            this.spinEdit1.MenuManager = this.barManager1;
-            this.spinEdit1.Name = "spinEdit1";
-            this.spinEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.spinEdit1.Properties.Mask.EditMask = "n1";
-            this.spinEdit1.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.spinEdit1.Size = new System.Drawing.Size(122, 20);
-            this.spinEdit1.TabIndex = 6;
-            this.spinEdit1.EditValueChanged += new System.EventHandler(this.spinEdit1_EditValueChanged);
-            // 
-            // UoMLk
-            // 
-            this.UoMLk.Location = new System.Drawing.Point(256, 248);
-            this.UoMLk.MenuManager = this.barManager1;
-            this.UoMLk.Name = "UoMLk";
-            this.UoMLk.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.UoMLk.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("UoM", "Unit")});
-            this.UoMLk.Properties.DisplayMember = "UoM";
-            this.UoMLk.Properties.NullText = "";
-            this.UoMLk.Properties.ValueMember = "UoM";
-            this.UoMLk.Size = new System.Drawing.Size(120, 20);
-            this.UoMLk.TabIndex = 7;
-            this.UoMLk.EditValueChanged += new System.EventHandler(this.UoMLk_EditValueChanged);
-            // 
-            // labelControl9
-            // 
-            this.labelControl9.Location = new System.Drawing.Point(393, 252);
-            this.labelControl9.Name = "labelControl9";
-            this.labelControl9.Size = new System.Drawing.Size(41, 13);
-            this.labelControl9.TabIndex = 17;
-            this.labelControl9.Text = "Variance";
-            // 
-            // labelControl7
-            // 
-            this.labelControl7.Location = new System.Drawing.Point(34, 255);
-            this.labelControl7.Name = "labelControl7";
-            this.labelControl7.Size = new System.Drawing.Size(42, 13);
-            this.labelControl7.TabIndex = 17;
-            this.labelControl7.Text = "Quantity";
-            // 
-            // labelControl8
-            // 
-            this.labelControl8.Location = new System.Drawing.Point(32, 286);
-            this.labelControl8.Name = "labelControl8";
-            this.labelControl8.Size = new System.Drawing.Size(54, 13);
-            this.labelControl8.TabIndex = 17;
-            this.labelControl8.Text = "Quantity Is";
+            this.labelControl10.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            this.labelControl10.Appearance.Options.UseFont = true;
+            this.labelControl10.Location = new System.Drawing.Point(35, 254);
+            this.labelControl10.Name = "labelControl10";
+            this.labelControl10.Size = new System.Drawing.Size(79, 13);
+            this.labelControl10.TabIndex = 17;
+            this.labelControl10.Text = "System Count";
             // 
             // CreateAdjustment
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(604, 387);
+            this.ClientSize = new System.Drawing.Size(588, 492);
             this.Controls.Add(this.xtraTabControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControl1);
@@ -604,13 +642,17 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl1.ResumeLayout(false);
             this.xtraTabPage1.ResumeLayout(false);
             this.xtraTabPage1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit2.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).EndInit();
+            this.groupControl1.ResumeLayout(false);
+            this.groupControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.QtyToAdjust.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualInv.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualInvqty.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ActualUoMLk.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.systemUoM.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.systemCount.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ItemNameLk.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.codeLk.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit2.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.checkEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.UoMLk.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -652,16 +694,19 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
         private DevExpress.XtraEditors.LabelControl labelControl6;
         private DevExpress.XtraEditors.LabelControl labelControl5;
-        private DevExpress.XtraEditors.CheckEdit checkEdit2;
-        private DevExpress.XtraEditors.CheckEdit checkEdit1;
-        private DevExpress.XtraEditors.SpinEdit spinEdit1;
-        private DevExpress.XtraEditors.LookUpEdit UoMLk;
+        private DevExpress.XtraEditors.CheckEdit QtyToAdjust;
+        private DevExpress.XtraEditors.CheckEdit ActualInv;
+        private DevExpress.XtraEditors.SpinEdit ActualInvqty;
+        private DevExpress.XtraEditors.LookUpEdit ActualUoMLk;
         private DevExpress.XtraEditors.LabelControl labelControl7;
         private DevExpress.XtraEditors.LookUpEdit ItemNameLk;
         private DevExpress.XtraEditors.LookUpEdit codeLk;
-        private DevExpress.XtraEditors.LabelControl labelControl8;
         private DevExpress.XtraBars.BarButtonItem barButtonItem10;
-        private DevExpress.XtraEditors.SpinEdit spinEdit2;
-        private DevExpress.XtraEditors.LabelControl labelControl9;
+        private DevExpress.XtraEditors.TextEdit systemUoM;
+        private DevExpress.XtraEditors.SpinEdit systemCount;
+        private DevExpress.XtraEditors.LabelControl labelControl11;
+        private DevExpress.XtraEditors.LabelControl labelControl10;
+        private DevExpress.XtraEditors.GroupControl groupControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl8;
     }
 }
