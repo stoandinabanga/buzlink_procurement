@@ -104,7 +104,6 @@
     <Compile Include="ObjectValidators\WarehouseValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Helpers\UnitConverter.cs" />
-    <Compile Include="Helpers\UtilExtensions.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

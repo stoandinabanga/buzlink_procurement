@@ -13,6 +13,7 @@ namespace Buzlink.Procurement.Domain
     public class ItemMasterEntity:BaseEntity
     {
         public string Code { get; set; }
+        public string ShortName { get; set; }
         public string Description { get; set; }
         public string Generic  { get; set; }
         public string UoM { get; set; }
@@ -21,10 +22,10 @@ namespace Buzlink.Procurement.Domain
         public string TypeId  { get; set; }
         public string Type { get; set; }
         public string Storage { get; set; }
-        public bool WithExpiry { get; set; }
-        public bool MonitorROP  { get; set; }
-        public bool Serialized   { get; set; }
+        public bool WithExpiry { get; set; } 
+        public bool Serialized   { get; set; } 
         public double ReorderPoint  { get; set; }
+        public decimal Cost { get; set; }
 
         public string Brand { get; set; }
         public string Model { get; set; }

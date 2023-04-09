@@ -31,13 +31,12 @@ namespace Buzlink.Procurement.UI
             generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.TypeId;
-
+            shortName.Text = model.ShortName;
             //modeltxt.Text = model.Model;
             //brandtxt.Text = model.Brand;
             //serrialOption.Checked = model.Serialized;
             //serialTxt.Text = model.Serial;
-
-            reorderChck.Checked = model.MonitorROP;
+            cost.Value = model.Cost;
             reorderPoint.EditValue= model.ReorderPoint;
             withexpr.Checked = model.WithExpiry;
             statusToggle.IsOn = model.Status == "Active";
@@ -64,13 +63,13 @@ namespace Buzlink.Procurement.UI
                 model.Type = (string)typeLookup.Text;
                 model.Storage = storage.Text;
                 model.WithExpiry = withexpr.Checked;
-                model.MonitorROP = reorderChck.Checked;
                 model.ReorderPoint =(double) reorderPoint.Value;
                 model.Status = statusToggle.IsOn ? "Active" : "Deactivated";
+                model.ShortName = string.IsNullOrWhiteSpace(shortName.Text) ? model.Description : shortName.Text;
+                model.Cost = cost.Value;
                 //model.Brand = brandtxt.Text;
                 //model.Model = modeltxt.Text;
                 //model.Serial = serialTxt.Text;
-
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
@@ -147,10 +146,9 @@ namespace Buzlink.Procurement.UI
             if (e.KeyCode == Keys.Enter) SendKeys.Send("{TAB}");
         }
 
-        private void reorderChck_CheckedChanged(object sender, EventArgs e)
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            reorderPoint.Enabled = reorderChck.Checked;
-            reorderPoint.Value = !reorderChck.Checked ? 0 : reorderPoint.Value;
+
         }
     }
 }

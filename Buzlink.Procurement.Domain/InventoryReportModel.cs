@@ -9,10 +9,10 @@ namespace Buzlink.Procurement.Domain
   public  class InventoryReportModel
     {
         public string ItemId { get; set; }
-        public string Type { get; set; }
         public string Class { get; set; }
         public string Code { get; set; }
         public string Description { get; set; }
+        public  double ROP { get; set; }
         public  double Stocks { get; set; }
         public  string Unit  { get; set; }
 

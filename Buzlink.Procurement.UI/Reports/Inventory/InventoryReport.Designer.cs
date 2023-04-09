@@ -61,10 +61,10 @@ namespace Buzlink.Procurement.UI
             this.inventoryReportModelBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
             this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
-            this.colType = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colClass = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colCode = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colDescription = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.ROP = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colStocks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colUnit = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
@@ -205,7 +205,7 @@ namespace Buzlink.Procurement.UI
             this.bar5.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem4, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem13, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem3, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem9, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
@@ -226,11 +226,12 @@ namespace Buzlink.Procurement.UI
             // 
             // barButtonItem13
             // 
-            this.barButtonItem13.Caption = "Stock Card";
+            this.barButtonItem13.Caption = "Request";
             this.barButtonItem13.Id = 16;
             this.barButtonItem13.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem13.ImageOptions.Image")));
             this.barButtonItem13.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem13.ImageOptions.LargeImage")));
             this.barButtonItem13.Name = "barButtonItem13";
+            this.barButtonItem13.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.barButtonItem13.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem13_ItemClick);
             // 
             // barButtonItem11
@@ -354,7 +355,7 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.MainView = this.bandedGridView1;
             this.gridControl1.MenuManager = this.barManager1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(474, 433);
+            this.gridControl1.Size = new System.Drawing.Size(478, 433);
             this.gridControl1.TabIndex = 27;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1});
@@ -365,42 +366,40 @@ namespace Buzlink.Procurement.UI
             // 
             // bandedGridView1
             // 
+            this.bandedGridView1.Appearance.GroupRow.Options.UseImage = true;
             this.bandedGridView1.Bands.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.GridBand[] {
             this.gridBand1});
             this.bandedGridView1.Columns.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn[] {
-            this.colType,
             this.colClass,
             this.colDescription,
             this.colCode,
+            this.ROP,
             this.colStocks,
             this.colUnit});
             this.bandedGridView1.GridControl = this.gridControl1;
+            this.bandedGridView1.GroupCount = 1;
+            this.bandedGridView1.GroupFormat = "[#image]{1} {2}";
             this.bandedGridView1.Name = "bandedGridView1";
+            this.bandedGridView1.OptionsBehavior.AutoExpandAllGroups = true;
             this.bandedGridView1.OptionsBehavior.Editable = false;
             this.bandedGridView1.OptionsBehavior.ReadOnly = true;
+            this.bandedGridView1.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] {
+            new DevExpress.XtraGrid.Columns.GridColumnSortInfo(this.colClass, DevExpress.Data.ColumnSortOrder.Ascending)});
             this.bandedGridView1.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.bandedGridView1_RowClick);
+            this.bandedGridView1.RowCellStyle += new DevExpress.XtraGrid.Views.Grid.RowCellStyleEventHandler(this.bandedGridView1_RowCellStyle);
             this.bandedGridView1.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.bandedGridView1_FocusedRowChanged);
             // 
             // gridBand1
             // 
-            this.gridBand1.Columns.Add(this.colType);
             this.gridBand1.Columns.Add(this.colClass);
             this.gridBand1.Columns.Add(this.colCode);
             this.gridBand1.Columns.Add(this.colDescription);
+            this.gridBand1.Columns.Add(this.ROP);
             this.gridBand1.Columns.Add(this.colStocks);
             this.gridBand1.Columns.Add(this.colUnit);
             this.gridBand1.Name = "gridBand1";
             this.gridBand1.VisibleIndex = 0;
             this.gridBand1.Width = 447;
-            // 
-            // colType
-            // 
-            this.colType.AppearanceHeader.Options.UseTextOptions = true;
-            this.colType.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colType.FieldName = "Type";
-            this.colType.Name = "colType";
-            this.colType.Visible = true;
-            this.colType.Width = 74;
             // 
             // colClass
             // 
@@ -409,7 +408,7 @@ namespace Buzlink.Procurement.UI
             this.colClass.FieldName = "Class";
             this.colClass.Name = "colClass";
             this.colClass.Visible = true;
-            this.colClass.Width = 74;
+            this.colClass.Width = 80;
             // 
             // colCode
             // 
@@ -418,7 +417,7 @@ namespace Buzlink.Procurement.UI
             this.colCode.FieldName = "Code";
             this.colCode.Name = "colCode";
             this.colCode.Visible = true;
-            this.colCode.Width = 74;
+            this.colCode.Width = 71;
             // 
             // colDescription
             // 
@@ -427,7 +426,19 @@ namespace Buzlink.Procurement.UI
             this.colDescription.FieldName = "Description";
             this.colDescription.Name = "colDescription";
             this.colDescription.Visible = true;
-            this.colDescription.Width = 74;
+            this.colDescription.Width = 71;
+            // 
+            // ROP
+            // 
+            this.ROP.AppearanceHeader.Options.UseTextOptions = true;
+            this.ROP.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.ROP.Caption = "ROP";
+            this.ROP.DisplayFormat.FormatString = "{0:n1}";
+            this.ROP.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.ROP.FieldName = "ROP";
+            this.ROP.Name = "ROP";
+            this.ROP.Visible = true;
+            this.ROP.Width = 72;
             // 
             // colStocks
             // 
@@ -438,7 +449,7 @@ namespace Buzlink.Procurement.UI
             this.colStocks.FieldName = "Stocks";
             this.colStocks.Name = "colStocks";
             this.colStocks.Visible = true;
-            this.colStocks.Width = 79;
+            this.colStocks.Width = 76;
             // 
             // colUnit
             // 
@@ -447,7 +458,7 @@ namespace Buzlink.Procurement.UI
             this.colUnit.FieldName = "Unit";
             this.colUnit.Name = "colUnit";
             this.colUnit.Visible = true;
-            this.colUnit.Width = 72;
+            this.colUnit.Width = 77;
             // 
             // panelControl1
             // 
@@ -527,11 +538,11 @@ namespace Buzlink.Procurement.UI
             // 
             this.gridControl2.DataSource = this.inventoryDetailEntityBindingSource;
             this.gridControl2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridControl2.Location = new System.Drawing.Point(484, 121);
+            this.gridControl2.Location = new System.Drawing.Point(488, 121);
             this.gridControl2.MainView = this.bandedGridView2;
             this.gridControl2.MenuManager = this.barManager1;
             this.gridControl2.Name = "gridControl2";
-            this.gridControl2.Size = new System.Drawing.Size(512, 393);
+            this.gridControl2.Size = new System.Drawing.Size(508, 393);
             this.gridControl2.TabIndex = 39;
             this.gridControl2.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView2});
@@ -682,15 +693,15 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Controls.Add(this.simpleButton2);
             this.panelControl2.Controls.Add(this.simpleButton1);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelControl2.Location = new System.Drawing.Point(484, 81);
+            this.panelControl2.Location = new System.Drawing.Point(488, 81);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(512, 40);
+            this.panelControl2.Size = new System.Drawing.Size(508, 40);
             this.panelControl2.TabIndex = 46;
             // 
             // simpleButton2
             // 
             this.simpleButton2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.simpleButton2.Location = new System.Drawing.Point(425, 6);
+            this.simpleButton2.Location = new System.Drawing.Point(421, 6);
             this.simpleButton2.Name = "simpleButton2";
             this.simpleButton2.PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light;
             this.simpleButton2.Size = new System.Drawing.Size(38, 22);
@@ -701,7 +712,7 @@ namespace Buzlink.Procurement.UI
             // simpleButton1
             // 
             this.simpleButton1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.simpleButton1.Location = new System.Drawing.Point(469, 6);
+            this.simpleButton1.Location = new System.Drawing.Point(465, 6);
             this.simpleButton1.Name = "simpleButton1";
             this.simpleButton1.PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light;
             this.simpleButton1.Size = new System.Drawing.Size(38, 22);
@@ -711,7 +722,7 @@ namespace Buzlink.Procurement.UI
             // 
             // splitterControl1
             // 
-            this.splitterControl1.Location = new System.Drawing.Point(474, 81);
+            this.splitterControl1.Location = new System.Drawing.Point(478, 81);
             this.splitterControl1.Name = "splitterControl1";
             this.splitterControl1.Size = new System.Drawing.Size(10, 433);
             this.splitterControl1.TabIndex = 47;
@@ -792,13 +803,11 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
         private DevExpress.XtraEditors.LabelControl labelControl3;
         private System.Windows.Forms.BindingSource inventoryReportModelBindingSource;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colType;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colClass;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCode;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colDescription;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colStocks;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colUnit;
-        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem13;
         private DevExpress.XtraGrid.GridControl gridControl2;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridView bandedGridView2;
@@ -818,5 +827,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn ROP;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
     }
 }

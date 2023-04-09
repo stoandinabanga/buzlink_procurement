@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
@@ -35,6 +36,7 @@ namespace Buzlink.Procurement.UI
                 model.UoM = textEdit1.Text;
                 model.ItemId = ItemMaster.Id;
                 model.UnitCode = unitCode.Text.Trim();
+                //model.UoM = model.UoM.FirstCharToUpper();
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new PackingController(command), model);

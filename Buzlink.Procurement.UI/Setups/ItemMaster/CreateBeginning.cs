@@ -78,10 +78,14 @@ namespace Buzlink.Procurement.UI
         {
             gridView1.EndEdit();
             if (items.Count == 0) return;
+            foreach (var item in items)
+            {
+                item.branchId = branch.EditValue.ToStringObject();
+            }
             using (var command=new UCommand())
             {
                 var controller = new BeginningController(command);
-                Transaction.ValidateAndSaveEntities(controller, items .ToList());
+                Transaction.ValidateAndSaveEntities(controller, items.ToList());
                 command.Commit();
             }
         }

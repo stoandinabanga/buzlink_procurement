@@ -31,11 +31,11 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateStockOut));
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions3 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject9 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject10 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject11 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject12 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             this.barButtonItem14 = new DevExpress.XtraBars.BarButtonItem();
             this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
@@ -83,6 +83,11 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.optionReturn = new DevExpress.XtraEditors.CheckEdit();
+            this.optionconsumption = new DevExpress.XtraEditors.CheckEdit();
+            this.optionexpired = new DevExpress.XtraEditors.CheckEdit();
+            this.optionwastage = new DevExpress.XtraEditors.CheckEdit();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
             this.treeList1 = new DevExpress.XtraTreeList.TreeList();
             this.treeListColumn3 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
@@ -123,11 +128,6 @@ namespace Buzlink.Procurement.UI
             this.colSerial = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.gridColumn3 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.optionconsumption = new DevExpress.XtraEditors.CheckEdit();
-            this.optionexpired = new DevExpress.XtraEditors.CheckEdit();
-            this.optionwastage = new DevExpress.XtraEditors.CheckEdit();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.optionReturn = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
@@ -143,6 +143,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeList1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).BeginInit();
@@ -157,10 +161,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barButtonItem14
@@ -609,6 +609,63 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Size = new System.Drawing.Size(852, 142);
             this.panelControl1.TabIndex = 22;
             // 
+            // optionReturn
+            // 
+            this.optionReturn.Location = new System.Drawing.Point(495, 46);
+            this.optionReturn.Name = "optionReturn";
+            this.optionReturn.Properties.Caption = "Return to Supplier";
+            this.optionReturn.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionReturn.Properties.RadioGroupIndex = 0;
+            this.optionReturn.Properties.ReadOnly = true;
+            this.optionReturn.Size = new System.Drawing.Size(129, 22);
+            this.optionReturn.TabIndex = 22;
+            this.optionReturn.TabStop = false;
+            // 
+            // optionconsumption
+            // 
+            this.optionconsumption.EditValue = true;
+            this.optionconsumption.Location = new System.Drawing.Point(495, 18);
+            this.optionconsumption.Name = "optionconsumption";
+            this.optionconsumption.Properties.Caption = "Office Consumption";
+            this.optionconsumption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionconsumption.Properties.RadioGroupIndex = 0;
+            this.optionconsumption.Properties.ReadOnly = true;
+            this.optionconsumption.Size = new System.Drawing.Size(129, 22);
+            this.optionconsumption.TabIndex = 19;
+            // 
+            // optionexpired
+            // 
+            this.optionexpired.Location = new System.Drawing.Point(653, 41);
+            this.optionexpired.Name = "optionexpired";
+            this.optionexpired.Properties.Caption = "Expired";
+            this.optionexpired.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionexpired.Properties.RadioGroupIndex = 0;
+            this.optionexpired.Properties.ReadOnly = true;
+            this.optionexpired.Size = new System.Drawing.Size(94, 22);
+            this.optionexpired.TabIndex = 20;
+            this.optionexpired.TabStop = false;
+            // 
+            // optionwastage
+            // 
+            this.optionwastage.Location = new System.Drawing.Point(653, 18);
+            this.optionwastage.MenuManager = this.barManager1;
+            this.optionwastage.Name = "optionwastage";
+            this.optionwastage.Properties.Caption = "Wastage/Damage";
+            this.optionwastage.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
+            this.optionwastage.Properties.RadioGroupIndex = 0;
+            this.optionwastage.Properties.ReadOnly = true;
+            this.optionwastage.Size = new System.Drawing.Size(121, 22);
+            this.optionwastage.TabIndex = 21;
+            this.optionwastage.TabStop = false;
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Location = new System.Drawing.Point(444, 21);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(24, 13);
+            this.labelControl3.TabIndex = 18;
+            this.labelControl3.Text = "Type";
+            // 
             // branch
             // 
             this.branch.EditValue = "";
@@ -677,8 +734,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.remarks.Location = new System.Drawing.Point(101, 74);
             this.remarks.Name = "remarks";
-            this.remarks.Properties.ReadOnly = true;
-            this.remarks.Properties.UseReadOnlyAppearance = false;
             this.remarks.Size = new System.Drawing.Size(306, 51);
             this.remarks.TabIndex = 4;
             // 
@@ -819,7 +874,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.repositoryItemButtonEdit1.AutoHeight = false;
             this.repositoryItemButtonEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions3, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject9, serializableAppearanceObject10, serializableAppearanceObject11, serializableAppearanceObject12, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
             this.repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit1.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit1_ButtonClick);
@@ -1046,63 +1101,6 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.Visible = true;
             this.gridColumn3.Width = 31;
             // 
-            // optionconsumption
-            // 
-            this.optionconsumption.EditValue = true;
-            this.optionconsumption.Location = new System.Drawing.Point(495, 18);
-            this.optionconsumption.Name = "optionconsumption";
-            this.optionconsumption.Properties.Caption = "Office Consumption";
-            this.optionconsumption.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionconsumption.Properties.RadioGroupIndex = 0;
-            this.optionconsumption.Properties.ReadOnly = true;
-            this.optionconsumption.Size = new System.Drawing.Size(129, 22);
-            this.optionconsumption.TabIndex = 19;
-            // 
-            // optionexpired
-            // 
-            this.optionexpired.Location = new System.Drawing.Point(653, 41);
-            this.optionexpired.Name = "optionexpired";
-            this.optionexpired.Properties.Caption = "Expired";
-            this.optionexpired.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionexpired.Properties.RadioGroupIndex = 0;
-            this.optionexpired.Properties.ReadOnly = true;
-            this.optionexpired.Size = new System.Drawing.Size(94, 22);
-            this.optionexpired.TabIndex = 20;
-            this.optionexpired.TabStop = false;
-            // 
-            // optionwastage
-            // 
-            this.optionwastage.Location = new System.Drawing.Point(653, 18);
-            this.optionwastage.MenuManager = this.barManager1;
-            this.optionwastage.Name = "optionwastage";
-            this.optionwastage.Properties.Caption = "Wastage/Damage";
-            this.optionwastage.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionwastage.Properties.RadioGroupIndex = 0;
-            this.optionwastage.Properties.ReadOnly = true;
-            this.optionwastage.Size = new System.Drawing.Size(121, 22);
-            this.optionwastage.TabIndex = 21;
-            this.optionwastage.TabStop = false;
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Location = new System.Drawing.Point(444, 21);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(24, 13);
-            this.labelControl3.TabIndex = 18;
-            this.labelControl3.Text = "Type";
-            // 
-            // optionReturn
-            // 
-            this.optionReturn.Location = new System.Drawing.Point(495, 46);
-            this.optionReturn.Name = "optionReturn";
-            this.optionReturn.Properties.Caption = "Return to Supplier";
-            this.optionReturn.Properties.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgRadio2;
-            this.optionReturn.Properties.RadioGroupIndex = 0;
-            this.optionReturn.Properties.ReadOnly = true;
-            this.optionReturn.Size = new System.Drawing.Size(129, 22);
-            this.optionReturn.TabIndex = 22;
-            this.optionReturn.TabStop = false;
-            // 
             // CreateStockOut
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1136,6 +1134,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeList1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).EndInit();
@@ -1150,10 +1152,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repoItemUoMEmty)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionconsumption.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionexpired.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionwastage.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.optionReturn.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

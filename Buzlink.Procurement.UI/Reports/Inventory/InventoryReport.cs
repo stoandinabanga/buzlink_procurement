@@ -112,5 +112,24 @@ namespace Buzlink.Procurement.UI
         {
             ExcelExporter.Export(gridControl2, "StockCard");
         }
+
+        private void bandedGridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if ( e.RowHandle == -1) return;
+                if (e.Column.FieldName != "ROP") return;
+                var rop =(double) bandedGridView1.GetRowCellValue(e.RowHandle, "ROP");
+                var Inventory  = (double) bandedGridView1.GetRowCellValue(e.RowHandle, "Stocks");
+                if(Inventory<rop  && rop > 0)
+                {
+                    //e.Appearance.BackColor = Color.Orange;
+                    e.Appearance.ForeColor = Color.Red;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

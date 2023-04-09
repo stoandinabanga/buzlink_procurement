@@ -142,6 +142,7 @@ namespace Buzlink.Procurement.UI
                 var detail = bandedGridView1.GetFocusedRow() as StockOutDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
+                detail.Price = repo.Cost;
                 detail.UoM = repo.UoM;
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
@@ -162,6 +163,7 @@ namespace Buzlink.Procurement.UI
                 var detail = bandedGridView1.GetFocusedRow() as StockOutDetailEntity;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
+                detail.Price = repo.Cost;
                 detail.UoM = repo.UoM;
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
