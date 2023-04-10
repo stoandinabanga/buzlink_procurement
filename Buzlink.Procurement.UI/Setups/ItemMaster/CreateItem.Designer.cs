@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateItem));
             DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
@@ -45,7 +46,7 @@ namespace Buzlink.Procurement.UI
             this.bar3 = new DevExpress.XtraBars.Bar();
             this.bar4 = new DevExpress.XtraBars.Bar();
             this.bar5 = new DevExpress.XtraBars.Bar();
-            this.barManager1 = new DevExpress.XtraBars.BarManager();
+            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
@@ -220,7 +221,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(655, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(646, 28);
             // 
             // barDockControlBottom
             // 
@@ -228,7 +229,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 384);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(655, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(646, 0);
             // 
             // barDockControlLeft
             // 
@@ -242,7 +243,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(655, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(646, 28);
             this.barDockControlRight.Manager = this.barManager1;
             this.barDockControlRight.Size = new System.Drawing.Size(0, 356);
             // 
@@ -523,7 +524,7 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl2.Location = new System.Drawing.Point(0, 28);
             this.xtraTabControl2.Name = "xtraTabControl2";
             this.xtraTabControl2.SelectedTabPage = this.xtraTabPage3;
-            this.xtraTabControl2.Size = new System.Drawing.Size(655, 356);
+            this.xtraTabControl2.Size = new System.Drawing.Size(646, 356);
             this.xtraTabControl2.TabIndex = 0;
             this.xtraTabControl2.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
             this.xtraTabPage3});
@@ -554,7 +555,7 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage3.Controls.Add(this.storage);
             this.xtraTabPage3.Controls.Add(this.labelControl3);
             this.xtraTabPage3.Name = "xtraTabPage3";
-            this.xtraTabPage3.Size = new System.Drawing.Size(653, 327);
+            this.xtraTabPage3.Size = new System.Drawing.Size(644, 327);
             this.xtraTabPage3.Text = "Basic Details";
             // 
             // cost
@@ -617,7 +618,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(655, 384);
+            this.ClientSize = new System.Drawing.Size(646, 384);
             this.Controls.Add(this.xtraTabControl2);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);

@@ -48,6 +48,8 @@ namespace Buzlink.Procurement.Domain
         public string ItemId { get; set; }
         public double Qty { get; set; }
         public string UoM  { get; set; }
+        public string UnitDescription { get; set; }
+
     }
 
     [Table("beginning", Schema = SCHEMA.PROCUREMENT_SCHEMA)]

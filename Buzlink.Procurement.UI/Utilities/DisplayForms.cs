@@ -12,15 +12,18 @@ namespace Buzlink.Procurement.UI
    public  class DisplayForms
     {
         public static void ViewForm(Form frm ,Form parent= null)
-        {
-            frm.MdiParent =  Program.main;
+        { 
             frm.KeyPreview = true;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
             (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
+            if (parent == null) parent = Program.main;
+            frm.MdiParent = Program.main;
             if ( parent!=null)
                 frm.Show(parent);
             else
-                frm.Show(); 
+            {
+                frm.Show();
+            }
         }
         public static void ViewFormFloat(Form frm, Form parent = null)
         {

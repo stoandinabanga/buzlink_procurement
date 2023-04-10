@@ -50,7 +50,7 @@ namespace Buzlink.Procurement.Business
         {
             var packingController = new PackingController(service);
             var model = entity as ItemMasterEntity; 
-            if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code))
+            if ( string.IsNullOrWhiteSpace(model.Id)  &&  string.IsNullOrWhiteSpace(model.Code))
             {
                 model.Code = packingController.getCode();
             }
@@ -60,20 +60,37 @@ namespace Buzlink.Procurement.Business
           
             var findName = FindByName(model.Description);
             if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Description)} is already exist.", null);
+            
+            var dbpackings   = packingController.FindUnitCode(model.Code);
+           
+            foreach (var findCode in dbpackings)
+            {
+                if (model.Id != findCode.ItemId)
+                    throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
+                else if (model.UoM!=findCode.UoM)//same item but not same Unit
+                    throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
 
-            var findCode  = packingController.FindUnitCode(model.Code);
-            if (findCode != null && model.Id != findCode.ItemId) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
+            }
 
             model.User = DataManager.globalInfo.user.FullName;
             model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model);
-
             if (model.Packings.Count == 0)
             {
                 model.Packings = new BindingList<PackingEntity>();
-                model.Packings.Add(new PackingEntity { UnitCode=model.Code, isBase = true, Qty = 1, UoM = model.UoM });
+                model.Packings.Add(new PackingEntity { UnitCode=model.Code,UnitDescription=model.ShortName, isBase = true, Qty = 1, UoM = model.UoM });
             }
-
+            else
+            {
+                var basePacking = model.Packings.FirstOrDefault(x => x.isBase);
+                if (basePacking != null)
+                {
+                    basePacking.UnitCode = model.Code;
+                    basePacking.UnitDescription = model.ShortName;
+                    basePacking.UoM = model.UoM;
+                    //basePacking.Qty = 1;
+                }
+            }
             foreach (var packing in model.Packings)
             {
                 packing.ItemId = model.Id; 

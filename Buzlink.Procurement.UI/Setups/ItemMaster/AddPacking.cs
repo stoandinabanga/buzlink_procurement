@@ -36,6 +36,7 @@ namespace Buzlink.Procurement.UI
                 model.UoM = textEdit1.Text;
                 model.ItemId = ItemMaster.Id;
                 model.UnitCode = unitCode.Text.Trim();
+                model.UnitDescription = unitDescription.Text.Trim();
                 //model.UoM = model.UoM.FirstCharToUpper();
                 using (var command = new UCommand())
                 { 
@@ -54,6 +55,7 @@ namespace Buzlink.Procurement.UI
             textEdit1.Text = "";
             qty.ReadOnly = false;
             unitCode.Text = "";
+            unitDescription.Text = "";
             LoadData();
         }
 
@@ -94,7 +96,7 @@ namespace Buzlink.Procurement.UI
                 textEdit1.Text = model.UoM;
                 qty.Value = (decimal)model.Qty;
                 unitCode.Text = model.UnitCode;
-
+                unitDescription.Text = model.UnitDescription;
             }
             catch (Exception ex)
             {

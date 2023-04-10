@@ -88,8 +88,8 @@ namespace Buzlink.Procurement.UI
             code.Text = model.Code;
             description.Text = model.Description;
             generic.Text = model.Generic;
-            classTree.EditValue = model.ClassId;
-            typeLookup.EditValue = model.Type;
+            //classTree.EditValue = model.ClassId;
+            //typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
             statusToggle.IsOn = true;
             UoM.EditValue = model.UoM;
@@ -125,14 +125,13 @@ namespace Buzlink.Procurement.UI
                     code.Text = packingController.getCode();
                     classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
                     typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
-                    var UoMs = command.repository.Datasource($"SELECT DISTINCT UoM FROM {packingSchema}");
+                    var UoMs = command.repository.Datasource($"SELECT DISTINCT {nameof(PackingEntity.UoM)} FROM {packingSchema}");
                     UoM.Properties.DataSource = UoMs;
                 }
-
+                typeLookup.ItemIndex = 2;
                 //var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
                 //var uoms = units; 
                 //UoM.Properties.DataSource = uoms;
-
             }
             catch (Exception ex)
             {

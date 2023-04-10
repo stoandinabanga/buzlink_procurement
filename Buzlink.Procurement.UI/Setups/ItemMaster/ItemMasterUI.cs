@@ -179,7 +179,7 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
              var frm = new CreateBeginning(); 
-             DisplayForms.ViewForm(frm);
+             DisplayForms.ViewFormFloat(frm,this);
         }
 
         private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
