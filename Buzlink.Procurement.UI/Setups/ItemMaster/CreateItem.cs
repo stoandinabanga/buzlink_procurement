@@ -83,6 +83,7 @@ namespace Buzlink.Procurement.UI
         }
         void clear()
         {
+            barButtonItem5.Enabled = false;
             model = new ItemMasterEntity();
             code.ReadOnly = false;
             code.Text = model.Code;
@@ -110,6 +111,9 @@ namespace Buzlink.Procurement.UI
             {
                 var frm = new ItemClass();
                 DisplayForms.ViewFormDialog(frm);
+                var categId = classTree.EditValue;
+                LoadCategory();
+                classTree.EditValue = categId;
             }
         } 
         void InitializedData()
@@ -132,6 +136,19 @@ namespace Buzlink.Procurement.UI
                 //var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
                 //var uoms = units; 
                 //UoM.Properties.DataSource = uoms;
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+        void LoadCategory()
+        {
+            try
+            {
+                using (var command = new UCommand())
+                {
+                    classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
+                }
             }
             catch (Exception ex)
             {

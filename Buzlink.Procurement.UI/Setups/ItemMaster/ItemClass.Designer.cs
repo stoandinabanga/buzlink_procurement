@@ -67,6 +67,7 @@ namespace Buzlink.Procurement.UI
             this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1.Properties)).BeginInit();
@@ -252,6 +253,7 @@ namespace Buzlink.Procurement.UI
             this.treeList1.ParentFieldName = "ParentId";
             this.treeList1.Size = new System.Drawing.Size(598, 265);
             this.treeList1.TabIndex = 0;
+            this.treeList1.DoubleClick += new System.EventHandler(this.treeList1_DoubleClick);
             // 
             // treeListColumn1
             // 
@@ -263,8 +265,8 @@ namespace Buzlink.Procurement.UI
             // 
             // treeListColumn2
             // 
-            this.treeListColumn2.Caption = "Active";
-            this.treeListColumn2.FieldName = "Active";
+            this.treeListColumn2.Caption = "Status";
+            this.treeListColumn2.FieldName = "Status";
             this.treeListColumn2.Name = "treeListColumn2";
             this.treeListColumn2.Visible = true;
             this.treeListColumn2.VisibleIndex = 1;
@@ -297,8 +299,9 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem7,
             this.barEditItem1,
             this.barButtonItem8,
-            this.barButtonItem9});
-            this.barManager1.MaxItemId = 12;
+            this.barButtonItem9,
+            this.barButtonItem10});
+            this.barManager1.MaxItemId = 13;
             // 
             // bar6
             // 
@@ -309,7 +312,8 @@ namespace Buzlink.Procurement.UI
             this.bar6.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem4, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem1, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem10, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.bar6.Text = "Tools";
             // 
             // barButtonItem4
@@ -333,6 +337,7 @@ namespace Buzlink.Procurement.UI
             // barButtonItem5
             // 
             this.barButtonItem5.Caption = "Delete";
+            this.barButtonItem5.Enabled = false;
             this.barButtonItem5.Id = 4;
             this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
             this.barButtonItem5.Name = "barButtonItem5";
@@ -423,6 +428,15 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem9.Id = 11;
             this.barButtonItem9.Name = "barButtonItem9";
             // 
+            // barButtonItem10
+            // 
+            this.barButtonItem10.Caption = "Edit";
+            this.barButtonItem10.Id = 12;
+            this.barButtonItem10.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem10.ImageOptions.Image")));
+            this.barButtonItem10.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem10.ImageOptions.LargeImage")));
+            this.barButtonItem10.Name = "barButtonItem10";
+            this.barButtonItem10.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem10_ItemClick);
+            // 
             // ItemClass
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -493,5 +507,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarEditItem barEditItem1;
         private DevExpress.XtraBars.BarButtonItem barButtonItem8;
         private DevExpress.XtraBars.BarButtonItem barButtonItem9;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem10;
     }
 }

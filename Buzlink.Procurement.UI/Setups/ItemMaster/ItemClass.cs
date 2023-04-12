@@ -27,15 +27,16 @@ namespace Buzlink.Procurement.UI
         private void save()
         {
             try
-            { 
+            {
+                if (!Msg.ContinueSaving()) return;
                 model.Description = description.Text;
+                model.ordering = (int)order.Value;
                 model.Status = toggleSwitch1.IsOn ? toggleSwitch1.Properties.OnText : toggleSwitch1.Properties.OffText;
                 var parentModel = treeListLookUpEdit1.GetSelectedDataRow() as ItemClassEntity;
                 model.ParentId = parentModel == null ?  "" : parentModel.Id;
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new ItemClassController(command), model);
-                     
                     if ( command.Commit()) clear();
                 }
             }
@@ -92,7 +93,7 @@ namespace Buzlink.Procurement.UI
                 if (!Msg.ContinueDeleting()) return  ; 
                 using (var command=new UCommand())
                 {
-                    command.repository.SoftDelete<ItemClassEntity>(model);
+                    command.repository.SoftDelete(model);
                     command.Commit();
                     loadCategories();
                 }
@@ -100,6 +101,30 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
                 Msg.Error(ex);
+            }
+        }
+
+        private void treeList1_DoubleClick(object sender, EventArgs e)
+        {
+            Edit();
+        }
+
+        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Edit();
+        }
+        void Edit()
+        {
+            try
+            {
+                model = treeList1.GetFocusedRow() as ItemClassEntity;
+                description.Text = model.Description;
+                order.EditValue = model.ordering;
+                toggleSwitch1.IsOn = model.Status == "Active";
+                barButtonItem5.Enabled = true;
+            }
+            catch (Exception ex)
+            {
             }
         }
     }
