@@ -16,7 +16,7 @@ namespace Buzlink.Procurement.UI
             frm.KeyPreview = true;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProcurementMainMenu));
             (frm as XtraForm).IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("ProcurementMainMenu.IconOptions.Image")));
-            if (parent == null) parent = Program.main;
+            //if (parent == null) parent = Program.main;
             frm.MdiParent = Program.main;
             if ( parent!=null)
                 frm.Show(parent);

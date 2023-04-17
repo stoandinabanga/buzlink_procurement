@@ -11,22 +11,25 @@ namespace Buzlink.Procurement.Business
 {
     public  class SupplierController  : ISupplierController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public SupplierController(IUnitofWork service) 
+        public SupplierController(IUnitofWork service)
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
 
-        public  string getCode()
+        public string getCode()
         {
-            var table = service.repository.GetSchema(new SupplierEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(SupplierEntity.Code)})+1 FROM {table}");
+            var schema = service.repository.GetSchema(new SupplierEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(SupplierEntity.Code)})+1 FROM {schema} WHERE {nameof(SupplierEntity.CompanyId)}='{CompanyId}'");
             return $"S{counter.ToString().PadLeft(6, '0')}";
         }
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as SupplierEntity; 
+            var model = entity as SupplierEntity;
+            model.CompanyId = CompanyId;
             if (model.Id == "" && string.IsNullOrWhiteSpace(model.Code)) model.Code = getCode();
             var res = new SupplierValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
@@ -56,7 +59,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<SupplierEntity> FindAll()
         {
-            return service.repository.FindAll<SupplierEntity>("", $"{nameof(SupplierEntity.TradeName)} asc");
+            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.CompanyId)}='{CompanyId}'", "", $"{nameof(SupplierEntity.TradeName)} asc");
         }
 
         public IList<SupplierEntity> FindPage(string param, int skip, int take)

@@ -13,34 +13,33 @@ namespace Buzlink.Procurement.Business
 {
     public class BeginningController : IBeginningController
     {
+        private string CompanyId;
         private IUnitofWork service;
         public BeginningController(IUnitofWork service) : base()
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
-
-        public List<BeginningEntity> FindAll()
-        {
-            var data = service.repository.Datasource($"call  ");
-            return data.ToList<BeginningEntity>();
-        }
-
+ 
         public List<BeginningEntity> FindByBranch(string branchId)
         {
-            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.loadBeginning('{branchId}')");
+
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.loadBeginning('{CompanyId}','{branchId}')");
             return data.ToList<BeginningEntity>();
         }
 
         List<T> IValidateAndSaveEntities.ValidateAndSaveEntities<T>(List<T> entities)
         {
             var models = entities as List<BeginningEntity>;
+
             foreach (var item in models)
             {
                 if (string.IsNullOrWhiteSpace(item.Id) && item.Qty == 0) continue;
+                item.CompanyId = CompanyId;
                 service.repository.AddOrUpdate(item);
                 saveInventory(item);
             }
-            return entities;
+            return entities; 
         }
 
         private void saveInventory(BeginningEntity model)

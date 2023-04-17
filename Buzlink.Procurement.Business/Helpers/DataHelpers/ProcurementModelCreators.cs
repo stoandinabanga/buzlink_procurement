@@ -12,6 +12,9 @@ namespace Buzlink.Procurement.Business
             {
                 command.repository.FindOne<ItemTypeEntity>("", "");
                 command.repository.FindOne<PackingEntity>("", "");
+                command.repository.FindOne<InventoryEntity>("", "");
+                command.repository.FindOne<InventoryDetailEntity>("", "");
+                command.repository.FindOne<InventoryDetailEntity>("", "");
                 command.repository.FindOne<BeginningEntity>("", "");
                 command.repository.FindOne<ItemMasterEntity>("", "");
                 command.repository.FindOne<ItemClassEntity>("", "");
@@ -27,10 +30,6 @@ namespace Buzlink.Procurement.Business
                 command.repository.FindOne<StockInDetailEntity>("", "");
                 command.repository.FindOne<StockOutEntity>("", "");
                 command.repository.FindOne<StockOutDetailEntity>("", "");
-
-                command.repository.FindOne<InventoryEntity>("", "");
-                command.repository.FindOne<InventoryDetailEntity>("", "");
-
                 command.repository.FindOne<StockAdjustmentEntity>("", "");
 
             }

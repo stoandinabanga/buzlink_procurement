@@ -13,7 +13,6 @@ namespace Buzlink.Procurement.Domain
     public  class InventoryEntity:BaseEntity
     {
         public DateTime TransDate { get; set; }
-        public string companyId    { get; set; }
         public string WarehouseId    { get; set; }
         public string BranchId   { get; set; }
         public string BranchName    { get; set; }

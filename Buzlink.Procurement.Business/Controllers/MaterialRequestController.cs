@@ -11,14 +11,17 @@ namespace Buzlink.Procurement.Business
 {
     public  class  MaterialRequestController : IMaterialRequestController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public MaterialRequestController(IUnitofWork service) 
+        public MaterialRequestController(IUnitofWork service)
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as MaterialRequestEntity;
+            model.CompanyId = CompanyId;
             var res = new MaterialRequestValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
 
@@ -41,7 +44,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<MaterialRequestEntity> FindAll()
         {
-            return service.repository.FindAll<MaterialRequestEntity>("", "cat desc");
+            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.CompanyId)}='{CompanyId}'","", "cat desc");
         }
  
         /// <summary>
@@ -51,17 +54,15 @@ namespace Buzlink.Procurement.Business
         /// <returns></returns>
         public List<MaterialRequestEntity> BrowseApprovedPR(string branchId)
         {
-           var models= service.repository.Where<MaterialRequestEntity>($"Closed='False' and  status='Approved' and branchId like '{branchId}'", "", "");
+           var models= service.repository.Where<MaterialRequestEntity>($"Closed='False' and  {nameof(MaterialRequestEntity.Status)}='Approved' and {nameof(MaterialRequestEntity.BranchId)} like '{branchId}'", "", "");
            return models;
         }
 
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new MaterialRequestEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(MaterialRequestEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(MaterialRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(MaterialRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
-
-           
             var date = service.repository.GetServerDate();
             return $"MRF{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }

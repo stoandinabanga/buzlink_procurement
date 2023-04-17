@@ -9,15 +9,19 @@ namespace Buzlink.Procurement.Business
 {
     public  class  StockTransferController : IStockTransferController
     {
+
+        private string CompanyId;
         private IUnitofWork service;
-      
-        public StockTransferController(IUnitofWork service)  
+        public StockTransferController(IUnitofWork service)
         {
             this.service = service;
-        } 
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as StockTransferEntity; 
+            var model = entity as StockTransferEntity;
+            model.CompanyId = CompanyId;
             var res = new StockTransferValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             if (model.Id == "") model.Reference = GetReference();
@@ -79,12 +83,13 @@ namespace Buzlink.Procurement.Business
 
         public IList<StockTransferEntity> FindAll()
         {
-            return service.repository.FindAll<StockTransferEntity>("", "");
+            return service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
+ 
         }
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new StockTransferEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockTransferEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
             var date = service.repository.GetServerDate();
             return $"STO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";

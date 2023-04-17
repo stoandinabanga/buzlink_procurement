@@ -10,15 +10,18 @@ namespace Buzlink.Procurement.Business
 {
     public  class  CanvassController   : ICanvassController
     {
+        private string CompanyId;
         private IUnitofWork service;
         public CanvassController(IUnitofWork service)  
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as CanvassEntity; 
+            var model = entity as CanvassEntity;
+            model.CompanyId = CompanyId;
             var res = new CanvassValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             
@@ -27,11 +30,12 @@ namespace Buzlink.Procurement.Business
             model.UserId = DataManager.globalInfo.user.Id; 
             var main =service.repository.AddOrUpdate(model);
 
-            service.repository.Delete<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.MainId)}='{model.Id}'");
+            service.repository.Delete<CanvassDetailEntity>($"{nameof(CanvassDetailEntity.MainId)}='{model.Id}' and {nameof(CanvassDetailEntity.CompanyId)}='{CompanyId}'");
             var counter = 0;
             foreach (var item in model.Items)
             {
                 item.MainId = main.Id;
+                item.CompanyId = CompanyId;
                 item.sorting = counter;
                 service.repository.Add(item);
                 counter += 1;
@@ -53,14 +57,12 @@ namespace Buzlink.Procurement.Business
 
         public IList<CanvassEntity> FindAll()
         {
-            return service.repository.FindAll<CanvassEntity>("", "");
+            return service.repository.Where<CanvassEntity>($"{nameof(CanvassEntity.CompanyId)}='{CompanyId}'","", "");
         }
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new CanvassEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(CanvassEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
-
-
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(CanvassEntity.Reference)})+1 FROM {schema} WHERE {nameof(CanvassEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
             var date = service.repository.GetServerDate();
             return $"CNVS{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
@@ -106,13 +108,13 @@ namespace Buzlink.Procurement.Business
 
         public List<CanvassForPOMainModel> FindCanvassForPOMain(string branchId)
         {
-            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPO('{branchId}')");
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPO('{CompanyId}','{branchId}')");
             return data.ToList<CanvassForPOMainModel>();
         }
 
         public List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string mainId, string supplierId)
         {
-            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{mainId}','{supplierId}')");
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{CompanyId}','{mainId}','{supplierId}')");
             return data.ToList<CanvassForPODetailModel>();
         }
     }

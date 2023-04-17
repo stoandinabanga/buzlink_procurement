@@ -97,7 +97,8 @@ namespace Buzlink.Procurement.UI
                 approvername.Properties.DataSource = globalInfo.user();
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
-                fromBranch.Properties.DataSource = globalInfo.Branches();
+
+                fromBranch.Properties.DataSource = globalInfo.user().Branches;
                 toBranch.Properties.DataSource = globalInfo.Branches();
 
                 fromBranch.EditValue = globalInfo.user().Branch.Id;

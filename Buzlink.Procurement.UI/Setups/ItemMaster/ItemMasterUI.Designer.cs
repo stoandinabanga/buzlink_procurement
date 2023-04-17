@@ -438,7 +438,7 @@ namespace Buzlink.Procurement.UI
             // 
             // barButtonItem12
             // 
-            this.barButtonItem12.Caption = "Show All";
+            this.barButtonItem12.Caption = "Find";
             this.barButtonItem12.Id = 14;
             this.barButtonItem12.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.Image")));
             this.barButtonItem12.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.LargeImage")));

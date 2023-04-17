@@ -11,7 +11,13 @@ namespace Buzlink.Procurement.Business
     internal class StockOutValidator : AbstractValidator<StockOutEntity>
     {
         public StockOutValidator()
-        { 
+        {
+            RuleFor(e => e.CompanyId)
+    .NotEmpty().WithMessage("Invalid Company")
+    .NotNull().WithMessage("Invalid Company")
+    .MaximumLength(38).WithMessage("Invalid Company Id length");
+
+
             RuleFor(e => e.TransDate)
             .NotEmpty()
             .NotNull() ;

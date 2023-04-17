@@ -259,7 +259,7 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new AppSettingsController(command);
-                var appsettings = controller.FindAll().ToList();
+                var appsettings = controller.FindAll(globalInfo.user().Branch.CompanyId).ToList();
                 var frm = new  AppSettingsFrm(appsettings);
                 DisplayForms.ViewForm(frm);
             }

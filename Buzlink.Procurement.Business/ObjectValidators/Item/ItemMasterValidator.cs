@@ -12,6 +12,11 @@ namespace Buzlink.Procurement.Business
     {
         public ItemMasterValidator()
         {
+            RuleFor(e => e.CompanyId)
+            .NotEmpty().WithMessage("Invalid Company")
+            .NotNull().WithMessage("Invalid Company")
+            .MaximumLength(38).WithMessage("Invalid Company Id length");
+
             RuleFor(e => e.Code)
             .NotEmpty()
             .NotNull()
@@ -61,6 +66,10 @@ namespace Buzlink.Procurement.Business
            .NotNull().WithMessage("Unit Code is required")
            ;
 
+            RuleFor(e => e.UnitDescription)
+         .NotEmpty().WithMessage("Unit Description is required")
+         .NotNull().WithMessage("Unit Description is required")
+         ;
 
             RuleFor(e => e.ItemId)
         .NotEmpty().WithMessage("Item not set for qty of packing")

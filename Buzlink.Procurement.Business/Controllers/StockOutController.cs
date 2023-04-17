@@ -9,15 +9,18 @@ namespace Buzlink.Procurement.Business
 {
     public  class  StockOutController   : IStockOutController
     {
+        private string CompanyId;
         private IUnitofWork service;
-      
-        public StockOutController(IUnitofWork service)  
+        public StockOutController(IUnitofWork service)
         {
             this.service = service;
-        } 
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as StockOutEntity; 
+            var model = entity as StockOutEntity;
+            model.CompanyId = CompanyId;
             var res = new StockOutValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             if (model.Id == "") model.Reference = GetReference();
@@ -78,12 +81,12 @@ namespace Buzlink.Procurement.Business
 
         public IList<StockOutEntity> FindAll()
         {
-            return service.repository.FindAll<StockOutEntity>("", "");
+            return service.repository.Where<StockOutEntity>($"{nameof(StockOutEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
         }
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new StockOutEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockOutEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockOutEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockOutEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
             var date = service.repository.GetServerDate();
             return $"STO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";

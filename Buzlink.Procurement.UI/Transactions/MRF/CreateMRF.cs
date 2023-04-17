@@ -137,6 +137,7 @@ namespace Buzlink.Procurement.UI
                 var controller  = new MaterialRequestController(command);
                 reference.EditValue = controller. GetReference();
             }
+
         }
         private void gridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
         {

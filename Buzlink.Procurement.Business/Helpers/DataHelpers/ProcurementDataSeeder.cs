@@ -24,20 +24,19 @@ namespace Buzlink.Procurement.Business
         {
             try
             {
-                var found = command.repository.FindAll<ItemTypeEntity>("", "");
+                var found = command.repository.Where<ItemTypeEntity>($"{nameof(ItemTypeEntity.CompanyId)}='{DataManager.globalInfo.user.Branch.CompanyId}'","", "");
                 if (found.Count == 0)
                 {
                     ItemTypeEntity[] types = new ItemTypeEntity[]
                     {
-                         new ItemTypeEntity(){  Description="Inventory"},
-                         new ItemTypeEntity(){  Description="Non-Inventory"},
-                         new ItemTypeEntity(){  Description="Fixed Assets"},
+                         //new ItemTypeEntity(){ CompanyId=DataManager.globalInfo.user.Branch.CompanyId, Description="Fixed Assets"},
+                         new ItemTypeEntity(){ CompanyId=DataManager.globalInfo.user.Branch.CompanyId, Description="Non-Inventory"},
+                         new ItemTypeEntity(){ CompanyId=DataManager.globalInfo.user.Branch.CompanyId,  Description="Inventory"},
                     };
                     foreach (var item in types)
                     {
                         command.repository.Add(item);
-                    }
-                   
+                    } 
                 }
             }
             catch (Exception ex)
@@ -48,13 +47,13 @@ namespace Buzlink.Procurement.Business
         private static void SeedClass(UoW command)
         {
             try 
-            {
-                var found = command.repository.FindAll<ItemClassEntity>("", "");
+            { 
+                var found = command.repository.Where<ItemClassEntity>($"{nameof(ItemClassEntity.CompanyId)}='{DataManager.globalInfo.user.Branch.CompanyId}'", "", "");
                 if (found.Count == 0)
                 {
                     var types = new ItemClassEntity[]
                     {
-                         new ItemClassEntity(){  Description="Others"},
+                         new ItemClassEntity(){  CompanyId=DataManager.globalInfo.user.Branch.CompanyId,  Description="Others"},
                     };
                     foreach (var item in types)
                     {

@@ -11,22 +11,29 @@ namespace Buzlink.Procurement.Business
     internal class PurchaseOrderValidator : AbstractValidator<PurchaseOrderEntity>
     {
         public PurchaseOrderValidator()
-        { 
+        {
+
+            RuleFor(e => e.CompanyId)
+            .NotEmpty().WithMessage("Invalid Company")
+            .NotNull().WithMessage("Invalid Company")
+            .MaximumLength(38).WithMessage("Invalid Company Id length");
+
+
             RuleFor(e => e.TransDate)
             .NotEmpty()
             .NotNull() ;
 
             RuleFor(e => e.Reference)
-           .NotEmpty()
-           .NotNull();
+            .NotEmpty()
+            .NotNull();
 
             RuleFor(e => e.BranchId)
-           .NotEmpty()
-           .NotNull();
+            .NotEmpty().WithMessage("Branch is required")
+            .NotNull().WithMessage("Branch is required");
 
             RuleFor(e => e.SupplierId)
-           .NotEmpty().WithMessage("Supplier is required")
-           .NotNull().WithMessage("Supplier is required");
+            .NotEmpty().WithMessage("Supplier is required")
+            .NotNull().WithMessage("Supplier is required");
 
             RuleFor(e => e.TermName)
             .NotEmpty().WithMessage("Term is required")

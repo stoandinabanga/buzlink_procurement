@@ -174,9 +174,8 @@ namespace Buzlink.Procurement.UI
             approvername.Properties.DataSource = globalInfo.user();
             repoItemCode.DataSource = globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
-            supplier.Properties.DataSource = globalInfo.Suppliers();
-
-            branch.Properties.DataSource = globalInfo.Branches();
+            supplier.Properties.DataSource = globalInfo.Suppliers(); 
+            branch.Properties.DataSource = globalInfo.user().Branches; 
             approvedDate.DateTime = DateTime.Today;
             approvername.Enabled = true;
             approverPosition.Enabled = true;
@@ -218,9 +217,9 @@ namespace Buzlink.Procurement.UI
                 var vendor = supplier.GetSelectedDataRow() as SupplierEntity;
                 termType.Text = vendor?.TermType ??  "";
                 TermDays.EditValue = vendor?.TermDays ?? 0;
-                model.SupplierAddress = vendor.Address;
-                model.SupplierTIN = vendor.TIN;
-                model.SupplierContact = vendor.ContactNo;
+                model.SupplierAddress = vendor?.Address;
+                model.SupplierTIN = vendor?.TIN;
+                model.SupplierContact = vendor?.ContactNo;
             }
             catch (Exception ex)
             {
@@ -238,7 +237,19 @@ namespace Buzlink.Procurement.UI
             if (!string.IsNullOrWhiteSpace(model.CanvassId)) {
                 model.SupplierId = supplier.EditValue.ToStringObject();
                 model.BranchId = branch.EditValue.ToStringObject();
+
             }
+            if (string.IsNullOrWhiteSpace(model.BranchId))
+            {
+                model.BranchId = branch.EditValue.ToStringObject();
+                model.BranchName = branch.Text;
+            }
+            if (string.IsNullOrWhiteSpace(model.SupplierId))
+            {
+                model.SupplierId = supplier.EditValue.ToStringObject();
+                model.SupplierName = supplier.Text;
+            }
+
             model.TermName = termType.Text;
             model.TermDays = (int) TermDays.Value;
             model.Remarks = remarks.Text;
@@ -246,6 +257,7 @@ namespace Buzlink.Procurement.UI
             model.DeliveryName1 = deliveryName.Text;
             model.DeliveryAddress1 = deliveryAddress.Text;
             model.DeliveryContact1 = DeliveryContact.Text;
+
 
             model.PreparedBy = globalInfo.user().FullName;
             model.PreparedPosition = globalInfo.user().Position;

@@ -49,7 +49,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command = new UCommand())
             {
-                branch.Properties.DataSource = DataManager.globalInfo.Branches;
+                branch.Properties.DataSource = DataManager.globalInfo.CompanyBranches;
                 branch.EditValue = globalInfo.user().Branch.Id;
                 //branch.Enabled = true;
             }

@@ -123,19 +123,16 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var packingController = new PackingController(command);
+                    var classController = new ItemClassController(command);
+                    var typeController  = new ItemTypeController(command);
                     var packingSchema = command.repository.GetSchema(new PackingEntity());
-                    //var itemManager = new ItemMasterManager(command);
-                    //itemManager.Load(); //for UOM generation
                     code.Text = packingController.getCode();
-                    classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
-                    typeLookup.Properties.DataSource = command.repository.FindAll<ItemTypeEntity>("", "");
+                    classTree.Properties.DataSource = classController.FindAll();
+                    typeLookup.Properties.DataSource = typeController.FindAll();
                     var UoMs = command.repository.Datasource($"SELECT DISTINCT {nameof(PackingEntity.UoM)} FROM {packingSchema}");
                     UoM.Properties.DataSource = UoMs;
                 }
-                typeLookup.ItemIndex = 2;
-                //var units = globalInfo.Items().Select(x => new { UoM = x.UoM }).Distinct();
-                //var uoms = units; 
-                //UoM.Properties.DataSource = uoms;
+                typeLookup.ItemIndex = 2; 
             }
             catch (Exception ex)
             {
@@ -147,7 +144,8 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command = new UCommand())
                 {
-                    classTree.Properties.DataSource = command.repository.FindAll<ItemClassEntity>("", "");
+                    var controller = new ItemClassController(command);
+                    classTree.Properties.DataSource = controller.FindAll();
                 }
             }
             catch (Exception ex)

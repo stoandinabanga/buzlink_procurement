@@ -11,7 +11,13 @@ namespace Buzlink.Procurement.Business
     internal class MaterialRequestValidator : AbstractValidator<MaterialRequestEntity>
     {
         public MaterialRequestValidator()
-        { 
+        {
+            RuleFor(e => e.CompanyId)
+    .NotEmpty().WithMessage("Invalid Company")
+    .NotNull().WithMessage("Invalid Company")
+    .MaximumLength(38).WithMessage("Invalid Company Id length");
+
+
             RuleFor(e => e.TransDate)
             .NotEmpty()
             .NotNull() ;

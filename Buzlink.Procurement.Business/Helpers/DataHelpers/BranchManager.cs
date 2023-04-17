@@ -14,7 +14,7 @@ namespace Buzlink.Procurement.Business
         {
             try
             {
-                globalInfo.Branches = FindByType(globalInfo.user?.Branch?.CompanyId ?? "", "Branch");
+                globalInfo.CompanyBranches = FindByType(globalInfo.user?.Branch?.CompanyId ?? "",  BRANCH_TYPE.BRANCH);
             }
             catch (Exception )
             {
@@ -22,14 +22,12 @@ namespace Buzlink.Procurement.Business
         }
         public  void Add(BranchEntity model)
         {
-            globalInfo.Branches.Add(model);
+            globalInfo.CompanyBranches.Add(model);
         }
 
         public void Remove(BranchEntity model)
         {
-            globalInfo.Branches.Remove(model);
+            globalInfo.CompanyBranches.Remove(model);
         }
-
-
     }
 }

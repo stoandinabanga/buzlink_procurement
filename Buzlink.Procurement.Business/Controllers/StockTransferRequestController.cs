@@ -11,14 +11,18 @@ namespace Buzlink.Procurement.Business
 {
     public  class  StockTransferRequestController  : IStockTransferRequestController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public StockTransferRequestController(IUnitofWork service) 
+        public StockTransferRequestController(IUnitofWork service)
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as  StockTransferRequestEntity;
+            model.CompanyId = CompanyId;
             var res = new StockTransferRequestValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
 
@@ -41,9 +45,10 @@ namespace Buzlink.Procurement.Business
 
         public IList<StockTransferRequestEntity> FindAll()
         {
-            return service.repository.FindAll<StockTransferRequestEntity>("", "cat desc");
+            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
+
         }
- 
+
         /// <summary>
         /// For Canvass Browse
         /// </summary>
@@ -58,10 +63,8 @@ namespace Buzlink.Procurement.Business
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new StockTransferRequestEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferRequestEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockTransferRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
-
-           
             var date = service.repository.GetServerDate();
             return $"MRF{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }

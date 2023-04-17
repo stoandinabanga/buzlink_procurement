@@ -9,7 +9,6 @@ namespace Buzlink.Procurement.Business
         public SupplierManager(IUnitofWork command) : base(command)
         {
         }
-
         public void Load() 
         {
             try

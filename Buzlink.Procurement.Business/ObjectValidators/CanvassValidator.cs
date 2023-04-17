@@ -11,20 +11,28 @@ namespace Buzlink.Procurement.Business
     internal class CanvassValidator : AbstractValidator<CanvassEntity>
     {
         public CanvassValidator()
-        { 
-            RuleFor(e => e.TransDate)
-            .NotEmpty()
-            .NotNull() ;
+        {
 
-            RuleFor(e => e.Reference)
-           .NotEmpty()
-           .NotNull();
+        RuleFor(e => e.CompanyId)
+        .NotEmpty().WithMessage("Invalid Company")
+        .NotNull().WithMessage("Invalid Company")
+        .MaximumLength(38).WithMessage("Invalid Company Id length");
 
-            RuleFor(e => e.BranchId)
-           .NotEmpty()
-           .NotNull();
 
-            RuleForEach(model => model.Items).SetValidator(new CanvassChildValidator());
+        RuleFor(e => e.TransDate)
+        .NotEmpty()
+        .NotNull() ;
+
+        RuleFor(e => e.Reference)
+        .NotEmpty()
+        .NotNull();
+
+        RuleFor(e => e.BranchId)
+        .NotEmpty()
+        .NotNull();
+
+        RuleForEach(model => model.Items).SetValidator(new CanvassChildValidator());
+
         }
     }
   

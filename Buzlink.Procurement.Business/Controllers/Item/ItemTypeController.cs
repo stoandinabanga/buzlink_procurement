@@ -8,21 +8,26 @@ namespace Buzlink.Procurement.Business
 {
     public  class ItemTypeController  :IItemTypeController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public ItemTypeController(IUnitofWork service) 
-        { 
-            this.service = service;
-        }
-        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
+        public ItemTypeController(IUnitofWork service) : base()
         {
-            var res = new ItemTypeValidator().Validate(entity as ItemTypeEntity);
+            this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
+        } 
+
+        T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
+        { 
+            var model = entity as ItemTypeEntity;
+            model.CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
+            var res = new ItemTypeValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            return service.repository.AddOrUpdate(entity);
+            return service.repository.AddOrUpdate(entity); 
         }
 
         public IList<ItemTypeEntity> FindAll()
         {
-            return service.repository.FindAll<ItemTypeEntity>($"", "");
+            return service.repository.Where<ItemTypeEntity>($"{nameof(ItemTypeEntity.CompanyId)}='{CompanyId}'", $"", "");
         }
 
         public IList<ItemTypeEntity> FindAllActive()
@@ -32,7 +37,7 @@ namespace Buzlink.Procurement.Business
 
         public ItemTypeEntity FindOne(string Id)
         {
-            return service.repository.FindOne<ItemTypeEntity>(Id, "");
+            return service.repository.FindOne<ItemTypeEntity>(  Id, "");
         }
 
         public IList<ItemTypeEntity> FindPage(string param, int skip, int take)

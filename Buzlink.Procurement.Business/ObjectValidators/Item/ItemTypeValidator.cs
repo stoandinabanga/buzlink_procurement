@@ -12,6 +12,13 @@ namespace Buzlink.Procurement.Business
     {
         public ItemTypeValidator()
         {
+
+        RuleFor(e => e.CompanyId)
+        .NotEmpty().WithMessage("Invalid Company")
+        .NotNull().WithMessage("Invalid Company")
+        .MaximumLength(38).WithMessage("Invalid Company Id length");
+
+
             RuleFor(e => e.Description)
             .NotEmpty()
             .NotNull() ;

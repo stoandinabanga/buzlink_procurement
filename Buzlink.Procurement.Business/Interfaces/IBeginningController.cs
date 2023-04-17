@@ -10,7 +10,6 @@ namespace Buzlink.Procurement.Business
 {
    public interface IBeginningController:IValidateAndSaveEntities 
     {
-         List<BeginningEntity> FindAll( );
          List<BeginningEntity> FindByBranch(string branchId);
 
     }

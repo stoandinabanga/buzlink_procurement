@@ -111,7 +111,7 @@ namespace Buzlink.Procurement.UI
         }
         void InitData()
         {
-            branch.Properties.DataSource = globalInfo.Branches();
+            branch.Properties.DataSource = globalInfo.user().Branches; 
         }
          
         void clear()

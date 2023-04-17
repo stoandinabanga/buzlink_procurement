@@ -19,7 +19,7 @@ namespace Buzlink.Procurement.UI
         public static IList<User> Users() => DataManager.globalInfo.Users;
         public static IList<SupplierEntity> Suppliers() => DataManager.globalInfo.Suppliers;
         public static IList<ItemMasterEntity> Items() => DataManager.globalInfo.Items;
-        public static IList<BranchEntity> Branches() => DataManager.globalInfo.Branches;
+        public static IList<BranchEntity> Branches() => DataManager.globalInfo.CompanyBranches;
         public static IList<AppSettingsEntity> AppSettings () => DataManager.globalInfo.AppSettings;
 
         public static MysqlContext ProcurementContext() => new ProcurementContext(Properties.Settings.Default.AutoCreateEntities);

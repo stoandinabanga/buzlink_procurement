@@ -9,22 +9,25 @@ namespace Buzlink.Procurement.Business
 {
     public  class PackingController  : IPackingController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public PackingController (IUnitofWork service)  
+        public PackingController(IUnitofWork service) : base()
         {
             this.service = service;
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
 
         public string getCode()
         {
             var table = service.repository.GetSchema(new PackingEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PackingEntity.UnitCode)})+1 FROM {table}");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PackingEntity.UnitCode)})+1 FROM {table} where CompanyId='{CompanyId}'");
             return $"{counter.ToString().PadLeft(6, '0')}";
         }
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as PackingEntity;
+            model.CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
             if (model.Id == "" && string.IsNullOrWhiteSpace(model.UnitCode))
             {
                 model.UnitCode = getCode();
@@ -35,10 +38,11 @@ namespace Buzlink.Procurement.Business
             var findCode = FindByCode(model.UnitCode)?.FirstOrDefault();
             if (findCode != null && model.Id != findCode.Id) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
 
-            var checkItem = service.repository.Where<PackingEntity>($"{nameof(PackingEntity.Id)}!='{model.Id}'and {nameof(PackingEntity.ItemId)}='{model.ItemId}' and {nameof(PackingEntity.UoM)}='{model.UoM}'", $"{nameof(PackingEntity.UoM)}", "");
+            var checkItem = service.repository.Where<PackingEntity>($"{nameof(PackingEntity.CompanyId)}!='{CompanyId}' and {nameof(PackingEntity.Id)}!='{model.Id}' and {nameof(PackingEntity.ItemId)}='{model.ItemId}' and {nameof(PackingEntity.UoM)}='{model.UoM}'", $"{nameof(PackingEntity.UoM)}", "");
             if (checkItem.Count > 0) throw new System.Exception("UoM is already exist", null);
 
             return service.repository.AddOrUpdate(entity);
+
         }
          
         public IList<PackingEntity> Where(string param, string order)
@@ -48,7 +52,7 @@ namespace Buzlink.Procurement.Business
 
         public IList<PackingEntity> FindAll()
         {
-            return service.repository.FindAll<PackingEntity>($"", "");
+            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.CompanyId)}='{CompanyId}'", $"", "");
         }
         public IList<PackingEntity> FindAllActive()
         {
@@ -62,20 +66,22 @@ namespace Buzlink.Procurement.Business
 
         public PackingEntity FindOne(string Id)
         {
-            return service.repository.FindOne<PackingEntity>(Id, "");
+            return service.repository.FindOne<PackingEntity>(  Id, "");
         }
         public IList<PackingEntity> FindDetail(string mainId)
         {
             return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
         }
+
         protected  internal List<PackingEntity> FindUnitCode(string code)
         {
             //called from the ItemController
             return FindByCode(code);
         }
+
         private List<PackingEntity> FindByCode(string code)
         {
-            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.UnitCode)}='{code.Trim().RSQ()}'", "", "");
+            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.UnitCode)}='{code.Trim().RSQ()}' and {nameof(PackingEntity.CompanyId)}='{CompanyId}'", "", "");
         }
     }
 }

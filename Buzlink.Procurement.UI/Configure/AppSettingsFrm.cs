@@ -133,7 +133,7 @@ namespace Buzlink.Procurement.UI
                     var controller = new AppSettingsController(command);
                     Transaction.ValidateAndSaveEntities(controller, settings);
                     command.Commit();
-                    DataManager.globalInfo.AppSettings = controller.FindAll();
+                    DataManager.globalInfo.AppSettings = controller.FindAll(globalInfo.user().Branch.CompanyId);
                 }
             }
             catch (Exception ex)

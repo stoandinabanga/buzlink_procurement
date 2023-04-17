@@ -10,14 +10,18 @@ namespace Buzlink.Procurement.Business
 {
     public  class  PurchaseRequestController : IPurchaseRequestController
     {
+        private string CompanyId;
         private IUnitofWork service;
-        public PurchaseRequestController(IUnitofWork service) 
+        public PurchaseRequestController(IUnitofWork service)
         {
             this.service = service;
-        } 
+            CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
+        }
+
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as PurchaseRequestEntity; 
+            var model = entity as PurchaseRequestEntity;
+            model.CompanyId = CompanyId;
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
 
@@ -40,12 +44,12 @@ namespace Buzlink.Procurement.Business
         }
         public IList<PurchaseRequestEntity> FindAll()
         {
-            return service.repository.FindAll<PurchaseRequestEntity>("", "");
+            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
         }
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new PurchaseRequestEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseRequestEntity.Reference)})+1 FROM {schema} WHERE YEAR(TransDate)=YEAR(NOW());");
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(PurchaseRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
 
             var date = service.repository.GetServerDate();
