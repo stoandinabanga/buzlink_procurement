@@ -23,14 +23,14 @@ namespace Buzlink.Procurement.UI
             if (ex is TaskCanceledException || ex is OperationCanceledException) return;
             MessageBox.Show(ex.Message,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-        public static bool ContinueSaving()
+        public static bool ContinueSaving(string what = "data")
         {
-            return YesNo("Are you sure you want to continue saving this data?");
+            return YesNo($"Are you sure you want to continue saving this {what}?");
         }
 
-        public static bool  ContinueUpdating()
+        public static bool  ContinueUpdating( string what="data")
         {
-            return YesNo("Are you sure you want to continue update this data?");
+            return YesNo($"Are you sure you want to continue update this {what}?");
         }
 
         public static bool MessageWhat(string msg)

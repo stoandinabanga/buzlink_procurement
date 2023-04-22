@@ -55,7 +55,6 @@ namespace Buzlink.Procurement.UI
                     gridControl1.DataSource = res;
                 } 
             }
-
         } 
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -197,6 +196,30 @@ namespace Buzlink.Procurement.UI
         private void RepositoryItemSearchControl1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             barButtonItem12.PerformClick();
+        }
+
+        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            DeactivateItem();
+        }
+        void DeactivateItem()
+        {
+            if (selectedModel == null) return;
+            if (!Msg.ContinueUpdating("item")) return;
+            using (var command=new UCommand())
+            {
+                var controller = new ItemMasterController(command);
+                selectedModel.Status = selectedModel.Status=="Active" ? "Deactivated" : "Active";
+                controller.UpdateStatus(selectedModel);
+                command.Commit();
+                barButtonItem5.Caption = selectedModel.Status == "Active" ? "Deactivate" : "Activate";
+            }
+        }
+
+        private void gridView1_Click(object sender, EventArgs e)
+        {
+            if (selectedModel == null) return;
+            barButtonItem5.Caption = selectedModel.Status == "Active" ? "Deactivate" : "Activate";
         }
     }
 }

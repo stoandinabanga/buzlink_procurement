@@ -33,14 +33,30 @@ namespace Buzlink.Procurement.Business
         public void FindDetail(ItemMasterEntity model )
         {
             if (model == null) return;
-            model.Packings = new BindingList<PackingEntity>(service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{model.Id}'", "", ""));
+            FindPacking(model);
+            FindComponents(model);
         }
 
+        public void UpdateStatus(ItemMasterEntity model)
+        { 
+            if (model == null) return;
+            service.repository.Update(model);
+        }
+
+        public void FindPacking(ItemMasterEntity model)
+        {
+            if (model == null) return;
+            model.Packings = new BindingList<PackingEntity>(service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{model.Id}'", "", ""));
+        }
+        public void FindComponents(ItemMasterEntity model)
+        {
+            if (model == null) return;
+            model.Components = new BindingList<ItemMasterComponentEntity>(service.repository.Where<ItemMasterComponentEntity>($"{nameof(ItemMasterComponentEntity.MainItemId)}='{model.Id}'", "", ""));
+        }
         public ItemMasterEntity FindOne(string Id)
         {
             return service.repository.FindOne<ItemMasterEntity>(Id, "");
         }
-
         public IList<ItemMasterEntity> FindPage(string param, int page , int take )
         {
             try
@@ -74,18 +90,22 @@ namespace Buzlink.Procurement.Business
 
             var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-          
             var findName = FindByName(model.Description);
             if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Description)} is already exist.", null);
-            
             var dbpackings   = packingController.FindUnitCode(model.Code);
-           
             foreach (var findCode in dbpackings)
             {
                 if (model.Id != findCode.ItemId) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
                 else if (model.UoM!=findCode.UoM)//same item but not same Unit
                     throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
+            }
 
+            //remove
+            service.repository.Delete<ItemMasterComponentEntity>($"{nameof(ItemMasterComponentEntity.MainItemId)}='{model.Id}'");
+            foreach (var item in model.Components)
+            {
+                item.MainItemId = model.Id;
+                service.repository.Add(item);
             }
 
             model.User = DataManager.globalInfo.user.FullName;

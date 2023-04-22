@@ -33,10 +33,18 @@ namespace Buzlink.Procurement.Domain
 
         public string UserId { get; set; }
         public string User { get; set; }
+
+        public string GS   { get; set; }//Goods/Service
+        //for Assembly Item 
+        //auto deduct from inventory if sale or stockOut
+        public bool AutoDeductComponents  { get; set; }
+
         public BindingList<PackingEntity> Packings  { get; set; }
+        public BindingList<ItemMasterComponentEntity> Components   { get; set; }
         public ItemMasterEntity()
         {
             Packings = new BindingList<PackingEntity>();
+            Components = new BindingList<ItemMasterComponentEntity>();
         }
     }
 
@@ -66,5 +74,17 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+    }
+
+    [Table("item_master_components", Schema = SCHEMA.PROCUREMENT_SCHEMA)]
+    public class ItemMasterComponentEntity : BaseEntity
+    {
+        public string MainItemId  { get; set; }
+        public string ItemId { get; set; }
+        public string ItemCode { get; set; }
+        public string ItemDescription { get; set; }
+        public double Qty { get; set; }//the Quantity to deduct from Inventory
+        public string Unit { get; set; }
+
     }
 }

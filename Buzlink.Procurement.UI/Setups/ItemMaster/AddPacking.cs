@@ -24,7 +24,7 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             ItemMaster = itemModel;
             Text = $"{itemModel.Code.ToUpper()} / {itemModel.Description.ToUpper()}";
-            clear();
+            clear(); 
         }
 
         void save() {
@@ -57,6 +57,7 @@ namespace Buzlink.Procurement.UI
             unitCode.Text = "";
             unitDescription.Text = "";
             LoadData();
+            unitDescription.Text = ItemMaster.Description;
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -78,8 +79,7 @@ namespace Buzlink.Procurement.UI
                 {
                     Msg.Inform("You cannot modify this unit.");
                     return;
-                }
-
+                } 
                 //check if this UoM is already Used
                 using (var command = new UCommand())
                 {
