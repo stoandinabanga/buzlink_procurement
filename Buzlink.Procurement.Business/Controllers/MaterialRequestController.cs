@@ -109,7 +109,7 @@ namespace Buzlink.Procurement.Business
 
         public List<MaterialRequestDetailEntity> FindForPRORStockOutDetail(string mainId)
         {
-            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{mainId}')");
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{DataManager.globalInfo.user.Branch.CompanyId}','{mainId}')");
             return data.ToList<MaterialRequestDetailEntity>();
         }
     }

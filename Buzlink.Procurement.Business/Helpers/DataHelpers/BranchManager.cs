@@ -7,14 +7,14 @@ namespace Buzlink.Procurement.Business
 {
     public class BranchManager:BranchController
     {
-        public BranchManager(IUnitofWork command):base(command)
+        public BranchManager(IUnitofWork command,string CompanyId):base(command, CompanyId)
         {
         }
         public void Load()
         {
             try
             {
-                globalInfo.CompanyBranches = FindByType(globalInfo.user?.Branch?.CompanyId ?? "",  BRANCH_TYPE.BRANCH);
+                globalInfo.CompanyBranches = FindByType(BRANCH_TYPE.BRANCH);
             }
             catch (Exception )
             {

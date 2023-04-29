@@ -185,7 +185,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand())
             {
                 new ItemMasterManager(command).Load();
-                new BranchManager(command).Load();
+                new BranchManager(command,globalInfo.user().Branch.CompanyId).Load();
             }
         }
 

@@ -9,7 +9,7 @@ namespace Buzlink.Procurement.Business
             using (var command=new UoW(context))
             {
                new ItemMasterManager(command).Load();
-               new BranchManager(command).Load();
+               new BranchManager(command,DataManager.globalInfo.user.Branch.CompanyId).Load();
                new SupplierManager(command).Load();
             }
         }

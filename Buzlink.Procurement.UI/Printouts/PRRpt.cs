@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
 using DevExpress.XtraReports.UI;
 using System;
 using System.Collections;
@@ -21,7 +22,7 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command = new UCommand())
                 {
-                    var company = new BranchManager(command).FindById(globalInfo.user().Branch.CompanyId);
+                    var company = new CompanyController(command).FindOne(globalInfo.user().Branch.CompanyId);
                     companyName.Text = globalInfo.user().Branch.CompanyName;
                     if (company == null) return;
                     address.Text = company?.Address ?? "";

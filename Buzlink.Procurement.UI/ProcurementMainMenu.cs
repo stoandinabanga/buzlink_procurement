@@ -25,7 +25,6 @@ namespace Buzlink.Procurement.UI
         public delegate void progressHandler(int i);
         private progressHandler handler;
         private Login login;
-        private CompanySetup companySetup;
 
         private void UpdateProgressBar(int i)
         {
@@ -58,36 +57,9 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle(Properties.Settings.Default.theme);
             string str = Properties.Settings.Default.theme;
-            DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str;
-          
-            using (var command=new UCommand())
-            {
-                var companies= new CompanyController(command).FindAll();
-                if (companies.Count() == 0)
-                {
-                    companySetup = new CompanySetup();
-                    companySetup.OnCompanyCreated += companySetup_OnCompanyCreated; ;
-                    DisplayForms.ViewFormDialog(companySetup, this);
-                    return;
-                }
-            }
-
-            login = new Login();
-            login.OnLogin += Login_OnLogin;
-            DisplayForms.ViewFormDialog(login);
-        }
-
-        private void  companySetup_OnCompanyCreated(bool success, BranchEntity company)
-        {
-            if (!success) Application.Exit(new CancelEventArgs(false));
-            if (company != null)
-            {
-                login = new Login();
-                login.OnLogin += Login_OnLogin; 
-                DisplayForms.ViewFormDialog(login);
-            }
-        }
-
+            DevExpress.LookAndFeel.UserLookAndFeel.Default.SkinName = str; 
+            
+        } 
         private void Login_OnLogin(bool success, User user)
         {
             try
@@ -101,6 +73,7 @@ namespace Buzlink.Procurement.UI
                 userlabel.Caption = user?.FullName ?? "";
                 branchLabel.Caption = user?.Branch?.Description;
                 login.Hide();
+                DisplayForms.ViewForm(new TileMenu());
 
             }
             catch (Exception ex)
@@ -116,9 +89,12 @@ namespace Buzlink.Procurement.UI
             {
                 new TaskRunnder(handler).Looper();
             });
-            DisplayForms.ViewForm(new TileMenu()); 
-        }
 
+            login = new Login();
+            login.OnLogin += Login_OnLogin;
+            DisplayForms.ViewFormDialog(login); 
+
+        }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -278,12 +254,7 @@ namespace Buzlink.Procurement.UI
                 DisplayForms.ViewFormDialog(login);
             }
         }
-
-        private void barButtonItem29_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            DisplayForms.ViewFormFloat(new CompanySetup());
-        }
-
+ 
         private void barButtonItem28_ItemClick(object sender, ItemClickEventArgs e)
         {
             DisplayForms.ViewForm(new MRFMaster());

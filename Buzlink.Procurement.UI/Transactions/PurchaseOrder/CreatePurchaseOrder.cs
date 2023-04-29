@@ -187,7 +187,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                var branchController = new BranchController(command);
+                var branchController = new BranchController(command, globalInfo.user().Branch.CompanyId);
                 var supplierController  = new SupplierController(command);
                 var controller   = new PurchaseOrderController(command);
                 reference.EditValue = controller.GetReference();

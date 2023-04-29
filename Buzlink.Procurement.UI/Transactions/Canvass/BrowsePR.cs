@@ -20,7 +20,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                branchEntityBindingSource.DataSource = new BranchController(command).FindAll(globalInfo.user().Branch.CompanyId);
+                branchEntityBindingSource.DataSource = new BranchController(command, globalInfo.user().Branch.CompanyId).FindAll();
             }
         }
 
