@@ -114,7 +114,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
                 var rpt = new MRFRpt();
                 rpt.DataSource = new List<MaterialRequestEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

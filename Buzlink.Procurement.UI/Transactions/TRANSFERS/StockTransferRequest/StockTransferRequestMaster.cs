@@ -116,7 +116,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as StockTransferRequestEntity;
                 var rpt = new MRFRpt();
                 rpt.DataSource = new List<StockTransferRequestEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

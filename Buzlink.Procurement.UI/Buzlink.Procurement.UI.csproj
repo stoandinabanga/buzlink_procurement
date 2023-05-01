@@ -122,6 +122,8 @@
     <Compile Include="Configure\AppSettingsFrm.Designer.cs">
       <DependentUpon>AppSettingsFrm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Libraries\MAC.cs" />
+    <Compile Include="Libraries\Printer.cs" />
     <Compile Include="Printouts\ReportViewer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -470,7 +472,6 @@
     <Compile Include="Utilities\DisplayForms.cs" />
     <Compile Include="Utilities\ExcelExporter.cs" />
     <Compile Include="Utilities\globalInfo.cs" />
-    <Compile Include="Utilities\Library.cs" />
     <Compile Include="Utilities\Msg.cs" />
     <Compile Include="Utilities\Ordinal.cs" />
     <Compile Include="Utilities\Progress.cs" />

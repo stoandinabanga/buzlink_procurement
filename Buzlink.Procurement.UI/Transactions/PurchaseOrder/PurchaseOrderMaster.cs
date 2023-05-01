@@ -78,7 +78,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
                 var rpt = new PORpt();
                 rpt.DataSource = new List<PurchaseOrderEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

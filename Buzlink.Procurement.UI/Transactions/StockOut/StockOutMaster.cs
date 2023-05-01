@@ -183,7 +183,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
                 var rpt = new StockoutRpt();
                 rpt.DataSource = new List<StockOutEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

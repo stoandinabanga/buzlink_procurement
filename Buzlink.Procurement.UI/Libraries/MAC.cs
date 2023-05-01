@@ -1,16 +1,15 @@
-﻿using DevExpress.XtraReports.UI;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Buzlink.Procurement.UI 
+namespace Buzlink.Procurement.UI.Library
 {
-   public class Library
+    public class MAC
     {
-      public static string GetMACAddress()
+        public static string GetMACAddress()
         {
             string macAddress = "";
             try
@@ -35,13 +34,5 @@ namespace Buzlink.Procurement.UI
             }
             return macAddress;
         }
-         
-      protected static internal void PrintReport(XtraReport report)
-        {
-            var viewer  = new ReportViewer();
-            viewer.documentViewer1.DocumentSource = report;
-            DisplayForms.ViewForm(viewer);
-        }
-
     }
 }

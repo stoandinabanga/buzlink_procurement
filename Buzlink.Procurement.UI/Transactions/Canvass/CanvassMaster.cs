@@ -168,7 +168,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
                 var rpt = new CanvassRpt();
                 rpt.DataSource = new List<CanvassEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {
@@ -186,7 +186,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
                 var rpt = new CanvassBlankRpt();
                 rpt.DataSource = new List<CanvassEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

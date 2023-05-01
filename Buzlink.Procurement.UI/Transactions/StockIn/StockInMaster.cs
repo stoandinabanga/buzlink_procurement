@@ -142,7 +142,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as StockInEntity;
                 var rpt = new StockInRpt();
                 rpt.DataSource = new List<StockInEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {

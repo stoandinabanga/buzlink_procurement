@@ -96,7 +96,7 @@ namespace Buzlink.Procurement.UI
                 var model = bandedGridView1.GetFocusedRow() as  PurchaseRequestEntity;
                 var rpt = new PRRpt();
                 rpt.DataSource = new List<PurchaseRequestEntity>() { model };
-                Library.PrintReport(rpt);
+                Printer.PrintReport(rpt);
             }
             catch (Exception ex)
             {
