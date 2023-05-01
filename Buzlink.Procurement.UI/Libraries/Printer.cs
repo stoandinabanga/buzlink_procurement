@@ -16,5 +16,4 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(viewer);
         }
     }
-
 }

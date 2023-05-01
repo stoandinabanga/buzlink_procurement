@@ -124,6 +124,18 @@
     </Compile>
     <Compile Include="Libraries\MAC.cs" />
     <Compile Include="Libraries\Printer.cs" />
+    <Compile Include="Printouts\InventoryStockCard.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\InventoryStockCard.Designer.cs">
+      <DependentUpon>InventoryStockCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\InventoryReportRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\InventoryReportRpt.Designer.cs">
+      <DependentUpon>InventoryReportRpt.cs</DependentUpon>
+    </Compile>
     <Compile Include="Printouts\ReportViewer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -483,6 +495,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Configure\AppSettingsFrm.resx">
       <DependentUpon>AppSettingsFrm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\InventoryStockCard.resx">
+      <DependentUpon>InventoryStockCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\InventoryReportRpt.resx">
+      <DependentUpon>InventoryReportRpt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\ReportViewer.resx">
       <DependentUpon>ReportViewer.cs</DependentUpon>

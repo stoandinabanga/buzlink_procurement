@@ -296,9 +296,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(683, 0);
+            this.barDockControlRight.Location = new System.Drawing.Point(683, 28);
             this.barDockControlRight.Manager = null;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 375);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 347);
             // 
             // gridControl1
             // 
@@ -339,11 +339,11 @@ namespace Buzlink.Procurement.UI
             this.ClientSize = new System.Drawing.Size(683, 375);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.gridControl2);
+            this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControl1);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
-            this.Controls.Add(this.barDockControlRight);
             this.Name = "PerSupplierProductSummary";
             this.Text = "Per Supplier ProductSummary";
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();

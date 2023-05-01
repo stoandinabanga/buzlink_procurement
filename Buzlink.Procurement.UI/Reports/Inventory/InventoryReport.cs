@@ -134,6 +134,19 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            print();
+        }
+        void print()
+        {
+            var br = checkEdit1.Checked || string.IsNullOrWhiteSpace(branch.Text) ? "All Branches" : "Branch: " + branch.Text.ToUpper();
+            var report = new InventoryReportRpt(DateTime.Today, br);
+            report.DataSource = gridControl1.DataSource;
+            Printer.PrintReport(report);
+        }
+
+        private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            //TODO Print StockCard
 
         }
     }
