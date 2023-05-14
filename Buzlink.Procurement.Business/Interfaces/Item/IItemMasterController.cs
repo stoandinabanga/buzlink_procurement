@@ -6,8 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  interface IItemMasterController : IValidateAndSaveEntity,
-    IFind<ItemMasterEntity> 
+    public  interface IItemMasterController : IValidateAndSaveEntity 
     {
     }
 }

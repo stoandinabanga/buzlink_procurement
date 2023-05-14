@@ -39,11 +39,6 @@ namespace Buzlink.Procurement.Business
             return FindAll();
         }
 
-        public IList<ItemClassEntity> FindPage(string param, int skip, int take)
-        {
-            throw new System.NotImplementedException();
-        }
-
         public ItemClassEntity FindOne(string Id)
         {
             return service.repository.FindOne<ItemClassEntity>(Id, "");

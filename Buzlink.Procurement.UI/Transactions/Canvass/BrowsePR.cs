@@ -14,19 +14,10 @@ namespace Buzlink.Procurement.UI
         public BrowsePR()
         {
             InitializeComponent();
-        } 
-
-        void LoadBranch()
-        {
-            using (var command=new UCommand())
-            {
-                branchEntityBindingSource.DataSource = new BranchController(command, globalInfo.user().Branch.CompanyId).FindAll();
-            }
-        }
-
+            branchComponent1.Datasource = globalInfo.user().Branches;
+        }  
         private void BrowsePR_Load(object sender, EventArgs e)
         {
-            LoadBranch();
         }
 
         void FindPurchaseRequest()
@@ -36,7 +27,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new PurchaseRequestController(command);
-                    gridControl1.DataSource =  controller.FindPRForCanvass(globalInfo.user().Branch.Id);
+                    gridControl1.DataSource =  controller.FindPRForCanvass( branchComponent1.BranchId);
                 }
             }
             catch (Exception ex)

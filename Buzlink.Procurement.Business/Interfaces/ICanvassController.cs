@@ -8,9 +8,7 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    public interface ICanvassController : IValidateAndSaveEntity,
-        IFind<CanvassEntity>, 
-        IUpdateStatus<CanvassEntity>
+    public interface ICanvassController : IValidateAndSaveEntity 
     {
         string GetReference();
         IList<CanvassEntity> FindByStatus(string branchId, string status);

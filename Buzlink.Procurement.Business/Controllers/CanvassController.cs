@@ -49,7 +49,7 @@ namespace Buzlink.Procurement.Business
                 if (pr != null && pr.IsOpen==true)
                 {
                     pr.IsOpen = false;
-                    Transaction.ValidateAndSaveEntity(prController, pr);
+                    service.repository.Update(pr);
                 }
             }
             return main as T;

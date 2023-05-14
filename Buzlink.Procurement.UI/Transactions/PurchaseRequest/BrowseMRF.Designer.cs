@@ -60,11 +60,15 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
             this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.branchComponent1 = new Buzlink.Procurement.UI.Components.BranchComponent();
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.materialRequestEntityBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
+            this.panelControl1.SuspendLayout();
             this.SuspendLayout();
             // 
             // gridView2
@@ -135,10 +139,10 @@ namespace Buzlink.Procurement.UI
             gridLevelNode1.RelationName = "Items";
             this.gridControl1.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
             gridLevelNode1});
-            this.gridControl1.Location = new System.Drawing.Point(0, 52);
+            this.gridControl1.Location = new System.Drawing.Point(0, 103);
             this.gridControl1.MainView = this.gridView1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(902, 346);
+            this.gridControl1.Size = new System.Drawing.Size(902, 295);
             this.gridControl1.TabIndex = 24;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1,
@@ -356,12 +360,35 @@ namespace Buzlink.Procurement.UI
             this.treeListColumn2.Visible = true;
             this.treeListColumn2.VisibleIndex = 1;
             // 
+            // panelControl1
+            // 
+            this.panelControl1.Controls.Add(this.branchComponent1);
+            this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelControl1.Location = new System.Drawing.Point(0, 52);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(2);
+            this.panelControl1.Name = "panelControl1";
+            this.panelControl1.Size = new System.Drawing.Size(902, 51);
+            this.panelControl1.TabIndex = 30;
+            // 
+            // branchComponent1
+            // 
+            this.branchComponent1.BranchId = null;
+            this.branchComponent1.BranchName = null;
+            this.branchComponent1.Datasource = null;
+            this.branchComponent1.IsAll = false;
+            this.branchComponent1.Location = new System.Drawing.Point(12, 15);
+            this.branchComponent1.Name = "branchComponent1";
+            this.branchComponent1.ShowAllVisible = false;
+            this.branchComponent1.Size = new System.Drawing.Size(404, 20);
+            this.branchComponent1.TabIndex = 9;
+            // 
             // BrowseMRF
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(902, 416);
             this.Controls.Add(this.gridControl1);
+            this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
@@ -375,6 +402,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.materialRequestEntityBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
+            this.panelControl1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -410,5 +439,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Columns.GridColumn colTransDate;
         private DevExpress.XtraGrid.Columns.GridColumn colRemarks;
         private DevExpress.XtraGrid.Columns.GridColumn colStatus;
+        private DevExpress.XtraEditors.PanelControl panelControl1;
+        private Components.BranchComponent branchComponent1;
     }
 }

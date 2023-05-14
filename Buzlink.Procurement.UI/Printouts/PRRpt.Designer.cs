@@ -30,7 +30,6 @@ namespace Buzlink.Procurement.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.XtraReports.UI.XRSummary xrSummary1 = new DevExpress.XtraReports.UI.XRSummary();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.detailTable = new DevExpress.XtraReports.UI.XRTable();
             this.detailTableRow = new DevExpress.XtraReports.UI.XRTableRow();
@@ -41,6 +40,10 @@ namespace Buzlink.Procurement.UI
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.GroupHeader2 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.branchLabel = new DevExpress.XtraReports.UI.XRLabel();
+            this.address = new DevExpress.XtraReports.UI.XRLabel();
+            this.contact = new DevExpress.XtraReports.UI.XRLabel();
+            this.companyName = new DevExpress.XtraReports.UI.XRLabel();
             this.xrTable2 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow3 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell9 = new DevExpress.XtraReports.UI.XRTableCell();
@@ -61,10 +64,6 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell12 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell8 = new DevExpress.XtraReports.UI.XRTableCell();
             this.GroupFooter1 = new DevExpress.XtraReports.UI.GroupFooterBand();
-            this.totalTable = new DevExpress.XtraReports.UI.XRTable();
-            this.totalRow = new DevExpress.XtraReports.UI.XRTableRow();
-            this.totalCaption = new DevExpress.XtraReports.UI.XRTableCell();
-            this.total = new DevExpress.XtraReports.UI.XRTableCell();
             this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.headerTable = new DevExpress.XtraReports.UI.XRTable();
             this.headerTableRow = new DevExpress.XtraReports.UI.XRTableRow();
@@ -86,14 +85,9 @@ namespace Buzlink.Procurement.UI
             this.xrLabel2 = new DevExpress.XtraReports.UI.XRLabel();
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.branchLabel = new DevExpress.XtraReports.UI.XRLabel();
-            this.address = new DevExpress.XtraReports.UI.XRLabel();
-            this.contact = new DevExpress.XtraReports.UI.XRLabel();
-            this.companyName = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this.detailTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.totalTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.headerTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.objectDataSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();
@@ -227,6 +221,66 @@ namespace Buzlink.Procurement.UI
             this.GroupHeader2.StyleName = "baseControlStyle";
             this.GroupHeader2.StylePriority.UseBackColor = false;
             // 
+            // branchLabel
+            // 
+            this.branchLabel.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.branchLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.branchLabel.LocationFloat = new DevExpress.Utils.PointFloat(0F, 20F);
+            this.branchLabel.Name = "branchLabel";
+            this.branchLabel.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
+            this.branchLabel.SizeF = new System.Drawing.SizeF(308F, 7.999998F);
+            this.branchLabel.StylePriority.UseFont = false;
+            this.branchLabel.StylePriority.UseForeColor = false;
+            this.branchLabel.StylePriority.UsePadding = false;
+            this.branchLabel.StylePriority.UseTextAlignment = false;
+            this.branchLabel.Text = "Branch Name";
+            this.branchLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // address
+            // 
+            this.address.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.address.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.address.LocationFloat = new DevExpress.Utils.PointFloat(0F, 28F);
+            this.address.Name = "address";
+            this.address.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
+            this.address.SizeF = new System.Drawing.SizeF(308F, 8F);
+            this.address.StylePriority.UseFont = false;
+            this.address.StylePriority.UseForeColor = false;
+            this.address.StylePriority.UsePadding = false;
+            this.address.StylePriority.UseTextAlignment = false;
+            this.address.Text = "Address";
+            this.address.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // contact
+            // 
+            this.contact.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.contact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.contact.LocationFloat = new DevExpress.Utils.PointFloat(0F, 36F);
+            this.contact.Name = "contact";
+            this.contact.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
+            this.contact.SizeF = new System.Drawing.SizeF(308F, 8F);
+            this.contact.StylePriority.UseFont = false;
+            this.contact.StylePriority.UseForeColor = false;
+            this.contact.StylePriority.UsePadding = false;
+            this.contact.StylePriority.UseTextAlignment = false;
+            this.contact.Text = "+63 919 828 6617";
+            this.contact.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // companyName
+            // 
+            this.companyName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.companyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.companyName.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.companyName.Multiline = true;
+            this.companyName.Name = "companyName";
+            this.companyName.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.companyName.SizeF = new System.Drawing.SizeF(308F, 20F);
+            this.companyName.StylePriority.UseFont = false;
+            this.companyName.StylePriority.UseForeColor = false;
+            this.companyName.StylePriority.UseTextAlignment = false;
+            this.companyName.Text = "ABC COMPANY";
+            this.companyName.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
             // xrTable2
             // 
             this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 160F);
@@ -278,7 +332,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel14
             // 
-            this.xrLabel14.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xrLabel14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.xrLabel14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(0F, 48.00001F);
             this.xrLabel14.Name = "xrLabel14";
@@ -398,65 +452,11 @@ namespace Buzlink.Procurement.UI
             // 
             // GroupFooter1
             // 
-            this.GroupFooter1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.totalTable});
             this.GroupFooter1.GroupUnion = DevExpress.XtraReports.UI.GroupFooterUnion.WithLastDetail;
-            this.GroupFooter1.HeightF = 36.80848F;
+            this.GroupFooter1.HeightF = 5.780824F;
             this.GroupFooter1.KeepTogether = true;
             this.GroupFooter1.Name = "GroupFooter1";
             this.GroupFooter1.StyleName = "baseControlStyle";
-            // 
-            // totalTable
-            // 
-            this.totalTable.ForeColor = System.Drawing.Color.Black;
-            this.totalTable.LocationFloat = new DevExpress.Utils.PointFloat(183.1874F, 0F);
-            this.totalTable.Name = "totalTable";
-            this.totalTable.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
-            this.totalRow});
-            this.totalTable.SizeF = new System.Drawing.SizeF(465.6315F, 36.48938F);
-            this.totalTable.StylePriority.UseForeColor = false;
-            // 
-            // totalRow
-            // 
-            this.totalRow.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
-            this.totalCaption,
-            this.total});
-            this.totalRow.Name = "totalRow";
-            this.totalRow.Weight = 1.4D;
-            // 
-            // totalCaption
-            // 
-            this.totalCaption.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.totalCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.totalCaption.Name = "totalCaption";
-            this.totalCaption.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
-            this.totalCaption.StylePriority.UseFont = false;
-            this.totalCaption.StylePriority.UseForeColor = false;
-            this.totalCaption.StylePriority.UsePadding = false;
-            this.totalCaption.StylePriority.UseTextAlignment = false;
-            this.totalCaption.Text = "TOTAL AMOUNT";
-            this.totalCaption.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            this.totalCaption.Weight = 2.07927877455271D;
-            // 
-            // total
-            // 
-            this.total.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right) 
-            | DevExpress.XtraPrinting.BorderSide.Bottom)));
-            this.total.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Sum([Items].[Total])")});
-            this.total.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.total.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.total.Name = "total";
-            this.total.StylePriority.UseBorders = false;
-            this.total.StylePriority.UseFont = false;
-            this.total.StylePriority.UseForeColor = false;
-            this.total.StylePriority.UseTextAlignment = false;
-            xrSummary1.Running = DevExpress.XtraReports.UI.SummaryRunning.Report;
-            this.total.Summary = xrSummary1;
-            this.total.Text = "₱0.00";
-            this.total.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.total.TextFormatString = "{0:n2}";
-            this.total.Weight = 1.2357213008747456D;
             // 
             // GroupHeader1
             // 
@@ -708,66 +708,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.bindingSource1.DataSource = typeof(Buzlink.Procurement.Domain.PurchaseRequestEntity);
             // 
-            // branchLabel
-            // 
-            this.branchLabel.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.branchLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.branchLabel.LocationFloat = new DevExpress.Utils.PointFloat(0F, 20F);
-            this.branchLabel.Name = "branchLabel";
-            this.branchLabel.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
-            this.branchLabel.SizeF = new System.Drawing.SizeF(308F, 7.999998F);
-            this.branchLabel.StylePriority.UseFont = false;
-            this.branchLabel.StylePriority.UseForeColor = false;
-            this.branchLabel.StylePriority.UsePadding = false;
-            this.branchLabel.StylePriority.UseTextAlignment = false;
-            this.branchLabel.Text = "Branch Name";
-            this.branchLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // address
-            // 
-            this.address.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.address.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.address.LocationFloat = new DevExpress.Utils.PointFloat(0F, 28F);
-            this.address.Name = "address";
-            this.address.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
-            this.address.SizeF = new System.Drawing.SizeF(308F, 8F);
-            this.address.StylePriority.UseFont = false;
-            this.address.StylePriority.UseForeColor = false;
-            this.address.StylePriority.UsePadding = false;
-            this.address.StylePriority.UseTextAlignment = false;
-            this.address.Text = "Address";
-            this.address.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // contact
-            // 
-            this.contact.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.contact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.contact.LocationFloat = new DevExpress.Utils.PointFloat(0F, 36F);
-            this.contact.Name = "contact";
-            this.contact.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
-            this.contact.SizeF = new System.Drawing.SizeF(308F, 8F);
-            this.contact.StylePriority.UseFont = false;
-            this.contact.StylePriority.UseForeColor = false;
-            this.contact.StylePriority.UsePadding = false;
-            this.contact.StylePriority.UseTextAlignment = false;
-            this.contact.Text = "+63 919 828 6617";
-            this.contact.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // companyName
-            // 
-            this.companyName.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.companyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.companyName.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.companyName.Multiline = true;
-            this.companyName.Name = "companyName";
-            this.companyName.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.companyName.SizeF = new System.Drawing.SizeF(308F, 20F);
-            this.companyName.StylePriority.UseFont = false;
-            this.companyName.StylePriority.UseForeColor = false;
-            this.companyName.StylePriority.UseTextAlignment = false;
-            this.companyName.Text = "ABC COMPANY";
-            this.companyName.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            // 
             // PRRpt
             // 
             this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
@@ -795,7 +735,6 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.detailTable)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.totalTable)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.headerTable)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.objectDataSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();
@@ -814,10 +753,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraReports.UI.BottomMarginBand BottomMargin;
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader2;
         private DevExpress.XtraReports.UI.GroupFooterBand GroupFooter1;
-        private DevExpress.XtraReports.UI.XRTable totalTable;
-        private DevExpress.XtraReports.UI.XRTableRow totalRow;
-        private DevExpress.XtraReports.UI.XRTableCell totalCaption;
-        private DevExpress.XtraReports.UI.XRTableCell total;
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader1;
         private DevExpress.XtraReports.UI.XRTable headerTable;
         private DevExpress.XtraReports.UI.XRTableRow headerTableRow;

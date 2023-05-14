@@ -24,6 +24,7 @@ namespace Buzlink.Procurement.Business
             model.CompanyId = CompanyId;
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            if ( model.Items.Count==0  || model.Items.Sum(x => x.Qty)==0) throw new System.Exception("Nothing to save", null);
 
             if (model.Id == "") model.Reference = GetReference();
             model.User = DataManager.globalInfo.user.FullName;
@@ -39,34 +40,19 @@ namespace Buzlink.Procurement.Business
                 service.repository.Add(item);
                 counter += 1;
             }
-
             return main as T; 
         }
-        public IList<PurchaseRequestEntity> FindAll()
-        {
-            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
-        }
+      
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new PurchaseRequestEntity());
             var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(PurchaseRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
-
             var date = service.repository.GetServerDate();
             return $"PR{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
-        public IList<PurchaseRequestEntity> Where(string param, string order)
-        {
-            return service.repository.Where<PurchaseRequestEntity>(param, "", "");
-        }
-        public IList<PurchaseRequestEntity> FindAllActive()
-        {
-            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}!='Cancelled'", "", "");
-        }
-        public IList<PurchaseRequestEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<PurchaseRequestEntity>(skip, take, $"{nameof(PurchaseRequestEntity.Status)}!='Cancelled'", "", "");
-        }
+      
+         
         public PurchaseRequestEntity FindOne(string Id)
         {
             return service.repository.FindOne<PurchaseRequestEntity>(Id, "");
@@ -87,12 +73,16 @@ namespace Buzlink.Procurement.Business
 
         public List<PurchaseRequestEntity> FindPRForCanvass(string branchId)
         {
-            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)}='Approved' and {nameof(PurchaseRequestEntity.IsOpen)}='True'", "", "");
+            return service.repository.Where<PurchaseRequestEntity>($"{nameof(PurchaseRequestEntity.Status)} IN('Approved','Locked','Active') and {nameof(PurchaseRequestEntity.IsOpen)}='True'", "", "");
         }
-
         public List<PurchaseRequestDetailEntity> FindPRForCanvassDetail(string mainId)
         {
             return FindDetail(mainId).ToList();
+        }
+
+        public IList<PurchaseRequestEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<PurchaseRequestEntity>(page, take, param, "", order);
         }
     }
 }

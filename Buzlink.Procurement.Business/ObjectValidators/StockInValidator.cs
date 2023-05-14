@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Domain;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Domain;
 using FluentValidation;
 using System;
 using System.Collections.Generic;
@@ -38,7 +39,7 @@ namespace Buzlink.Procurement.Business
             });
 
             //Direct
-            When(e => e.type == 0 && DataManager.AppSettingsManager.GetAppSettingsValue( Common.Domain.APP_SETTING_GROUP.OTHER, Common.Domain.APP_SETTING_DESCRIPTION.STOCKIN_SUPPLIER), () => {
+            When(e => e.type == 0 && DataManager.AppSettingsManager.GetAppSettingsValue(AppSettingRole.OTHER_STOCKIN_SUPPLIER.GROUP ,AppSettingRole.OTHER_STOCKIN_SUPPLIER.DESCRIPTION), () => {
                  RuleFor(e => e.SupplierId)
                 .NotEmpty().WithMessage("Supplier is required")
                 .NotNull().WithMessage("Supplier is required");

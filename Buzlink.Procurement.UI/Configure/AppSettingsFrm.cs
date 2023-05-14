@@ -16,104 +16,70 @@ namespace Buzlink.Procurement.UI
     public partial class AppSettingsFrm : DevExpress.XtraEditors.XtraForm
     {
         private List<AppSettingsEntity > settings;
-        private List<AppSettingResult > results ;
-        public AppSettingsFrm(List<AppSettingsEntity > settings)
+        public AppSettingsFrm()
         {
-            InitializeComponent();
-            clear();
-            this.settings = settings;
+            InitializeComponent(); 
             setComponent();
         }
-        void clear()
-        {
-            settings = new List<AppSettingsEntity >();
-            settings.Add(new AppSettingsEntity ( APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.MRF, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.PR, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.CANVASS, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.PO, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.STOCKOUT, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.INVENTORY_ADJUSTMENT, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.STOCK_REQUEST, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.STOCK_TRANSFER, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.ITEM_MASTER, false));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.APPROVAL,  APP_SETTING_DESCRIPTION.SUPPLIER, false));
-
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.PR, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.CANVASS, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.PO, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.STOCKIN, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.STOCKOUT, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.RECEIVED_TRANSFER, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.STOCK_TRANSFER, true));
-            settings.Add(new AppSettingsEntity (APP_SETTING_GROUP.OTHER,  APP_SETTING_DESCRIPTION.STOCKIN_SUPPLIER , true));
-            setComponent();
-            results = new List<AppSettingResult>();
-        }
-        
         void setSettings()
         {
-          
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.MRF , approval_MRF.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.PR  , approval_PR.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.CANVASS , approval_Canvass.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.PO , approval_PO.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.STOCKOUT , approval_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.STOCK_REQUEST , approval_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.STOCK_TRANSFER , approval_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.ITEM_MASTER  , approval_ItemMaster.IsOn);
-            setValue(APP_SETTING_GROUP.APPROVAL, APP_SETTING_DESCRIPTION.SUPPLIER , approval_Supplier.IsOn);
+            settings = new List<AppSettingsEntity>();
+            setValue("APPROVAL", "MRF", approval_MRF.IsOn);
+            setValue("APPROVAL", "PR", approval_PR.IsOn);
+            setValue("APPROVAL", "CANVASS", approval_Canvass.IsOn);
+            setValue("APPROVAL", "PO", approval_PO.IsOn);
+            setValue("APPROVAL", "STOCKOUT", approval_Stockout.IsOn);
+            setValue("APPROVAL", "STOCK_REQUEST", approval_Stockout.IsOn);
+            setValue("APPROVAL", "STOCK_TRANSFER", approval_Stockout.IsOn);
+            setValue("APPROVAL", "ITEM_MASTER", approval_ItemMaster.IsOn);
+            setValue("APPROVAL", "SUPPLIER", approval_Supplier.IsOn);
 
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.PR, DirectEntry_PR.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY,  APP_SETTING_DESCRIPTION.CANVASS, DirectEntry_Canvass.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY, APP_SETTING_DESCRIPTION.PO, DirectEntry_PO.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY,  APP_SETTING_DESCRIPTION.STOCKIN, DirectEntry_Stockin.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY,  APP_SETTING_DESCRIPTION.STOCKOUT, DirectEntry_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY,  APP_SETTING_DESCRIPTION.STOCK_TRANSFER, DirectEntry_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.DIRECT_ENTRY,  APP_SETTING_DESCRIPTION.RECEIVED_TRANSFER, DirectEntry_Stockout.IsOn);
-            setValue(APP_SETTING_GROUP.OTHER, APP_SETTING_DESCRIPTION.STOCKIN_SUPPLIER, StockInSupplierRequired.IsOn);
+            setValue("DIRECT_ENTRY", "PR", DirectEntry_PR.IsOn);
+            setValue("DIRECT_ENTRY" , "CANVASS", DirectEntry_Canvass.IsOn);
+            setValue("DIRECT_ENTRY" , "PO", DirectEntry_PO.IsOn);
+            setValue("DIRECT_ENTRY" , "STOCKIN", DirectEntry_Stockin.IsOn);
+            setValue("DIRECT_ENTRY" , "STOCKOUT", DirectEntry_Stockout.IsOn);
+            setValue("DIRECT_ENTRY" , "STOCK_TRANSFER", DirectEntry_Stockout.IsOn);
+            setValue("DIRECT_ENTRY", "RECEIVED_TRANSFER", DirectEntry_Stockout.IsOn);
+            setValue("OTHER", "STOCKIN_SUPPLIER", StockInSupplierRequired.IsOn);
         }
-        void setValue(APP_SETTING_GROUP APP_SETTING_GROUP, APP_SETTING_DESCRIPTION description, bool value)
+        void setValue(string APP_SETTING_GROUP, string description, bool value)
         {
-            var data = results.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.ToString() && x.SETTING_DESCRIPTION == description.ToString());
-            if (data == null)
-            {
-                var item = new AppSettingsEntity() { SETTING_GROUP = APP_SETTING_GROUP, SETTING_DESCRIPTION = description, value = value };
-                settings.Add(item);
-            }
-            else
-            {
-                var item = settings.FirstOrDefault(x => x.Id == data.Id);
-                if (item == null) return;
-                item.value = value;
-            }
+            var item = new AppSettingsEntity() { SETTING_GROUP = APP_SETTING_GROUP, SETTING_DESCRIPTION = description, value = value };
+            item.CompanyId = globalInfo.user().Branch.CompanyId;
+            settings.Add(item);
         }
 
         void setComponent()
         {
             try
             {
-                approval_MRF.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP  ==   APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION ==  APP_SETTING_DESCRIPTION.MRF)?.value ?? false;
-                approval_PR.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION ==  APP_SETTING_DESCRIPTION.PR)?.value ?? false;
-                approval_Canvass.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.CANVASS)?.value ?? false;
-                approval_PO.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.PO)?.value ?? false;
-                approval_Stockout.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCKOUT)?.value ?? false;
-                approval_stockTransfer_request.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCK_REQUEST)?.value ?? false;
-                approval_stockTransfer.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCK_TRANSFER)?.value ?? false;
-                approval_ItemMaster.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL && x.SETTING_DESCRIPTION ==APP_SETTING_DESCRIPTION.ITEM_MASTER)?.value ?? false;
-                approval_Supplier.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.APPROVAL  && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.SUPPLIER)?.value ?? false;
-
-                DirectEntry_PR.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION ==  APP_SETTING_DESCRIPTION.PR)?.value ?? true;
-                DirectEntry_Canvass.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.CANVASS)?.value ?? true;
-                DirectEntry_PO.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.PO)?.value ?? true;
-                DirectEntry_Stockin.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCKIN)?.value ?? true;
-                DirectEntry_Stockout.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCKOUT)?.value ?? true;
-                Direct_StockTransfer.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.STOCK_TRANSFER)?.value ?? true;
-                direct_transferReceiving.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP == APP_SETTING_GROUP.DIRECT_ENTRY && x.SETTING_DESCRIPTION == APP_SETTING_DESCRIPTION.RECEIVED_TRANSFER)?.value ?? true;
-                StockInSupplierRequired.IsOn = settings.FirstOrDefault(x => x.SETTING_GROUP ==  APP_SETTING_GROUP.OTHER && x.SETTING_DESCRIPTION ==  APP_SETTING_DESCRIPTION.STOCKIN_SUPPLIER)?.value ?? true;
+                this.settings = globalInfo.AppSettings().ToList();
+                approval_MRF.IsOn = getValue("APPROVAL", "MRF"); 
+                approval_PR.IsOn = getValue("APPROVAL", "PR");  
+                approval_Canvass.IsOn = getValue("APPROVAL", "CANVASS"); 
+                approval_PO.IsOn = getValue("APPROVAL", "PO"); 
+                approval_Stockout.IsOn = getValue("APPROVAL", "STOCKOUT");    
+                approval_stockTransfer_request.IsOn = getValue("APPROVAL", "STOCK_REQUEST");  
+                approval_stockTransfer.IsOn = getValue("APPROVAL", "STOCK_TRANSFER");    
+                approval_ItemMaster.IsOn = getValue("APPROVAL", "ITEM_MASTER"); 
+                approval_Supplier.IsOn = getValue("APPROVAL", "SUPPLIER");   
+                DirectEntry_PR.IsOn = getValue("DIRECT_ENTRY", "PR");  
+                DirectEntry_Canvass.IsOn = getValue("DIRECT_ENTRY", "CANVASS"); 
+                DirectEntry_PO.IsOn = getValue("DIRECT_ENTRY", "PO");    
+                DirectEntry_Stockin.IsOn = getValue("DIRECT_ENTRY", "STOCKIN");   
+                DirectEntry_Stockout.IsOn = getValue("DIRECT_ENTRY", "STOCKOUT");   
+                Direct_StockTransfer.IsOn = getValue("DIRECT_ENTRY", "STOCK_TRANSFER");   
+                direct_transferReceiving.IsOn = getValue("DIRECT_ENTRY", "RECEIVED_TRANSFER");   
+                StockInSupplierRequired.IsOn = getValue("OTHER", "STOCKIN_SUPPLIER");   
             }
             catch (Exception ex)
             {
             }
+        }
+        bool getValue(string group,string description)
+        { 
+            return settings.Where(x => x.SETTING_GROUP == group && x.SETTING_DESCRIPTION == description).FirstOrDefault().value ;
         }
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -123,18 +89,15 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                
+                if (!Msg.ContinueSaving()) return;
                 using (var command = new UCommand())
                 {
-                    var schema = command.repository.GetSchema(new AppSettingsEntity());
-                    var data = command.repository.Datasource($"select Id,SETTING_GROUP,SETTING_DESCRIPTION from {schema}");
-                    results = data.ToList<AppSettingResult>();
                     setSettings();
                     var controller = new AppSettingsController(command);
                     Transaction.ValidateAndSaveEntities(controller, settings);
-                    command.Commit();
-                    DataManager.globalInfo.AppSettings = controller.FindAll(globalInfo.user().Branch.CompanyId);
+                    command.Commit(); 
                 }
+                DataManager.globalInfo.AppSettings = settings;
             }
             catch (Exception ex)
             {
@@ -145,10 +108,8 @@ namespace Buzlink.Procurement.UI
         {
             Save();
         }
-
         private void hyperlinkLabelControl1_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

@@ -41,6 +41,11 @@ namespace Buzlink.Procurement.UI
         {
             return YesNo("Are you sure to cancel this record?");
         }
+
+        public static bool ContinueLocking()
+        {
+            return YesNo("Are you sure to cancel you want  to lock this record?");
+        }
         public static bool ContinueActivating ()
         {
             return YesNo("Are you sure to activate this record?");
@@ -54,9 +59,9 @@ namespace Buzlink.Procurement.UI
         {
             return YesNo("Are you sure to delete this data?");
         }
-        public static bool  ContinueApproving(string status= "approve")
+        public static bool  ContinueApproving()
         {
-            return YesNo($"Are you sure you want to {status.Replace("d","").ToLower()} this transaction?");
+            return YesNo($"Are you sure you want to approve this transaction?");
         }
         public static bool ContinueDeclining()
         {

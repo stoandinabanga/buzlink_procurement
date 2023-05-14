@@ -22,6 +22,7 @@ namespace Buzlink.Procurement.UI
         private PurchaseRequestEntity model;
         private DynamicUoMRepoManager uomManager; 
         private BrowseMRF MRF_WINDOW;
+        private ENTRY_TYPE type;
         public CreatePR()
         {
             InitializeComponent();
@@ -31,7 +32,7 @@ namespace Buzlink.Procurement.UI
 
         }
      
-        public CreatePR(PurchaseRequestEntity model)
+        public CreatePR(PurchaseRequestEntity model,ENTRY_TYPE type)
         {
             try
             {
@@ -39,6 +40,9 @@ namespace Buzlink.Procurement.UI
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
                 clear();
+                this.type = type;
+                EnableControls();
+                branch.Enabled = false;
                 this.model = model;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
@@ -46,20 +50,12 @@ namespace Buzlink.Procurement.UI
                 Mrf.Text = model.MRFReference;
                 Remarks.Text = model.Remarks;
                 gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
-
-                preparedname.Text = model.PreparedBy;
-                preparedPosition.Text = model.PreparedPosition;
-                preparedDate.DateTime = model.PreparedDate;
-
-                approvername.EditValue = model.ApprovedById;
-                approverPosition.Text = model.ApprovedPosition;
-                approvedDate.DateTime = model.ApprovedDate;
-
-                if (model.Status == "Approved")
-                {
-                    approvername.Enabled = false;
-                    approverPosition.Enabled = false;
-                }
+                prepareComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
+                approvedComponent.setData(model.ApprovedBy, model.ApprovedPosition, model.ApprovedDate, model.ApprovedById);
+                var user = globalInfo.user();
+                if (type == ENTRY_TYPE.APPROVAL)
+                    approvedComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
+                
             }
             catch (Exception ex)
             {
@@ -73,7 +69,6 @@ namespace Buzlink.Procurement.UI
             colMRFQty.OptionsColumn.ReadOnly = locked;
             colMRFUoM.OptionsColumn.ReadOnly = locked;
             colUoM.OptionsColumn.ReadOnly =false;
-
             colItemCode.OptionsColumn.AllowEdit = !locked;
             colItemDescription.OptionsColumn.AllowEdit = !locked;
             colMRFQty.OptionsColumn.AllowEdit = !locked;
@@ -81,6 +76,49 @@ namespace Buzlink.Procurement.UI
             colUoM.OptionsColumn.AllowEdit = true;
             gridBand2.Visible = locked; 
             branch.ReadOnly = locked; 
+        }
+        void EnableControls()
+        {
+           
+            approvedComponent.Visible = type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.APPROVAL;
+            switch (type)
+            {
+                case ENTRY_TYPE.CREATE:
+                    mrfmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+ 
+                    break;
+                case ENTRY_TYPE.EDIT:
+                    mrfmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.VIEW:
+                    mrfmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                case ENTRY_TYPE.APPROVAL:
+                    mrfmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                default:
+                    break;
+            }
         }
         private void Frm_OnFindMRF(MaterialRequestEntity MRF )
         {
@@ -116,7 +154,6 @@ namespace Buzlink.Procurement.UI
             }
             bandedGridView1.RefreshData();
         }
-
         void BrowseMRF()
         {
             MRF_WINDOW = new BrowseMRF();
@@ -159,75 +196,55 @@ namespace Buzlink.Procurement.UI
         {
             save();
         }
-
         void save() {
             try
             {
                 bandedGridView1.EndEdit();
-
+                if (type == ENTRY_TYPE.APPROVAL || type == ENTRY_TYPE.VIEW) return;
                 if (!Msg.ContinueSaving()) return;
-
                 model.Reference = reference.Text;
                 model.TransDate = transDate.DateTime;
                 model.BranchId = (string)branch.EditValue;
                 model.Remarks = Remarks.Text;
-
+                
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
-                model.PreparedDate = preparedDate.DateTime;
+                model.PreparedDate = DateTime.Today;
                 model.PreparedById = globalInfo.user().Id;
-
-                if (approvername.ItemIndex > -1 && model.Status=="For Approval")
-                {
-                    model.ApprovedBy = approvername.Text;
-                    model.ApprovedPosition = approverPosition.Text;
-                    model.ApprovedDate = approvedDate.DateTime;
-                    model.ApprovedById = (string) approvername.EditValue;
-                }
 
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
                     if (command.Commit()) clear();
                 }
-
             }
             catch (Exception ex)
             {
                 Msg.Error(ex);
             }
         }
-
         void clear() {
+            type = ENTRY_TYPE.CREATE;
+            branch.Enabled = true;
+            EnableControls();
             model = new PurchaseRequestEntity();
             IsLock(false);
             gridControl1.DataSource = new BindingList<PurchaseRequestDetailEntity>(model.Items);
-            preparedDate.DateTime = DateTime.Today;
             branch.EditValue = "";
             Mrf.EditValue = "";
             reference.EditValue = generateReference();
             transDate.DateTime = DateTime.Today;
-            Remarks.Text = ""; 
-
-            preparedname.Text = globalInfo.user().FullName;
-            preparedPosition.Text = globalInfo.user().Position;
-            approvername.Properties.DataSource = globalInfo.user();
+            Remarks.Text = "";
+            var user = globalInfo.user();
+            prepareComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
             repoItemCode.DataSource =  globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
             branch.Properties.DataSource = globalInfo.user().Branches;
-            approvedDate.DateTime = DateTime.Today;
-            approvername.Enabled = true;
-            approverPosition.Enabled = true;
-
+            branch.EditValue = user.Branch.Id;
         }
-
         string generateReference() {
             return "PR23-00001";
         }
-
-      
-
-     
         private void Mrf_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             BrowseMRF(); 
@@ -236,7 +253,6 @@ namespace Buzlink.Procurement.UI
         {
             BrowseMRF();
         }
-
         private void bandedGridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
         {
             try
@@ -259,12 +275,10 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             clear();
         }
-
         private void CreatePR_Load(object sender, EventArgs e)
         {
 
@@ -284,7 +298,6 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void repoItemCode_EditValueChanged(object sender, EventArgs e)
         {
             try
@@ -300,44 +313,22 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void repositoryItemButtonEdit1_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             bandedGridView1.DeleteSelectedRows();
         }
-
-        private void bandedGridView1_FocusedColumnChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedColumnChangedEventArgs e)
-        {
-            //try
-            //{
-            //    if (e.FocusedColumn.FieldName == "ItemId")
-            //    {
-            //        var detail = bandedGridView1.GetFocusedRow() as PurchaseRequestDetailEntity;
-            //        if(detail!=null) detail.UoM ="";
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //}
-        }
-
-        private void approvername_EditValueChanged(object sender, EventArgs e)
-        {
-            try
-            {
-                var user = approvername.GetSelectedDataRow() as User;
-                approverPosition.Text = user?.Position;
-            }
-            catch (Exception ex)
-            {
-            }
-        }
-
-        void UpDateStatus()
+        void Approve()
         {
             if (model == null) return;
+            if (model.Status != "For Approval" && type != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+
             if (!Msg.ContinueApproving()) return;
             model.Status = "Approved";
+            model.IsOpen = false;
             model.ApprovedBy = globalInfo.user().FullName;
             model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;
@@ -348,46 +339,78 @@ namespace Buzlink.Procurement.UI
                 controller.UpdateStatus(model);
                 command.Commit();
             }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
-
-        void Approve()
-        {
-            if (model.Status != "For Approval")
-            {
-                Msg.Critical("Only for approval transaction can be approve");
-                return;
-            }
-            UpDateStatus();
-        }
-
-        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Approve();
-        }
-
         private void bandedGridView1_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
         {
             if (!gridBand2.Visible) return;
             GridView view = sender as GridView;
-            if (view.FocusedColumn == colQty)
+            var row = view.GetFocusedRow() as PurchaseRequestDetailEntity;
+            double current = double.Parse(e.Value.ToString());
+            if ((row.MRFQty <  current) && !string.IsNullOrWhiteSpace(model.MRFId))
             {
-                var row = view.GetFocusedRow() as PurchaseRequestDetailEntity;
-                if (row.Qty > row.MRFQty)
-                {
-                    e.ErrorText = "Qty cannot be greaterthan the requested quantity";
-                    e.Valid = false;
-                }
+                e.ErrorText = "Qty cannot be greaterthan the requested quantity";
+                e.Valid = false;
             }
+        }
+        void Decline()
+        {
+            if (model == null) return;
+            if (model.Status != "For Approval" && type != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+
+            if (!Msg.ContinueDeclining()) return;
+            var frmreason = new Reason();
+            var result = DisplayForms.ViewFormDialog(frmreason);
+            if (result != DialogResult.OK) return;
+
+            model.Status = "Declined";
+            model.Reason = frmreason.reason;
+            model.IsOpen = false;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user().Id;
+            using (var command = new UCommand())
+            {
+                var controller = new PurchaseRequestController(command);
+                controller.UpdateStatus(model);
+                command.Commit();
+            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
 
         private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-
+            Decline();
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            cancel();
+        }
+        void cancel()
+        {
+            if (model == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
+            {
+                model.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
+                command.Commit();
+            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
+        }
 
+        private void approvemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
         }
     }
 }

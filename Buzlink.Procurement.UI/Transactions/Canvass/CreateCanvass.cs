@@ -191,6 +191,7 @@ namespace Buzlink.Procurement.UI
             model.PreparedPosition = globalInfo.user().Position;
             model.PreparedDate = preparedDate.DateTime;
             model.PreparedById = globalInfo.user().Id;
+            
             foreach (var item in model.Items)
             {
                 item.PPU1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.PPU1;

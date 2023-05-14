@@ -9,16 +9,13 @@ using System.Threading.Tasks;
 namespace Buzlink.Procurement.Business
 {
     public interface  IMaterialRequestController : IValidateAndSaveEntity,
-        IFind<MaterialRequestEntity>,
+        IFindPage<MaterialRequestEntity>,
         IFindDetail<MaterialRequestDetailEntity>,
         IUpdateStatus<MaterialRequestEntity>
     {
         string GetReference();
         List<MaterialRequestEntity> FindByStatus(string branchId, string status);
-
         List<MaterialRequestEntity> FindForPRORStockOut (string branchId );
-        List<MaterialRequestDetailEntity> FindForPRORStockOutDetail (string mainId  );
-
-
+        List<MaterialRequestDetailEntity> FindForPRORStockOutDetail (string mainId);
     }
 }

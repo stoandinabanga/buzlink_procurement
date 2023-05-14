@@ -15,7 +15,6 @@ namespace Buzlink.Procurement.Business
             this.service = service;
             CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         } 
-
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         { 
             var model = entity as ItemTypeEntity;
@@ -39,11 +38,7 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.FindOne<ItemTypeEntity>(  Id, "");
         }
-
-        public IList<ItemTypeEntity> FindPage(string param, int skip, int take)
-        {
-            throw new System.NotImplementedException();
-        }
+         
 
         public IList<ItemTypeEntity> Where(string param, string order)
         {

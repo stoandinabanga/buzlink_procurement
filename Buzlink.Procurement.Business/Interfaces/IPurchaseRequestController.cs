@@ -8,10 +8,8 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    public interface IPurchaseRequestController : IValidateAndSaveEntity,
-        IFind<PurchaseRequestEntity>,
-        IFindDetail<PurchaseRequestDetailEntity>,
-        IUpdateStatus<PurchaseRequestEntity>
+    public interface IPurchaseRequestController : IValidateAndSaveEntity ,
+        IFindPage<PurchaseRequestEntity>
     {
         string GetReference();
          List<PurchaseRequestEntity> FindByStatus(string branchId, string status);
