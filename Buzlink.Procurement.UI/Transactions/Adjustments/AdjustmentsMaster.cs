@@ -43,6 +43,8 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            page = 0;
+            barHeaderItem1.Caption = ( page + 1).ToString();
             FindAll();
         }
 
@@ -52,12 +54,7 @@ namespace Buzlink.Procurement.UI
             {
                 var branchId = checkEdit1.Checked || string.IsNullOrWhiteSpace(branch.EditValue.ToString()) ? "%" : branch.EditValue.ToString();
                 var data = new StockAdjustmentController(command).FindPage(page,take, branchId);
-                gridControl2.DataSource = data;
-                if (bandedGridView1.RowCount < take)
-                {
-                    page -= take;
-                    barHeaderItem1.Caption = (int.Parse(barHeaderItem1.Caption) - 1).ToString();
-                }
+                gridControl2.DataSource = data; 
             }
         }
 
@@ -89,19 +86,17 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             page -= take;
-            barHeaderItem1.Caption =  ((int)(page / take) + 1).ToString();
-            if (page < 0) {
-                page = 0;
-                barHeaderItem1.Caption = "1";
-            }
+            if (page <= 0) page = 0;
+            barHeaderItem1.Caption = (page + 1).ToString();
             FindAll();
         }
 
         private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             page += take;
-            barHeaderItem1.Caption = (int.Parse(barHeaderItem1.Caption) + 1).ToString();
             FindAll();
+            if (bandedGridView1.RowCount < take) page -= take;
+            barHeaderItem1.Caption = (page + 1).ToString();
         }
     }
 }

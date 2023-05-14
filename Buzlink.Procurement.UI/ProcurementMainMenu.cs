@@ -65,16 +65,17 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!success ||  user==null) Application.Exit(new CancelEventArgs(false));
-                ProcurementModelCreators.CreateEntities(globalInfo.ProcurementContext());
-                AuthModelCreators.CreateEntities(globalInfo.CommonContext());
-                ProcurementDataSeeder.Seed(globalInfo.ProcurementContext());
-                new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
-                new AuthDataManager().InitializedAll(globalInfo.CommonContext());
-                userlabel.Caption = user?.FullName ?? "";
-                branchLabel.Caption = user?.Branch?.Description;
-                login.Hide();
-                DisplayForms.ViewForm(new TileMenu());
-
+                else
+                {
+                    ProcurementModelCreators.CreateEntities(globalInfo.ProcurementContext());
+                    AuthModelCreators.CreateEntities(globalInfo.CommonContext());
+                    ProcurementDataSeeder.Seed(globalInfo.ProcurementContext());
+                    new ProcurementDataManager().InitializedAll(globalInfo.ProcurementContext());
+                    new AuthDataManager().InitializedAll(globalInfo.CommonContext());
+                    userlabel.Caption = user?.FullName ?? "";
+                    branchLabel.Caption = user?.Branch?.Description;
+                    login.Hide();
+                }
             }
             catch (Exception ex)
             {
@@ -89,11 +90,10 @@ namespace Buzlink.Procurement.UI
             {
                 new TaskRunnder(handler).Looper();
             });
-
             login = new Login();
             login.OnLogin += Login_OnLogin;
-            DisplayForms.ViewFormDialog(login); 
-
+            DisplayForms.ViewFormDialog(login);
+            DisplayForms.ViewForm(new TileMenu());
         }
 
         private void ProcurementMainMenu_FormClosing(object sender, FormClosingEventArgs e)
@@ -103,7 +103,6 @@ namespace Buzlink.Procurement.UI
             Properties.Settings.Default.Save();
         }
          
-
 
         private void barButtonItem6_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -232,13 +231,8 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem9_ItemClick(object sender, ItemClickEventArgs e)
         {
-            using (var command=new UCommand())
-            {
-                var controller = new AppSettingsController(command);
-                var appsettings = controller.FindAll(globalInfo.user().Branch.CompanyId).ToList();
-                var frm = new  AppSettingsFrm(appsettings);
-                DisplayForms.ViewForm(frm);
-            }
+            var frm = new AppSettingsFrm();
+            DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem26_ItemClick(object sender, ItemClickEventArgs e)
@@ -356,6 +350,11 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new StockOutMaster(STOCKOUTTYPE.RETURNTOSUPPLIER);
             DisplayForms.ViewForm(frm);
+        }
+
+        private void barButtonItem44_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new SignatoryMaster());
         }
     }
 }

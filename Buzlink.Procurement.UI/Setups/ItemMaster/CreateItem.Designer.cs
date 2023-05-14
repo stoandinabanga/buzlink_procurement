@@ -111,6 +111,7 @@ namespace Buzlink.Procurement.UI
             this.colItemId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colQty = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colUoM = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
@@ -532,7 +533,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(64, 77);
+            this.labelControl1.Location = new System.Drawing.Point(64, 81);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(34, 13);
             this.labelControl1.TabIndex = 5;
@@ -783,6 +784,7 @@ namespace Buzlink.Procurement.UI
             this.colItemId,
             this.colQty,
             this.colUoM,
+            this.gridColumn2,
             this.gridColumn1});
             this.gridView1.GridControl = this.gridControl1;
             this.gridView1.Name = "gridView1";
@@ -841,6 +843,16 @@ namespace Buzlink.Procurement.UI
             this.colUoM.VisibleIndex = 3;
             this.colUoM.Width = 127;
             // 
+            // gridColumn2
+            // 
+            this.gridColumn2.Caption = "Cost";
+            this.gridColumn2.DisplayFormat.FormatString = "{0:n2}";
+            this.gridColumn2.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gridColumn2.FieldName = "Cost";
+            this.gridColumn2.Name = "gridColumn2";
+            this.gridColumn2.Visible = true;
+            this.gridColumn2.VisibleIndex = 4;
+            // 
             // gridColumn1
             // 
             this.gridColumn1.AppearanceHeader.Options.UseTextOptions = true;
@@ -850,7 +862,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.MaxWidth = 20;
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
-            this.gridColumn1.VisibleIndex = 4;
+            this.gridColumn1.VisibleIndex = 5;
             this.gridColumn1.Width = 20;
             // 
             // repositoryItemButtonEdit1
@@ -1003,5 +1015,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.CheckEdit autoDeduct;
         private DevExpress.XtraEditors.ComboBoxEdit gs;
         private DevExpress.XtraEditors.LabelControl labelControl12;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn2;
     }
 }

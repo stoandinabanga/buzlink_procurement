@@ -58,6 +58,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrder\PurchaseOrderEntity.cs" />
     <Compile Include="PurchaseRequestEntity.cs" />
+    <Compile Include="SignatoryEntity.cs" />
     <Compile Include="SupplierEntity.cs" />
   </ItemGroup>
   <ItemGroup>

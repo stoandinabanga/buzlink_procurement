@@ -435,5 +435,10 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
+
+        private void CreatePurchaseOrder_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

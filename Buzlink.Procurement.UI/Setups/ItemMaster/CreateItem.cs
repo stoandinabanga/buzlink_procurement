@@ -113,6 +113,8 @@ namespace Buzlink.Procurement.UI
             code.Text = model.Code;
             description.Text = model.Description;
             generic.Text = model.Generic;
+            shortName.Text = model.Generic;
+            storage.Text = model.Generic;
             //classTree.EditValue = model.ClassId;
             //typeLookup.EditValue = model.Type;
             withexpr.Checked = model.WithExpiry;
@@ -120,6 +122,10 @@ namespace Buzlink.Procurement.UI
             UoM.EditValue = model.UoM;
             UoM.Enabled = true;
             UoM.ReadOnly = false;
+            description.Focus();
+            reorderPoint.Value = 0;
+            cost.Value = 0;
+            gs.Text = "Goods";
             //serrialOption.Checked = false;
             InitializedData();
         }
@@ -162,7 +168,7 @@ namespace Buzlink.Procurement.UI
                     repoItemDescription.DataSource = items;
 
                 }
-                typeLookup.ItemIndex = 2; 
+                typeLookup.ItemIndex =0; 
             }
             catch (Exception ex)
             {
@@ -205,6 +211,7 @@ namespace Buzlink.Procurement.UI
                 detail.ItemCode = repo.Code;
                 detail.ItemDescription = repo.Description;
                 detail.Unit = repo.UoM;
+                detail.Cost = repo.Cost;
             }
             catch (Exception ex)
             {
@@ -221,6 +228,7 @@ namespace Buzlink.Procurement.UI
                 detail.ItemCode = repo.Code;
                 detail.ItemDescription = repo.Description;
                 detail.Unit = repo.UoM;
+                detail.Cost = repo.Cost;
             }
             catch (Exception ex)
             {

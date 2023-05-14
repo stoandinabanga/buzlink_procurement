@@ -5,12 +5,10 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-   public class InventoryController : IInventoryController<InventoryEntity>
+    public class InventoryController : IInventoryController<InventoryEntity>
     {
         private string CompanyId;
         private IUnitofWork service;
@@ -43,27 +41,67 @@ namespace Buzlink.Procurement.Business
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model=entity as InventoryEntity ;
+           
+            var model =entity as InventoryEntity ;
             model.CompanyId = CompanyId;
             model.BranchName = DataManager.globalInfo.CompanyBranches.FirstOrDefault(x => x.Id == model.BranchId)?.Description ?? "";
             var res = new InventoryValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
-            var main = service.repository.AddOrUpdate(entity);
-           
+            
+            var main = service.repository.AddOrUpdate(model);
             service.repository.Delete<InventoryDetailEntity>($"{nameof(InventoryDetailEntity.MainId)}='{model.Id}'");
             var counter = 0;
             foreach (var item in model.Items)
             {
                 item.MainId = main.Id;
-                item.TransDate = model.TransDate;
-                item.Reference = model.Reference;
-                item.Type = model.Type;
+                item.TransDate = main.TransDate;
+                item.Reference = main.Reference;
+                item.Type = main.Type;
                 item.sorting = counter;
                 service.repository.Add(item);
+                if (model.Type == "Sales") saveInventoryComponents(item, main,ref counter);
                 counter += 1;
             }
-            return main;
+            return main as T;
+        }
 
+        void saveInventoryComponents(InventoryDetailEntity item,InventoryEntity main,ref int counter)
+        {
+            var itemController = new ItemMasterController(service);
+            var packingController = new PackingController(service);
+            var components = itemController.GetComponents(item.ItemId);
+
+            foreach (var component in components)
+            {
+                counter += 1;
+                var ItemInfo = itemController.FindOne(component.ItemId);
+                if (ItemInfo == null) continue;
+                var packings = packingController.FindDetail(ItemInfo.Id);
+                if (packings.Count == 0) continue;
+                var currentPacking = packings.Where(x => x.UoM == component.Unit).FirstOrDefault();
+                if (currentPacking == null) continue;
+                var UoMBase = packings.FirstOrDefault(x => x.isBase == true);
+                if (UoMBase == null) continue;
+
+                var invItem = new InventoryDetailEntity();
+                invItem.MainId = main.Id;
+                invItem.TransDate = main.TransDate;
+                invItem.Reference = main.Reference;
+                invItem.Type = main.Type;
+                invItem.ItemId = component.ItemId;
+                invItem.ItemCode = ItemInfo.Code;
+                invItem.ItemName = ItemInfo.Description;
+                invItem.Price = component.Cost;
+                invItem.Qty = component.Qty * item.Qty * -1;
+                invItem.UoM = component.Unit;
+                invItem.Total = component.Cost * (decimal)item.Qty;
+                invItem.Converted = UnitConverter.ToBase(invItem.Qty, currentPacking.Qty);
+                invItem.ConversionFactor = currentPacking.Qty;
+                invItem.BaseUoM = UoMBase.UoM;
+                invItem.Status = main.Status;
+                invItem.sorting = counter;
+                service.repository.Add(invItem);
+            }
         }
 
         public double GetCurrentInventory(string ItemId)

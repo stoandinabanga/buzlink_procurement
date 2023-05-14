@@ -53,6 +53,12 @@ namespace Buzlink.Procurement.Business
             if (model == null) return;
             model.Components = new BindingList<ItemMasterComponentEntity>(service.repository.Where<ItemMasterComponentEntity>($"{nameof(ItemMasterComponentEntity.MainItemId)}='{model.Id}'", "", ""));
         }
+
+        public  List<ItemMasterComponentEntity> GetComponents(string ItemId)
+        {
+             return new List<ItemMasterComponentEntity>(service.repository.Where<ItemMasterComponentEntity>($"{nameof(ItemMasterComponentEntity.MainItemId)}='{ItemId}'", "", ""));
+        }
+
         public ItemMasterEntity FindOne(string Id)
         {
             return service.repository.FindOne<ItemMasterEntity>(Id, "");

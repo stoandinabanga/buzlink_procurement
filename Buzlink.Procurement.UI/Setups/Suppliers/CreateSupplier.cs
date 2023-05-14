@@ -121,9 +121,14 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            try
+            cancel();
+        }
+
+        void cancel()
+        {
+ try
             {
-                if (!Msg.ContinueDeleting()) return;
+                if (!Msg.ContinueCancelling()) return;
                 using (var command = new UCommand())
                 {
                     var controller = new SupplierController(command);
@@ -136,7 +141,6 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void CreateSupplier_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)

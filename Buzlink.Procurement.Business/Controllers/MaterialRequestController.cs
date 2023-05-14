@@ -24,6 +24,7 @@ namespace Buzlink.Procurement.Business
             model.CompanyId = CompanyId;
             var res = new MaterialRequestValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+            if ( model.Items.Count==0) throw new System.Exception("Nothing to save", null);
 
             if (model.Id == "") model.Reference = GetReference();
             model.User = DataManager.globalInfo.user.FullName;
@@ -40,11 +41,6 @@ namespace Buzlink.Procurement.Business
                 counter += 1;
             }
             return main   as T;
-        }
-
-        public IList<MaterialRequestEntity> FindAll()
-        {
-            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.CompanyId)}='{CompanyId}'","", "cat desc");
         }
  
         /// <summary>
@@ -65,22 +61,7 @@ namespace Buzlink.Procurement.Business
 
             var date = service.repository.GetServerDate();
             return $"MRF{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
-        }
-
-        public IList<MaterialRequestEntity> Where(string param, string order)
-        {
-            return service.repository.Where<MaterialRequestEntity>(param, "", "");
-        }
-
-        public IList<MaterialRequestEntity> FindAllActive()
-        {
-            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.Status)}!='Cancelled'", "", "");
-        }
-
-        public IList<MaterialRequestEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<MaterialRequestEntity>(skip,take, $"{nameof(MaterialRequestEntity.Status)}!='Cancelled'","","");
-        }
+        } 
 
         public MaterialRequestEntity FindOne(string Id)
         {
@@ -104,13 +85,16 @@ namespace Buzlink.Procurement.Business
 
         public List<MaterialRequestEntity> FindForPRORStockOut(string branchId)
         {
-            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.BranchId)}='{branchId}' and {nameof(MaterialRequestEntity.IsOpen)}='True' and status!='Cancelled'", "", "");
+            return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.BranchId)}='{branchId}' and {nameof(MaterialRequestEntity.IsOpen)}='True' and status IN('Approved','Locked','Active')", "", "");
         }
-
         public List<MaterialRequestDetailEntity> FindForPRORStockOutDetail(string mainId)
         {
             var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{DataManager.globalInfo.user.Branch.CompanyId}','{mainId}')");
             return data.ToList<MaterialRequestDetailEntity>();
+        }
+        public IList<MaterialRequestEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<MaterialRequestEntity>(page, take, param, "", order);
         }
     }
 }

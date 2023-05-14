@@ -174,7 +174,7 @@ namespace Buzlink.Procurement.UI
             // 
             // barButtonItem5
             // 
-            this.barButtonItem5.Caption = "Delete";
+            this.barButtonItem5.Caption = "Cancel";
             this.barButtonItem5.Id = 4;
             this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
             this.barButtonItem5.Name = "barButtonItem5";
@@ -186,31 +186,35 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(581, 28);
+            this.barDockControlTop.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.barDockControlTop.Size = new System.Drawing.Size(1162, 54);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 472);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 908);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(581, 0);
+            this.barDockControlBottom.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.barDockControlBottom.Size = new System.Drawing.Size(1162, 0);
             // 
             // barDockControlLeft
             // 
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 54);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 444);
+            this.barDockControlLeft.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 854);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(581, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(1162, 54);
             this.barDockControlRight.Manager = this.barManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 444);
+            this.barDockControlRight.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 854);
             // 
             // barButtonItem2
             // 
@@ -285,56 +289,63 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.businessName);
             this.panelControl1.Controls.Add(this.code);
             this.panelControl1.Controls.Add(this.tradename);
-            this.panelControl1.Location = new System.Drawing.Point(34, 72);
+            this.panelControl1.Location = new System.Drawing.Point(68, 138);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(480, 127);
+            this.panelControl1.Size = new System.Drawing.Size(960, 244);
             this.panelControl1.TabIndex = 12;
             // 
             // label1
             // 
-            this.label1.Location = new System.Drawing.Point(34, 82);
+            this.label1.Location = new System.Drawing.Point(68, 158);
+            this.label1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(71, 13);
+            this.label1.Size = new System.Drawing.Size(141, 25);
             this.label1.TabIndex = 5;
             this.label1.Text = "Business Name";
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(34, 24);
+            this.labelControl2.Location = new System.Drawing.Point(68, 46);
+            this.labelControl2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(25, 13);
+            this.labelControl2.Size = new System.Drawing.Size(47, 25);
             this.labelControl2.TabIndex = 5;
             this.labelControl2.Text = "Code";
             // 
             // labelControl3
             // 
-            this.labelControl3.Location = new System.Drawing.Point(34, 54);
+            this.labelControl3.Location = new System.Drawing.Point(68, 104);
+            this.labelControl3.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(58, 13);
+            this.labelControl3.Size = new System.Drawing.Size(115, 25);
             this.labelControl3.TabIndex = 5;
             this.labelControl3.Text = "Trade Name";
             // 
             // businessName
             // 
-            this.businessName.Location = new System.Drawing.Point(133, 79);
+            this.businessName.Location = new System.Drawing.Point(266, 152);
+            this.businessName.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.businessName.Name = "businessName";
-            this.businessName.Size = new System.Drawing.Size(324, 20);
+            this.businessName.Size = new System.Drawing.Size(648, 40);
             this.businessName.TabIndex = 0;
             // 
             // code
             // 
-            this.code.Location = new System.Drawing.Point(133, 21);
+            this.code.Location = new System.Drawing.Point(266, 40);
+            this.code.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.code.Name = "code";
             this.code.Properties.ReadOnly = true;
             this.code.Properties.UseReadOnlyAppearance = false;
-            this.code.Size = new System.Drawing.Size(324, 20);
+            this.code.Size = new System.Drawing.Size(648, 40);
             this.code.TabIndex = 0;
             // 
             // tradename
             // 
-            this.tradename.Location = new System.Drawing.Point(133, 51);
+            this.tradename.Location = new System.Drawing.Point(266, 98);
+            this.tradename.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.tradename.Name = "tradename";
-            this.tradename.Size = new System.Drawing.Size(324, 20);
+            this.tradename.Size = new System.Drawing.Size(648, 40);
             this.tradename.TabIndex = 0;
             conditionValidationRule1.ConditionOperator = DevExpress.XtraEditors.DXErrorProvider.ConditionOperator.NotEquals;
             conditionValidationRule1.ErrorText = "Trade Name is required";
@@ -345,7 +356,8 @@ namespace Buzlink.Procurement.UI
             // vatType
             // 
             this.vatType.EditValue = "VAT";
-            this.vatType.Location = new System.Drawing.Point(132, 13);
+            this.vatType.Location = new System.Drawing.Point(264, 25);
+            this.vatType.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.vatType.MenuManager = this.barManager1;
             this.vatType.Name = "vatType";
             this.vatType.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -353,13 +365,14 @@ namespace Buzlink.Procurement.UI
             this.vatType.Properties.Items.AddRange(new object[] {
             "VAT",
             "NON-VAT"});
-            this.vatType.Size = new System.Drawing.Size(100, 20);
+            this.vatType.Size = new System.Drawing.Size(200, 40);
             this.vatType.TabIndex = 9;
             // 
             // termType
             // 
             this.termType.EditValue = "In-Days";
-            this.termType.Location = new System.Drawing.Point(132, 25);
+            this.termType.Location = new System.Drawing.Point(264, 48);
+            this.termType.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.termType.MenuManager = this.barManager1;
             this.termType.Name = "termType";
             this.termType.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -367,7 +380,7 @@ namespace Buzlink.Procurement.UI
             this.termType.Properties.Items.AddRange(new object[] {
             "COD",
             "In-Days"});
-            this.termType.Size = new System.Drawing.Size(128, 20);
+            this.termType.Size = new System.Drawing.Size(256, 40);
             this.termType.TabIndex = 5;
             // 
             // TermDays
@@ -377,11 +390,12 @@ namespace Buzlink.Procurement.UI
             0,
             0,
             0});
-            this.TermDays.Location = new System.Drawing.Point(266, 25);
+            this.TermDays.Location = new System.Drawing.Point(532, 48);
+            this.TermDays.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.TermDays.Name = "TermDays";
             this.TermDays.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.TermDays.Size = new System.Drawing.Size(131, 20);
+            this.TermDays.Size = new System.Drawing.Size(262, 40);
             this.TermDays.TabIndex = 6;
             // 
             // vatPercent
@@ -391,13 +405,14 @@ namespace Buzlink.Procurement.UI
             0,
             0,
             0});
-            this.vatPercent.Location = new System.Drawing.Point(301, 13);
+            this.vatPercent.Location = new System.Drawing.Point(602, 25);
+            this.vatPercent.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.vatPercent.Name = "vatPercent";
             this.vatPercent.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.vatPercent.Properties.Mask.EditMask = "n2";
             this.vatPercent.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.vatPercent.Size = new System.Drawing.Size(113, 20);
+            this.vatPercent.Size = new System.Drawing.Size(226, 40);
             this.vatPercent.TabIndex = 10;
             // 
             // CredtiLimit
@@ -407,174 +422,195 @@ namespace Buzlink.Procurement.UI
             0,
             0,
             0});
-            this.CredtiLimit.Location = new System.Drawing.Point(132, 52);
+            this.CredtiLimit.Location = new System.Drawing.Point(264, 100);
+            this.CredtiLimit.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.CredtiLimit.MenuManager = this.barManager1;
             this.CredtiLimit.Name = "CredtiLimit";
             this.CredtiLimit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.CredtiLimit.Properties.Mask.EditMask = "n2";
             this.CredtiLimit.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.CredtiLimit.Size = new System.Drawing.Size(128, 20);
+            this.CredtiLimit.Size = new System.Drawing.Size(256, 40);
             this.CredtiLimit.TabIndex = 7;
             // 
             // address
             // 
-            this.address.Location = new System.Drawing.Point(18, 44);
+            this.address.Location = new System.Drawing.Point(36, 85);
+            this.address.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.address.MenuManager = this.barManager1;
             this.address.Name = "address";
-            this.address.Size = new System.Drawing.Size(438, 90);
+            this.address.Size = new System.Drawing.Size(876, 173);
             this.address.TabIndex = 14;
             // 
             // accredited
             // 
-            this.accredited.Location = new System.Drawing.Point(132, 82);
+            this.accredited.Location = new System.Drawing.Point(264, 158);
+            this.accredited.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.accredited.MenuManager = this.barManager1;
             this.accredited.Name = "accredited";
             this.accredited.Properties.Caption = "Accredited";
             this.accredited.Properties.RadioGroupIndex = 0;
-            this.accredited.Size = new System.Drawing.Size(98, 20);
+            this.accredited.Size = new System.Drawing.Size(196, 40);
             this.accredited.TabIndex = 8;
             this.accredited.TabStop = false;
             // 
             // labelControl7
             // 
-            this.labelControl7.Location = new System.Drawing.Point(33, 93);
+            this.labelControl7.Location = new System.Drawing.Point(66, 179);
+            this.labelControl7.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl7.Name = "labelControl7";
-            this.labelControl7.Size = new System.Drawing.Size(35, 13);
+            this.labelControl7.Size = new System.Drawing.Size(66, 25);
             this.labelControl7.TabIndex = 5;
             this.labelControl7.Text = "2303 #";
             // 
             // labelControl6
             // 
-            this.labelControl6.Location = new System.Drawing.Point(33, 68);
+            this.labelControl6.Location = new System.Drawing.Point(66, 131);
+            this.labelControl6.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl6.Name = "labelControl6";
-            this.labelControl6.Size = new System.Drawing.Size(45, 13);
+            this.labelControl6.Size = new System.Drawing.Size(86, 25);
             this.labelControl6.TabIndex = 5;
             this.labelControl6.Text = "SEC Reg.";
             // 
             // labelControl10
             // 
-            this.labelControl10.Location = new System.Drawing.Point(33, 30);
+            this.labelControl10.Location = new System.Drawing.Point(66, 58);
+            this.labelControl10.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl10.Name = "labelControl10";
-            this.labelControl10.Size = new System.Drawing.Size(24, 13);
+            this.labelControl10.Size = new System.Drawing.Size(49, 25);
             this.labelControl10.TabIndex = 5;
             this.labelControl10.Text = "Term";
             // 
             // labelControl13
             // 
-            this.labelControl13.Location = new System.Drawing.Point(33, 84);
+            this.labelControl13.Location = new System.Drawing.Point(66, 162);
+            this.labelControl13.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl13.Name = "labelControl13";
-            this.labelControl13.Size = new System.Drawing.Size(63, 13);
+            this.labelControl13.Size = new System.Drawing.Size(122, 25);
             this.labelControl13.TabIndex = 5;
             this.labelControl13.Text = "Accreditation";
             // 
             // labelControl9
             // 
-            this.labelControl9.Location = new System.Drawing.Point(33, 56);
+            this.labelControl9.Location = new System.Drawing.Point(66, 108);
+            this.labelControl9.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl9.Name = "labelControl9";
-            this.labelControl9.Size = new System.Drawing.Size(53, 13);
+            this.labelControl9.Size = new System.Drawing.Size(108, 25);
             this.labelControl9.TabIndex = 5;
             this.labelControl9.Text = "Credit Limit";
             // 
             // labelControl11
             // 
-            this.labelControl11.Location = new System.Drawing.Point(33, 94);
+            this.labelControl11.Location = new System.Drawing.Point(66, 181);
+            this.labelControl11.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl11.Name = "labelControl11";
-            this.labelControl11.Size = new System.Drawing.Size(24, 13);
+            this.labelControl11.Size = new System.Drawing.Size(51, 25);
             this.labelControl11.TabIndex = 5;
             this.labelControl11.Text = "Email";
             // 
             // labelControl12
             // 
-            this.labelControl12.Location = new System.Drawing.Point(33, 36);
+            this.labelControl12.Location = new System.Drawing.Point(66, 69);
+            this.labelControl12.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl12.Name = "labelControl12";
-            this.labelControl12.Size = new System.Drawing.Size(68, 13);
+            this.labelControl12.Size = new System.Drawing.Size(132, 25);
             this.labelControl12.TabIndex = 5;
             this.labelControl12.Text = "Contact Name";
             // 
             // labelControl5
             // 
-            this.labelControl5.Location = new System.Drawing.Point(33, 64);
+            this.labelControl5.Location = new System.Drawing.Point(66, 123);
+            this.labelControl5.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl5.Name = "labelControl5";
-            this.labelControl5.Size = new System.Drawing.Size(49, 13);
+            this.labelControl5.Size = new System.Drawing.Size(93, 25);
             this.labelControl5.TabIndex = 5;
             this.labelControl5.Text = "Contact #";
             // 
             // labelControl15
             // 
-            this.labelControl15.Location = new System.Drawing.Point(249, 16);
+            this.labelControl15.Location = new System.Drawing.Point(498, 31);
+            this.labelControl15.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl15.Name = "labelControl15";
-            this.labelControl15.Size = new System.Drawing.Size(33, 13);
+            this.labelControl15.Size = new System.Drawing.Size(66, 25);
             this.labelControl15.TabIndex = 5;
             this.labelControl15.Text = "VAT %";
             // 
             // labelControl14
             // 
-            this.labelControl14.Location = new System.Drawing.Point(33, 16);
+            this.labelControl14.Location = new System.Drawing.Point(66, 31);
+            this.labelControl14.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl14.Name = "labelControl14";
-            this.labelControl14.Size = new System.Drawing.Size(43, 13);
+            this.labelControl14.Size = new System.Drawing.Size(86, 25);
             this.labelControl14.TabIndex = 5;
             this.labelControl14.Text = "VATABLE";
             // 
             // labelControl8
             // 
-            this.labelControl8.Location = new System.Drawing.Point(33, 44);
+            this.labelControl8.Location = new System.Drawing.Point(66, 85);
+            this.labelControl8.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl8.Name = "labelControl8";
-            this.labelControl8.Size = new System.Drawing.Size(17, 13);
+            this.labelControl8.Size = new System.Drawing.Size(34, 25);
             this.labelControl8.TabIndex = 5;
             this.labelControl8.Text = "TIN";
             // 
             // Reg2303
             // 
-            this.Reg2303.Location = new System.Drawing.Point(132, 91);
+            this.Reg2303.Location = new System.Drawing.Point(264, 175);
+            this.Reg2303.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.Reg2303.Name = "Reg2303";
-            this.Reg2303.Size = new System.Drawing.Size(282, 20);
+            this.Reg2303.Size = new System.Drawing.Size(564, 40);
             this.Reg2303.TabIndex = 13;
             // 
             // SEC
             // 
-            this.SEC.Location = new System.Drawing.Point(132, 65);
+            this.SEC.Location = new System.Drawing.Point(264, 125);
+            this.SEC.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.SEC.Name = "SEC";
-            this.SEC.Size = new System.Drawing.Size(282, 20);
+            this.SEC.Size = new System.Drawing.Size(564, 40);
             this.SEC.TabIndex = 12;
             // 
             // email
             // 
-            this.email.Location = new System.Drawing.Point(132, 87);
+            this.email.Location = new System.Drawing.Point(264, 167);
+            this.email.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.email.Name = "email";
             this.email.Properties.Mask.EditMask = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*.\\w+([-.]\\w+)*";
             this.email.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
-            this.email.Size = new System.Drawing.Size(298, 20);
+            this.email.Size = new System.Drawing.Size(596, 40);
             this.email.TabIndex = 4;
             // 
             // contactName
             // 
-            this.contactName.Location = new System.Drawing.Point(132, 32);
+            this.contactName.Location = new System.Drawing.Point(264, 62);
+            this.contactName.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.contactName.Name = "contactName";
-            this.contactName.Size = new System.Drawing.Size(298, 20);
+            this.contactName.Size = new System.Drawing.Size(596, 40);
             this.contactName.TabIndex = 2;
             // 
             // contactNo
             // 
-            this.contactNo.Location = new System.Drawing.Point(132, 59);
+            this.contactNo.Location = new System.Drawing.Point(264, 113);
+            this.contactNo.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.contactNo.Name = "contactNo";
-            this.contactNo.Size = new System.Drawing.Size(298, 20);
+            this.contactNo.Size = new System.Drawing.Size(596, 40);
             this.contactNo.TabIndex = 3;
             // 
             // TIN
             // 
-            this.TIN.Location = new System.Drawing.Point(132, 39);
+            this.TIN.Location = new System.Drawing.Point(264, 75);
+            this.TIN.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.TIN.Name = "TIN";
-            this.TIN.Size = new System.Drawing.Size(282, 20);
+            this.TIN.Size = new System.Drawing.Size(564, 40);
             this.TIN.TabIndex = 11;
             // 
             // xtraTabControl1
             // 
             this.xtraTabControl1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.xtraTabControl1.Location = new System.Drawing.Point(34, 214);
+            this.xtraTabControl1.Location = new System.Drawing.Point(68, 412);
+            this.xtraTabControl1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.xtraTabControl1.Name = "xtraTabControl1";
             this.xtraTabControl1.SelectedTabPage = this.xtraTabPage1;
-            this.xtraTabControl1.Size = new System.Drawing.Size(480, 174);
+            this.xtraTabControl1.Size = new System.Drawing.Size(960, 335);
             this.xtraTabControl1.TabIndex = 15;
             this.xtraTabControl1.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
             this.xtraTabPage1,
@@ -590,23 +626,26 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage1.Controls.Add(this.labelControl5);
             this.xtraTabPage1.Controls.Add(this.labelControl12);
             this.xtraTabPage1.Controls.Add(this.labelControl11);
+            this.xtraTabPage1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.xtraTabPage1.Name = "xtraTabPage1";
-            this.xtraTabPage1.Size = new System.Drawing.Size(478, 145);
+            this.xtraTabPage1.Size = new System.Drawing.Size(956, 278);
             this.xtraTabPage1.Text = "Contact";
             // 
             // xtraTabPage4
             // 
             this.xtraTabPage4.Controls.Add(this.labelControl1);
             this.xtraTabPage4.Controls.Add(this.address);
+            this.xtraTabPage4.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.xtraTabPage4.Name = "xtraTabPage4";
-            this.xtraTabPage4.Size = new System.Drawing.Size(478, 145);
+            this.xtraTabPage4.Size = new System.Drawing.Size(956, 278);
             this.xtraTabPage4.Text = "Address";
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(20, 22);
+            this.labelControl1.Location = new System.Drawing.Point(40, 42);
+            this.labelControl1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(39, 13);
+            this.labelControl1.Size = new System.Drawing.Size(74, 25);
             this.labelControl1.TabIndex = 5;
             this.labelControl1.Text = "Address";
             // 
@@ -619,8 +658,9 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage5.Controls.Add(this.accredited);
             this.xtraTabPage5.Controls.Add(this.labelControl10);
             this.xtraTabPage5.Controls.Add(this.TermDays);
+            this.xtraTabPage5.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.xtraTabPage5.Name = "xtraTabPage5";
-            this.xtraTabPage5.Size = new System.Drawing.Size(478, 145);
+            this.xtraTabPage5.Size = new System.Drawing.Size(956, 278);
             this.xtraTabPage5.Text = "Terms";
             // 
             // xtraTabPage6
@@ -635,21 +675,23 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage6.Controls.Add(this.vatPercent);
             this.xtraTabPage6.Controls.Add(this.labelControl14);
             this.xtraTabPage6.Controls.Add(this.labelControl8);
+            this.xtraTabPage6.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.xtraTabPage6.Name = "xtraTabPage6";
-            this.xtraTabPage6.Size = new System.Drawing.Size(478, 145);
+            this.xtraTabPage6.Size = new System.Drawing.Size(956, 278);
             this.xtraTabPage6.Text = "Government Setup";
             // 
             // CreateSupplier
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(581, 472);
+            this.ClientSize = new System.Drawing.Size(1162, 908);
             this.Controls.Add(this.xtraTabControl1);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
             this.Controls.Add(this.barDockControlTop);
+            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.Name = "CreateSupplier";
             this.Text = "Supplier";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CreateSupplier_KeyDown);

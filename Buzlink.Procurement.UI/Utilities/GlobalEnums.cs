@@ -48,6 +48,7 @@ namespace Buzlink.Procurement.UI
     {
         CREATE,
         EDIT,
+        VIEW, 
         APPROVAL 
     }
 

@@ -101,6 +101,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Components\BranchComponent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Components\BranchComponent.Designer.cs">
+      <DependentUpon>BranchComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Components\FilterComponent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Components\FilterComponent.Designer.cs">
+      <DependentUpon>FilterComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Components\SignatoryComponent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Components\SignatoryComponent.Designer.cs">
+      <DependentUpon>SignatoryComponent.cs</DependentUpon>
+    </Compile>
     <Compile Include="Components\MenuComponent.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -110,20 +128,22 @@
     <Compile Include="Components\SupplierComponent.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Components\xxcomp.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Components\xxcomp.Designer.cs">
-      <DependentUpon>xxcomp.cs</DependentUpon>
-    </Compile>
     <Compile Include="Configure\AppSettingsFrm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Configure\AppSettingsFrm.Designer.cs">
       <DependentUpon>AppSettingsFrm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\CommonFunctions.cs" />
+    <Compile Include="Helpers\SignatoryTypes.cs" />
     <Compile Include="Libraries\MAC.cs" />
     <Compile Include="Libraries\Printer.cs" />
+    <Compile Include="Others\Reason.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Others\Reason.Designer.cs">
+      <DependentUpon>Reason.cs</DependentUpon>
+    </Compile>
     <Compile Include="Printouts\InventoryStockCard.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -269,6 +289,18 @@
       <DependentUpon>ItemMasterUI.cs</DependentUpon>
     </Compile>
     <Compile Include="Setups\ItemMaster\UnitModel.cs" />
+    <Compile Include="Setups\Signatories\CreateSignatory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Signatories\CreateSignatory.Designer.cs">
+      <DependentUpon>CreateSignatory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Setups\Signatories\SignatoryMaster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Setups\Signatories\SignatoryMaster.Designer.cs">
+      <DependentUpon>SignatoryMaster.cs</DependentUpon>
+    </Compile>
     <Compile Include="Setups\Suppliers\CreateSupplier.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -490,11 +522,23 @@
     <Compile Include="Utilities\GlobalEnums.cs" />
     <Compile Include="Utilities\UCommand.cs" />
     <Compile Include="Utilities\UtilExtensions.cs" />
+    <EmbeddedResource Include="Components\BranchComponent.resx">
+      <DependentUpon>BranchComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components\FilterComponent.resx">
+      <DependentUpon>FilterComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components\SignatoryComponent.resx">
+      <DependentUpon>SignatoryComponent.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Components\MenuComponent.resx">
       <DependentUpon>MenuComponent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Configure\AppSettingsFrm.resx">
       <DependentUpon>AppSettingsFrm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Others\Reason.resx">
+      <DependentUpon>Reason.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\InventoryStockCard.resx">
       <DependentUpon>InventoryStockCard.cs</DependentUpon>
@@ -578,6 +622,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\ItemMaster\ItemMasterUI.resx">
       <DependentUpon>ItemMasterUI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Signatories\CreateSignatory.resx">
+      <DependentUpon>CreateSignatory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setups\Signatories\SignatoryMaster.resx">
+      <DependentUpon>SignatoryMaster.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Setups\Suppliers\CreateSupplier.resx">
       <DependentUpon>CreateSupplier.cs</DependentUpon>
@@ -796,10 +846,7 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Configure\Signatories\" />
-    <Folder Include="Helpers\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Notes.txt" />
     <None Include="Resources\icons8-services-188.png" />

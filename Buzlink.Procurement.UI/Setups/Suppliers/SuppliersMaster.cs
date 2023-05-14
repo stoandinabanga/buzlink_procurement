@@ -1,4 +1,5 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
@@ -23,6 +24,10 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            create();
+        }
+        void create()
+        {
             try
             {
                 var frm = new CreateSupplier();
@@ -34,6 +39,10 @@ namespace Buzlink.Procurement.UI
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Edit();
+        }
+        void Edit()
         {
             try
             {
@@ -81,6 +90,34 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Cancel();
+        }
+        void Cancel()
+        {
+            try
+            {
+                if (!Msg.ContinueCancelling()) return;
+                var model = bandedGridView1.GetFocusedRow() as SupplierEntity;
+                using (var command = new UCommand())
+                {
+                    var controller = new SupplierController(command);
+                    model.Status = "Cancelled";
+                    Transaction.ValidateAndSaveEntity(controller, model);
+                    command.Commit();
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl2,"Suppliers");
         }
     }
 }

@@ -59,6 +59,7 @@
     <Compile Include="Controllers\Item\ItemClassController.cs" />
     <Compile Include="Controllers\CanvassController.cs" />
     <Compile Include="Controllers\PurchaseRequestController.cs" />
+    <Compile Include="Controllers\SignatoryController.cs" />
     <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Controllers\Item\ItemMasterController.cs" />
     <Compile Include="Controllers\Item\ItemTypeController.cs" />
@@ -72,7 +73,7 @@
     <Compile Include="Helpers\UoW.cs" />
     <Compile Include="Interfaces\IBeginningController.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
-    <Compile Include="Interfaces\IItemMasterController.cs" />
+    <Compile Include="Interfaces\ISupplierController.cs" />
     <Compile Include="Interfaces\IStockTransferRequestController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
     <Compile Include="Interfaces\IMaterialRequestController.cs" />
@@ -97,6 +98,7 @@
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />
     <Compile Include="ObjectValidators\CanvassValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseRequestValidator.cs" />
+    <Compile Include="ObjectValidators\SignatoryValidator.cs" />
     <Compile Include="ObjectValidators\SupplierValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemClassValidator.cs" />
     <Compile Include="ObjectValidators\Item\ItemMasterValidator.cs" />

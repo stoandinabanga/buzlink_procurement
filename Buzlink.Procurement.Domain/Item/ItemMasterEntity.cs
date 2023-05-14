@@ -85,6 +85,7 @@ namespace Buzlink.Procurement.Domain
         public string ItemDescription { get; set; }
         public double Qty { get; set; }//the Quantity to deduct from Inventory
         public string Unit { get; set; }
+        public decimal Cost  { get; set; }
 
     }
 }
