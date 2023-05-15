@@ -1,6 +1,8 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -16,6 +18,8 @@ namespace Buzlink.Procurement.UI
 {
     public partial class StockInMaster : DevExpress.XtraEditors.XtraForm
     {
+        private int take = 50;
+        private int page = 0;
         public StockInMaster( )
         {
             InitializeComponent();
@@ -29,10 +33,22 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            using (var command=new UCommand())
+            page = 0;
+            loadData();
+        }
+
+        void loadData()
+        {
+            try
             {
-                var controller = new StockInController(command);
-                gridControl1.DataSource = controller.FindAll(); 
+                using (var command = new UCommand())
+                {
+                    var controller = new StockInController(command);
+                    gridControl1.DataSource = controller .FindPage($" branchId='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
+                }
+            }
+            catch (Exception )
+            {
             }
         }
 
@@ -40,6 +56,7 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                enableControls(model);
                 using (var command=new UCommand())
                 {
                     var controller = new StockInController(command);
@@ -62,49 +79,31 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
-        void UpdateStatus(StockInEntity model, STOCKINSTATUS status)
+        void cancel()
         {
-            try
-            { 
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new StockInController(command);
-                    model.Status = Enum.GetName(typeof(STOCKINSTATUS), status);
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
-            }
-            catch (Exception ex)
+            var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+            if (model == null) return;
+            if (model.Status != "Active") return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
             {
-                Msg.Error(ex);
+                var controller = new StockInController(command);
+                controller.Cancel(model);
+                command.Commit();
             }
+            enableControls(model);
         }
-
-        void Cancel()
+        void enableControls(StockInEntity model)
         {
-            try
-            {
-                if (bandedGridView1.RowCount == 0) return;
-                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
-                if (!Msg.ContinueCancelling()) return;
-                if (model.Status != "For Approval")  
-                    Msg.Critical("Only for approval transaction can be cancelled");
-                UpdateStatus(model,STOCKINSTATUS.Cancelled);
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
+            if (model == null) return;
+            cancelMenu.Enabled = model.Status == "Active";
+            lockmenu.Enabled = model.Status == "Active";
+            editMenu.Caption = model.Status == "Active" ? "Edit" : "View";
         }
-
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Cancel();
+            cancel();
         }
-
       
         private void bandedGridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
@@ -122,13 +121,14 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
-                var frm = new CreateStockIn(model);
+                var pr = bandedGridView1.GetFocusedRow() as StockInEntity;
+                FindDetail(pr);
+                var frm = new CreateStockIn(pr, pr.Status == "Active" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
             {
-            }
+            } 
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -147,6 +147,56 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem3_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Lock();
+        }
+        void Lock()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                if (model == null) return;
+                if (model.Status != "Active") return;
+                if (!Msg.ContinueLocking()) return;
+                using (var command = new UCommand())
+                {
+                    var controller = new StockInController(command);
+                    controller.Lock(model);
+                    command.Commit();
+                }
+                enableControls(model);
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void StockInMaster_Load(object sender, EventArgs e)
+        {
+            branchComponent1.Datasource = globalInfo.user().Branches;
+        }
+
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page -= take;
+            if (page < 0) page = 0;
+            loadData();
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page += take;
+            if (page < 0) page = 0;
+            loadData();
+            if (bandedGridView1.RowCount < take)
+            {
+                page -= take;
+            }
+            barHeaderItem1.Caption = (page + 1).ToString();
         }
     }
 }

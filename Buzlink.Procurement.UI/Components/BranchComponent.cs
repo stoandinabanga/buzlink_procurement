@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -48,7 +49,7 @@ namespace Buzlink.Procurement.UI.Components
             }
         }
 
-        private bool _IsAll;
+         private bool _IsAll;
 
         public bool IsAll
         {
@@ -68,6 +69,25 @@ namespace Buzlink.Procurement.UI.Components
                 checkEdit1.Visible = value;
                 //if (value)  branch.Width = branch.Width - 43;
                 //if (!value)  branch.Width = branch.Width + 43;
+            }
+        }
+
+       public  string getCommaSeparatedList()
+        {
+            try
+            {
+                var brances = branch.Properties.DataSource as List<BranchEntity>;
+                string branchesstr = "";
+                brances.ForEach(x =>
+                {
+                    branchesstr = branchesstr + x.Description + ",";
+                });
+                branchesstr = branchesstr.RLC();
+                return branchesstr;
+            }
+            catch (Exception)
+            {
+                return "";
             }
         }
 

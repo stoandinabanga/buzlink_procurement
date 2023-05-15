@@ -38,12 +38,11 @@ namespace Buzlink.Procurement.Business
                 service.repository.Add(item);
                 counter += 1;
             }
-            saveInventory(model);
+            saveInventory(model, "For Approval");
             return main as T;
-
         } 
 
-        private void saveInventory(StockInEntity model)
+        private void saveInventory(StockInEntity model,string status)
         {
             var invItems = model.Items.Select(x => new InventoryDetailEntity
             {
@@ -60,28 +59,24 @@ namespace Buzlink.Procurement.Business
                 Lot=x.Lot,
                 Brand=x.Brand,
                 Model=x.Model,
-                Serial=x.Serial
+                Serial=x.Serial 
             }).ToList();
 
             var invController = new InventoryController(service);
             var InventoryModel =  invController.FindByTransId(model.Id, "StockIn");
             if (InventoryModel == null) InventoryModel = new InventoryEntity();
             InventoryModel.TransDate = model.TransDate;
-            InventoryModel.  BranchId =  model.BranchId;
-            InventoryModel.  Type = "StockIn";
-            InventoryModel.  TransId = model.Id;
-            InventoryModel.  Reference = model.Reference;
-            InventoryModel.  UserId = model.UserId;
-            InventoryModel.  User = model.User;
-            InventoryModel.  Remarks = "";
+            InventoryModel.BranchId =  model.BranchId;
+            InventoryModel.Type = "StockIn";
+            InventoryModel.Status = status;
+            InventoryModel.TransId = model.Id;
+            InventoryModel.Reference = model.Reference;
+            InventoryModel.UserId = model.UserId;
+            InventoryModel.User = model.User;
+            InventoryModel.Remarks = "";
             InventoryModel.Items = invItems;
             Transaction.ValidateAndSaveEntity(invController, InventoryModel);
 
-        }
-
-        public IList<StockInEntity> FindAll()
-        {
-            return service.repository.Where<StockInEntity>($"{nameof(StockInEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
         }
         public string GetReference()
         {
@@ -92,22 +87,6 @@ namespace Buzlink.Procurement.Business
             var date = service.repository.GetServerDate();
             return $"STI{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
-        public IList<StockInEntity> Where(string param, string order)
-        {
-            return service.repository.Where<StockInEntity>(param, "", "");
-        }
-        public IList<StockInEntity> FindAllActive()
-        {
-            return service.repository.Where<StockInEntity>($"{nameof(StockInEntity.Status)}!='Cancelled'", "", "");
-        }
-        public IList<StockInEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<StockInEntity>(skip, take, $"{nameof(StockInEntity.Status)}!='Cancelled'", "", "");
-        }
-        public StockInEntity FindOne(string Id)
-        {
-            return service.repository.FindOne<StockInEntity>(Id, "");
-        }
         public IList<StockInDetailEntity> FindDetail(string mainId)
         {
             return service.repository.Where<StockInDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
@@ -116,11 +95,23 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Update(model);
         }
-        public IList<StockInEntity> FindByStatus(string branchId, string status)
+
+        public IList<StockInEntity> FindPage(string param, int page, int take, string order)
         {
-            var models = service.repository.Where<StockInEntity>($"{nameof(StockInEntity.Status)}='{status}' and {nameof(StockInEntity.BranchId)} like '{branchId}'", "", "");
-            return models;
+            return service.repository.Where<StockInEntity>(page, take, param, "", order);
         }
 
+        public void Cancel(StockInEntity model)
+        {
+            model.Status = "Cancelled";
+            service.repository.Update(model);
+            saveInventory(model, "Cancelled");
+        }
+        public void Lock(StockInEntity model)
+        {
+            model.Status = "Locked";
+            service.repository.Update(model); 
+            saveInventory(model,"Active");
+        }
     }
 }

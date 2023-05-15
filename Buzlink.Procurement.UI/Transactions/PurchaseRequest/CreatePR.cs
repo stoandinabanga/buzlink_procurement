@@ -90,7 +90,6 @@ namespace Buzlink.Procurement.UI
                     approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
- 
                     break;
                 case ENTRY_TYPE.EDIT:
                     mrfmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;

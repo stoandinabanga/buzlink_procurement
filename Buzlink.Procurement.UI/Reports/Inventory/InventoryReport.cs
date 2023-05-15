@@ -41,20 +41,14 @@ namespace Buzlink.Procurement.UI
             using (var command=new UCommand())
             {
                 var controller = new InventoryController(command);
-                var branchId = string.IsNullOrWhiteSpace(branch.EditValue.ToStringObject()) || checkEdit1.Checked ?  "%" : branch.EditValue.ToStringObject();
+                var branchId = branchComponent1.IsAll ?    "%" : branchComponent1.BranchId ;
                 gridControl1.DataSource = controller.FindByBranch(branchId);
             }
         }
         void LoadInitialData()
         {
-            using (var command = new UCommand())
-            {
-                branch.Properties.DataSource = DataManager.globalInfo.CompanyBranches;
-                branch.EditValue = globalInfo.user().Branch.Id;
-                //branch.Enabled = true;
-            }
+            branchComponent1.Datasource = globalInfo.user().Branches;
         }
-
         private void branch_EditValueChanged(object sender, EventArgs e)
         {
 
@@ -67,7 +61,8 @@ namespace Buzlink.Procurement.UI
         void findStockCard( )
         {
             var detail = bandedGridView1.GetFocusedRow() as InventoryReportModel;
-            var branchId = string.IsNullOrWhiteSpace(branch.EditValue.ToStringObject()) || checkEdit1.Checked ? "%" : branch.EditValue.ToStringObject();
+            var branchId = branchComponent1.IsAll ? "%" : branchComponent1.BranchId;
+
             bandedGridView2.ViewCaption = $"{detail.Code} / {detail.Description}";
             bandedGridView2.OptionsView.ShowViewCaption = true;
             using (var command=new UCommand())
@@ -110,7 +105,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            ExcelExporter.Export(gridControl2, "StockCard");
+            ExcelExporter.Export(gridControl1, "Inventory");
         }
 
         private void bandedGridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
@@ -138,7 +133,7 @@ namespace Buzlink.Procurement.UI
         }
         void print()
         {
-            var br = checkEdit1.Checked || string.IsNullOrWhiteSpace(branch.Text) ? "All Branches" : "Branch: " + branch.Text.ToUpper();
+            var br = branchComponent1.IsAll ? branchComponent1.getCommaSeparatedList() : branchComponent1.BranchName.ToUpper();
             var report = new InventoryReportRpt(DateTime.Today, br);
             report.DataSource = gridControl1.DataSource;
             Printer.PrintReport(report);
@@ -148,6 +143,34 @@ namespace Buzlink.Procurement.UI
         {
             //TODO Print StockCard
 
+        }
+
+        private void bandedGridView2_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (e.Column.FieldName != "Status" || e.RowHandle<0) return;
+                var status = e.CellValue;
+                switch (status)
+                {
+                    case "Temp":
+                        e.Appearance.BackColor = Color.Red;
+                        e.Appearance.ForeColor = Color.White;
+                        break; 
+                    default:
+                        e.Appearance.BackColor = Color.Green;
+                        e.Appearance.ForeColor = Color.White;
+                        break;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void simpleButton3_Click(object sender, EventArgs e)
+        {
+            ExcelExporter.Export(gridControl2, "stockcard");
         }
     }
 }

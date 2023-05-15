@@ -22,7 +22,7 @@ namespace Buzlink.Procurement.UI
         private BrowseTransfer  transferForm ;
         private StockInEntity model;
         private DynamicUoMRepoManager uomManager;
-
+        private ENTRY_TYPE type;
         public CreateStockIn( )
         {
             InitializeComponent();
@@ -30,12 +30,16 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
         }
-        public CreateStockIn( StockInEntity model)
+        public CreateStockIn(StockInEntity model,ENTRY_TYPE type)
         {
             InitializeComponent();
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear();
+            this.type = type;
+            EnableControls();
+            directOption.Enabled = false;
+            pooptions.Enabled = false;
             switch (model.type)
             {
                 case 0:
@@ -50,7 +54,6 @@ namespace Buzlink.Procurement.UI
             }
             this.model = model;
             //var type = directOption.Checked ? STOCKINTYPE.DIRECT : pooptions.Checked ? STOCKINTYPE.PO : STOCKINTYPE.TRANSFER;
-
             gridControl1.DataSource = model.Items;
             branch.EditValue = model.BranchId;
             branch.Enabled = false;
@@ -59,17 +62,7 @@ namespace Buzlink.Procurement.UI
             transDate.DateTime = model.TransDate;
             supplier.EditValue = model.SupplierId;
             remarks.Text = model.Remarks;
-            preparedname.Text = model.PreparedBy;
-            preparedPosition.Text = model.PreparedPosition;
-            preparedDate.DateTime = model.PreparedDate;
-            approvername.EditValue = model.ApprovedById;
-            approverPosition.Text = model.ApprovedPosition;
-            approvedDate.DateTime = model.ApprovedDate;
-            if (model.Status == "Approved")
-            {
-                approvername.Enabled = false;
-                approverPosition.Enabled = false;
-            }
+            preparedComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
@@ -139,7 +132,7 @@ namespace Buzlink.Procurement.UI
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
             colqty.OptionsColumn.ShowInCustomizationForm = !isDirect;
             coluom.OptionsColumn.ShowInCustomizationForm = !isDirect;
-            barButtonItem17.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
+            browsemenu.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
             xcol.Visible = isDirect;
             branch.Enabled = isDirect;
             supplier.Enabled = isDirect;
@@ -161,15 +154,16 @@ namespace Buzlink.Procurement.UI
                 currentCol.OptionsColumn.AllowEdit = isDirect;
             }  
         }
-
         void clear()
         { 
             try
             {
+
                 model = new StockInEntity();
                 gridControl1.DataSource = new BindingList<StockInDetailEntity>(model.Items);
                 optionSelected();
-                preparedDate.DateTime = DateTime.Today;
+                directOption.Enabled = true;
+                pooptions.Enabled = true;
                 transDate.DateTime = DateTime.Today;
                 branch.EditValue = "";
                 branch.Enabled =  true;
@@ -183,18 +177,13 @@ namespace Buzlink.Procurement.UI
 
                 TransactionReference.Text = "";
                 remarks.Text = "";
-                preparedname.Text = globalInfo.user().FullName;
-                preparedPosition.Text = globalInfo.user().Position;
-                approvername.Properties.DataSource = globalInfo.user();
+                var user = globalInfo.user();
+                preparedComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
                 branch.Properties.DataSource = globalInfo.user().Branches; 
                 branch.EditValue = globalInfo.user().Branch.Id;
                 supplier.Properties.DataSource = globalInfo.Suppliers();
-                approvedDate.DateTime = DateTime.Today;
-                approvername.Enabled = true;
-                approverPosition.Enabled = true;
-             
                 using (var command = new UCommand())
                 {
                     var controller = new StockInController(command);
@@ -208,7 +197,6 @@ namespace Buzlink.Procurement.UI
 
         bool validateRR()
         {
-            //model.Items.RemoveAll(x=>x.ReceivedQty==0);
             if (model.Items.Count==0)
             {
                 Msg.Critical("No items to receive");
@@ -217,65 +205,69 @@ namespace Buzlink.Procurement.UI
             var totalQty = model.Items.Sum(x => x.ReceivedQty);
             if (totalQty==0)
             {
-                Msg.Critical("Cannot proceed zero quantity.");
+                Msg.Critical("Enter receive quantity");
                 return false;
-            }
-            //if ( pooptions.Checked &&  string.IsNullOrWhiteSpace(supplier.EditValue.ToStringObject()))
-            //{
-            //    Msg.Critical("Supplier is required");
-            //    return false;
-            //}
-
-            //var IsSupplierRequire =  DataManager.globalInfo.AppSettings.FirstOrDefault(x => x.group == "Other" && x.Description == "StockInSupplier")?.value ?? false;
-            //if (IsSupplierRequire && directOption.Checked  && string.IsNullOrWhiteSpace(supplier.EditValue.ToStringObject()))
-            //{
-            //    Msg.Critical("Supplier is required");
-            //    return false;
-            //}
-
-            //foreach (var item in  model.Items)
-            //{
-            //    if(item.ReceivedQty> item.BalanceQty)
-            //    {
-            //        Msg.Critical("Received Quantity if morethan the balance Qty");
-            //        return false;
-            //    }
-            //}
-
+            } 
             return true;
-
         }
+        void EnableControls()
+        {
+            CancelMenu.Enabled = !string.IsNullOrWhiteSpace(model.Id) && model.Status == "Active";
+            switch (type)
+            {
+                case ENTRY_TYPE.CREATE:
+                    browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                case ENTRY_TYPE.EDIT:
+                    browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.VIEW:
+                    browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                case ENTRY_TYPE.APPROVAL:
+                    browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                default:
+                    break;
+            }
+        }
+
         void save()
         {
             try
             {
+                if (model.Status=="Locked" || model.Status=="Cancelled") return;
+                if (type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.APPROVAL) return;
                 bandedGridView1.EndEdit();
                 if (!validateRR()) return;
                 if (!Msg.ContinueSaving()) return;
-                var type= directOption.Checked ? STOCKINTYPE.DIRECT :  STOCKINTYPE.PO  ;
+                var option= directOption.Checked ? STOCKINTYPE.DIRECT :  STOCKINTYPE.PO  ;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 if(directOption.Checked) model.typeReference = TransactionReference.Text;
                 model.Remarks = remarks.Text;
-                model.type = (int)type;
-
+                model.type = (int)option; 
                 model.BranchId = branch.EditValue.ToStringObject() ;
                 model.SupplierId = supplier.EditValue.ToStringObject();
                 model.SupplierName = supplier.Text;
 
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
-                model.PreparedDate = preparedDate.DateTime;
+                model.PreparedDate = DateTime.Today;
                 model.PreparedById = globalInfo.user().Id;
-
-                if (approvername.ItemIndex > -1 && model.Status == "For Approval")
-                {
-                    model.ApprovedBy = approvername.Text;
-                    model.ApprovedPosition = approverPosition.Text;
-                    model.ApprovedDate = approvedDate.DateTime;
-                    model.ApprovedById = (string)approvername.EditValue;
-                }
-
+                 
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockInController(command), model);
@@ -496,73 +488,24 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void Cancel()
+        void cancel()
         {
-            try
+            if (model == null) return;
+            if (model.Status != "Active") return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
             {
-                if (!Msg.ContinueCancelling()) return;
-                    if (model.Status != "For Approval")
-                     Msg.Critical("Only for approval transaction can be cancelled");
-
-                 UpdateStatus(STOCKINSTATUS.Cancelled); 
+                model.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(new StockInController(command), model);
+                command.Commit();
             }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
-        }
-
-        void Decline()
-        {
-            if (!Msg.ContinueDeclining()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be decline");
-
-            UpdateStatus(STOCKINSTATUS.Declined);
-        }
-
-        void Approve()
-        {
-            if (!Msg.ContinueApproving()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be approve");
-
-                UpdateStatus(STOCKINSTATUS.Approved);
-        }
-
-        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Cancel();
-        }
-
-        void UpdateStatus(STOCKINSTATUS status )
-        {
-            try
-            {
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new StockInController(command);
-                    model.Status = Enum.GetName(typeof(STOCKINSTATUS),status) ;
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
          
-        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Approve();
-        }
-
-        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Decline();
+            cancel();
         }
     } 
 }

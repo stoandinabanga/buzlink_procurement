@@ -91,6 +91,7 @@ namespace Buzlink.Procurement.UI
             if (model == null) return;
             //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
             approvalMenu.Enabled = model.Status == "For Approval";
+            cancelmenu.Enabled = model.Status == "For Approval";
             editMenu.Caption = model.Status == "For Approval" ? "Edit" : "View";
             if (!app) approvalMenu.Caption = "Lock";
         }
@@ -130,7 +131,19 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
+        void Lock()
+        {
+            var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
+            if (pr == null) return;
+            if (!Msg.ContinueLocking()) return;
+            using (var command = new UCommand())
+            {
+                pr.Status = "Locked";
+                Transaction.ValidateAndSaveEntity(new MaterialRequestController(command), pr);
+                command.Commit();
+            }
+            enableControls(pr);
+        }
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             print();
@@ -172,19 +185,7 @@ namespace Buzlink.Procurement.UI
             enableControls(pr);
         }
 
-        void Lock()
-        {
-            var pr = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
-            if (pr == null) return;
-            if (!Msg.ContinueLocking()) return;
-            using (var command = new UCommand())
-            {
-                pr.Status = "Locked";
-                Transaction.ValidateAndSaveEntity(new MaterialRequestController(command), pr);
-                command.Commit();
-            }
-            enableControls(pr);
-        }
+        
 
         private void bandedGridView1_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
         {

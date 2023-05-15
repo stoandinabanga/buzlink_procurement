@@ -1,5 +1,8 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -13,10 +16,12 @@ using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI
 {
-    public partial class StockOutMaster : DevExpress.XtraEditors.XtraForm
+    public partial class s : DevExpress.XtraEditors.XtraForm
     {
         private STOCKOUTTYPE type;
-        public StockOutMaster(STOCKOUTTYPE type)
+        private int take = 50;
+        private int page = 0;
+        public s(STOCKOUTTYPE type)
         {
             InitializeComponent();
             this.type = type;
@@ -86,11 +91,23 @@ namespace Buzlink.Procurement.UI
  
             }
         }
+        void enableControls(StockOutEntity model)
+        {
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", AppSettingRole.APPROVAL_STOCKOUT.DESCRIPTION);
+            if (model == null) return;
+            //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
+            approvalMenu.Enabled = model.Status == "For Approval";
+            cancelmenu.Enabled = model.Status == "For Approval";
+            editMenu.Caption = model.Status == "For Approval" ? "Edit" : "View";
+            if (!app) approvalMenu.Caption = "Lock";
+        }
         void loadItems(StockOutEntity model)
         {
             try
             {
+              
                 if (model == null) return;
+                enableControls(model)
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
@@ -102,43 +119,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void UpdateStatus(StockOutEntity model, STOCKOUTSTATUS status)
-        {
-            try
-            {
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new StockOutController(command);
-                    model.Status = Enum.GetName(typeof(STOCKINSTATUS), status);
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
-        }
-
-        void Cancel()
-        {
-            try
-            {
-                if (bandedGridView1.RowCount == 0) return;
-                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
-                if (!Msg.ContinueCancelling()) return;
-                if (model.Status != "For Approval")
-                    Msg.Critical("Only for approval transaction can be cancelled");
-                UpdateStatus(model, STOCKOUTSTATUS.Cancelled);
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
-        }
-
+         
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Cancel();
@@ -146,13 +127,24 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            using (var command = new UCommand())
-            {
-                var controller = new StockOutController(command);
-                gridControl1.DataSource = controller.FindAll();
-            }
+            page = 0;
+            loadData();
         }
 
+        void loadData()
+        {
+            try
+            {
+                using (var command = new UCommand())
+                {
+                    var controller = new StockOutController(command);
+                    gridControl1.DataSource = controller.FindPage($"StockOutType='{(int)type}' and branchId='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
         private void StockOutMaster_Load(object sender, EventArgs e)
         {
 
@@ -163,7 +155,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
-                var frm = new CreateStockOut(type,model);
+                var frm = new CreateStockOut(type, model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
@@ -188,6 +180,92 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page -= take;
+            if (page < 0) page = 0;
+            loadData();
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page += take;
+            if (page < 0) page = 0;
+            loadData();
+            if (bandedGridView1.RowCount < take)
+            {
+                page -= take;
+            }
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void bandedGridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (e.Column.FieldName != "Status" || e.RowHandle<0) return;
+                var status = e.CellValue;
+                switch (status)
+                {
+                    case "Approved":
+                        e.Appearance.ForeColor = Color.Green;
+                        break;
+                    case "Cancelled":
+                        e.Appearance.ForeColor = Color.IndianRed;
+                        break;
+                    case "Declined":
+                        e.Appearance.ForeColor = Color.Red;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void approvalMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "MRF");
+            if (app) Approve();
+            else Lock();
+        }
+        void Approve()
+        {
+            try
+            {
+                var pr = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                var canApproved = CommonFunctions.CanSigned(SignatoryTypes.StockOut, pr.BranchId);
+                if (!canApproved)
+                {
+                    Msg.Critical("You are not allowed to approve");
+                    return;
+                }
+                loadItems(pr);
+                var frm = new CreateStockOut(type, pr, ENTRY_TYPE.APPROVAL);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception)
+            {
+            }
+        }
+        void Lock()
+        {
+            var pr = bandedGridView1.GetFocusedRow() as StockOutEntity;
+            if (pr == null) return;
+            if (!Msg.ContinueLocking()) return;
+            using (var command = new UCommand())
+            {
+                var controller = new StockOutController(command);
+                pr.Status = "Locked";
+                Transaction.ValidateAndSaveEntity(new  StockOutController(command), pr);
+                command.Commit();
+            }
+            enableControls(pr);
         }
     }
 }

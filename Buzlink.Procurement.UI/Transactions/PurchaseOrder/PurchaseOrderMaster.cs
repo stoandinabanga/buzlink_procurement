@@ -1,5 +1,8 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -15,6 +18,9 @@ namespace Buzlink.Procurement.UI
 {
     public partial class PurchaseOrderMaster : DevExpress.XtraEditors.XtraForm
     {
+
+        private int take = 50;
+        private int page = 0;
         public PurchaseOrderMaster()
         {
             InitializeComponent();
@@ -26,18 +32,17 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormFloat(frm);
         }
 
-        void FindData()
+        void loadData() 
         {
             using (var command=new UCommand())
             {
                 var Controller = new PurchaseOrderController(command);
-                gridControl1.DataSource = Controller.FindAll();
+                gridControl1.DataSource = Controller.FindPage($" branchId='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
             }
         }
         void LoadItems()
         {
             var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
-
             using (var command = new UCommand())
             {
                 var Controller = new PurchaseOrderController(command);
@@ -47,7 +52,8 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FindData();
+            page = 0;
+            loadData();
         }
 
         private void bandedGridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
@@ -62,9 +68,16 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
-            var frm = new CreatePurchaseOrder(model);
-            DisplayForms.ViewFormFloat(frm);
+            try
+            {
+                var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                LoadItems();
+                var frm = new CreatePurchaseOrder(pr, pr.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception ex)
+            {
+            } 
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -84,7 +97,17 @@ namespace Buzlink.Procurement.UI
             {
             }
     }
-
+        void enableControls(PurchaseOrderEntity model)
+        {
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "PO");
+            if (model == null) return;
+            //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
+            approvalMenu.Enabled = model.Status == "For Approval";
+            cancelmenu.Enabled = model.Status == "For Approval";
+            closepomenu.Enabled = model.Status == "Approved" || model.Status=="Locked" || model.Status=="Active";
+            editmenu.Caption = model.Status == "For Approval" ? "Edit" : "View";
+            if (!app) approvalMenu.Caption = "Lock";
+        }
         private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             try
@@ -102,6 +125,114 @@ namespace Buzlink.Procurement.UI
             {
                 Msg.Error(ex);
             }
+        }
+
+        private void bandedGridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (e.Column.FieldName != "Status" || e.RowHandle<0) return;
+                var status = e.CellValue;
+                switch (status)
+                {
+                    case "Approved":
+                        e.Appearance.ForeColor = Color.Green;
+                        break;
+                    case "Cancelled":
+                        e.Appearance.ForeColor = Color.IndianRed;
+                        break;
+                    case "Declined":
+                        e.Appearance.ForeColor = Color.Red;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            cancel();
+        }
+        void cancel()
+        {
+            var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+            if (pr == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
+            {
+                pr.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), pr);
+                command.Commit();
+            }
+            enableControls(pr);
+        }
+
+        private void PurchaseOrderMaster_Load(object sender, EventArgs e)
+        {
+            branchComponent1.Datasource = globalInfo.user().Branches;
+        }
+
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page -= take;
+            if (page < 0) page = 0;
+            loadData();
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page += take;
+            if (page < 0) page = 0;
+            loadData();
+            if (bandedGridView1.RowCount < take)
+            {
+                page -= take;
+            }
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void approvalMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "PO");
+            if (app) Approve();
+            else Lock();
+        }
+        void Approve()
+        {
+            try
+            {
+                var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                var canApproved = CommonFunctions.CanSigned(SignatoryTypes.PO, pr.BranchId);
+                if (!canApproved)
+                {
+                    Msg.Critical("You are not allowed to approve");
+                    return;
+                }
+                LoadItems();
+                var frm = new CreatePurchaseOrder(pr, ENTRY_TYPE.APPROVAL);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception)
+            {
+            }
+        }
+        void Lock()
+        {
+            var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+            if (pr == null) return;
+            if (!Msg.ContinueLocking()) return;
+            using (var command = new UCommand())
+            {
+                pr.Status = "Locked";
+                Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), pr);
+                command.Commit();
+            }
+            enableControls(pr);
         }
     }
 }

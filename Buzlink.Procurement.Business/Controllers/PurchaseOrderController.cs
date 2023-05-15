@@ -49,31 +49,9 @@ namespace Buzlink.Procurement.Business
         {
             var schema = service.repository.GetSchema(new PurchaseOrderEntity());
             var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseOrderEntity.Reference)})+1 FROM {schema} WHERE {nameof(PurchaseOrderEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
-
             var date = service.repository.GetServerDate();
             return $"PO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
-        }
-
-        public IList<PurchaseOrderEntity> Where(string param, string order)
-        {
-            return service.repository.Where<PurchaseOrderEntity>(param, "", "");
-        }
-
-        public IList<PurchaseOrderEntity> FindAllActive()
-        {
-            return service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.Status)}!='Cancelled'", "", "");
-        }
-
-        public IList<PurchaseOrderEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<PurchaseOrderEntity>(skip, take, $"{nameof(PurchaseOrderEntity.Status)}!='Cancelled'", "", "");
-        }
-
-        public PurchaseOrderEntity FindOne(string Id)
-        {
-            return service.repository.FindOne<PurchaseOrderEntity>(Id, "");
-        }
-
+        }  
         public IList<PurchaseOrderDetailEntity> FindDetail(string mainId)
         {
             return service.repository.Where<PurchaseOrderDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
@@ -82,23 +60,20 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Update(model);
         }
-
-        public List<PurchaseOrderEntity> FindByStatus(string branchId, string status)
-        {
-            var models = service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.Status)}='{status}' and {nameof(PurchaseOrderEntity.BranchId)} like '{branchId}'", "", "");
-            return models;
-        }
-
         public List<PurchaseOrderEntity> FindForStockIn(string branchId)
         {
             return service.repository.Where<PurchaseOrderEntity>($"{nameof(PurchaseOrderEntity.IsOpen)}='True' and {nameof(PurchaseOrderEntity.BranchId)}='{branchId}'","","");
-
         }
 
         public List<PurchaseOrderDetailEntity> FindForStockInDetail(string mainId)
         {
             var data = service.repository.Datasource($"call PO_forStockIn_details('{mainId}')");
             return data.ToList<PurchaseOrderDetailEntity>(); 
+        }
+
+        public IList<PurchaseOrderEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<PurchaseOrderEntity>(page, take, param, "", order);
         }
     }
 }

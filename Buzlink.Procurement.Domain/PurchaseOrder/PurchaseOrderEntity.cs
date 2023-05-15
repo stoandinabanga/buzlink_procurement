@@ -58,6 +58,8 @@ namespace Buzlink.Procurement.Domain
         public bool IsOpen { get; set; } = true;
         public string UserId { get; set; }
         public string User { get; set; }
+        public string Reason { get; set; }
+
         public BindingList<PurchaseOrderDetailEntity> Items { get; set; }
         public PurchaseOrderEntity()
         {

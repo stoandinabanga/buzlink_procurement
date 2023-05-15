@@ -58,6 +58,7 @@ namespace Buzlink.Procurement.Business
                 item.Reference = main.Reference;
                 item.Type = main.Type;
                 item.sorting = counter;
+                item.Status = model.Status;
                 service.repository.Add(item);
                 if (model.Type == "Sales") saveInventoryComponents(item, main,ref counter);
                 counter += 1;

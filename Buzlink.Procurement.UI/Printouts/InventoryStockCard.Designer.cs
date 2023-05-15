@@ -347,7 +347,7 @@ namespace Buzlink.Procurement.UI
             this.invoiceLabel.StylePriority.UseFont = false;
             this.invoiceLabel.StylePriority.UseForeColor = false;
             this.invoiceLabel.StylePriority.UseTextAlignment = false;
-            this.invoiceLabel.Text = "INVENTORY REPORT";
+            this.invoiceLabel.Text = "STOCK-CARD";
             this.invoiceLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // fromDate
@@ -503,7 +503,7 @@ namespace Buzlink.Procurement.UI
             this.PageHeader.HeightF = 0F;
             this.PageHeader.Name = "PageHeader";
             // 
-            // InventoryReportRpt
+            // InventoryStockCard
             // 
             this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
             this.Detail,

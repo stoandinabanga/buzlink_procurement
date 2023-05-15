@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace Buzlink.Procurement.Business
 {
-    interface IStockOutController : IValidateAndSaveEntity 
+    interface IStockOutController : IValidateAndSaveEntity ,
+        IFindPage<StockOutEntity>
     {
         string GetReference();
-        List<StockOutEntity> FindByStatus(string branchId, string status);
         List<StockOutEntity> FindForStockIn(string branchId);
         List<StockOutDetailEntity> FindForStockInDetail(string mainId);
     }

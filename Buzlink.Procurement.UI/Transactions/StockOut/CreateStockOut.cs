@@ -22,23 +22,26 @@ namespace Buzlink.Procurement.UI
         private StockOutEntity model;
         private DynamicUoMRepoManager uomManager;
         private BrowseMRF MRF_WINDOW;
-        private STOCKOUTTYPE type;
+        private STOCKOUTTYPE stockout_type;
+        private ENTRY_TYPE etype;
 
-        public CreateStockOut(STOCKOUTTYPE type)
+        public CreateStockOut(STOCKOUTTYPE stockout_type)
         {
             InitializeComponent();
-            this.type = type;
+            this.stockout_type = stockout_type;
             Clear();
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
         }
-        public CreateStockOut(STOCKOUTTYPE type,StockOutEntity model)
+        public CreateStockOut(STOCKOUTTYPE stockout_type,StockOutEntity model,ENTRY_TYPE  entry_type)
         {
             InitializeComponent();
-            this.type = type;
+            this.stockout_type = stockout_type;
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             Clear();
+            this.etype = entry_type;
+            enab
             this.model = model;
             IsLock(!string.IsNullOrWhiteSpace(model.MRFId));
             switch (model.StockOutType)
@@ -66,17 +69,11 @@ namespace Buzlink.Procurement.UI
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
             gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
-            preparedname.Text = model.PreparedBy;
-            preparedPosition.Text = model.PreparedPosition;
-            preparedDate.DateTime = model.PreparedDate;
-            approvername.EditValue = model.ApprovedById;
-            approverPosition.Text = model.ApprovedPosition;
-            approvedDate.DateTime = model.ApprovedDate;
-            if (model.Status == "Approved")
-            {
-                approvername.Enabled = false;
-                approverPosition.Enabled = false;
-            }
+            preparecomponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
+            approvecomponent.setData(model.ApprovedBy, model.ApprovedPosition, model.ApprovedDate, model.ApprovedById);
+            var user = globalInfo.user();
+            if (etype == ENTRY_TYPE.APPROVAL)
+                approvecomponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
         }
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
         {
@@ -103,24 +100,20 @@ namespace Buzlink.Procurement.UI
                 gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
                 IsLock(false);
                 gridBand4.Visible = false;
-                preparedDate.DateTime = DateTime.Today;
+                approvecomponent.Visible = false;
+                approvecomponent.clear();
+                var user = globalInfo.user();
+                preparecomponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
                 transDate.DateTime = DateTime.Today;
                 mrftxt.EditValue = "";
                 remarks.Text = "";
-                approvedDate.DateTime = DateTime.Today;
-                approvername.Enabled = true;
-                approverPosition.Enabled = true;
-
-                preparedname.Text = globalInfo.user().FullName;
-                preparedPosition.Text = globalInfo.user().Position;
-                approvername.Properties.DataSource = globalInfo.user();
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
                 branch.Properties.DataSource = globalInfo.user().Branches; 
                 branch.EditValue = globalInfo.user().Branch.Id;
-                optionconsumption.Checked = type == STOCKOUTTYPE.CONSUMPTION;
-                optionwastage.Checked = type == STOCKOUTTYPE.WASTAGE;
-                optionexpired.Checked = type == STOCKOUTTYPE.EXPIRED;
+                optionconsumption.Checked = stockout_type == STOCKOUTTYPE.CONSUMPTION;
+                optionwastage.Checked = stockout_type == STOCKOUTTYPE.WASTAGE;
+                optionexpired.Checked = stockout_type == STOCKOUTTYPE.EXPIRED;
 
                 using (var command = new UCommand())
                 {
@@ -199,20 +192,12 @@ namespace Buzlink.Procurement.UI
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
                 model.Remarks = remarks.Text;
-                model.StockOutType = (int)type;
+                model.StockOutType = (int)stockout_type;
                 model.BranchId = branch.EditValue.ToStringObject();
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
-                model.PreparedDate = preparedDate.DateTime;
+                model.PreparedDate = DateTime.Today;
                 model.PreparedById = globalInfo.user().Id;
-
-                if (approvername.ItemIndex > -1 && model.Status == "For Approval")
-                {
-                    model.ApprovedBy = approvername.Text;
-                    model.ApprovedPosition = approverPosition.Text;
-                    model.ApprovedDate = approvedDate.DateTime;
-                    model.ApprovedById = (string)approvername.EditValue;
-                }
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockOutController(command), model);

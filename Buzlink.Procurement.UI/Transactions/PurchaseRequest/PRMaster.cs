@@ -50,6 +50,7 @@ namespace Buzlink.Procurement.UI
             if (model == null) return;
             //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
             approvalMenu.Enabled = model.Status == "For Approval";
+            cancelMenu.Enabled = model.Status == "For Approval";
             editMenu.Caption = model.Status == "For Approval" ? "Edit" : "View";
             if (!app) approvalMenu.Caption = "Lock";
         }
