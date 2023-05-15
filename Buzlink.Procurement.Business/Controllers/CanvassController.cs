@@ -54,11 +54,7 @@ namespace Buzlink.Procurement.Business
             }
             return main as T;
         }
-
-        public IList<CanvassEntity> FindAll()
-        {
-            return service.repository.Where<CanvassEntity>($"{nameof(CanvassEntity.CompanyId)}='{CompanyId}'","", "");
-        }
+        
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new CanvassEntity());
@@ -66,27 +62,7 @@ namespace Buzlink.Procurement.Business
             var date = service.repository.GetServerDate();
             return $"CNVS{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
-
-        public IList<CanvassEntity> FindByStatus(string branchId, string status)
-        {
-            return service.repository.Where<CanvassEntity>($"{nameof(CanvassEntity.Status)}='{status}'", "","");
-        }
-
-        public IList<CanvassEntity> Where(string param, string order)
-        {
-            return service.repository.Where<CanvassEntity>(param, "",order);
-        }
-
-        public IList<CanvassEntity> FindAllActive()
-        {
-            return FindAll();
-        }
-
-        public IList<CanvassEntity> FindPage(string param, int skip, int take)
-        {
-            return FindAll();   
-        }
-
+ 
         public CanvassEntity FindOne(string Id)
         {
             return service.repository.FindOne<CanvassEntity>(Id, "");
@@ -116,6 +92,11 @@ namespace Buzlink.Procurement.Business
         {
             var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{CompanyId}','{mainId}','{supplierId}')");
             return data.ToList<CanvassForPODetailModel>();
+        }
+
+        public IList<CanvassEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<CanvassEntity>(page, take, param, "", order);
         }
     }
 }

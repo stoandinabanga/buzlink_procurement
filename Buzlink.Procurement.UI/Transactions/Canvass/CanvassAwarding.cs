@@ -104,22 +104,10 @@ namespace Buzlink.Procurement.UI
         }
         void setModelForSaving()
         {
+            model.Status = "For Approval";
             model.IsAwarded = true;
             model.AwardingProcessBy = globalInfo.user().FullName;
             model.AwardingProcessById = globalInfo.user().Id;
-
-
-            //model.Reference = reference.Text;
-            //model.TransDate = transDate.DateTime;
-            //model.BranchId = (string)branch.EditValue;
-            //model.Remarks = remarks.Text;
-            //model.Supplier1Id = gridBand1.Tag.ToStringObject();
-            //model.Supplier1Name = gridBand1.Caption;
-            //model.Supplier2Id = gridBand2.Tag.ToStringObject();
-            //model.Supplier2Name = gridBand2.Caption;
-            //model.Supplier3Id = gridBand3.Tag.ToStringObject();
-            //model.Supplier3Name = gridBand3.Caption;
-
             foreach (var item in model.Items)
             {
                 item.PPU1 = string.IsNullOrWhiteSpace(model.Supplier1Id) ? 0 : item.PPU1;

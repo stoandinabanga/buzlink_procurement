@@ -25,7 +25,7 @@ namespace Buzlink.Procurement.UI
         private DynamicUoMRepoManager uomManager;
         private CanvassSupplierSelection BrowseSupplier;
         private BrowsePR PRWindow  ;
-
+        private ENTRY_TYPE type;
         public CreateCanvass()
         {
             InitializeComponent();
@@ -47,25 +47,64 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
-        public CreateCanvass(CanvassEntity model)
+        void EnableControls()
+        {
+            approvedComponent.Visible = type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.APPROVAL;
+            switch (type)
+            {
+                case ENTRY_TYPE.CREATE:
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.EDIT:
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.VIEW:
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.APPROVAL:
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    saveMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                default:
+                    break;
+            }
+        }
+        public CreateCanvass(CanvassEntity model,ENTRY_TYPE type)
         {
             try
             {
                 InitializeComponent();
                 clear();
-
+                this.type = type;
                 uomManager = new DynamicUoMRepoManager();
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
-
                 this.model = model;
+                EnableControls();
                 GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
                 if (model.IsAwarded)
                 {
                     awardTab.PageVisible = true;
                     gridControl1.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
                 }
-
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
@@ -73,18 +112,12 @@ namespace Buzlink.Procurement.UI
                 remarks.Text = model.Remarks;
                 prReference.Text = model.PRReference;
                 mrftxt.Text = model.MRFReference;
-                preparedname.Text = model.PreparedBy;
-                preparedPosition.Text = model.PreparedPosition;
-                preparedDate.DateTime = model.PreparedDate;
-                approvername.EditValue = model.ApprovedById;
-                approverPosition.Text = model.ApprovedPosition;
-                approvedDate.DateTime = model.ApprovedDate;
-              
-                if (model.Status == "Approved")
-                {
-                    approvername.Enabled = false;
-                    approverPosition.Enabled = false;
-                }
+                prepareComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
+                approvedComponent.setData(model.ApprovedBy, model.ApprovedPosition, model.ApprovedDate, model.ApprovedById);
+                var user = globalInfo.user();
+                if (type == ENTRY_TYPE.APPROVAL)
+                    approvedComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
+
                 if (!string.IsNullOrWhiteSpace(model.Supplier1Id))
                 {
                     suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier1Id, SupplierName = model.Supplier1Name });
@@ -116,6 +149,8 @@ namespace Buzlink.Procurement.UI
          
         void clear()
         {
+            type = ENTRY_TYPE.CREATE;
+            EnableControls();
             suppliers = new List<CanvassSupplierDto>();
             model = new CanvassEntity();
             GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
@@ -139,20 +174,13 @@ namespace Buzlink.Procurement.UI
             reference.EditValue = generateReference();
             transDate.DateTime = DateTime.Today;
             remarks.Text = "";
-
-
-
-            preparedname.Text = globalInfo.user().FullName;
-            preparedPosition.Text = globalInfo.user().Position;
-            approvername.Properties.DataSource = globalInfo.user();
+            var user = globalInfo.user();
+            prepareComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
+            approvedComponent.Visible = false;
             repoItemCode.DataSource = globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
             branch.Properties.DataSource = globalInfo.Branches();
-            approvedDate.DateTime = DateTime.Today;
-            approvername.Enabled = true;
-            approverPosition.Enabled = true;
             IsLocked();
-
             BandedGridView1.OptionsView.NewItemRowPosition = NewItemRowPosition.Bottom;
             ItemCode.OptionsColumn.ReadOnly = false;
             ItemCode.OptionsColumn.AllowEdit = true;
@@ -189,7 +217,7 @@ namespace Buzlink.Procurement.UI
 
             model.PreparedBy = globalInfo.user().FullName;
             model.PreparedPosition = globalInfo.user().Position;
-            model.PreparedDate = preparedDate.DateTime;
+            model.PreparedDate = DateTime.Today;
             model.PreparedById = globalInfo.user().Id;
             
             foreach (var item in model.Items)
@@ -208,14 +236,13 @@ namespace Buzlink.Procurement.UI
                 item.Total3 = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Total3;
                 item.Supplier3Awarded = string.IsNullOrWhiteSpace(model.Supplier3Id) ? 0 : item.Supplier3Awarded;
                 item.Supplier3Remarks = string.IsNullOrWhiteSpace(model.Supplier3Id) ? "" : item.Supplier3Remarks;
-
             }
-
         }
         void save()
         {
             try
             {
+                if (type == ENTRY_TYPE.APPROVAL || type == ENTRY_TYPE.VIEW) return;
                 BandedGridView1.EndEdit();
                 if (!Msg.ContinueSaving()) return;
                 if (suppliers.Count==0)
@@ -428,9 +455,15 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-        void UpDateStatus()
+        void Approve()
         {
             if (model == null) return;
+            if (model.Status != "For Approval" && type != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+
             if (!Msg.ContinueApproving()) return;
             model.Status = "Approved";
             model.ApprovedBy = globalInfo.user().FullName;
@@ -439,24 +472,12 @@ namespace Buzlink.Procurement.UI
             model.ApprovedById = globalInfo.user().Id;
             using (var command = new UCommand())
             {
-                var controller = new CanvassController(command);
+                var controller = new  CanvassController(command);
                 controller.UpdateStatus(model);
                 command.Commit();
             }
-        }
-        void Approve()
-        {
-            if (model.Status != "For Approval")
-            {
-                Msg.Critical("Only for approval transaction can be approve");
-                return;
-            }
-            else if(!model.IsAwarded)
-            {
-                Msg.Critical("Award the supplier first.");
-                return;
-            }
-            UpDateStatus();
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -526,6 +547,38 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        } 
+        }
+
+        private void CancelMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Decline();
+        }
+        void Decline()
+        {
+            if (model == null) return;
+            if (model.Status != "For Approval" && type != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+            if (!Msg.ContinueDeclining()) return;
+            var frmreason = new Reason();
+            var result = DisplayForms.ViewFormDialog(frmreason);
+            if (result != DialogResult.OK) return;
+            model.Status = "Declined";
+            model.Reason = frmreason.reason;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user().Id;
+            using (var command = new UCommand())
+            {
+                var controller = new CanvassController(command);
+                controller.UpdateStatus(model);
+                command.Commit();
+            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
+        }
     }
 }

@@ -42,6 +42,7 @@ namespace Buzlink.Procurement.UI
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.GroupHeader2 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.xrLabel21 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel22 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel19 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel20 = new DevExpress.XtraReports.UI.XRLabel();
@@ -87,7 +88,6 @@ namespace Buzlink.Procurement.UI
             this.baseControlStyle = new DevExpress.XtraReports.UI.XRControlStyle();
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
             this.xrLabel6 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel7 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel8 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel9 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel5 = new DevExpress.XtraReports.UI.XRLabel();
@@ -95,7 +95,8 @@ namespace Buzlink.Procurement.UI
             this.xrLabel3 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel2 = new DevExpress.XtraReports.UI.XRLabel();
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
-            this.xrLabel21 = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLine1 = new DevExpress.XtraReports.UI.XRLine();
+            this.xrLine2 = new DevExpress.XtraReports.UI.XRLine();
             ((System.ComponentModel.ISupportInitialize)(this.detailTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vendorTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.totalTable)).BeginInit();
@@ -140,13 +141,13 @@ namespace Buzlink.Procurement.UI
             this.quantity.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.quantity.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Items].[ReceivedQty]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Items].[Qty]")});
             this.quantity.Name = "quantity";
             this.quantity.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
             this.quantity.StylePriority.UseBorders = false;
             this.quantity.StylePriority.UsePadding = false;
             this.quantity.StylePriority.UseTextAlignment = false;
-            this.quantity.Text = "1";
+            this.quantity.Text = "Qty";
             this.quantity.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.quantity.Weight = 0.15602435868641548D;
             // 
@@ -155,7 +156,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell3.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell3.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Items].[ReceivedUoM]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Items].[UoM]")});
             this.xrTableCell3.Multiline = true;
             this.xrTableCell3.Name = "xrTableCell3";
             this.xrTableCell3.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
@@ -264,6 +265,15 @@ namespace Buzlink.Procurement.UI
             this.GroupHeader2.StyleName = "baseControlStyle";
             this.GroupHeader2.StylePriority.UseBackColor = false;
             // 
+            // xrLabel21
+            // 
+            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(3.374958F, 363.5417F);
+            this.xrLabel21.Multiline = true;
+            this.xrLabel21.Name = "xrLabel21";
+            this.xrLabel21.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel21.SizeF = new System.Drawing.SizeF(97.91666F, 17.70834F);
+            this.xrLabel21.Text = "Notes :";
+            // 
             // xrLabel22
             // 
             this.xrLabel22.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
@@ -281,13 +291,13 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel19
             // 
-            this.xrLabel19.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Email]")});
-            this.xrLabel19.LocationFloat = new DevExpress.Utils.PointFloat(76.33334F, 322.0486F);
+            this.xrLabel19.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrLabel19.LocationFloat = new DevExpress.Utils.PointFloat(76.33333F, 322.0486F);
             this.xrLabel19.Multiline = true;
             this.xrLabel19.Name = "xrLabel19";
             this.xrLabel19.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel19.SizeF = new System.Drawing.SizeF(562.9875F, 17.70834F);
+            this.xrLabel19.SizeF = new System.Drawing.SizeF(271.3208F, 17.70834F);
+            this.xrLabel19.StylePriority.UseBorders = false;
             // 
             // xrLabel20
             // 
@@ -309,23 +319,23 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel18
             // 
-            this.xrLabel18.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Name]")});
-            this.xrLabel18.LocationFloat = new DevExpress.Utils.PointFloat(76.33334F, 303.5949F);
+            this.xrLabel18.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrLabel18.LocationFloat = new DevExpress.Utils.PointFloat(76.33333F, 303.5949F);
             this.xrLabel18.Multiline = true;
             this.xrLabel18.Name = "xrLabel18";
             this.xrLabel18.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel18.SizeF = new System.Drawing.SizeF(562.9875F, 17.70837F);
+            this.xrLabel18.SizeF = new System.Drawing.SizeF(271.3208F, 17.70837F);
+            this.xrLabel18.StylePriority.UseBorders = false;
             // 
             // xrLabel15
             // 
-            this.xrLabel15.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierContact]")});
-            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(76.33334F, 285.4792F);
+            this.xrLabel15.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(76.33333F, 285.4792F);
             this.xrLabel15.Multiline = true;
             this.xrLabel15.Name = "xrLabel15";
             this.xrLabel15.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel15.SizeF = new System.Drawing.SizeF(562.9875F, 17.70834F);
+            this.xrLabel15.SizeF = new System.Drawing.SizeF(271.3208F, 17.70834F);
+            this.xrLabel15.StylePriority.UseBorders = false;
             // 
             // xrLabel16
             // 
@@ -347,23 +357,23 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel14
             // 
-            this.xrLabel14.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierAddress]")});
-            this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(76.33334F, 267.4792F);
+            this.xrLabel14.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(76.33333F, 267.4792F);
             this.xrLabel14.Multiline = true;
             this.xrLabel14.Name = "xrLabel14";
             this.xrLabel14.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel14.SizeF = new System.Drawing.SizeF(562.9875F, 17.70834F);
+            this.xrLabel14.SizeF = new System.Drawing.SizeF(271.3208F, 17.70834F);
+            this.xrLabel14.StylePriority.UseBorders = false;
             // 
             // xrLabel12
             // 
-            this.xrLabel12.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierCompany]")});
-            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(76.33334F, 249.4792F);
+            this.xrLabel12.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(76.33333F, 249.4792F);
             this.xrLabel12.Multiline = true;
             this.xrLabel12.Name = "xrLabel12";
             this.xrLabel12.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel12.SizeF = new System.Drawing.SizeF(562.9875F, 17.70834F);
+            this.xrLabel12.SizeF = new System.Drawing.SizeF(271.3208F, 17.70833F);
+            this.xrLabel12.StylePriority.UseBorders = false;
             // 
             // xrLabel11
             // 
@@ -705,8 +715,9 @@ namespace Buzlink.Procurement.UI
             // ReportFooter
             // 
             this.ReportFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLine2,
+            this.xrLine1,
             this.xrLabel6,
-            this.xrLabel7,
             this.xrLabel8,
             this.xrLabel9,
             this.xrLabel5,
@@ -724,55 +735,35 @@ namespace Buzlink.Procurement.UI
             this.xrLabel6.Multiline = true;
             this.xrLabel6.Name = "xrLabel6";
             this.xrLabel6.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel6.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
+            this.xrLabel6.SizeF = new System.Drawing.SizeF(69.72211F, 20.83334F);
             this.xrLabel6.StylePriority.UseFont = false;
             this.xrLabel6.StylePriority.UseTextAlignment = false;
-            this.xrLabel6.Text = "Approved by :";
+            this.xrLabel6.Text = "Qouted by";
             this.xrLabel6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            // 
-            // xrLabel7
-            // 
-            this.xrLabel7.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedBy]")});
-            this.xrLabel7.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
-            this.xrLabel7.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 20.83333F);
-            this.xrLabel7.Multiline = true;
-            this.xrLabel7.Name = "xrLabel7";
-            this.xrLabel7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel7.SizeF = new System.Drawing.SizeF(217.6388F, 20.83333F);
-            this.xrLabel7.StylePriority.UseFont = false;
-            this.xrLabel7.StylePriority.UseTextAlignment = false;
-            this.xrLabel7.Text = "Prepared by";
-            this.xrLabel7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // xrLabel8
             // 
-            this.xrLabel8.Borders = DevExpress.XtraPrinting.BorderSide.Top;
-            this.xrLabel8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedPosition]")});
-            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 41.66667F);
+            this.xrLabel8.Borders = DevExpress.XtraPrinting.BorderSide.None;
+            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 32.375F);
             this.xrLabel8.Multiline = true;
             this.xrLabel8.Name = "xrLabel8";
             this.xrLabel8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel8.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
+            this.xrLabel8.SizeF = new System.Drawing.SizeF(69.72211F, 20.83334F);
             this.xrLabel8.StylePriority.UseBorders = false;
             this.xrLabel8.StylePriority.UseTextAlignment = false;
-            this.xrLabel8.Text = "Prepared by";
+            this.xrLabel8.Text = "Position :";
             this.xrLabel8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // xrLabel9
             // 
-            this.xrLabel9.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedDate]")});
-            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 62.5F);
+            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 55.25F);
             this.xrLabel9.Multiline = true;
             this.xrLabel9.Name = "xrLabel9";
             this.xrLabel9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel9.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
+            this.xrLabel9.SizeF = new System.Drawing.SizeF(69.72211F, 20.83334F);
             this.xrLabel9.StylePriority.UseTextAlignment = false;
-            this.xrLabel9.Text = "Prepared by";
+            this.xrLabel9.Text = "Date :";
             this.xrLabel9.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
-            this.xrLabel9.TextFormatString = " {0:MMMM dd, yyyy}";
             // 
             // xrLabel5
             // 
@@ -836,14 +827,17 @@ namespace Buzlink.Procurement.UI
             this.PageFooter.HeightF = 41.66667F;
             this.PageFooter.Name = "PageFooter";
             // 
-            // xrLabel21
+            // xrLine1
             // 
-            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(3.374958F, 363.5417F);
-            this.xrLabel21.Multiline = true;
-            this.xrLabel21.Name = "xrLabel21";
-            this.xrLabel21.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
-            this.xrLabel21.SizeF = new System.Drawing.SizeF(97.91666F, 17.70834F);
-            this.xrLabel21.Text = "Notes :";
+            this.xrLine1.LocationFloat = new DevExpress.Utils.PointFloat(466.7083F, 53.50183F);
+            this.xrLine1.Name = "xrLine1";
+            this.xrLine1.SizeF = new System.Drawing.SizeF(173.9585F, 2.083336F);
+            // 
+            // xrLine2
+            // 
+            this.xrLine2.LocationFloat = new DevExpress.Utils.PointFloat(466.7083F, 73.33516F);
+            this.xrLine2.Name = "xrLine2";
+            this.xrLine2.SizeF = new System.Drawing.SizeF(173.9585F, 2.083336F);
             // 
             // CanvassBlankRpt
             // 
@@ -940,10 +934,11 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraReports.UI.XRLabel xrLabel17;
         private DevExpress.XtraReports.UI.XRLabel xrLabel18;
         private DevExpress.XtraReports.UI.XRLabel xrLabel6;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel7;
         private DevExpress.XtraReports.UI.XRLabel xrLabel8;
         private DevExpress.XtraReports.UI.XRLabel xrLabel9;
         private DevExpress.XtraReports.UI.XRLabel xrLabel22;
         private DevExpress.XtraReports.UI.XRLabel xrLabel21;
+        private DevExpress.XtraReports.UI.XRLine xrLine1;
+        private DevExpress.XtraReports.UI.XRLine xrLine2;
     }
 }

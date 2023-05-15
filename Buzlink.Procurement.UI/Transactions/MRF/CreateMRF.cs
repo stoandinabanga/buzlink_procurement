@@ -256,7 +256,6 @@ namespace Buzlink.Procurement.UI
            
             if (!Msg.ContinueApproving()) return;
             model.Status =  "Approved";
-            model.IsOpen = false;
             model.ApprovedBy = globalInfo.user().FullName;
             model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;
@@ -287,7 +286,6 @@ namespace Buzlink.Procurement.UI
           
             model.Status = "Declined";
             model.Reason = frmreason.reason;
-            model.IsOpen = false;
             model.ApprovedBy = globalInfo.user().FullName;
             model.ApprovedPosition = globalInfo.user().Position;
             model.ApprovedDate = DateTime.Today;

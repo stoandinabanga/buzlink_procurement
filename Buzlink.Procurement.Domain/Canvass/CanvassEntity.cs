@@ -60,11 +60,13 @@ namespace Buzlink.Procurement.Domain
         public string UserId { get; set; }
         public string User { get; set; }
 
+        public string Reason { get; set; }
+        public bool IsOpen { get; set; } = true;
         public CanvassEntity()
         {
             Items = new BindingList<CanvassDetailEntity>();
             Awarded = new BindingList<CanvassDetailEntity>();
-            Status = "For Approval";
+            Status = "For Awarding";
         } 
     }
 

@@ -22,7 +22,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new CanvassController(command);
-                    gridControl1.DataSource =  controller.FindCanvassForPOMain(globalInfo.user().Branch.Id);
+                    gridControl1.DataSource =  controller.FindCanvassForPOMain( branchComponent1.BranchId);
                 }
             }
             catch (Exception ex)
@@ -101,6 +101,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             FindOpenCanvass();
+        }
+
+        private void BrowseCanvass_Load(object sender, EventArgs e)
+        {
+            branchComponent1.Datasource = globalInfo.user().Branches;
         }
     }
 }
