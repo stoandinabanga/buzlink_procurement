@@ -10,11 +10,9 @@ namespace Buzlink.Procurement.Business
 {
     public interface  IMaterialRequestController : IValidateAndSaveEntity,
         IFindPage<MaterialRequestEntity>,
-        IFindDetail<MaterialRequestDetailEntity>,
-        IUpdateStatus<MaterialRequestEntity>
+        IFindDetail<MaterialRequestDetailEntity> 
     {
-        string GetReference();
-        List<MaterialRequestEntity> FindByStatus(string branchId, string status);
+        string GetReference(); 
         List<MaterialRequestEntity> FindForPRORStockOut (string branchId );
         List<MaterialRequestDetailEntity> FindForPRORStockOutDetail (string mainId);
     }

@@ -13,6 +13,6 @@ namespace Buzlink.Procurement.Business
     {
         string GetReference();
         List<PurchaseOrderEntity> FindForStockIn(string branchId);
-        List<PurchaseOrderDetailEntity> FindForStockInDetail(string mainId);
+        List<PurchaseOrderDetailEntity> FindForStockInDetail(string branchId,string mainId);
     }
 }

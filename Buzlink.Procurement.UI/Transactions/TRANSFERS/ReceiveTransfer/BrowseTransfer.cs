@@ -23,7 +23,7 @@ namespace Buzlink.Procurement.UI
                 using (var command=new UCommand())
                 {
                     var controller = new StockOutController(command);
-                    gridControl1.DataSource =  controller.FindForStockIn(globalInfo.user().Branch.Id);
+                    gridControl1.DataSource =  controller.FindForStockIn( branchComponent1.BranchId);
                 }
             }
             catch (Exception ex)
@@ -102,6 +102,11 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             FindPO();
+        }
+
+        private void BrowseTransfer_Load(object sender, EventArgs e)
+        {
+            branchComponent1.Datasource = globalInfo.user().Branches;
         }
     }
 }

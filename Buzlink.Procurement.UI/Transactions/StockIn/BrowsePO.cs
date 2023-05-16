@@ -59,7 +59,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new PurchaseOrderController(command);
-                    model.Items = new  BindingList<PurchaseOrderDetailEntity>(controller.FindForStockInDetail(model.Id)) ;
+                    model.Items = new  BindingList<PurchaseOrderDetailEntity>(controller.FindForStockInDetail(branchComponent1.BranchId, model.Id)) ;
                 }
             }
             catch (Exception ex)

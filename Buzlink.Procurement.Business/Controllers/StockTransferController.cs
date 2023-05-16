@@ -40,12 +40,12 @@ namespace Buzlink.Procurement.Business
                 counter += 1;
             }
 
-            SaveInventory(model);
+            SaveInventory(model,"For Approval");
             return main as T;
 
         }
 
-        private void SaveInventory (StockTransferEntity model)
+        private void SaveInventory (StockTransferEntity model,string status)
         {
             var invItems = model.Items.Select(x => new InventoryDetailEntity
             {
@@ -134,5 +134,30 @@ namespace Buzlink.Procurement.Business
             var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.Transfer_forStockIn_details('{mainId}')");
             return data.ToList<StockTransferDetailEntity>();
         }
-    } 
+
+        public void Cancel(StockTransferEntity model)
+        {
+            model.Status = "Cancelled";
+            service.repository.Update(model);
+            SaveInventory(model, "Cancelled");
+        }
+        public void Declined(StockTransferEntity model)
+        {
+            model.Status = "Declined";
+            service.repository.Update(model);
+            SaveInventory(model, "Cancelled");
+        }
+        public void Lock(StockTransferEntity model)
+        {
+            model.Status = "Locked";
+            service.repository.Update(model);
+            SaveInventory(model, "Active");
+        }
+        public void Approve(StockTransferEntity model)
+        {
+            model.Status = "Approved";
+            service.repository.Update(model);
+            SaveInventory(model, "Active");
+        }
+    }
 }

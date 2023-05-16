@@ -116,6 +116,12 @@ namespace Buzlink.Procurement.Business
             service.repository.Update(model);
             SaveInventory(model, "Cancelled");
         }
+        public void Declined(StockOutEntity model)
+        {
+            model.Status = "Declined";
+            service.repository.Update(model);
+            SaveInventory(model, "Cancelled");
+        }
         public void Lock(StockOutEntity model)
         {
             model.Status = "Locked";
@@ -127,5 +133,6 @@ namespace Buzlink.Procurement.Business
             service.repository.Update(model);
             SaveInventory(model, "Active");
         }
+
     } 
 }

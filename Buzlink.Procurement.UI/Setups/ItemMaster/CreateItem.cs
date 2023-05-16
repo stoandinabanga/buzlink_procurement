@@ -95,9 +95,10 @@ namespace Buzlink.Procurement.UI
                 //model.Serial = serialTxt.Text;
                 using (var command = new UCommand())
                 {
-                    Transaction.ValidateAndSaveEntity(new ItemMasterController(command), model);
-                    if (command.Commit()) clear();
-                } 
+                    var controller=new   ItemMasterController(command);
+                    Transaction.ValidateAndSaveEntity(controller, model);
+                    if (command.Commit()) clear(); 
+                }
             }
             catch (Exception err)
             {
@@ -162,11 +163,10 @@ namespace Buzlink.Procurement.UI
                     typeLookup.Properties.DataSource = typeController.FindAll();
                     var UoMs = command.repository.Datasource($"SELECT DISTINCT {nameof(PackingEntity.UoM)} FROM {packingSchema}");
                     UoM.Properties.DataSource = UoMs;
-                    
                     var items= controller.FindAllActive();
                     repoItemCode.DataSource = items;
                     repoItemDescription.DataSource = items;
-
+                    DataManager.globalInfo.Items = items;
                 }
                 typeLookup.ItemIndex =0; 
             }

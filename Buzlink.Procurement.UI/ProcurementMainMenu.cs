@@ -167,7 +167,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem14_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.CONSUMPTION);
+            var frm = new StockOutMaster(STOCKOUTTYPE.CONSUMPTION);
             DisplayForms.ViewForm(frm);
         }
 
@@ -205,7 +205,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem24_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.CONSUMPTION);
+            var frm = new StockOutMaster(STOCKOUTTYPE.CONSUMPTION);
             DisplayForms.ViewForm(frm);
         }
 
@@ -282,19 +282,19 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem32_ItemClick_1(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.WASTAGE);
+            var frm = new StockOutMaster(STOCKOUTTYPE.WASTAGE);
             DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem34_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.EXPIRED);
+            var frm = new StockOutMaster(STOCKOUTTYPE.EXPIRED);
             DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem38_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.RETURNTOSUPPLIER);
+            var frm = new ReturnItemMaster( );
             DisplayForms.ViewForm(frm);
         }
 
@@ -330,13 +330,13 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem30_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.WASTAGE);
+            var frm = new StockOutMaster(STOCKOUTTYPE.WASTAGE);
             DisplayForms.ViewForm(frm);
         }
 
         private void barButtonItem31_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.EXPIRED);
+            var frm = new StockOutMaster(STOCKOUTTYPE.EXPIRED);
             DisplayForms.ViewForm(frm);
         }
 
@@ -348,7 +348,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem42_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var frm = new s(STOCKOUTTYPE.RETURNTOSUPPLIER);
+            var frm = new ReturnItemMaster( );
             DisplayForms.ViewForm(frm);
         }
 

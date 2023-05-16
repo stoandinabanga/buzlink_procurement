@@ -14,7 +14,7 @@ namespace Buzlink.Procurement.Business
         string GetReference();
         CanvassEntity FindDetails(CanvassEntity model);
         List<CanvassForPOMainModel> FindCanvassForPOMain(string branchId );
-        List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string mainId,string supplierId);
+        List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string branchId,string mainId,string supplierId);
 
     }
 }

@@ -1,5 +1,7 @@
-﻿using Buzlink.Procurement.Business;
+﻿using Buzlink.Common.Domain;
+using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -89,6 +91,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (model == null) return;
+                enableControls(model);
                 using (var command = new UCommand())
                 {
                     var controller = new StockTransferController(command);
@@ -100,46 +103,34 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        void UpdateStatus(StockTransferEntity model, STOCKOUTSTATUS status)
+        void enableControls(StockTransferEntity model)
         {
-            try
-            {
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new  StockTransferController(command);
-                    model.Status = Enum.GetName(typeof(STOCKINSTATUS), status);
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", AppSettingRole.APPROVAL_STOCK_TRANSFER.DESCRIPTION);
+            if (model == null) return;
+            //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
+            approvalMenu.Enabled = model.Status == "For Approval";
+            cancelmenu.Enabled = model.Status == "For Approval";
+            editMenu.Caption = model.Status == "For Approval" ? "Edit" : "View";
+            if (!app) approvalMenu.Caption = "Lock";
         }
 
-        void Cancel()
+        void cancel()
         {
-            try
+            var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+            if (model == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
             {
-                if (bandedGridView1.RowCount == 0) return;
-                var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
-                if (!Msg.ContinueCancelling()) return;
-                if (model.Status != "For Approval")
-                    Msg.Critical("Only for approval transaction can be cancelled");
-                UpdateStatus(model, STOCKOUTSTATUS.Cancelled);
+                var controller = new StockTransferController(command);
+                controller.Cancel(model);
+                command.Commit();
             }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
+            enableControls(model);
         }
 
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Cancel();
+            cancel();
         }
 
         private void barButtonItem4_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -160,14 +151,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as  StockTransferEntity;
-                var frm = new CreateStockTransfer(model);
+                var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+                var frm = new CreateStockTransfer( model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
             {
             }
-           
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -186,6 +176,46 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
+        }
+
+        private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", AppSettingRole.APPROVAL_STOCK_TRANSFER.DESCRIPTION);
+            if (app) Approve();
+            else Lock();
+        }
+        void Approve()
+        {
+            try
+            {
+                var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+                var canApproved = CommonFunctions.CanSigned(SignatoryTypes.StockTransfer, model.FromBranchId);
+                if (!canApproved)
+                {
+                    Msg.Critical("You are not allowed to approve");
+                    return;
+                }
+                loadItems(model);
+                var frm = new CreateStockTransfer(model, ENTRY_TYPE.APPROVAL);
+                DisplayForms.ViewFormFloat(frm);
+            }
+            catch (Exception)
+            {
+            }
+        }
+        void Lock()
+        {
+            var pr = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+            if (pr == null) return;
+            if (!Msg.ContinueLocking()) return;
+            using (var command = new UCommand())
+            {
+                var controller = new StockTransferController(command);
+                pr.Status = "Locked";
+                controller.Lock(pr);
+                command.Commit();
+            }
+            enableControls(pr);
         }
     }
 }

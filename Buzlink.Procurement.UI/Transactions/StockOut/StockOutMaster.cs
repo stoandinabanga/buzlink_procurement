@@ -16,12 +16,12 @@ using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI
 {
-    public partial class s : DevExpress.XtraEditors.XtraForm
+    public partial class StockOutMaster : DevExpress.XtraEditors.XtraForm
     {
         private STOCKOUTTYPE type;
         private int take = 50;
         private int page = 0;
-        public s(STOCKOUTTYPE type)
+        public StockOutMaster(STOCKOUTTYPE type)
         {
             InitializeComponent();
             this.type = type;
@@ -33,30 +33,7 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormFloat(frm);
         }
 
-        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            using (var command = new UCommand())
-            {
-                var controller = new StockOutController(command);
-                gridControl1.DataSource = controller.FindAll();
-            }
-        }
-
-        void FindDetail(StockOutEntity model)
-        {
-            try
-            {
-                using (var command = new UCommand())
-                {
-                    var controller = new StockOutController(command);
-                    model.Items = new BindingList<StockOutDetailEntity>(controller.FindDetail(model.Id));
-                }
-            }
-            catch (Exception ex)
-            {
-            }
-
-        }
+        
         private void bandedGridView1_Click(object sender, EventArgs e)
         {
 
@@ -107,7 +84,7 @@ namespace Buzlink.Procurement.UI
             {
               
                 if (model == null) return;
-                enableControls(model)
+                enableControls(model);
                 using (var command = new UCommand())
                 {
                     var controller = new StockOutController(command);
@@ -117,14 +94,24 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        }
-
-         
+        } 
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Cancel();
+            cancel();
         }
-
+        void cancel()
+        {
+            var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+            if (model == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
+            {
+                var controller = new StockOutController(command);
+                controller.Cancel(model);
+                command.Commit();
+            }
+            enableControls(model);
+        }
         private void barButtonItem4_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             page = 0;
@@ -137,8 +124,7 @@ namespace Buzlink.Procurement.UI
             {
                 using (var command = new UCommand())
                 {
-                    var controller = new StockOutController(command);
-                    gridControl1.DataSource = controller.FindPage($"StockOutType='{(int)type}' and branchId='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
+                    gridControl1.DataSource = new StockOutController(command).FindPage($"StockOutType='{(int)type}' and branchId='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
                 }
             }
             catch (Exception)
@@ -230,7 +216,7 @@ namespace Buzlink.Procurement.UI
 
         private void approvalMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "MRF");
+            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", AppSettingRole.APPROVAL_STOCKOUT.DESCRIPTION);
             if (app) Approve();
             else Lock();
         }
@@ -262,10 +248,15 @@ namespace Buzlink.Procurement.UI
             {
                 var controller = new StockOutController(command);
                 pr.Status = "Locked";
-                Transaction.ValidateAndSaveEntity(new  StockOutController(command), pr);
+                controller.Lock(pr);
                 command.Commit();
             }
             enableControls(pr);
+        }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl1, "stockout");
         }
     }
 }

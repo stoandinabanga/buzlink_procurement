@@ -58,7 +58,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     var controller = new CanvassController(command);
-                    model.Items = controller.FindCanvassDetailForCanvass(model.CanvassId,model.SupplierId) ;
+                    model.Items = controller.FindCanvassDetailForCanvass(branchComponent1.BranchId, model.CanvassId,model.SupplierId) ;
                 }
             }
             catch (Exception ex)
@@ -106,6 +106,11 @@ namespace Buzlink.Procurement.UI
         private void BrowseCanvass_Load(object sender, EventArgs e)
         {
             branchComponent1.Datasource = globalInfo.user().Branches;
+        }
+
+        private void branchComponent1_Load(object sender, EventArgs e)
+        {
+            FindOpenCanvass();
         }
     }
 }

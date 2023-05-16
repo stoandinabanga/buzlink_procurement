@@ -31,11 +31,11 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateStockOut));
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions2 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject5 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject6 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject7 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject8 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions4 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject13 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject14 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject15 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject16 = new DevExpress.Utils.SerializableAppearanceObject();
             this.barButtonItem14 = new DevExpress.XtraBars.BarButtonItem();
             this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
@@ -53,7 +53,7 @@ namespace Buzlink.Procurement.UI
             this.approvemenu = new DevExpress.XtraBars.BarButtonItem();
             this.declinemenu = new DevExpress.XtraBars.BarButtonItem();
             this.cancelmennu = new DevExpress.XtraBars.BarButtonItem();
-            this.browsemenu = new DevExpress.XtraBars.BarButtonItem();
+            this.browseMenu = new DevExpress.XtraBars.BarButtonItem();
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
@@ -191,10 +191,10 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Controls.Add(this.preparecomponent);
             this.panelControl2.Controls.Add(this.signatoryComponent1);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(0, 816);
+            this.panelControl2.Location = new System.Drawing.Point(0, 824);
             this.panelControl2.Margin = new System.Windows.Forms.Padding(6);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(1839, 242);
+            this.panelControl2.Size = new System.Drawing.Size(1839, 234);
             this.panelControl2.TabIndex = 23;
             // 
             // approvecomponent
@@ -274,7 +274,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem16,
             this.approvemenu,
             this.declinemenu,
-            this.browsemenu,
+            this.browseMenu,
             this.barButtonItem18});
             this.barManager1.MaxItemId = 18;
             this.barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
@@ -293,7 +293,7 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.declinemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.cancelmennu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.browsemenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.browseMenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.bar6.Text = "Tools";
             // 
             // newmenu
@@ -321,7 +321,7 @@ namespace Buzlink.Procurement.UI
             this.approvemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.Image")));
             this.approvemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.LargeImage")));
             this.approvemenu.Name = "approvemenu";
-            this.approvemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem6_ItemClick);
+            this.approvemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.approvemenu_ItemClick);
             // 
             // declinemenu
             // 
@@ -330,7 +330,7 @@ namespace Buzlink.Procurement.UI
             this.declinemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.Image")));
             this.declinemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.LargeImage")));
             this.declinemenu.Name = "declinemenu";
-            this.declinemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem7_ItemClick);
+            this.declinemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.declinemenu_ItemClick);
             // 
             // cancelmennu
             // 
@@ -340,14 +340,14 @@ namespace Buzlink.Procurement.UI
             this.cancelmennu.Name = "cancelmennu";
             this.cancelmennu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem8_ItemClick);
             // 
-            // browsemenu
+            // browseMenu
             // 
-            this.browsemenu.Caption = "Browse MRF";
-            this.browsemenu.Id = 16;
-            this.browsemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.Image")));
-            this.browsemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.LargeImage")));
-            this.browsemenu.Name = "browsemenu";
-            this.browsemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem17_ItemClick);
+            this.browseMenu.Caption = "Browse MRF";
+            this.browseMenu.Id = 16;
+            this.browseMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.Image")));
+            this.browseMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.LargeImage")));
+            this.browseMenu.Name = "browseMenu";
+            this.browseMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem17_ItemClick);
             // 
             // bar1
             // 
@@ -738,7 +738,7 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemMemoEdit1});
-            this.gridControl1.Size = new System.Drawing.Size(1839, 489);
+            this.gridControl1.Size = new System.Drawing.Size(1839, 497);
             this.gridControl1.TabIndex = 25;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1});
@@ -802,7 +802,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.repositoryItemButtonEdit1.AutoHeight = false;
             this.repositoryItemButtonEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions2, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, serializableAppearanceObject6, serializableAppearanceObject7, serializableAppearanceObject8, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions4, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject13, serializableAppearanceObject14, serializableAppearanceObject15, serializableAppearanceObject16, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
             this.repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit1.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit1_ButtonClick);
@@ -1064,7 +1064,6 @@ namespace Buzlink.Procurement.UI
             this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "CreateStockOut";
             this.Text = "Stock Out Entry";
-            this.Load += new System.EventHandler(this.CreateStockOut_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
             this.panelControl2.ResumeLayout(false);
@@ -1118,7 +1117,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem approvemenu;
         private DevExpress.XtraBars.BarButtonItem declinemenu;
         private DevExpress.XtraBars.BarButtonItem cancelmennu;
-        private DevExpress.XtraBars.BarButtonItem browsemenu;
+        private DevExpress.XtraBars.BarButtonItem browseMenu;
         private DevExpress.XtraBars.BarButtonItem barButtonItem18;
         private DevExpress.XtraBars.Bar bar1;
         private DevExpress.XtraBars.BarDockControl barDockControlTop;

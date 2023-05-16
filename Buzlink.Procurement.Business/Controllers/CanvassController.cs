@@ -88,9 +88,9 @@ namespace Buzlink.Procurement.Business
             return data.ToList<CanvassForPOMainModel>();
         }
 
-        public List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string mainId, string supplierId)
+        public List<CanvassForPODetailModel> FindCanvassDetailForCanvass(string branchId, string mainId, string supplierId)
         {
-            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{CompanyId}','{mainId}','{supplierId}')");
+            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.BrowseCanvassForPODetail('{branchId}','{mainId}','{supplierId}')");
             return data.ToList<CanvassForPODetailModel>();
         }
 

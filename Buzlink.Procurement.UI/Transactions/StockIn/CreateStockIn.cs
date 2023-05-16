@@ -4,6 +4,7 @@ using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.BandedGrid;
+using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,8 +39,8 @@ namespace Buzlink.Procurement.UI
             clear();
             this.type = type;
             EnableControls();
-            directOption.Enabled = false;
-            pooptions.Enabled = false;
+            //directOption.Enabled = true;
+            //pooptions.Enabled = true;
             switch (model.type)
             {
                 case 0:
@@ -117,22 +118,17 @@ namespace Buzlink.Procurement.UI
         { 
         }
 
-        private void directOption_CheckedChanged(object sender, EventArgs e)
-        {
-            if (directOption.Checked) clear();
-        }
-
-        void optionSelected()
+       
+        void optionSelected(bool isDirect)
         {
             model.typeId = "";
             model.typeReference = "";
             TransactionReference.Text = "";
-            bool isDirect = directOption.Checked;
             gridBand1.Visible = !isDirect;
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
             colqty.OptionsColumn.ShowInCustomizationForm = !isDirect;
             coluom.OptionsColumn.ShowInCustomizationForm = !isDirect;
-            browsemenu.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
+            //browsemenu.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
             xcol.Visible = isDirect;
             branch.Enabled = isDirect;
             supplier.Enabled = isDirect;
@@ -158,12 +154,12 @@ namespace Buzlink.Procurement.UI
         { 
             try
             {
-
                 model = new StockInEntity();
-                gridControl1.DataSource = new BindingList<StockInDetailEntity>(model.Items);
-                optionSelected();
-                directOption.Enabled = true;
-                pooptions.Enabled = true;
+                gridControl1.DataSource = model.Items;
+                directOption.Enabled = false;
+                pooptions.Enabled = false;
+                directOption.Checked = true;
+                optionSelected(true);
                 transDate.DateTime = DateTime.Today;
                 branch.EditValue = "";
                 branch.Enabled =  true;
@@ -174,7 +170,6 @@ namespace Buzlink.Procurement.UI
                 colqty.OptionsColumn.AllowEdit = false;
                 coluom.OptionsColumn.ReadOnly = true;
                 coluom.OptionsColumn.AllowEdit = false;
-
                 TransactionReference.Text = "";
                 remarks.Text = "";
                 var user = globalInfo.user();
@@ -350,6 +345,7 @@ namespace Buzlink.Procurement.UI
                 clear();
                 POFORM.Close();
                 pooptions.Checked = true;
+                optionSelected(false);
                 remarks.Text = po.Remarks;
                 TransactionReference.Text = po.Reference;
                 supplier.EditValue = po.SupplierId;
@@ -411,10 +407,7 @@ namespace Buzlink.Procurement.UI
             bandedGridView1.DeleteSelectedRows();
         }
         
-        private void pooptions_CheckedChanged(object sender, EventArgs e)
-        {
-            if (pooptions.Checked) clear();
-        }
+       
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -507,5 +500,49 @@ namespace Buzlink.Procurement.UI
         {
             cancel();
         }
-    } 
+
+        private void pooptions_CheckedChanged(object sender, EventArgs e)
+        {
+            if (pooptions.Checked) optionSelected(pooptions.Checked);
+        }
+        private void directOption_CheckedChanged(object sender, EventArgs e)
+        {
+            if (directOption.Checked) optionSelected(directOption.Checked);  
+        }
+
+        private void bandedGridView1_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
+        {
+            //GridView view = sender as GridView;
+            //var row = view.GetFocusedRow() as StockInDetailEntity;
+            //if (!gridBand1.Visible) return;
+            //if (string.IsNullOrWhiteSpace(row.ReceivedUoM)) return;
+
+            //double current = double.Parse(e.Value.ToString());
+            //double conversionRR = 0;
+            //using (var command=new UCommand())
+            //{
+            //    var item = new ItemMasterEntity { Id = row.ItemId };
+            //    var itemController = new ItemMasterController(command);
+            //    itemController.FindPacking(item);
+            //    conversionRR = item.Packings.Where(x => x.UoM == row.ReceivedUoM).FirstOrDefault().Qty;
+            //} 
+            //double PoToBase = UnitConverter.ToBase(row.BalanceQty, row.ConversionFactor);
+            //double rrToBase = UnitConverter.ToBase(current, conversionRR);
+
+            //if ((row.BalanceQty < current) && !string.IsNullOrWhiteSpace(model.typeId))
+            //{
+
+            //    if(Msg.MessageWhat("Receive quantity is greatherthan the PO quantity,Do you want to continue?"))
+            //    {
+            //        e.Valid = true;
+            //    }
+            //    else
+            //    {
+            //        e.ErrorText = "Receive quantity cannot be greaterthan the PO quantity";
+            //        e.Valid = false;
+            //    }
+            //}
+
+        }
+    }
 }

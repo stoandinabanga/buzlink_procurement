@@ -20,14 +20,14 @@ namespace Buzlink.Procurement.Business
             CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
 
-        public IList<ItemMasterEntity> FindAll()
-        {
-            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.CompanyId)}='{CompanyId}'","", $"{nameof(ItemMasterEntity.Type)},{nameof(ItemMasterEntity.Code)},{nameof(ItemMasterEntity.Description)}");
-        }
+        //public IList<ItemMasterEntity> FindAll()
+        //{
+        //    return service.repository.Where<ItemMasterEntity>($"CompanyId='{CompanyId}'", "", $"Type,Code,Description");
+        //}
 
         public IList<ItemMasterEntity> FindAllActive()
         {
-            return service.repository.Where<ItemMasterEntity>($"{nameof(ItemMasterEntity.Status)}='Active'", "", $"{nameof(ItemMasterEntity.Type)},{nameof(ItemMasterEntity.Code)},{nameof(ItemMasterEntity.Description)}");
+            return service.repository.Where<ItemMasterEntity>($"CompanyId='{CompanyId}' and Status='Active'", "", $"Description,Code,Type");
         }
 
         public void FindDetail(ItemMasterEntity model )
@@ -79,10 +79,10 @@ namespace Buzlink.Procurement.Business
             }
         }
 
-        public IList<ItemMasterEntity> Where(string param, string order)
-        {
-            return service.repository.Where<ItemMasterEntity>(param, "", order);
-        }
+        //public IList<ItemMasterEntity> Where(string param, string order)
+        //{
+        //    return service.repository.Where<ItemMasterEntity>(param, "", order);
+        //}
       
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {

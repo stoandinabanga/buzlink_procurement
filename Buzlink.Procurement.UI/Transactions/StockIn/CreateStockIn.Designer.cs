@@ -30,11 +30,11 @@ namespace Buzlink.Procurement.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions3 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject9 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject10 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject11 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject12 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateStockIn));
             this.repositoryItemMemoEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
@@ -222,7 +222,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.repositoryItemButtonEdit1.AutoHeight = false;
             this.repositoryItemButtonEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions3, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject9, serializableAppearanceObject10, serializableAppearanceObject11, serializableAppearanceObject12, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
             this.repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit1.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit1_ButtonClick);
@@ -258,6 +258,7 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.OptionsView.RowAutoHeight = true;
             this.bandedGridView1.OptionsView.ShowGroupPanel = false;
             this.bandedGridView1.CustomRowCellEdit += new DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventHandler(this.bandedGridView1_CustomRowCellEdit);
+            this.bandedGridView1.ValidatingEditor += new DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventHandler(this.bandedGridView1_ValidatingEditor);
             // 
             // gridBand2
             // 
@@ -582,8 +583,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.newmenu.Caption = "New";
             this.newmenu.Id = 3;
-            this.newmenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.Image")));
-            this.newmenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.LargeImage")));
+            this.newmenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("newmenu.ImageOptions.Image")));
+            this.newmenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("newmenu.ImageOptions.LargeImage")));
             this.newmenu.Name = "newmenu";
             this.newmenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
             // 
@@ -591,8 +592,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.savemenu.Caption = "Save";
             this.savemenu.Id = 0;
-            this.savemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem3.ImageOptions.Image")));
-            this.savemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem3.ImageOptions.LargeImage")));
+            this.savemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("savemenu.ImageOptions.Image")));
+            this.savemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("savemenu.ImageOptions.LargeImage")));
             this.savemenu.Name = "savemenu";
             this.savemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem3_ItemClick);
             // 
@@ -601,8 +602,8 @@ namespace Buzlink.Procurement.UI
             this.approvemenu.Caption = "Approve";
             this.approvemenu.Enabled = false;
             this.approvemenu.Id = 12;
-            this.approvemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem6.ImageOptions.Image")));
-            this.approvemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem6.ImageOptions.LargeImage")));
+            this.approvemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.Image")));
+            this.approvemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.LargeImage")));
             this.approvemenu.Name = "approvemenu";
             this.approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             // 
@@ -611,8 +612,8 @@ namespace Buzlink.Procurement.UI
             this.declinemenu.Caption = "Decline";
             this.declinemenu.Enabled = false;
             this.declinemenu.Id = 13;
-            this.declinemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem7.ImageOptions.Image")));
-            this.declinemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem7.ImageOptions.LargeImage")));
+            this.declinemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.Image")));
+            this.declinemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.LargeImage")));
             this.declinemenu.Name = "declinemenu";
             this.declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             // 
@@ -620,7 +621,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.CancelMenu.Caption = "Cancel";
             this.CancelMenu.Id = 4;
-            this.CancelMenu.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem8.ImageOptions.SvgImage")));
+            this.CancelMenu.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("CancelMenu.ImageOptions.SvgImage")));
             this.CancelMenu.Name = "CancelMenu";
             this.CancelMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem8_ItemClick);
             // 
@@ -628,8 +629,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.browsemenu.Caption = "Browse PO";
             this.browsemenu.Id = 16;
-            this.browsemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.Image")));
-            this.browsemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.LargeImage")));
+            this.browsemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.Image")));
+            this.browsemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("browsemenu.ImageOptions.LargeImage")));
             this.browsemenu.Name = "browsemenu";
             this.browsemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem17_ItemClick);
             // 

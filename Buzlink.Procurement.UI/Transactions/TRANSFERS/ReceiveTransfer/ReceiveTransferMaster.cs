@@ -26,16 +26,6 @@ namespace Buzlink.Procurement.UI
             var frm = new CreateReceiveTransfer();
             DisplayForms.ViewFormFloat(frm);
         }
-
-        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            using (var command=new UCommand())
-            {
-                var controller = new StockInController(command);
-                gridControl1.DataSource = controller.FindAll(); 
-            }
-        }
-
         void FindDetail(StockInEntity model)
         {
             try

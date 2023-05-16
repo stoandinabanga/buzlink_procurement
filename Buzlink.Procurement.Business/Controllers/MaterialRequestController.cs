@@ -42,12 +42,10 @@ namespace Buzlink.Procurement.Business
             }
             return main   as T;
         }
- 
-        /// <summary>
-        /// For Canvass Browse
-        /// </summary>
-        /// <param name="branchId"></param>
-        /// <returns></returns>
+        public MaterialRequestEntity UpdateStatus(MaterialRequestEntity model)
+        {
+            return service.repository.Update(model);
+        } 
         public List<MaterialRequestEntity> BrowseApprovedPR(string branchId)
         {
            var models= service.repository.Where<MaterialRequestEntity>($"Closed='False' and  {nameof(MaterialRequestEntity.Status)}='Approved' and {nameof(MaterialRequestEntity.BranchId)} like '{branchId}'", "", "");
@@ -73,11 +71,7 @@ namespace Buzlink.Procurement.Business
             return  service.repository.Where<MaterialRequestDetailEntity>($"{nameof(MaterialRequestDetailEntity.MainId)}='{mainId}'", "", $"{nameof(MaterialRequestDetailEntity.sorting)} asc");
         }
 
-        public MaterialRequestEntity UpdateStatus(MaterialRequestEntity model)
-        {
-           return service.repository.Update(model);
-        }
-
+        
         public  List<MaterialRequestEntity> FindByStatus(string branchId, string status)
         {
             return service.repository.Where<MaterialRequestEntity>($"{nameof(MaterialRequestEntity.BranchId)}='{branchId}' and {nameof(MaterialRequestEntity.Status)}='{status}'", "", "");

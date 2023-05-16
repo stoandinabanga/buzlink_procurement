@@ -104,7 +104,6 @@ namespace Buzlink.Procurement.UI
             }
             barHeaderItem1.Caption = (page == 0 ? 1 : page / take + 1).ToString();
             searchTopWhere(page); 
-         
         }
 
         private void barButtonItem12_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

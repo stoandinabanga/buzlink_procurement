@@ -40,9 +40,9 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             Clear();
-            this.etype = entry_type;
-            enab
             this.model = model;
+            this.etype = entry_type;
+            EnableControls();
             IsLock(!string.IsNullOrWhiteSpace(model.MRFId));
             switch (model.StockOutType)
             {
@@ -188,6 +188,7 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                if (etype == ENTRY_TYPE.VIEW || etype == ENTRY_TYPE.APPROVAL) return;
                 if (!Msg.ContinueSaving()) return;
                 model.TransDate = transDate.DateTime;
                 model.Reference = reference.Text;
@@ -198,6 +199,7 @@ namespace Buzlink.Procurement.UI
                 model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = DateTime.Today;
                 model.PreparedById = globalInfo.user().Id;
+
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockOutController(command), model);
@@ -324,79 +326,125 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-
         }
 
-
-        void Cancel()
+ 
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            try
+            cancel();
+        }
+        void cancel()
+        {
+            if (model == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
             {
-                if (!Msg.ContinueCancelling()) return;
-                if (model.Status != "For Approval") Msg.Critical("Only for approval transaction can be cancelled");
-                UpdateStatus(STOCKOUTSTATUS.Cancelled);
+                var controller = new StockOutController(command);
+                controller.Cancel(model);
+                command.Commit();
             }
-            catch (Exception ex)
+            etype = ENTRY_TYPE.VIEW;
+            EnableControls();
+        }
+        void EnableControls()
+        {
+            approvecomponent.Visible = etype == ENTRY_TYPE.VIEW || etype == ENTRY_TYPE.APPROVAL;
+            switch (etype)
             {
-                Msg.Error(ex);
+                case ENTRY_TYPE.CREATE:
+                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    cancelmennu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.EDIT:
+                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    cancelmennu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.VIEW:
+                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    cancelmennu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    break;
+                case ENTRY_TYPE.APPROVAL:
+                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    browseMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    cancelmennu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    break;
+                default:
+                    break;
             }
+        }
+
+        private void approvemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+        void Approve()
+        {
+            if (model == null) return;
+            if (model.Status != "For Approval" && etype != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+            if (!Msg.ContinueApproving()) return;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user().Id;
+            using (var command = new UCommand())
+            {
+                var controller = new  StockOutController(command);
+                controller.Approve(model);
+                command.Commit();
+            }
+            etype = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
 
         void Decline()
         {
+            if (model == null) return;
+            if (model.Status != "For Approval" && etype != ENTRY_TYPE.APPROVAL)
+            {
+                Msg.Critical("Transaction is not for approval");
+                return;
+            }
+
             if (!Msg.ContinueDeclining()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be decline");
-
-            UpdateStatus(STOCKOUTSTATUS.Declined);
-        }
-
-        void Approve()
-        {
-            if (!Msg.ContinueApproving()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be approve");
-
-            UpdateStatus(STOCKOUTSTATUS.Approved);
-        }
-
-        void UpdateStatus(STOCKOUTSTATUS status)
-        {
-            try
+            var frmreason = new Reason();
+            var result = DisplayForms.ViewFormDialog(frmreason);
+            if (result != DialogResult.OK) return;
+            model.Reason = frmreason.reason;
+            model.ApprovedBy = globalInfo.user().FullName;
+            model.ApprovedPosition = globalInfo.user().Position;
+            model.ApprovedDate = DateTime.Today;
+            model.ApprovedById = globalInfo.user().Id;
+            using (var command = new UCommand())
             {
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new StockOutController(command);
-                    model.Status = Enum.GetName(typeof(STOCKOUTSTATUS), status);
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
+                var controller = new StockOutController(command);
+                controller.Declined(model);
+                command.Commit();
             }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
+            etype = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
-        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Decline();
-        }
-
-        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Approve();
-        }
-
-        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Cancel();
-        }
-
-        private void CreateStockOut_Load_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
