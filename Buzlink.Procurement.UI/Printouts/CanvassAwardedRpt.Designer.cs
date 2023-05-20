@@ -265,12 +265,14 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell1.Text = "xrTableCell1";
             this.xrTableCell1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell1.Weight = 0.30611463279416468D;
+            this.xrTableCell1.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrTableCell1_BeforePrint);
             // 
             // xrTableCell2
             // 
             this.xrTableCell2.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell2.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Supplier2Awarded]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Supplier2Awarded]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrTableCell2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell2.Multiline = true;
             this.xrTableCell2.Name = "xrTableCell2";
@@ -288,7 +290,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell5.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell5.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[PPU2]\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[PPU2]\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrTableCell5.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell5.Multiline = true;
             this.xrTableCell5.Name = "xrTableCell5";
@@ -305,7 +308,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell6.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell6.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Total2]\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Total2]\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrTableCell6.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell6.Multiline = true;
             this.xrTableCell6.Name = "xrTableCell6";
@@ -317,12 +321,14 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell6.StylePriority.UseTextAlignment = false;
             this.xrTableCell6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell6.Weight = 0.3061146327110339D;
+            this.xrTableCell6.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrTableCell6_BeforePrint);
             // 
             // xrTableCell7
             // 
             this.xrTableCell7.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell7.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Supplier3Awarded]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Supplier3Awarded]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrTableCell7.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell7.Multiline = true;
             this.xrTableCell7.Name = "xrTableCell7";
@@ -339,7 +345,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell8.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[PPU3]\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[PPU3]\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrTableCell8.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell8.Multiline = true;
             this.xrTableCell8.Name = "xrTableCell8";
@@ -357,7 +364,8 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell9.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell9.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Total3]\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Awarded].[Total3]\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrTableCell9.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrTableCell9.Multiline = true;
             this.xrTableCell9.Name = "xrTableCell9";
@@ -389,6 +397,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel19.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel19.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrLabel19.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel19.LocationFloat = new DevExpress.Utils.PointFloat(1012F, 39F);
             this.xrLabel19.Multiline = true;
@@ -408,7 +418,8 @@ namespace Buzlink.Procurement.UI
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrLabel20.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Supplier3Name]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Supplier3Name]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrLabel20.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(959F, 0F);
             this.xrLabel20.Multiline = true;
@@ -426,6 +437,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel21.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel21.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrLabel21.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(959F, 39F);
             this.xrLabel21.Multiline = true;
@@ -444,6 +457,8 @@ namespace Buzlink.Procurement.UI
             this.xrLabel24.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel24.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier3Name]!=\'\'\r\n")});
             this.xrLabel24.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(1100F, 39F);
             this.xrLabel24.Multiline = true;
@@ -461,6 +476,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel1.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel1.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrLabel1.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(863F, 39F);
             this.xrLabel1.Multiline = true;
@@ -473,11 +490,14 @@ namespace Buzlink.Procurement.UI
             this.xrLabel1.StylePriority.UseTextAlignment = false;
             this.xrLabel1.Text = "Total";
             this.xrLabel1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrLabel1.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrLabel1_BeforePrint);
             // 
             // xrLabel14
             // 
             this.xrLabel14.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel14.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrLabel14.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(722F, 39F);
             this.xrLabel14.Multiline = true;
@@ -496,7 +516,8 @@ namespace Buzlink.Procurement.UI
             this.xrLabel15.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrLabel15.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Supplier2Name]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Supplier2Name]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrLabel15.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(722F, 0F);
             this.xrLabel15.Multiline = true;
@@ -509,11 +530,14 @@ namespace Buzlink.Procurement.UI
             this.xrLabel15.StylePriority.UseTextAlignment = false;
             this.xrLabel15.Text = "SUPPLIER 1";
             this.xrLabel15.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrLabel15.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrLabel15_BeforePrint);
             // 
             // xrLabel18
             // 
             this.xrLabel18.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel18.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[Supplier2Name]!=\'\'")});
             this.xrLabel18.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.xrLabel18.LocationFloat = new DevExpress.Utils.PointFloat(775.0001F, 39F);
             this.xrLabel18.Multiline = true;
@@ -577,6 +601,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel23.StylePriority.UseTextAlignment = false;
             this.xrLabel23.Text = "SUPPLIER 1";
             this.xrLabel23.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrLabel23.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrLabel23_BeforePrint);
             // 
             // xrLabel10
             // 
@@ -677,6 +702,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel17.StylePriority.UseTextAlignment = false;
             this.xrLabel17.Text = "Total";
             this.xrLabel17.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrLabel17.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.xrLabel17_BeforePrint);
             // 
             // baseControlStyle
             // 
@@ -1022,7 +1048,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel32
             // 
-            this.xrLabel32.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xrLabel32.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.xrLabel32.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.xrLabel32.LocationFloat = new DevExpress.Utils.PointFloat(0F, 47.99995F);
             this.xrLabel32.Name = "xrLabel32";
@@ -1122,7 +1148,7 @@ namespace Buzlink.Procurement.UI
             // 
             // companyName
             // 
-            this.companyName.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.companyName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.companyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.companyName.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.companyName.Multiline = true;

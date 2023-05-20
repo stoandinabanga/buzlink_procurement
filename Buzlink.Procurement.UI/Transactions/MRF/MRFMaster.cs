@@ -100,6 +100,8 @@ namespace Buzlink.Procurement.UI
             gridView2.BestFitColumns();
             gridView2.OptionsView.ColumnAutoWidth = false;
             branchComponent1.Datasource = globalInfo.user().Branches;
+            loadData();
+        
         }
         private void gridControl1_Click(object sender, EventArgs e)
         {
@@ -110,6 +112,7 @@ namespace Buzlink.Procurement.UI
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL","MRF");
             if (app) Approve();
             else Lock();
+            loadData();
         }
 
         void Approve()
@@ -153,6 +156,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as MaterialRequestEntity;
+                loadItems(model);
                 var rpt = new MRFRpt();
                 rpt.DataSource = new List<MaterialRequestEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -244,5 +248,6 @@ namespace Buzlink.Procurement.UI
             }
             barHeaderItem1.Caption = (page + 1).ToString();
         }
+         
     }
 }

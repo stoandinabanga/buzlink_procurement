@@ -99,12 +99,19 @@ namespace Buzlink.Procurement.UI
                 uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent; ;
                 this.model = model;
                 EnableControls();
+                IsLocked(!string.IsNullOrEmpty(model.PRId));
                 GridControl3.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
                 if (model.IsAwarded)
                 {
                     awardTab.PageVisible = true;
                     gridControl1.DataSource = new BindingList<CanvassDetailEntity>(model.Items);
+                 
                 }
+
+                BandedGridView1.OptionsView.NewItemRowPosition = !string.IsNullOrEmpty(model.PRId) || type==ENTRY_TYPE.APPROVAL || type==ENTRY_TYPE.VIEW  ? NewItemRowPosition.None : NewItemRowPosition.Bottom;
+                PPU1.OptionsColumn.ReadOnly = type == ENTRY_TYPE.APPROVAL || type == ENTRY_TYPE.VIEW;
+                PPU2.OptionsColumn.ReadOnly = type == ENTRY_TYPE.APPROVAL || type == ENTRY_TYPE.VIEW;
+                PPU3.OptionsColumn.ReadOnly = type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.VIEW;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
@@ -131,20 +138,37 @@ namespace Buzlink.Procurement.UI
                     suppliers.Add(new CanvassSupplierDto { SupplierId = model.Supplier3Id, SupplierName = model.Supplier3Name });
                 }
                 setSupplier();
+                if (model.IsAwarded) setAwardedSupplier();
             }
             catch (Exception ex)
             {
             }
         }
-       
-        private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        void setAwardedSupplier()
         {
-            //clear and browse PR
-            clear();
+            //model.Supplier1Id = suppliers.Count > 0 ? suppliers[0]?.SupplierId : "";
+            //model.Supplier2Id = suppliers.Count > 1 ? suppliers[1]?.SupplierId : "";
+            //model.Supplier3Id = suppliers.Count > 2 ? suppliers[2]?.SupplierId : "";
+            //model.Supplier1Name = suppliers.Count > 0 ? suppliers[0]?.SupplierName : "";
+            //model.Supplier2Name = suppliers.Count > 1 ? suppliers[1]?.SupplierName : "";
+            //model.Supplier3Name = suppliers.Count > 2 ? suppliers[2]?.SupplierName : "";
+           
+            gridBand5.Caption = model.Supplier1Name;
+            gridBand6.Caption = model.Supplier2Name;
+            gridBand7.Caption = model.Supplier3Name;
+            gridBand5.Tag = model.Supplier1Id;
+            gridBand6.Tag = model.Supplier2Id;
+            gridBand7.Tag = model.Supplier3Id;
+            gridBand5.Visible = suppliers.Count > 0;
+            gridBand6.Visible = suppliers.Count > 1;
+            gridBand7.Visible = suppliers.Count > 2;
+            bandedGridView2.RefreshData();
         }
+
         void InitData()
         {
-            branch.Properties.DataSource = globalInfo.user().Branches; 
+            branch.Properties.DataSource = globalInfo.user().Branches;
+            branch.EditValue = globalInfo.user().Branch.Id;
         }
          
         void clear()
@@ -180,7 +204,7 @@ namespace Buzlink.Procurement.UI
             repoItemCode.DataSource = globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
             branch.Properties.DataSource = globalInfo.Branches();
-            IsLocked();
+            IsLocked(false);
             BandedGridView1.OptionsView.NewItemRowPosition = NewItemRowPosition.Bottom;
             ItemCode.OptionsColumn.ReadOnly = false;
             ItemCode.OptionsColumn.AllowEdit = true;
@@ -195,11 +219,7 @@ namespace Buzlink.Procurement.UI
             Qty.AppearanceCell.BackColor = Color.Transparent;
             Unit.AppearanceCell.BackColor = Color.Transparent;
         }
-
-        private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            save();
-        }
+        
 
         void setModelForSaving()
         {
@@ -254,7 +274,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new CanvassController(command), model);
-                    if (command.Commit()) clear();
+                    if (command.Commit())  Close();
                 }
             }
             catch (Exception ex)
@@ -276,11 +296,6 @@ namespace Buzlink.Procurement.UI
             InitData();
         }
 
-        private void barButtonItem17_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            FindPurchaseRequest();
-        }
-
         void FindPurchaseRequest()
         {
 
@@ -289,14 +304,14 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewFormDialog(PRWindow); 
         }
 
-        void IsLocked()
+        void IsLocked(bool locked)
         {
-            PPU1.OptionsColumn.ReadOnly = true;
-            PPU2.OptionsColumn.ReadOnly = true;
-            PPU3.OptionsColumn.ReadOnly = true;
-            remarks1.OptionsColumn.ReadOnly = true;
-            remarks2.OptionsColumn.ReadOnly = true;
-            remarks3.OptionsColumn.ReadOnly = true;
+            PPU1.OptionsColumn.ReadOnly = locked;
+            PPU2.OptionsColumn.ReadOnly = locked;
+            PPU3.OptionsColumn.ReadOnly = locked;
+            remarks1.OptionsColumn.ReadOnly = locked;
+            remarks2.OptionsColumn.ReadOnly = locked;
+            remarks3.OptionsColumn.ReadOnly = locked;
 
             var dsSource = GridControl3.DataSource as BindingList<CanvassDetailEntity>;
             if (suppliers.Count == 0) return;
@@ -308,7 +323,7 @@ namespace Buzlink.Procurement.UI
             remarks2.OptionsColumn.ReadOnly = PPU2.OptionsColumn.ReadOnly;
             PPU3.OptionsColumn.ReadOnly = string.IsNullOrWhiteSpace(model.Supplier3Id);
             remarks3.OptionsColumn.ReadOnly = PPU3.OptionsColumn.ReadOnly;
-
+            
         }
         private void PRWindow_OnBrowseSelection(PurchaseRequestEntity PR)
         {
@@ -346,7 +361,7 @@ namespace Buzlink.Procurement.UI
                     });
                 }); 
                 setSupplier();
-                IsLocked();
+                IsLocked(true);
 
                 BandedGridView1.OptionsView.NewItemRowPosition = NewItemRowPosition.None;
                 ItemCode.OptionsColumn.ReadOnly = true;
@@ -391,7 +406,6 @@ namespace Buzlink.Procurement.UI
         void setSupplier()
         {
             if (suppliers.Count == 0) return; 
-
             model.Supplier1Id= suppliers.Count > 0 ? suppliers[0]?.SupplierId : "";
             model.Supplier2Id= suppliers.Count > 1 ? suppliers[1]?.SupplierId : "";
             model.Supplier3Id= suppliers.Count > 2 ? suppliers[2]?.SupplierId : "";
@@ -439,7 +453,7 @@ namespace Buzlink.Procurement.UI
                 item.Supplier2Name = model.Supplier2Name;
                 item.Supplier3Name = model.Supplier3Name;
             }
-            IsLocked();
+            IsLocked(true);
             BandedGridView1.RefreshData();
         }
         private void BandedGridView1_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
@@ -479,13 +493,7 @@ namespace Buzlink.Procurement.UI
             type = ENTRY_TYPE.VIEW;
             EnableControls();
         }
-        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Approve();
-        }
-        private void prReference_EditValueChanged(object sender, EventArgs e)
-        {
-        }
+        
 
         private void prReference_Click(object sender, EventArgs e)
         {
@@ -548,10 +556,18 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
-        private void CancelMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        void cancel()
         {
-            Decline();
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
+            {
+                var controller = new CanvassController(command);
+                model.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(controller,  model);
+                command.Commit();
+            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
         void Decline()
         {
@@ -579,6 +595,68 @@ namespace Buzlink.Procurement.UI
             }
             type = ENTRY_TYPE.VIEW;
             EnableControls();
+        }
+
+        private void bandedGridView2_RowCellStyle(object sender, RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (e.Column.FieldName == "Supplier1Awarded" && (double)e.CellValue > 0)
+                {
+                    e.Appearance.BackColor = Color.FromArgb(31, 166, 187);
+                    e.Appearance.ForeColor = Color.White;
+                    e.Appearance.Font = new Font(e.Appearance.Font.FontFamily, e.Appearance.Font.Size, FontStyle.Bold);
+                }
+                else if (e.Column.FieldName == "Supplier2Awarded" && (double)e.CellValue > 0)
+                {
+                    e.Appearance.BackColor = Color.FromArgb(31, 166, 187);
+                    e.Appearance.ForeColor = Color.White;
+                }
+
+                else if (e.Column.FieldName == "Supplier3Awarded" && (double)e.CellValue > 0)
+                {
+                    e.Appearance.BackColor = Color.FromArgb(31, 166, 187);
+                    e.Appearance.ForeColor = Color.White;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+
+        }
+
+        private void newMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            clear();
+        }
+
+        private void CancelMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            cancel();
+        }
+
+        private void declinemenu_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Decline();
+        }
+
+        private void approvemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Approve();
+        }
+
+        private void saveMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            save();
+        }
+
+        private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            FindPurchaseRequest();
         }
     }
 }

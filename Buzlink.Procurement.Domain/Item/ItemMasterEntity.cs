@@ -57,6 +57,8 @@ namespace Buzlink.Procurement.Domain
         public double Qty { get; set; }
         public string UoM  { get; set; }
         public string UnitDescription { get; set; }
+        public  decimal Cost { get; set; }
+        public bool IsShow { get; set; }
 
     }
 
@@ -74,6 +76,7 @@ namespace Buzlink.Procurement.Domain
         public double ConversionFactor { get; set; }
         public double Converted { get; set; }
         public string BaseUoM { get; set; }
+
     }
 
     [Table("item_master_components", Schema = SCHEMA.PROCUREMENT_SCHEMA)]

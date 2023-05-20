@@ -52,7 +52,5 @@ namespace Buzlink.Procurement.Domain
         public string Model { get; set; }
         public string Serial { get; set; }
         public int sorting { get; set; }
-        [NotMapped]
-        public double Running  { get; set; }
     }
 }

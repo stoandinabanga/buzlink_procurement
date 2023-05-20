@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevExpress.XtraEditors;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,17 +12,17 @@ namespace Buzlink.Procurement.UI
     {
         public static void Inform(string message)
         {
-            MessageBox.Show(message, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            XtraMessageBox.Show(message, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         public  static void Critical(string msg)
         { 
-            MessageBox.Show(msg ,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            XtraMessageBox.Show(msg ,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         public  static void Error (Exception ex)
         {
             if (ex is TaskCanceledException || ex is OperationCanceledException) return;
-            MessageBox.Show(ex.Message,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            XtraMessageBox.Show(ex.Message,"Exception", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         public static bool ContinueSaving(string what = "data")
         {
@@ -68,34 +69,48 @@ namespace Buzlink.Procurement.UI
             return YesNo("Are you sure you want to decline this transaction?");
         }
 
-        public static bool MessageBoxContinueUnApprove()
+        public static bool XtraMessageBoxContinueUnApprove()
         {
             return  YesNo("Are you sure you want to un-approve this transaction?");
         }
 
          public static bool  YesNo(string msg )
         {
-            DialogResult dialogResult = MessageBox.Show(msg, "Permission", MessageBoxButtons.YesNo);
+            XtraMessageBoxArgs args = new XtraMessageBoxArgs() 
+            {
+                Caption = "Confirmation",
+                Text = msg,
+                Buttons = new DialogResult[] { DialogResult.Yes, DialogResult.No },
+            };
+            //args.AutoCloseOptions.Delay = 10000;
+            //args.DefaultButtonIndex = 1;
+            //args.AutoCloseOptions.ShowTimerOnDefaultButton = true;
+            DialogResult dialogResult = XtraMessageBox.Show(args);
             if (dialogResult == DialogResult.Yes)
                 return true;
-                return false;
+            return false;
+
+            //DialogResult dialogResult = XtraMessageBox.Show(msg, "Permission", XtraMessageBoxButtons.YesNo);
+            //if (dialogResult == DialogResult.Yes)
+            //    return true;
+            //    return false;
         }
 
         public static void Cancelled()
         {
-            MessageBox.Show("Successfully Cancelled", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            XtraMessageBox.Show("Successfully Cancelled", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
          public static void Deleted()
         {
-            MessageBox.Show("Successfully deleted", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            XtraMessageBox.Show("Successfully deleted", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
           public static void Approved()
         {
-            MessageBox.Show("Successfully approved", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            XtraMessageBox.Show("Successfully approved", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         public static void Saved()
         {
-            MessageBox.Show("Transaction completed successfully.", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            XtraMessageBox.Show("Transaction completed successfully.", "Exception", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

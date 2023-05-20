@@ -20,8 +20,9 @@ namespace Buzlink.Procurement.UI
     {
         private BrowsePO POFORM;
         private BrowseTransfer  transferForm ;
+        private ENTRY_TYPE type;
 
-        private StockInEntity model;
+        private StockTransferReceivingEntity model;
         private DynamicUoMRepoManager uomManager;
 
         public CreateReceiveTransfer()
@@ -31,7 +32,7 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
         }
-        public CreateReceiveTransfer(StockInEntity model)
+        public CreateReceiveTransfer(StockTransferReceivingEntity model,ENTRY_TYPE type)
         {
             InitializeComponent();
             uomManager = new DynamicUoMRepoManager();
@@ -43,21 +44,11 @@ namespace Buzlink.Procurement.UI
             gridControl1.DataSource = model.Items;
             branch.EditValue = model.BranchId;
             branch.Enabled = false;
-            TransactionReference.Text = model.typeReference;
+            TransactionReference.Text = model.TransferReference;
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
-            preparedname.Text = model.PreparedBy;
-            preparedPosition.Text = model.PreparedPosition;
-            preparedDate.DateTime = model.PreparedDate;
-            approvername.EditValue = model.ApprovedById;
-            approverPosition.Text = model.ApprovedPosition;
-            approvedDate.DateTime = model.ApprovedDate;
-            if (model.Status == "Approved")
-            {
-                approvername.Enabled = false;
-                approverPosition.Enabled = false;
-            }
+            prepareComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
@@ -111,15 +102,17 @@ namespace Buzlink.Procurement.UI
 
         void optionSelected()
         {
-            model.typeId = "";
-            model.typeReference = "";
+            model.TransferRequestId = "";
+            model.TransferRequestReference = "";
+            model.TransferId = "";
+            model.TransferReference = "";
             TransactionReference.Text = "";
             bool isDirect = false;
             gridBand1.Visible = !isDirect;
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
             colqty.OptionsColumn.ShowInCustomizationForm = !isDirect;
             coluom.OptionsColumn.ShowInCustomizationForm = !isDirect;
-            barButtonItem17.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
+            browsemenu.Visibility = isDirect ? DevExpress.XtraBars.BarItemVisibility.Never : DevExpress.XtraBars.BarItemVisibility.Always;
             xcol.Visible = isDirect;
             branch.Enabled = isDirect;
             bandedGridView1.OptionsView.NewItemRowPosition = isDirect ?  DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom : DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.None;
@@ -144,11 +137,9 @@ namespace Buzlink.Procurement.UI
             try
             {
                 //new DataManager().InitializedAll();
-             
-                model = new StockInEntity();
-                gridControl1.DataSource = new BindingList<StockInDetailEntity>(model.Items);
+                model = new  StockTransferReceivingEntity();
+                gridControl1.DataSource = model.Items;
                 optionSelected();
-                preparedDate.DateTime = DateTime.Today;
                 transDate.DateTime = DateTime.Today;
                 branch.EditValue = "";
                 branch.Enabled =  true;
@@ -158,20 +149,15 @@ namespace Buzlink.Procurement.UI
                 colqty.OptionsColumn.AllowEdit = false;
                 coluom.OptionsColumn.ReadOnly = true;
                 coluom.OptionsColumn.AllowEdit = false;
-
                 TransactionReference.Text = "";
                 remarks.Text = "";
-                preparedname.Text = globalInfo.user().FullName;
-                preparedPosition.Text = globalInfo.user().Position;
-                approvername.Properties.DataSource = globalInfo.user();
+                var user = globalInfo.user();
+                prepareComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
                 repoItemCode.DataSource = globalInfo.Items();
                 repoItemDescription.DataSource = globalInfo.Items();
                 branch.Properties.DataSource = globalInfo.user().Branches; 
                 branch.EditValue = globalInfo.user().Branch.Id;
-                approvedDate.DateTime = DateTime.Today;
-                approvername.Enabled = true;
-                approverPosition.Enabled = true;
-             
+                fromBranch.Properties.DataSource = globalInfo.Branches();
                 using (var command = new UCommand())
                 {
                     var controller = new StockInController(command);
@@ -226,6 +212,8 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                if (model.Status == "Locked" || model.Status == "Cancelled") return;
+                if (type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.APPROVAL) return;
                 bandedGridView1.EndEdit();
                 if (!validateRR()) return;
                 if (!Msg.ContinueSaving()) return;
@@ -236,17 +224,9 @@ namespace Buzlink.Procurement.UI
                 model.BranchId = branch.EditValue.ToStringObject() ;
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
-                model.PreparedDate = preparedDate.DateTime;
+                model.PreparedDate = prepareComponent.Date;
                 model.PreparedById = globalInfo.user().Id;
-
-                if (approvername.ItemIndex > -1 && model.Status == "For Approval")
-                {
-                    model.ApprovedBy = approvername.Text;
-                    model.ApprovedPosition = approverPosition.Text;
-                    model.ApprovedDate = approvedDate.DateTime;
-                    model.ApprovedById = (string)approvername.EditValue;
-                }
-
+                 
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockInController(command), model);
@@ -267,89 +247,34 @@ namespace Buzlink.Procurement.UI
         void BrowseTransaction()
         {
             transferForm = new BrowseTransfer();
-            transferForm.OnBrowseSelection += TransferForm_OnBrowseSelection;
+            transferForm.OnBrowseSelection += POFORM_OnBrowseSelection;
             DisplayForms.ViewFormDialog(transferForm);
         }
 
-        private void TransferForm_OnBrowseSelection(StockOutEntity transfer)
-        {
-            try
-            {
-                clear();
-                transferForm.Close();
-                remarks.Text = transfer.Remarks;
-                TransactionReference.Text = transfer.Reference; 
-                branch.EditValue = transfer.BranchId;
-                branch.Enabled = false;
-                model.Remarks = transfer.Remarks;
-                model.MRFId = transfer.MRFId;
-                model.PRId = transfer.MRFId;
-                model.CanvassId = transfer.MRFId;
-                model.type = 2;//Transfer
-                model.typeId = transfer.Id;
-                model.typeReference = transfer.Reference;
-                model.BranchId = transfer.BranchId;
 
-                //TODO set the branch as the supplier?
-                //supplier.EditValue = "";
-                //model.SupplierId = po.SupplierId;
-                //model.SupplierName = po.SupplierName;
-
-                foreach (var item in transfer.Items)
-                {
-                    model.Items.Add(new StockInDetailEntity
-                    {
-                        ItemId = item.ItemId,
-                        ItemCode = item.ItemCode,
-                        ItemName = item.ItemName,
-                        BalanceQty = item.Qty,
-                        UoM = item.MRFUoM,
-                        Price = item.Price,
-                        Total = item.Total,
-                        ReceivedQty=item.Qty,
-                        ReceivedUoM=item.MRFUoM,
-                        BaseUoM = item.BaseUoM,
-                        ConversionFactor = item.ConversionFactor,
-                        Converted = item.Converted,
-                    });
-                }
-
-                bandedGridView1.RefreshData();
-            }
-            catch (Exception ex)
-            {
-                 
-            }
-        }
-
-        private void POFORM_OnBrowseSelection(PurchaseOrderEntity po)
+        private void POFORM_OnBrowseSelection(StockTransferEntity  transfer)
         {
             try
             {
                 clear();
                 POFORM.Close();
-                remarks.Text = po.Remarks;
-                TransactionReference.Text = po.Reference;
-                branch.EditValue = po.BranchId;
+                remarks.Text = transfer.Remarks;
+                TransactionReference.Text = transfer.Reference;
+                branch.EditValue = transfer.ToBranchId;
                 branch.Enabled = false;
-                model.Remarks = po.Remarks;
-                model.MRFId = po.MRFId;
-                model.PRId = po.MRFId;
-                model.CanvassId = po.MRFId;  
-                model.typeId = po.Id;
+                fromBranch.Enabled = false;
+                fromBranch.EditValue = transfer.FromBranchId;
+                model.Remarks = transfer.Remarks;
+                model.TransferRequestId = transfer.RequestId;
+                model.TransferRequestReference = transfer.RequestReference;
+                model.TransferReference = transfer.Id;
+                model.TransferId = transfer.Reference;
+                model.BranchId = transfer.ToBranchId;
+                model.FromBranchId = transfer.FromBranchId;
 
-                model.MRFReference = po.MRFReference;
-                model.PRReference = po.PRReference;
-                model.CanvassReference = po.CanvassReference;
-                model.typeReference = po.Reference;
-
-                model.BranchId = po.BranchId;
-                model.SupplierId = po.SupplierId;
-                model.SupplierName = po.SupplierName;
-
-                foreach (var item in po.Items)
+                foreach (var item in transfer.Items)
                 {
-                    model.Items.Add(new StockInDetailEntity
+                    model.Items.Add(new  StockTransferReceivingDetailEntity
                     {
                         ItemId = item.ItemId,
                         ItemCode = item.ItemCode,
@@ -458,75 +383,7 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        }
+        } 
 
-        void Cancel()
-        {
-            try
-            {
-                if (!Msg.ContinueCancelling()) return;
-                    if (model.Status != "For Approval")
-                     Msg.Critical("Only for approval transaction can be cancelled");
-
-                 UpdateStatus(STOCKINSTATUS.Cancelled); 
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
-        }
-
-        void Decline()
-        {
-            if (!Msg.ContinueDeclining()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be decline");
-
-            UpdateStatus(STOCKINSTATUS.Declined);
-        }
-
-        void Approve()
-        {
-            if (!Msg.ContinueApproving()) return;
-            if (model.Status != "For Approval")
-                Msg.Critical("Only for approval transaction can be approve");
-
-                UpdateStatus(STOCKINSTATUS.Approved);
-        }
-
-        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Cancel();
-        }
-
-        void UpdateStatus(STOCKINSTATUS status )
-        {
-            try
-            {
-                if (model.Id == "") return;
-                if (!Msg.ContinueApproving()) return;
-                using (var command = new UCommand())
-                {
-                    var controller = new StockInController(command);
-                    model.Status = Enum.GetName(typeof(STOCKINSTATUS),status) ;
-                    controller.UpdateStatus(model);
-                    command.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                Msg.Error(ex);
-            }
-        }
-         
-        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Approve();
-        }
-
-        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Decline();
-        }
     } 
 }

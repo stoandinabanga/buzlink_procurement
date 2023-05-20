@@ -29,10 +29,9 @@ namespace Buzlink.Procurement.UI
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CanvassAwarding));
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
-            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
+            this.barManager1 = new DevExpress.XtraBars.BarManager();
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.barButtonItem3 = new DevExpress.XtraBars.BarButtonItem();
             this.bar1 = new DevExpress.XtraBars.Bar();
@@ -53,7 +52,7 @@ namespace Buzlink.Procurement.UI
             this.prtxt = new DevExpress.XtraEditors.TextEdit();
             this.mrftxt = new DevExpress.XtraEditors.TextEdit();
             this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
-            this.branchEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.branchEntityBindingSource = new System.Windows.Forms.BindingSource();
             this.treeListLookUpEdit1TreeList = new DevExpress.XtraTreeList.TreeList();
             this.treeListColumn1 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.treeListColumn2 = new DevExpress.XtraTreeList.Columns.TreeListColumn();
@@ -72,8 +71,8 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControl1 = new DevExpress.XtraBars.BarDockControl();
             this.GridControl3 = new DevExpress.XtraGrid.GridControl();
-            this.canvassDetailEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.persistentRepository1 = new DevExpress.XtraEditors.Repository.PersistentRepository(this.components);
+            this.canvassDetailEntityBindingSource = new System.Windows.Forms.BindingSource();
+            this.persistentRepository1 = new DevExpress.XtraEditors.Repository.PersistentRepository();
             this.repoItemCode = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repoItemDescription = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repoItemUoMEmty = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();

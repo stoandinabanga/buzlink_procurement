@@ -259,45 +259,6 @@ namespace Buzlink.Procurement.UI
             catch (Exception ex)
             {
             }
-        }
-
-        void UpDateStatus()
-        { 
-            if (model == null) return;
-            if (!Msg.ContinueApproving()) return;
-            model.Status = "Approved";
-            model.ApprovedBy = globalInfo.user().FullName;
-            model.ApprovedPosition = globalInfo.user().Position;
-            model.ApprovedDate = DateTime.Today;
-            model.ApprovedById = globalInfo.user().Id;
-            using (var command = new UCommand())
-            {
-                var controller = new StockTransferRequestController(command);
-                controller.UpdateStatus(model);
-                command.Commit();
-            }
-        }
-
-        void Approve()
-        {
-            if(model.Status!="For Approval")
-            {
-                Msg.Critical("Only for approval transaction can be approve");
-                return;
-            }
-            UpDateStatus();
-        }
-
-        private void barButtonItem10_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            Approve();
-        }
-
-
-        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-
-        }
-
+        } 
     }
 }

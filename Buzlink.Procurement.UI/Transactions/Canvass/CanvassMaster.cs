@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         {
             var canvass = new CreateCanvass();
             DisplayForms.ViewFormFloat(canvass);
+            loadData();
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -62,6 +63,7 @@ namespace Buzlink.Procurement.UI
             branchComponent1.Datasource = globalInfo.user().Branches;
             //bandedGridView1.SaveGridLayout("origcanvass");
             //bandedGridView1.RestoreGridLayout("canvass");
+            loadData();
         }
 
         private void bandedGridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
@@ -155,9 +157,12 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var pr = bandedGridView1.GetFocusedRow() as CanvassEntity;
+                int handler = bandedGridView1.FocusedRowHandle;
                 loadItems(pr);
                 var frm = new CreateCanvass(pr, pr.Status == "For Awarding" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception ex)
             {
@@ -167,11 +172,15 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (bandedGridView1.RowCount == 0) return;
+            int handler = bandedGridView1.FocusedRowHandle;
             var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
             if (model == null) return;
             if(DisplayForms.ViewFormDialog(new CanvassAwarding(model)) == DialogResult.OK)
             {
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
+
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -183,6 +192,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
+                loadItems(model);
                 var rpt = new CanvassRpt();
                 rpt.DataSource = new List<CanvassEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -201,6 +211,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
+                loadItems(model);
                 var rpt = new CanvassBlankRpt();
                 rpt.DataSource = new List<CanvassEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -243,6 +254,7 @@ namespace Buzlink.Procurement.UI
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "CANVASS");
             if (app) Approve();
             else Lock();
+            loadData();
         }
         void Approve()
         {
@@ -295,6 +307,24 @@ namespace Buzlink.Procurement.UI
                 page -= take;
             }
             barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            cancel();
+        }
+        void cancel()
+        {
+            if (!Msg.ContinueCancelling()) return;
+            var model = bandedGridView1.GetFocusedRow() as CanvassEntity;
+            using (var command = new UCommand())
+            {
+                var controller = new CanvassController(command);
+                model.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(controller, model);
+                command.Commit();
+            }
+            enableControls(model);
         }
     }
 }

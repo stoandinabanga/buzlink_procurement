@@ -41,6 +41,7 @@ namespace Buzlink.Procurement.UI
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             Clear();
             this.model = model;
+            gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
             this.etype = entry_type;
             EnableControls();
             IsLock(!string.IsNullOrWhiteSpace(model.MRFId));
@@ -68,7 +69,6 @@ namespace Buzlink.Procurement.UI
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
-            gridControl1.DataSource = new BindingList<StockOutDetailEntity>(model.Items);
             preparecomponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
             approvecomponent.setData(model.ApprovedBy, model.ApprovedPosition, model.ApprovedDate, model.ApprovedById);
             var user = globalInfo.user();
@@ -82,9 +82,9 @@ namespace Buzlink.Procurement.UI
                 var detail = row as StockOutDetailEntity;
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
+                detail.Price = packing.Cost;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
                 updateTotal(detail);
-
             }
             catch (Exception ex)
             {
@@ -139,8 +139,7 @@ namespace Buzlink.Procurement.UI
                 detail.UoM = repo.UoM;
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
-                detail.Converted = 1;
-
+                detail.Converted = 1; 
                 updateTotal(detail);
             }
             catch (Exception ex)

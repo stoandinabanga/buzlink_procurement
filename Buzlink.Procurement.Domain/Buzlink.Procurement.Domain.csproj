@@ -45,6 +45,8 @@
     <Compile Include="Canvass\CanvassForPOMainModel.cs" />
     <Compile Include="InventoryEntity.cs" />
     <Compile Include="InventoryReportModel.cs" />
+    <Compile Include="PrintableNameEntity.cs" />
+    <Compile Include="StockTransferReceivingEntity.cs" />
     <Compile Include="StockTransferRequestEntity.cs" />
     <Compile Include="MaterialRequestEntity.cs" />
     <Compile Include="StockAdjustmentEntity.cs" />

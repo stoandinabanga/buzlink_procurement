@@ -34,7 +34,7 @@ namespace Buzlink.Procurement.UI
         {
             using (var command=new UCommand())
             {
-                gridControl1.DataSource = new  StockTransferController(command).FindAll();
+                gridControl1.DataSource = new  StockTransferController(command).FindPage("",0,50,"");
             }
         }
 

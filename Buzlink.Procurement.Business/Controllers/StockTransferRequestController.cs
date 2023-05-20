@@ -42,18 +42,7 @@ namespace Buzlink.Procurement.Business
             }
             return main   as T;
         }
-
-        public IList<StockTransferRequestEntity> FindAll()
-        {
-            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
-
-        }
-
-        /// <summary>
-        /// For Canvass Browse
-        /// </summary>
-        /// <param name="branchId"></param>
-        /// <returns></returns>
+      
         public List<StockTransferRequestEntity> BrowseApprovedPR(string branchId)
         {
            var models= service.repository.Where<StockTransferRequestEntity>($"Closed='False' and  status='Approved' and branchId like '{branchId}'", "", "");
@@ -66,45 +55,15 @@ namespace Buzlink.Procurement.Business
             var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockTransferRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
             var date = service.repository.GetServerDate();
-            return $"MRF{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
-        }
-
-        public IList<StockTransferRequestEntity> Where(string param, string order)
-        {
-            return service.repository.Where<StockTransferRequestEntity>(param, "", "");
-        }
-
-        public IList<StockTransferRequestEntity> FindAllActive()
-        {
-            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.Status)}!='Cancelled'", "", "");
-        }
-
-        public IList<StockTransferRequestEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<StockTransferRequestEntity>(skip,take, $"{nameof(StockTransferRequestEntity.Status)}!='Cancelled'","","");
-        }
-
-        public StockTransferRequestEntity FindOne(string Id)
-        {
-            return service.repository.FindOne<StockTransferRequestEntity>(Id, "");
-        }
+            return $"STREQ{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
+        } 
 
         public IList<StockTransferRequestDetailEntity> FindDetail(string mainId)
         {
             return  service.repository.Where<StockTransferRequestDetailEntity>($"{nameof(StockTransferRequestDetailEntity.MainId)}='{mainId}'", "", $"{nameof(StockTransferRequestDetailEntity.sorting)} asc");
-        }
+        } 
 
-        public StockTransferRequestEntity UpdateStatus(StockTransferRequestEntity model)
-        {
-           return service.repository.Update(model);
-        }
-
-        public  List<StockTransferRequestEntity> FindByStatus(string branchId, string status)
-        {
-            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.BranchId)}='{branchId}' and {nameof(StockTransferRequestEntity.Status)}='{status}'", "", "");
-        }
-
-        public List<StockTransferRequestEntity> FindForPRORStockOut(string branchId)
+        public List<StockTransferRequestEntity> FindStockForTransfer(string branchId)
         {
             return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.BranchId)}='{branchId}' and {nameof(StockTransferRequestEntity.IsOpen)}='True' and status!='Cancelled'", "", "");
         }
@@ -114,5 +73,12 @@ namespace Buzlink.Procurement.Business
             var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{mainId}')");
             return data.ToList<StockTransferRequestDetailEntity>();
         }
+
+        public IList<StockTransferRequestEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<StockTransferRequestEntity>(page, take, param, "", order);
+        }
+
+
     }
 }

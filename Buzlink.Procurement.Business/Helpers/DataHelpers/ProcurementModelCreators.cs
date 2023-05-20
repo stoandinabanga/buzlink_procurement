@@ -32,6 +32,13 @@ namespace Buzlink.Procurement.Business
                 command.repository.FindOne<StockOutDetailEntity>("", "");
                 command.repository.FindOne<StockAdjustmentEntity>("", "");
 
+                command.repository.FindOne<StockTransferRequestEntity>("", "");
+                command.repository.FindOne<StockTransferRequestDetailEntity>("", "");
+                command.repository.FindOne<StockTransferEntity>("", "");
+                command.repository.FindOne<StockTransferDetailEntity>("", "");
+                command.repository.FindOne<StockTransferReceivingEntity>("", "");
+                command.repository.FindOne<StockTransferReceivingDetailEntity>("", "");
+
             }
         }
     }

@@ -30,6 +30,11 @@ namespace Buzlink.Procurement.UI
                     var branchId = GetCurrentColumnValue("BranchId")?.ToString();
                     branchLabel.Text = globalInfo.Branches().ToList().FirstOrDefault(x => x.Id == branchId)?.Description;
                 }
+                var row = GetCurrentColumnValue("Status")?.ToString();
+                if (row.ToUpper() == "CANCELLED")
+                {
+                    this.Watermark.Text = "CANCELLED";
+                }
             }
             catch (Exception ex)
             {

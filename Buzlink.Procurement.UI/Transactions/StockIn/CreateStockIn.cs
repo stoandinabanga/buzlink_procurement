@@ -488,8 +488,8 @@ namespace Buzlink.Procurement.UI
             if (!Msg.ContinueCancelling()) return;
             using (var command = new UCommand())
             {
-                model.Status = "Cancelled";
-                Transaction.ValidateAndSaveEntity(new StockInController(command), model);
+                var controller = new StockInController(command);
+                controller.Cancel(model);
                 command.Commit();
             }
             type = ENTRY_TYPE.VIEW;
@@ -542,6 +542,11 @@ namespace Buzlink.Procurement.UI
             //        e.Valid = false;
             //    }
             //}
+
+        }
+
+        private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
 
         }
     }

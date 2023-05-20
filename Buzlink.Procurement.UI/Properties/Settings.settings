@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="theme" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Beizer</Value>
+      <Value Profile="(Default)">Bezier</Value>
     </Setting>
     <Setting Name="AutoCreateEntities" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>

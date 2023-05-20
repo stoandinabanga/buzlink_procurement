@@ -43,7 +43,7 @@ namespace Buzlink.Procurement.UI.Components
             // 
             this.dateEdit2.EditValue = new System.DateTime(2023, 3, 27, 15, 41, 29, 655);
             this.dateEdit2.Enabled = false;
-            this.dateEdit2.Location = new System.Drawing.Point(246, 1);
+            this.dateEdit2.Location = new System.Drawing.Point(244, 1);
             this.dateEdit2.Margin = new System.Windows.Forms.Padding(6);
             this.dateEdit2.Name = "dateEdit2";
             this.dateEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -104,6 +104,8 @@ namespace Buzlink.Procurement.UI.Components
             this.Controls.Add(this.dateEdit1);
             this.Name = "FilterComponent";
             this.Size = new System.Drawing.Size(376, 22);
+            this.Load += new System.EventHandler(this.FilterComponent_Load);
+            this.Resize += new System.EventHandler(this.FilterComponent_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.dateEdit2.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dateEdit2.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.comboBoxEdit1.Properties)).EndInit();

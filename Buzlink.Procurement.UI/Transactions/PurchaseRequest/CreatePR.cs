@@ -29,7 +29,6 @@ namespace Buzlink.Procurement.UI
             uomManager = new DynamicUoMRepoManager();
             uomManager.UoMSelectedItemChangedEvent += UomManager_UoMSelectedItemChangedEvent;
             clear(); 
-
         }
      
         public CreatePR(PurchaseRequestEntity model,ENTRY_TYPE type)
@@ -43,7 +42,9 @@ namespace Buzlink.Procurement.UI
                 this.type = type;
                 EnableControls();
                 branch.Enabled = false;
-                this.model = model;
+                this.model = model; 
+                IsLock(!string.IsNullOrWhiteSpace(model.MRFId));
+                Remarks.ReadOnly = type == ENTRY_TYPE.APPROVAL;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
@@ -79,7 +80,6 @@ namespace Buzlink.Procurement.UI
         }
         void EnableControls()
         {
-           
             approvedComponent.Visible = type == ENTRY_TYPE.VIEW || type == ENTRY_TYPE.APPROVAL;
             switch (type)
             {
@@ -114,11 +114,13 @@ namespace Buzlink.Procurement.UI
                     approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     CancelMenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                   
                     break;
                 default:
                     break;
             }
         }
+
         private void Frm_OnFindMRF(MaterialRequestEntity MRF )
         {
             MRF_WINDOW.Close();
@@ -214,7 +216,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new PurchaseRequestController(command), model);
-                    if (command.Commit()) clear();
+                    if (command.Commit()) Close(); 
                 }
             }
             catch (Exception ex)

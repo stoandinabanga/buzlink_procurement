@@ -9,7 +9,6 @@ namespace Buzlink.Procurement.Business
 {
     public  class  StockTransferController : IStockTransferController
     {
-
         private string CompanyId;
         private IUnitofWork service;
         public StockTransferController(IUnitofWork service)
@@ -17,7 +16,6 @@ namespace Buzlink.Procurement.Business
             this.service = service;
             CompanyId = DataManager.globalInfo.user.Branch.CompanyId;
         }
-
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
             var model = entity as StockTransferEntity;
@@ -42,9 +40,7 @@ namespace Buzlink.Procurement.Business
 
             SaveInventory(model,"For Approval");
             return main as T;
-
         }
-
         private void SaveInventory (StockTransferEntity model,string status)
         {
             var invItems = model.Items.Select(x => new InventoryDetailEntity
@@ -80,61 +76,27 @@ namespace Buzlink.Procurement.Business
             Transaction.ValidateAndSaveEntity(invController, InventoryModel);
 
         }
-
-        public IList<StockTransferEntity> FindAll()
-        {
-            return service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.CompanyId)}='{CompanyId}'", "", "cat desc");
- 
-        }
         public string GetReference()
         {
             var schema = service.repository.GetSchema(new StockTransferEntity());
             var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockTransferEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
 
             var date = service.repository.GetServerDate();
-            return $"STO{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
-        }
-        public IList<StockTransferEntity> Where(string param, string order)
-        {
-            return service.repository.Where<StockTransferEntity>(param, "", "");
-        }
-        public IList<StockTransferEntity> FindAllActive()
-        {
-            return service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.Status)}!='Cancelled'", "", "");
-        }
-        public IList<StockTransferEntity> FindPage(string param, int skip, int take)
-        {
-            return service.repository.Where<StockTransferEntity>(skip, take, $"{nameof(StockTransferEntity.Status)}!='Cancelled'", "", "");
-        }
-        public StockTransferEntity FindOne(string Id)
-        {
-            return service.repository.FindOne<StockTransferEntity>(Id, "");
+            return $"TRANS{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
         public IList<StockTransferDetailEntity> FindDetail(string mainId)
         {
             return service.repository.Where<StockTransferDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", "");
         }
-        public StockTransferEntity UpdateStatus(StockTransferEntity model)
+        public List<StockTransferEntity> FindForStockTransferReceiving(string branchId)
         {
-            return service.repository.Update(model);
+            return service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.IsOpen)}='True' and {nameof(StockTransferEntity.ToBranchId)}='{branchId}'", "", "");
         }
-        public  List<StockTransferEntity> FindByStatus(string branchId, string status)
+        public List<StockTransferDetailEntity> FindForStockTransferReceivingDetail (string mainId)
         {
-            var models = service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.Status)}='{status}' and {nameof(StockTransferEntity.FromBranchId)} like '{branchId}'", "", "");
-            return models;
-        }
-         
-        public List<StockTransferEntity> FindForStockIn(string branchId)
-        {
-            return service.repository.Where<StockTransferEntity>($"{nameof(StockTransferEntity.IsOpen)}='True' and {nameof(StockTransferEntity.FromBranchId)}='{branchId}'", "", "");
-        }
-
-        public List<StockTransferDetailEntity> FindForStockInDetail(string mainId)
-        {
-            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.Transfer_forStockIn_details('{mainId}')");
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.po_stock_transfer_receiving_detail('{CompanyId}','{mainId}')");
             return data.ToList<StockTransferDetailEntity>();
         }
-
         public void Cancel(StockTransferEntity model)
         {
             model.Status = "Cancelled";
@@ -158,6 +120,10 @@ namespace Buzlink.Procurement.Business
             model.Status = "Approved";
             service.repository.Update(model);
             SaveInventory(model, "Active");
+        } 
+        public IList<StockTransferEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<StockTransferEntity>(page, take, param, "", order);
         }
     }
 }

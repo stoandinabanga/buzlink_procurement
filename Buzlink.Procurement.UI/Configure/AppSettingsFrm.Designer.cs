@@ -85,6 +85,12 @@ namespace Buzlink.Procurement.UI
             this.direct_transferReceiving = new DevExpress.XtraEditors.ToggleSwitch();
             this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
             this.Direct_StockTransfer = new DevExpress.XtraEditors.ToggleSwitch();
+            this.xtraTabPage3 = new DevExpress.XtraTab.XtraTabPage();
+            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
+            this.approvername = new DevExpress.XtraEditors.TextEdit();
+            this.labelControl22 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl23 = new DevExpress.XtraEditors.LabelControl();
+            this.approverPosition = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).BeginInit();
@@ -111,6 +117,9 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.direct_transferReceiving.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Direct_StockTransfer.Properties)).BeginInit();
+            this.xtraTabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.approvername.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approverPosition.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // approval_MRF
@@ -512,7 +521,8 @@ namespace Buzlink.Procurement.UI
             this.xtraTabControl2.TabIndex = 0;
             this.xtraTabControl2.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
             this.xtraTabPage4,
-            this.xtraTabPage5});
+            this.xtraTabPage5,
+            this.xtraTabPage3});
             // 
             // xtraTabPage5
             // 
@@ -639,6 +649,56 @@ namespace Buzlink.Procurement.UI
             this.Direct_StockTransfer.Size = new System.Drawing.Size(111, 20);
             this.Direct_StockTransfer.TabIndex = 3;
             // 
+            // xtraTabPage3
+            // 
+            this.xtraTabPage3.Controls.Add(this.approverPosition);
+            this.xtraTabPage3.Controls.Add(this.labelControl23);
+            this.xtraTabPage3.Controls.Add(this.approvername);
+            this.xtraTabPage3.Controls.Add(this.labelControl22);
+            this.xtraTabPage3.Controls.Add(this.labelControl6);
+            this.xtraTabPage3.Name = "xtraTabPage3";
+            this.xtraTabPage3.Size = new System.Drawing.Size(624, 459);
+            this.xtraTabPage3.Text = "Printable Signatories";
+            // 
+            // labelControl6
+            // 
+            this.labelControl6.Location = new System.Drawing.Point(46, 38);
+            this.labelControl6.Name = "labelControl6";
+            this.labelControl6.Size = new System.Drawing.Size(162, 13);
+            this.labelControl6.TabIndex = 0;
+            this.labelControl6.Text = "Purchase Order Approval Printout";
+            // 
+            // approvername
+            // 
+            this.approvername.Location = new System.Drawing.Point(151, 65);
+            this.approvername.MenuManager = this.barManager1;
+            this.approvername.Name = "approvername";
+            this.approvername.Size = new System.Drawing.Size(299, 20);
+            this.approvername.TabIndex = 1;
+            // 
+            // labelControl22
+            // 
+            this.labelControl22.Location = new System.Drawing.Point(103, 68);
+            this.labelControl22.Name = "labelControl22";
+            this.labelControl22.Size = new System.Drawing.Size(27, 13);
+            this.labelControl22.TabIndex = 0;
+            this.labelControl22.Text = "Name";
+            // 
+            // labelControl23
+            // 
+            this.labelControl23.Location = new System.Drawing.Point(103, 95);
+            this.labelControl23.Name = "labelControl23";
+            this.labelControl23.Size = new System.Drawing.Size(37, 13);
+            this.labelControl23.TabIndex = 0;
+            this.labelControl23.Text = "Position";
+            // 
+            // approverPosition
+            // 
+            this.approverPosition.Location = new System.Drawing.Point(151, 92);
+            this.approverPosition.Name = "approverPosition";
+            this.approverPosition.Size = new System.Drawing.Size(299, 20);
+            this.approverPosition.TabIndex = 1;
+            // 
             // AppSettingsFrm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -652,6 +712,7 @@ namespace Buzlink.Procurement.UI
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "AppSettingsFrm";
             this.Text = "Settings";
+            this.Load += new System.EventHandler(this.AppSettingsFrm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.approval_MRF.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.approval_PR.Properties)).EndInit();
@@ -681,6 +742,10 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.direct_transferReceiving.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Direct_StockTransfer.Properties)).EndInit();
+            this.xtraTabPage3.ResumeLayout(false);
+            this.xtraTabPage3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.approvername.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.approverPosition.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -742,5 +807,11 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.ToggleSwitch Direct_StockTransfer;
         private DevExpress.XtraEditors.LabelControl labelControl9;
         private DevExpress.XtraEditors.ToggleSwitch approval_stockTransfer;
+        private DevExpress.XtraTab.XtraTabPage xtraTabPage3;
+        private DevExpress.XtraEditors.TextEdit approverPosition;
+        private DevExpress.XtraEditors.LabelControl labelControl23;
+        private DevExpress.XtraEditors.TextEdit approvername;
+        private DevExpress.XtraEditors.LabelControl labelControl22;
+        private DevExpress.XtraEditors.LabelControl labelControl6;
     }
 }

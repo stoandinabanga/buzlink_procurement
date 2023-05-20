@@ -9,12 +9,12 @@ using System.Threading.Tasks;
 namespace Buzlink.Procurement.Business
 {
 
-    public interface  IStockTransferRequestController : IValidateAndSaveEntity 
+    public interface  IStockTransferRequestController : IValidateAndSaveEntity ,
+        IFindPage<StockTransferRequestEntity>
     {
         string GetReference();
-        List<StockTransferRequestEntity> FindByStatus(string branchId, string status);
 
-        List<StockTransferRequestEntity> FindForPRORStockOut (string branchId );
+        List<StockTransferRequestEntity> FindStockForTransfer (string branchId );
         List<StockTransferRequestDetailEntity> FindForPRORStockOutDetail (string mainId  );
     }
 }

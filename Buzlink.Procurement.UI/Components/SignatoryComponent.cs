@@ -18,6 +18,7 @@ namespace Buzlink.Procurement.UI.Components
         public SignatoryComponent()
         {
             InitializeComponent();
+            Date = DateTime.Today;
         }
         private string _label="Approve by";
         public string Label

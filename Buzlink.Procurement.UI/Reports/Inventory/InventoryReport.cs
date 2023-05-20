@@ -62,7 +62,6 @@ namespace Buzlink.Procurement.UI
         {
             var detail = bandedGridView1.GetFocusedRow() as InventoryReportModel;
             var branchId = branchComponent1.IsAll ? "%" : branchComponent1.BranchId;
-
             bandedGridView2.ViewCaption = $"{detail.Code} / {detail.Description}";
             bandedGridView2.OptionsView.ShowViewCaption = true;
             using (var command=new UCommand())
@@ -171,6 +170,25 @@ namespace Buzlink.Procurement.UI
         private void simpleButton3_Click(object sender, EventArgs e)
         {
             ExcelExporter.Export(gridControl2, "stockcard");
+        }
+
+        private void setUnitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            //set packing default 
+            string selected   = bandedGridView1.GetFocusedRowCellValue("ItemId").ToString();
+
+            ItemMasterEntity item;
+            using (var command=new UCommand())
+            {
+                var controller = new ItemMasterController(command);
+                item = controller.FindOne(selected);
+                if (string.IsNullOrWhiteSpace(item.Id)) return;
+                var frm = new AddPacking(item);
+                DisplayForms.ViewFormDialog( frm);
+                LoadInventory();
+
+            }
+           
         }
     }
 }

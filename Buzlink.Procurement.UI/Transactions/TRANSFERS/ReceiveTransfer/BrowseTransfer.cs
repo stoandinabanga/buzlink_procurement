@@ -7,23 +7,24 @@ using System.Linq;
 
 namespace Buzlink.Procurement.UI
 {
+    //TODO stored is not yet setup
     public partial class BrowseTransfer  : DevExpress.XtraEditors.XtraForm
     {
-        public delegate void BrowseSelectionHandler(StockOutEntity transfer);
+        public delegate void BrowseSelectionHandler( StockTransferEntity transfer);
         public event BrowseSelectionHandler OnBrowseSelection;
         public BrowseTransfer() 
         {
             InitializeComponent();
         } 
           
-        void FindPO()
+        void LoadData()
         {
             try
             {
                 using (var command=new UCommand())
                 {
-                    var controller = new StockOutController(command);
-                    gridControl1.DataSource =  controller.FindForStockIn( branchComponent1.BranchId);
+                    var controller = new StockTransferController(command);
+                    gridControl1.DataSource =  controller.FindForStockTransferReceiving( branchComponent1.BranchId);
                 }
             }
             catch (Exception ex)
@@ -33,17 +34,17 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FindPO();
+            LoadData();
         }
 
         private void branch_EditValueChanged(object sender, EventArgs e)
         {
-            FindPO();
+            LoadData();
         }
 
         private void checkEdit1_CheckedChanged(object sender, EventArgs e)
         {
-            FindPO();
+            LoadData();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -55,11 +56,11 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
                 using (var command = new UCommand())
                 {
-                    var controller = new StockOutController(command);
-                    model.Items = new  BindingList<StockOutDetailEntity>(controller.FindForStockInDetail(model.Id)) ;
+                    var controller = new StockTransferController(command);
+                    model.Items = new  BindingList<StockTransferDetailEntity>(controller.FindForStockTransferReceivingDetail(model.Id)) ;
                 }
             }
             catch (Exception ex)
@@ -82,10 +83,10 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (bandedGridView1.RowCount == 0) return; 
-                var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
                 if (model.Items.Count == 0)
                 {
-                    Msg.Critical("Select PO first");
+                    Msg.Critical("Select item first");
                     return;
                 }
                 OnBrowseSelection?.Invoke(model);
@@ -101,7 +102,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FindPO();
+            LoadData();
         }
 
         private void BrowseTransfer_Load(object sender, EventArgs e)

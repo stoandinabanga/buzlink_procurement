@@ -43,7 +43,7 @@ namespace Buzlink.Procurement.Domain
         public string ApprovedBy { get; set; }
         public string ApprovedPosition { get; set; }
         public DateTime ApprovedDate { get; set; }
-  
+        public string Reason { get; set; }
         public BindingList<StockInDetailEntity> Items { get; set; }
         public StockInEntity()
         {

@@ -20,6 +20,7 @@ namespace Buzlink.Procurement.UI
     {
         private int take = 50;
         private int page = 0;
+        private int handler = 0;
         public PRMaster()
         {
             InitializeComponent();  
@@ -29,8 +30,9 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreatePR();
             DisplayForms.ViewFormFloat(frm);
-
+            loadData();
         }
+ 
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -59,9 +61,12 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var pr = bandedGridView1.GetFocusedRow() as PurchaseRequestEntity;
+                handler = bandedGridView1.FocusedRowHandle;
                 loadItems(pr);
                 var frm = new CreatePR(pr, pr.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception ex)
             {
@@ -96,6 +101,7 @@ namespace Buzlink.Procurement.UI
             gridView2.BestFitColumns();
             gridView2.OptionsView.ColumnAutoWidth = false;
             branchComponent1.Datasource = globalInfo.user().Branches;
+            loadData();
         }
 
         private void gridControl1_Click(object sender, EventArgs e)
@@ -111,6 +117,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as  PurchaseRequestEntity;
+                loadItems(model);
                 var rpt = new PRRpt();
                 rpt.DataSource = new List<PurchaseRequestEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -143,6 +150,7 @@ namespace Buzlink.Procurement.UI
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "PR");
             if (app) Approve();
             else Lock();
+            loadData();
         }
         void Approve()
         {

@@ -39,10 +39,14 @@ namespace Buzlink.Procurement.UI
             this.type = type;
             EnableControls();
             this.model = model;
+            IsLocked(!string.IsNullOrEmpty(model.CanvassId));
             PoGrid .DataSource = new BindingList<PurchaseOrderDetailEntity>(model.Items);
+            gridView1.OptionsView.NewItemRowPosition = !string.IsNullOrEmpty(model.CanvassId) || type == ENTRY_TYPE.APPROVAL || type == ENTRY_TYPE.VIEW ? NewItemRowPosition.None : NewItemRowPosition.Bottom;
+
             branch.EditValue = model.BranchId;
             branch.Enabled = false;
             supplier.Enabled = false;
+
             supplier.EditValue = model.SupplierId;
             deliveryDate.DateTime = model.DeliveryDate;
             deliveryVia.Text = model.DeliveryVia;
@@ -346,7 +350,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), model);
-                    if (command.Commit()) clear();
+                    if (command.Commit()) Close();
                 }
             }
             catch (Exception ex)
@@ -449,7 +453,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand())
             {
                 var controller = new PurchaseOrderController(command);
-                controller.UpdateStatus(model);
+                Transaction.ValidateAndSaveEntity(controller, model);
                 command.Commit();
             }
             type = ENTRY_TYPE.VIEW;
@@ -469,7 +473,6 @@ namespace Buzlink.Procurement.UI
             var frmreason = new Reason();
             var result = DisplayForms.ViewFormDialog(frmreason);
             if (result != DialogResult.OK) return;
-
             model.Status = "Declined";
             model.Reason = frmreason.reason;
             model.ApprovedBy = globalInfo.user().FullName;
@@ -479,7 +482,7 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand())
             {
                 var controller = new PurchaseOrderController(command);
-                controller.UpdateStatus(model);
+                Transaction.ValidateAndSaveEntity( controller, model);
                 command.Commit();
             }
             type = ENTRY_TYPE.VIEW;
@@ -508,6 +511,24 @@ namespace Buzlink.Procurement.UI
         private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Decline();
+        }
+
+        private void CancelMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            cancel();
+        }
+        void cancel()
+        {
+            if (model == null) return;
+            if (!Msg.ContinueCancelling()) return;
+            using (var command = new UCommand())
+            {
+                model.Status = "Cancelled";
+                Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), model);
+                command.Commit();
+            }
+            type = ENTRY_TYPE.VIEW;
+            EnableControls();
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using Buzlink.Extensions;
+using Buzlink.Procurement.Business;
+using Buzlink.Procurement.Domain;
 using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
@@ -33,7 +35,7 @@ namespace Buzlink.Procurement.UI
             setValue("APPROVAL", "STOCK_TRANSFER", approval_Stockout.IsOn);
             setValue("APPROVAL", "ITEM_MASTER", approval_ItemMaster.IsOn);
             setValue("APPROVAL", "SUPPLIER", approval_Supplier.IsOn);
-
+          
             setValue("DIRECT_ENTRY", "PR", DirectEntry_PR.IsOn);
             setValue("DIRECT_ENTRY" , "CANVASS", DirectEntry_Canvass.IsOn);
             setValue("DIRECT_ENTRY" , "PO", DirectEntry_PO.IsOn);
@@ -71,8 +73,22 @@ namespace Buzlink.Procurement.UI
                 DirectEntry_Stockout.IsOn = getValue("DIRECT_ENTRY", "STOCKOUT");   
                 Direct_StockTransfer.IsOn = getValue("DIRECT_ENTRY", "STOCK_TRANSFER");   
                 direct_transferReceiving.IsOn = getValue("DIRECT_ENTRY", "RECEIVED_TRANSFER");   
-                StockInSupplierRequired.IsOn = getValue("OTHER", "STOCKIN_SUPPLIER");   
-            }
+                StockInSupplierRequired.IsOn = getValue("OTHER", "STOCKIN_SUPPLIER");
+
+                using (var command=new UCommand())
+                {
+                    var printNamecontroller = new PrintableNameController(command);
+                    var ee = printNamecontroller.FindOne("PO");
+                    if (ee == null) approvername.Tag = "";
+                    else
+                    {
+                        approvername.Tag = ee.Id;
+                        approvername.Text = ee.FullName;
+                        approverPosition.Text = ee.Position;
+                    }
+                }
+
+            } 
             catch (Exception ex)
             {
             }
@@ -90,11 +106,20 @@ namespace Buzlink.Procurement.UI
             try
             {
                 if (!Msg.ContinueSaving()) return;
+
+                var po = new PrintableNameEntity();
+                po.Type = "PO";
+                po.Id = string.IsNullOrWhiteSpace(approvername.Tag.ToString()) ? "" : approvername.Tag.ToString();
+                po.FullName = approvername.Text;
+                po.Position = approverPosition.Text;
+
                 using (var command = new UCommand())
                 {
                     setSettings();
                     var controller = new AppSettingsController(command);
+                    var printNamecontroller = new PrintableNameController(command);
                     Transaction.ValidateAndSaveEntities(controller, settings);
+                    Transaction.ValidateAndSaveEntity(printNamecontroller, po);
                     command.Commit(); 
                 }
                 DataManager.globalInfo.AppSettings = settings;
@@ -110,6 +135,11 @@ namespace Buzlink.Procurement.UI
         }
         private void hyperlinkLabelControl1_Click(object sender, EventArgs e)
         {
+        }
+
+        private void AppSettingsFrm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -4,6 +4,7 @@ using Buzlink.Procurement.Domain;
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 
 namespace Buzlink.Procurement.Business
@@ -33,10 +34,9 @@ namespace Buzlink.Procurement.Business
             return data.ToList<InventoryReportModel>();
         }
 
-        public IList<InventoryDetailEntity> FindStockCard(string branchId,string itemId,int page,int take)
+        public DataTable FindStockCard(string branchId,string itemId,int page,int take)
         {
-            var data = service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.LoadStockCard('{CompanyId}','{branchId}','{itemId}','{page}','{take}')");
-            return data.ToList<InventoryDetailEntity>();
+              return service.repository.Datasource($"CALL {SCHEMA.PROCUREMENT_SCHEMA}.LoadStockCard('{CompanyId}','{branchId}','{itemId}','{page}','{take}')");
         }
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)

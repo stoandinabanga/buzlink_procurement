@@ -1,4 +1,5 @@
 ﻿using Buzlink.Common.Domain;
+using Buzlink.Extensions;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
 using DataManager;
@@ -17,6 +18,8 @@ namespace Buzlink.Procurement.UI
 {
     public partial class StockTransferMaster   : DevExpress.XtraEditors.XtraForm
     {
+        private int take = 50;
+        private int page = 0;
         public StockTransferMaster( )
         {
             InitializeComponent();
@@ -27,16 +30,6 @@ namespace Buzlink.Procurement.UI
             var frm = new CreateStockTransfer();
             DisplayForms.ViewFormFloat(frm);
         }
-
-        private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            using (var command = new UCommand())
-            {
-                var controller = new StockTransferController(command);
-                gridControl1.DataSource = controller.FindAll();
-            }
-        }
-
         void FindDetail(StockTransferEntity model)
         {
             try
@@ -135,16 +128,26 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem4_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            using (var command = new UCommand())
-            {
-                var controller = new StockTransferController(command);
-                gridControl1.DataSource = controller.FindAll();
-            }
+            page = 0;
+            loadData();
         }
 
+        void loadData()
+        {
+            try
+            {
+                using (var command = new UCommand())
+                {
+                    gridControl1.DataSource = new StockTransferController(command).FindPage($"{nameof(StockTransferEntity.FromBranchId)}='{branchComponent1.BranchId}' and Date(TransDate) between '{filterComponent1.FromDate.ToMysqlDate()}' and '{filterComponent1.ToDate.ToMysqlDate()}'", page, take, "TransDate desc");
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
         private void StockOutMaster_Load(object sender, EventArgs e)
         {
-
+            branchComponent1.Datasource = globalInfo.user().Branches;
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -152,7 +155,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
-                var frm = new CreateStockTransfer( model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
+                var frm = new CreateStockTransfer(model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
@@ -177,7 +180,6 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", AppSettingRole.APPROVAL_STOCK_TRANSFER.DESCRIPTION);
@@ -211,11 +213,30 @@ namespace Buzlink.Procurement.UI
             using (var command = new UCommand())
             {
                 var controller = new StockTransferController(command);
-                pr.Status = "Locked";
                 controller.Lock(pr);
                 command.Commit();
             }
             enableControls(pr);
+        }
+
+        private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page -= take;
+            if (page < 0) page = 0;
+            loadData();
+            barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem8_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page += take;
+            if (page < 0) page = 0;
+            loadData();
+            if (bandedGridView1.RowCount < take)
+            {
+                page -= take;
+            }
+            barHeaderItem1.Caption = (page + 1).ToString();
         }
     }
 }

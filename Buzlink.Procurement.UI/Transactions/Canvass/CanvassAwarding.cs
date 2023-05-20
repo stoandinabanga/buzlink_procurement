@@ -5,6 +5,7 @@ using DevExpress.XtraGrid.Views.Grid;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 
 namespace Buzlink.Procurement.UI
 {
@@ -130,6 +131,11 @@ namespace Buzlink.Procurement.UI
         {
             foreach (var item in model.Items)
             {
+                if ((item.Supplier1Awarded + item.Supplier2Awarded + item.Supplier3Awarded) == 0)
+                {
+                    Msg.Critical($"Enter quantity to be awarded to the supplier.");
+                    return false;
+                }
                 if (item.Qty < (item.Supplier1Awarded + item.Supplier2Awarded + item.Supplier3Awarded))
                 {
                     Msg.Critical($"Awarded quantity is morethan the requested quantity for item  {item.ItemName}");

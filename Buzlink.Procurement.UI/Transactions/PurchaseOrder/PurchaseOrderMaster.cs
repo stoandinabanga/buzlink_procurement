@@ -30,6 +30,7 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreatePurchaseOrder();
             DisplayForms.ViewFormFloat(frm);
+            loadData();
         }
 
         void loadData() 
@@ -70,10 +71,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                var handler = bandedGridView1.FocusedRowHandle;
                 var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
                 LoadItems();
                 var frm = new CreatePurchaseOrder(pr, pr.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception ex)
             {
@@ -89,6 +93,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                LoadItems();
                 var rpt = new PORpt();
                 rpt.DataSource = new List<PurchaseOrderEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -112,14 +117,21 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                if (!Msg.MessageWhat("Are you sure you want to close this PO?")) return;
                 var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
-                using (var command=new UCommand())
+                if(model.Status=="Approved" || model.Status=="Locked" || model.Status=="Active")
                 {
-                    model.IsOpen = false;
-                    new PurchaseOrderController(command).UpdateStatus(model);
-                    command.Commit();
-                } 
+                    if (!Msg.MessageWhat("Are you sure you want to close this PO?")) return;
+                    using (var command = new UCommand())
+                    {
+                        var controller = new PurchaseOrderController(command);
+                        model.IsOpen = false;
+                        Transaction.ValidateAndSaveEntity(controller, model);
+                        command.Commit();
+                    }
+                    enableControls(model);
+
+                }
+                else Msg.Critical($"Cannot Close po with status {model.Status}");
             }
             catch (Exception ex)
             {
@@ -164,8 +176,9 @@ namespace Buzlink.Procurement.UI
             if (!Msg.ContinueCancelling()) return;
             using (var command = new UCommand())
             {
+                var controller=new   PurchaseOrderController(command);
                 pr.Status = "Cancelled";
-                Transaction.ValidateAndSaveEntity(new PurchaseOrderController(command), pr);
+                Transaction.ValidateAndSaveEntity(controller, pr);
                 command.Commit();
             }
             enableControls(pr);
@@ -174,6 +187,8 @@ namespace Buzlink.Procurement.UI
         private void PurchaseOrderMaster_Load(object sender, EventArgs e)
         {
             branchComponent1.Datasource = globalInfo.user().Branches;
+            branchComponent1.BranchId = globalInfo.user().Branch.Id;
+            loadData();
         }
 
         private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -198,15 +213,21 @@ namespace Buzlink.Procurement.UI
 
         private void approvalMenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            var handler = bandedGridView1.FocusedRowHandle;
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "PO");
             if (app) Approve();
             else Lock();
+            loadData();
+           bandedGridView1.FocusedRowHandle = handler;
+
         }
         void Approve()
         {
             try
             {
                 var pr = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+                if (pr == null) return;
+                int handler = bandedGridView1.FocusedRowHandle;
                 var canApproved = CommonFunctions.CanSigned(SignatoryTypes.PO, pr.BranchId);
                 if (!canApproved)
                 {
@@ -216,6 +237,8 @@ namespace Buzlink.Procurement.UI
                 LoadItems();
                 var frm = new CreatePurchaseOrder(pr, ENTRY_TYPE.APPROVAL);
                 DisplayForms.ViewFormFloat(frm);
+                enableControls(pr);
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception)
             {
@@ -233,6 +256,11 @@ namespace Buzlink.Procurement.UI
                 command.Commit();
             }
             enableControls(pr);
+        }
+
+        private void exportmenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl1, "PO");
         }
     }
 }

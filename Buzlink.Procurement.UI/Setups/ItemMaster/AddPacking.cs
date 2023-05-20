@@ -24,6 +24,7 @@ namespace Buzlink.Procurement.UI
             InitializeComponent();
             ItemMaster = itemModel;
             Text = $"{itemModel.Code.ToUpper()} / {itemModel.Description.ToUpper()}";
+           
             clear(); 
         }
 
@@ -36,8 +37,8 @@ namespace Buzlink.Procurement.UI
                 model.UoM = textEdit1.Text;
                 model.ItemId = ItemMaster.Id;
                 model.UnitCode = unitCode.Text.Trim();
-                model.UnitDescription = unitDescription.Text.Trim();
-                //model.UoM = model.UoM.FirstCharToUpper();
+                model.UnitDescription =string.IsNullOrWhiteSpace(unitDescription.Text) ? ItemMaster.Description+ $"({model.UoM})" :   unitDescription.Text.Trim();
+                model.Cost = costval.Value;
                 using (var command = new UCommand())
                 { 
                     Transaction.ValidateAndSaveEntity(new PackingController(command), model);
@@ -90,12 +91,12 @@ namespace Buzlink.Procurement.UI
                         //Msg.Inform("Unit is already used cannot Qty.");
                         //return;
                     }
-                }
-
+                } 
                 model = SelectedModel;
                 textEdit1.Text = model.UoM;
                 qty.Value = (decimal)model.Qty;
                 unitCode.Text = model.UnitCode;
+                costval.Value = model.Cost;
                 unitDescription.Text = model.UnitDescription;
             }
             catch (Exception ex)
@@ -122,10 +123,8 @@ namespace Buzlink.Procurement.UI
                     var controller = new PackingController(command);
                     var models = controller.FindDetail(ItemMaster.Id).ToList();
                     //models.RemoveAll(x => x.isBase == true);
-
                     gridControl1.DataSource = models;
                     unitCode.Text = controller.getCode();
-
                 }
             }
             catch (Exception ex)
@@ -135,7 +134,6 @@ namespace Buzlink.Procurement.UI
 
        void remove()
         {
-
             if (!Msg.ContinueDeleting()) return;
             var  dataModel = gridView1.GetFocusedRow() as PackingEntity;
             if (dataModel.isBase)
@@ -152,7 +150,6 @@ namespace Buzlink.Procurement.UI
                     Msg.Inform("Unit is already used cannot remove.");
                     return;
                 }
-
                 command.repository.SoftDelete(dataModel);
                 if (command.Commit()) clear();
             } 
@@ -170,6 +167,59 @@ namespace Buzlink.Procurement.UI
         private void AddPacking_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            setDefault();
+        }
+
+        void setDefault()
+        {
+            try
+            {
+                if (!Msg.ContinueSaving()) return; 
+                var SelectedModel = gridView1.GetFocusedRow() as PackingEntity;
+                SelectedModel.IsShow = true; 
+                using (var command=new UCommand())
+                {
+                    var controller = new PackingController(command);
+                    controller.SetIsShowFalse(SelectedModel.ItemId);
+                    Transaction.ValidateAndSaveEntity(controller,SelectedModel);
+                    command.Commit();
+                }
+                LoadData();
+            }
+            catch (Exception )
+            {
+            }
+        }
+
+        private void gridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            
+        }
+
+        private void gridView1_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
+        {
+            try
+            {
+                if (e.RowHandle < 0) return;
+                bool.TryParse(gridView1.GetRowCellValue(e.RowHandle, "IsShow").ToString(),out bool status);
+                if (status)
+                {
+                    e.Appearance.BackColor = Color.Green;
+                    e.Appearance.ForeColor = Color.White;
+                }
+                else
+                {
+                    e.Appearance.BackColor = Color.Transparent;
+                    e.Appearance.ForeColor = Color.Black;
+                }
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 }

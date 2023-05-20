@@ -57,7 +57,7 @@ namespace Buzlink.Procurement.UI
             repo.SearchMode = SearchMode.AutoComplete;
             repo.BestFitMode = BestFitMode.BestFitResizePopup;
             var column = new LookUpColumnInfo("UoM");
-            column.Caption = "UoM";
+            column.Caption = "Unit";
             repo.Columns.Add(column);
             AddComponent(ItemId, repo);
             

@@ -65,7 +65,12 @@ namespace Buzlink.Procurement.Business
         }
         public IList<PackingEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}'", "", "");
+            return service.repository.Where<PackingEntity>($"{nameof(PackingEntity.ItemId)}='{mainId}' and status='Active'", "", "");
+        }
+        public  void  SetIsShowFalse(string itemId)
+        {
+            var schema = service.repository.GetSchema(new PackingEntity());
+            service.repository.ExecuteQuery($"update {schema} set {nameof(PackingEntity.IsShow)}='False' where {nameof(PackingEntity.ItemId)}='{itemId}'");
         }
 
         protected  internal List<PackingEntity> FindUnitCode(string code)

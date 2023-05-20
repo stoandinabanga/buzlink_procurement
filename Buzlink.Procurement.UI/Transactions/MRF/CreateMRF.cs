@@ -42,6 +42,7 @@ namespace Buzlink.Procurement.UI
                 this.type = type;
                 EnableControls();
                 this.model = model;
+                Remarks.ReadOnly = type == ENTRY_TYPE.APPROVAL;
                 transDate.DateTime = model.TransDate;
                 reference.Text = model.Reference;
                 branch.EditValue = model.BranchId;
@@ -200,7 +201,9 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                if (repo == null) return;
                 var detail = gridView1.GetFocusedRow() as MaterialRequestDetailEntity;
+                if (detail == null) return;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -215,7 +218,9 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var repo = (sender as LookUpEdit).GetSelectedDataRow() as ItemMasterEntity;
+                if (repo == null) return;
                 var detail = gridView1.GetFocusedRow() as MaterialRequestDetailEntity;
+                if (detail == null) return;
                 detail.ItemCode = repo.Code;
                 detail.ItemName = repo.Description;
                 detail.UoM = repo.UoM;
@@ -326,6 +331,5 @@ namespace Buzlink.Procurement.UI
             type = ENTRY_TYPE.VIEW;
             EnableControls();
         }
-
     }
 }

@@ -33,29 +33,10 @@ namespace Buzlink.Procurement.UI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateCanvass));
             this.remarks = new DevExpress.XtraEditors.MemoEdit();
             this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
-            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
-            this.bar6 = new DevExpress.XtraBars.Bar();
-            this.newMenu = new DevExpress.XtraBars.BarButtonItem();
-            this.saveMenu = new DevExpress.XtraBars.BarButtonItem();
-            this.approvemenu = new DevExpress.XtraBars.BarButtonItem();
-            this.declinemenu = new DevExpress.XtraBars.BarButtonItem();
-            this.CancelMenu = new DevExpress.XtraBars.BarButtonItem();
-            this.browseMenu = new DevExpress.XtraBars.BarButtonItem();
-            this.bar1 = new DevExpress.XtraBars.Bar();
-            this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControl2 = new DevExpress.XtraBars.BarDockControl();
-            this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem12 = new DevExpress.XtraBars.BarButtonItem();
-            this.barHeaderItem1 = new DevExpress.XtraBars.BarHeaderItem();
-            this.barButtonItem13 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem14 = new DevExpress.XtraBars.BarButtonItem();
-            this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
-            this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
-            this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem16 = new DevExpress.XtraBars.BarButtonItem();
+            this.approvedComponent = new Buzlink.Procurement.UI.Components.SignatoryComponent();
+            this.prepareComponent = new Buzlink.Procurement.UI.Components.SignatoryComponent();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.memoEdit1 = new DevExpress.XtraEditors.MemoEdit();
             this.mrftxt = new DevExpress.XtraEditors.TextEdit();
             this.simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
             this.branch = new DevExpress.XtraEditors.TreeListLookUpEdit();
@@ -67,6 +48,7 @@ namespace Buzlink.Procurement.UI
             this.prReference = new DevExpress.XtraEditors.ButtonEdit();
             this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl12 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
@@ -135,17 +117,35 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemCheckEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.repositoryItemCheckEdit5 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.repositoryItemCheckEdit6 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
-            this.prepareComponent = new Buzlink.Procurement.UI.Components.SignatoryComponent();
-            this.approvedComponent = new Buzlink.Procurement.UI.Components.SignatoryComponent();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.memoEdit1 = new DevExpress.XtraEditors.MemoEdit();
+            this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
+            this.bar6 = new DevExpress.XtraBars.Bar();
+            this.newMenu = new DevExpress.XtraBars.BarButtonItem();
+            this.saveMenu = new DevExpress.XtraBars.BarButtonItem();
+            this.approvemenu = new DevExpress.XtraBars.BarButtonItem();
+            this.declinemenu = new DevExpress.XtraBars.BarButtonItem();
+            this.CancelMenu = new DevExpress.XtraBars.BarButtonItem();
+            this.browseMenu = new DevExpress.XtraBars.BarButtonItem();
+            this.bar1 = new DevExpress.XtraBars.Bar();
+            this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControl2 = new DevExpress.XtraBars.BarDockControl();
+            this.barButtonItem6 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
+            this.barHeaderItem1 = new DevExpress.XtraBars.BarHeaderItem();
+            this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
+            this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
+            this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
+            this.barButtonItem12 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem13 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem14 = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.memoEdit1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).BeginInit();
@@ -174,7 +174,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.memoEdit1.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             this.SuspendLayout();
             // 
             // remarks
@@ -195,211 +196,34 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Size = new System.Drawing.Size(1045, 124);
             this.panelControl2.TabIndex = 12;
             // 
-            // barManager1
+            // approvedComponent
             // 
-            this.barManager1.Bars.AddRange(new DevExpress.XtraBars.Bar[] {
-            this.bar6,
-            this.bar1});
-            this.barManager1.DockControls.Add(this.barDockControlTop);
-            this.barManager1.DockControls.Add(this.barDockControlBottom);
-            this.barManager1.DockControls.Add(this.barDockControlLeft);
-            this.barManager1.DockControls.Add(this.barDockControl2);
-            this.barManager1.Form = this;
-            this.barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
-            this.saveMenu,
-            this.barButtonItem9,
-            this.barButtonItem12,
-            this.newMenu,
-            this.CancelMenu,
-            this.barHeaderItem1,
-            this.barButtonItem13,
-            this.barButtonItem14,
-            this.barEditItem1,
-            this.barButtonItem15,
-            this.barButtonItem16,
-            this.approvemenu,
-            this.declinemenu,
-            this.browseMenu});
-            this.barManager1.MaxItemId = 15;
-            this.barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
-            this.repositoryItemSearchControl1});
-            this.barManager1.StatusBar = this.bar1;
+            this.approvedComponent.Date = new System.DateTime(((long)(0)));
+            this.approvedComponent.Disable = true;
+            this.approvedComponent.Label = "Approved by";
+            this.approvedComponent.Location = new System.Drawing.Point(509, 5);
+            this.approvedComponent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.approvedComponent.Name = "approvedComponent";
+            this.approvedComponent.SignatoryName = null;
+            this.approvedComponent.SignatoryPosition = null;
+            this.approvedComponent.Size = new System.Drawing.Size(389, 114);
+            this.approvedComponent.TabIndex = 0;
+            this.approvedComponent.userId = null;
+            this.approvedComponent.Visible = false;
             // 
-            // bar6
+            // prepareComponent
             // 
-            this.bar6.BarName = "Tools";
-            this.bar6.DockCol = 0;
-            this.bar6.DockRow = 0;
-            this.bar6.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.bar6.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.newMenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.saveMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.declinemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.CancelMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.browseMenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
-            this.bar6.Text = "Tools";
-            // 
-            // newMenu
-            // 
-            this.newMenu.Caption = "New";
-            this.newMenu.Id = 3;
-            this.newMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.Image")));
-            this.newMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem2.ImageOptions.LargeImage")));
-            this.newMenu.Name = "newMenu";
-            this.newMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
-            // 
-            // saveMenu
-            // 
-            this.saveMenu.Caption = "Save";
-            this.saveMenu.Id = 0;
-            this.saveMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem3.ImageOptions.Image")));
-            this.saveMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem3.ImageOptions.LargeImage")));
-            this.saveMenu.Name = "saveMenu";
-            this.saveMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem3_ItemClick);
-            // 
-            // approvemenu
-            // 
-            this.approvemenu.Caption = "Approve";
-            this.approvemenu.Id = 12;
-            this.approvemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem6.ImageOptions.Image")));
-            this.approvemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem6.ImageOptions.LargeImage")));
-            this.approvemenu.Name = "approvemenu";
-            this.approvemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem6_ItemClick);
-            // 
-            // declinemenu
-            // 
-            this.declinemenu.Caption = "Decline";
-            this.declinemenu.Id = 13;
-            this.declinemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem7.ImageOptions.Image")));
-            this.declinemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem7.ImageOptions.LargeImage")));
-            this.declinemenu.Name = "declinemenu";
-            this.declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-            // 
-            // CancelMenu
-            // 
-            this.CancelMenu.Caption = "Cancel";
-            this.CancelMenu.Id = 4;
-            this.CancelMenu.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem8.ImageOptions.SvgImage")));
-            this.CancelMenu.Name = "CancelMenu";
-            this.CancelMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.CancelMenu_ItemClick);
-            // 
-            // browseMenu
-            // 
-            this.browseMenu.Caption = "Browse PR";
-            this.browseMenu.Id = 14;
-            this.browseMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.Image")));
-            this.browseMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem17.ImageOptions.LargeImage")));
-            this.browseMenu.Name = "browseMenu";
-            this.browseMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem17_ItemClick);
-            // 
-            // bar1
-            // 
-            this.bar1.BarName = "Custom 3";
-            this.bar1.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
-            this.bar1.DockCol = 0;
-            this.bar1.DockRow = 0;
-            this.bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
-            this.bar1.OptionsBar.AllowQuickCustomization = false;
-            this.bar1.OptionsBar.DrawDragBorder = false;
-            this.bar1.OptionsBar.UseWholeRow = true;
-            this.bar1.Text = "Custom 3";
-            // 
-            // barDockControlTop
-            // 
-            this.barDockControlTop.CausesValidation = false;
-            this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
-            this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(1045, 28);
-            // 
-            // barDockControlBottom
-            // 
-            this.barDockControlBottom.CausesValidation = false;
-            this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 542);
-            this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(1045, 18);
-            // 
-            // barDockControlLeft
-            // 
-            this.barDockControlLeft.CausesValidation = false;
-            this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
-            this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 514);
-            // 
-            // barDockControl2
-            // 
-            this.barDockControl2.CausesValidation = false;
-            this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl2.Location = new System.Drawing.Point(1045, 28);
-            this.barDockControl2.Manager = this.barManager1;
-            this.barDockControl2.Size = new System.Drawing.Size(0, 514);
-            // 
-            // barButtonItem9
-            // 
-            this.barButtonItem9.Caption = "Edit Item";
-            this.barButtonItem9.Id = 1;
-            this.barButtonItem9.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem9.ImageOptions.SvgImage")));
-            this.barButtonItem9.Name = "barButtonItem9";
-            // 
-            // barButtonItem12
-            // 
-            this.barButtonItem12.Caption = "Print";
-            this.barButtonItem12.Id = 2;
-            this.barButtonItem12.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem12.ImageOptions.SvgImage")));
-            this.barButtonItem12.Name = "barButtonItem12";
-            // 
-            // barHeaderItem1
-            // 
-            this.barHeaderItem1.Caption = "1";
-            this.barHeaderItem1.Id = 5;
-            this.barHeaderItem1.Name = "barHeaderItem1";
-            // 
-            // barButtonItem13
-            // 
-            this.barButtonItem13.Caption = "<< Prev";
-            this.barButtonItem13.Id = 6;
-            this.barButtonItem13.Name = "barButtonItem13";
-            // 
-            // barButtonItem14
-            // 
-            this.barButtonItem14.Caption = ">> Next";
-            this.barButtonItem14.Id = 7;
-            this.barButtonItem14.Name = "barButtonItem14";
-            // 
-            // barEditItem1
-            // 
-            this.barEditItem1.Caption = "Search Employee Name";
-            this.barEditItem1.Edit = this.repositoryItemSearchControl1;
-            this.barEditItem1.EditWidth = 100;
-            this.barEditItem1.Id = 8;
-            this.barEditItem1.Name = "barEditItem1";
-            // 
-            // repositoryItemSearchControl1
-            // 
-            this.repositoryItemSearchControl1.AutoHeight = false;
-            this.repositoryItemSearchControl1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Repository.SearchButton(),
-            new DevExpress.XtraEditors.Repository.MRUButton()});
-            this.repositoryItemSearchControl1.Name = "repositoryItemSearchControl1";
-            this.repositoryItemSearchControl1.ShowClearButton = false;
-            this.repositoryItemSearchControl1.ShowMRUButton = true;
-            this.repositoryItemSearchControl1.Sorted = true;
-            // 
-            // barButtonItem15
-            // 
-            this.barButtonItem15.Caption = "barButtonItem8";
-            this.barButtonItem15.Id = 10;
-            this.barButtonItem15.Name = "barButtonItem15";
-            // 
-            // barButtonItem16
-            // 
-            this.barButtonItem16.Caption = "                                Page";
-            this.barButtonItem16.Enabled = false;
-            this.barButtonItem16.Id = 11;
-            this.barButtonItem16.Name = "barButtonItem16";
+            this.prepareComponent.Date = new System.DateTime(((long)(0)));
+            this.prepareComponent.Disable = true;
+            this.prepareComponent.Label = "Prepared by";
+            this.prepareComponent.Location = new System.Drawing.Point(18, 5);
+            this.prepareComponent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.prepareComponent.Name = "prepareComponent";
+            this.prepareComponent.SignatoryName = null;
+            this.prepareComponent.SignatoryPosition = null;
+            this.prepareComponent.Size = new System.Drawing.Size(389, 114);
+            this.prepareComponent.TabIndex = 0;
+            this.prepareComponent.userId = null;
             // 
             // panelControl1
             // 
@@ -425,10 +249,17 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.TabIndex = 11;
             this.panelControl1.Paint += new System.Windows.Forms.PaintEventHandler(this.panelControl1_Paint);
             // 
+            // memoEdit1
+            // 
+            this.memoEdit1.Location = new System.Drawing.Point(509, 96);
+            this.memoEdit1.Name = "memoEdit1";
+            this.memoEdit1.Properties.UseReadOnlyAppearance = false;
+            this.memoEdit1.Size = new System.Drawing.Size(306, 57);
+            this.memoEdit1.TabIndex = 12;
+            // 
             // mrftxt
             // 
             this.mrftxt.Location = new System.Drawing.Point(509, 44);
-            this.mrftxt.MenuManager = this.barManager1;
             this.mrftxt.Name = "mrftxt";
             this.mrftxt.Properties.ReadOnly = true;
             this.mrftxt.Properties.UseReadOnlyAppearance = false;
@@ -449,7 +280,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.branch.EditValue = "";
             this.branch.Location = new System.Drawing.Point(509, 70);
-            this.branch.MenuManager = this.barManager1;
             this.branch.Name = "branch";
             this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -505,7 +335,6 @@ namespace Buzlink.Procurement.UI
             // prReference
             // 
             this.prReference.Location = new System.Drawing.Point(509, 19);
-            this.prReference.MenuManager = this.barManager1;
             this.prReference.Name = "prReference";
             this.prReference.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton()});
@@ -515,7 +344,6 @@ namespace Buzlink.Procurement.UI
             this.prReference.Size = new System.Drawing.Size(306, 20);
             this.prReference.TabIndex = 6;
             this.prReference.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.prReference_ButtonClick);
-            this.prReference.EditValueChanged += new System.EventHandler(this.prReference_EditValueChanged);
             this.prReference.Click += new System.EventHandler(this.prReference_Click);
             // 
             // labelControl14
@@ -533,6 +361,14 @@ namespace Buzlink.Procurement.UI
             this.labelControl2.Size = new System.Drawing.Size(50, 13);
             this.labelControl2.TabIndex = 3;
             this.labelControl2.Text = "Reference";
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Location = new System.Drawing.Point(446, 98);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(38, 26);
+            this.labelControl3.TabIndex = 3;
+            this.labelControl3.Text = "Supplier \r\nNote:";
             // 
             // labelControl5
             // 
@@ -635,7 +471,6 @@ namespace Buzlink.Procurement.UI
             this.GridControl3.ExternalRepository = this.persistentRepository1;
             this.GridControl3.Location = new System.Drawing.Point(0, 0);
             this.GridControl3.MainView = this.BandedGridView1;
-            this.GridControl3.MenuManager = this.barManager1;
             this.GridControl3.Name = "GridControl3";
             this.GridControl3.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.RepositoryItemCheckEdit1,
@@ -1014,7 +849,6 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.ExternalRepository = this.persistentRepository1;
             this.gridControl1.Location = new System.Drawing.Point(0, 0);
             this.gridControl1.MainView = this.bandedGridView2;
-            this.gridControl1.MenuManager = this.barManager1;
             this.gridControl1.Name = "gridControl1";
             this.gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemCheckEdit4,
@@ -1056,6 +890,7 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView2.OptionsBehavior.ReadOnly = true;
             this.bandedGridView2.OptionsView.RowAutoHeight = true;
             this.bandedGridView2.OptionsView.ShowGroupPanel = false;
+            this.bandedGridView2.RowCellStyle += new DevExpress.XtraGrid.Views.Grid.RowCellStyleEventHandler(this.bandedGridView2_RowCellStyle);
             // 
             // gridBand4
             // 
@@ -1369,50 +1204,221 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemCheckEdit6.ValueChecked = "True";
             this.repositoryItemCheckEdit6.ValueUnchecked = "False";
             // 
-            // prepareComponent
+            // barManager1
             // 
-            this.prepareComponent.Date = new System.DateTime(((long)(0)));
-            this.prepareComponent.Disable = true;
-            this.prepareComponent.Label = "Prepared by";
-            this.prepareComponent.Location = new System.Drawing.Point(18, 5);
-            this.prepareComponent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.prepareComponent.Name = "prepareComponent";
-            this.prepareComponent.SignatoryName = null;
-            this.prepareComponent.SignatoryPosition = null;
-            this.prepareComponent.Size = new System.Drawing.Size(389, 114);
-            this.prepareComponent.TabIndex = 0;
-            this.prepareComponent.userId = null;
+            this.barManager1.Bars.AddRange(new DevExpress.XtraBars.Bar[] {
+            this.bar6,
+            this.bar1});
+            this.barManager1.DockControls.Add(this.barDockControlTop);
+            this.barManager1.DockControls.Add(this.barDockControlBottom);
+            this.barManager1.DockControls.Add(this.barDockControlLeft);
+            this.barManager1.DockControls.Add(this.barDockControl2);
+            this.barManager1.Form = this;
+            this.barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
+            this.saveMenu,
+            this.barButtonItem6,
+            this.barButtonItem7,
+            this.newMenu,
+            this.CancelMenu,
+            this.barHeaderItem1,
+            this.barButtonItem8,
+            this.barButtonItem9,
+            this.barEditItem1,
+            this.barButtonItem12,
+            this.barButtonItem13,
+            this.approvemenu,
+            this.declinemenu,
+            this.barButtonItem14,
+            this.browseMenu});
+            this.barManager1.MaxItemId = 18;
+            this.barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
+            this.repositoryItemSearchControl1});
+            this.barManager1.StatusBar = this.bar1;
             // 
-            // approvedComponent
+            // bar6
             // 
-            this.approvedComponent.Date = new System.DateTime(((long)(0)));
-            this.approvedComponent.Disable = true;
-            this.approvedComponent.Label = "Approved by";
-            this.approvedComponent.Location = new System.Drawing.Point(509, 5);
-            this.approvedComponent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.approvedComponent.Name = "approvedComponent";
-            this.approvedComponent.SignatoryName = null;
-            this.approvedComponent.SignatoryPosition = null;
-            this.approvedComponent.Size = new System.Drawing.Size(389, 114);
-            this.approvedComponent.TabIndex = 0;
-            this.approvedComponent.userId = null;
-            this.approvedComponent.Visible = false;
+            this.bar6.BarName = "Tools";
+            this.bar6.DockCol = 0;
+            this.bar6.DockRow = 0;
+            this.bar6.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.bar6.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.newMenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.saveMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.declinemenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.CancelMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.browseMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            this.bar6.Text = "Tools";
             // 
-            // labelControl3
+            // newMenu
             // 
-            this.labelControl3.Location = new System.Drawing.Point(446, 98);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(38, 26);
-            this.labelControl3.TabIndex = 3;
-            this.labelControl3.Text = "Supplier \r\nNote:";
+            this.newMenu.Caption = "New";
+            this.newMenu.Id = 3;
+            this.newMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("newMenu.ImageOptions.Image")));
+            this.newMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("newMenu.ImageOptions.LargeImage")));
+            this.newMenu.Name = "newMenu";
+            this.newMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.newMenu_ItemClick);
             // 
-            // memoEdit1
+            // saveMenu
             // 
-            this.memoEdit1.Location = new System.Drawing.Point(509, 96);
-            this.memoEdit1.Name = "memoEdit1";
-            this.memoEdit1.Properties.UseReadOnlyAppearance = false;
-            this.memoEdit1.Size = new System.Drawing.Size(306, 57);
-            this.memoEdit1.TabIndex = 12;
+            this.saveMenu.Caption = "Save";
+            this.saveMenu.Id = 0;
+            this.saveMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("saveMenu.ImageOptions.Image")));
+            this.saveMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("saveMenu.ImageOptions.LargeImage")));
+            this.saveMenu.Name = "saveMenu";
+            this.saveMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.saveMenu_ItemClick);
+            // 
+            // approvemenu
+            // 
+            this.approvemenu.Caption = "Approve";
+            this.approvemenu.Id = 12;
+            this.approvemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.Image")));
+            this.approvemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("approvemenu.ImageOptions.LargeImage")));
+            this.approvemenu.Name = "approvemenu";
+            this.approvemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.approvemenu_ItemClick);
+            // 
+            // declinemenu
+            // 
+            this.declinemenu.Caption = "Decline";
+            this.declinemenu.Id = 13;
+            this.declinemenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.Image")));
+            this.declinemenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("declinemenu.ImageOptions.LargeImage")));
+            this.declinemenu.Name = "declinemenu";
+            this.declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+            this.declinemenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.declinemenu_ItemClick_1);
+            // 
+            // CancelMenu
+            // 
+            this.CancelMenu.Caption = "Cancel";
+            this.CancelMenu.Id = 4;
+            this.CancelMenu.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("CancelMenu.ImageOptions.SvgImage")));
+            this.CancelMenu.Name = "CancelMenu";
+            this.CancelMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.CancelMenu_ItemClick);
+            // 
+            // browseMenu
+            // 
+            this.browseMenu.Caption = "Browse PR";
+            this.browseMenu.Id = 17;
+            this.browseMenu.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("browsecommand.ImageOptions.Image")));
+            this.browseMenu.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("browsecommand.ImageOptions.LargeImage")));
+            this.browseMenu.Name = "browseMenu";
+            this.browseMenu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
+            // 
+            // bar1
+            // 
+            this.bar1.BarName = "Custom 3";
+            this.bar1.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
+            this.bar1.DockCol = 0;
+            this.bar1.DockRow = 0;
+            this.bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
+            this.bar1.OptionsBar.AllowQuickCustomization = false;
+            this.bar1.OptionsBar.DrawDragBorder = false;
+            this.bar1.OptionsBar.UseWholeRow = true;
+            this.bar1.Text = "Custom 3";
+            // 
+            // barDockControlTop
+            // 
+            this.barDockControlTop.CausesValidation = false;
+            this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlTop.Manager = this.barManager1;
+            this.barDockControlTop.Size = new System.Drawing.Size(1045, 28);
+            // 
+            // barDockControlBottom
+            // 
+            this.barDockControlBottom.CausesValidation = false;
+            this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 542);
+            this.barDockControlBottom.Manager = this.barManager1;
+            this.barDockControlBottom.Size = new System.Drawing.Size(1045, 18);
+            // 
+            // barDockControlLeft
+            // 
+            this.barDockControlLeft.CausesValidation = false;
+            this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
+            this.barDockControlLeft.Manager = this.barManager1;
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 514);
+            // 
+            // barDockControl2
+            // 
+            this.barDockControl2.CausesValidation = false;
+            this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.barDockControl2.Location = new System.Drawing.Point(1045, 28);
+            this.barDockControl2.Manager = this.barManager1;
+            this.barDockControl2.Size = new System.Drawing.Size(0, 514);
+            // 
+            // barButtonItem6
+            // 
+            this.barButtonItem6.Caption = "Edit Item";
+            this.barButtonItem6.Id = 1;
+            this.barButtonItem6.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem6.ImageOptions.SvgImage")));
+            this.barButtonItem6.Name = "barButtonItem6";
+            // 
+            // barButtonItem7
+            // 
+            this.barButtonItem7.Caption = "Print";
+            this.barButtonItem7.Id = 2;
+            this.barButtonItem7.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem7.ImageOptions.SvgImage")));
+            this.barButtonItem7.Name = "barButtonItem7";
+            // 
+            // barHeaderItem1
+            // 
+            this.barHeaderItem1.Caption = "1";
+            this.barHeaderItem1.Id = 5;
+            this.barHeaderItem1.Name = "barHeaderItem1";
+            // 
+            // barButtonItem8
+            // 
+            this.barButtonItem8.Caption = "<< Prev";
+            this.barButtonItem8.Id = 6;
+            this.barButtonItem8.Name = "barButtonItem8";
+            // 
+            // barButtonItem9
+            // 
+            this.barButtonItem9.Caption = ">> Next";
+            this.barButtonItem9.Id = 7;
+            this.barButtonItem9.Name = "barButtonItem9";
+            // 
+            // barEditItem1
+            // 
+            this.barEditItem1.Caption = "Search Employee Name";
+            this.barEditItem1.Edit = this.repositoryItemSearchControl1;
+            this.barEditItem1.EditWidth = 100;
+            this.barEditItem1.Id = 8;
+            this.barEditItem1.Name = "barEditItem1";
+            // 
+            // repositoryItemSearchControl1
+            // 
+            this.repositoryItemSearchControl1.AutoHeight = false;
+            this.repositoryItemSearchControl1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Repository.SearchButton(),
+            new DevExpress.XtraEditors.Repository.MRUButton()});
+            this.repositoryItemSearchControl1.Name = "repositoryItemSearchControl1";
+            this.repositoryItemSearchControl1.ShowClearButton = false;
+            this.repositoryItemSearchControl1.ShowMRUButton = true;
+            this.repositoryItemSearchControl1.Sorted = true;
+            // 
+            // barButtonItem12
+            // 
+            this.barButtonItem12.Caption = "barButtonItem8";
+            this.barButtonItem12.Id = 10;
+            this.barButtonItem12.Name = "barButtonItem12";
+            // 
+            // barButtonItem13
+            // 
+            this.barButtonItem13.Caption = "                                Page";
+            this.barButtonItem13.Enabled = false;
+            this.barButtonItem13.Id = 11;
+            this.barButtonItem13.Name = "barButtonItem13";
+            // 
+            // barButtonItem14
+            // 
+            this.barButtonItem14.Caption = "MRF";
+            this.barButtonItem14.Id = 14;
+            this.barButtonItem14.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem14.ImageOptions.Image")));
+            this.barButtonItem14.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem14.ImageOptions.LargeImage")));
+            this.barButtonItem14.Name = "barButtonItem14";
             // 
             // CreateCanvass
             // 
@@ -1433,11 +1439,10 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.remarks.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
             this.panelControl2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.memoEdit1.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.mrftxt.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.branchEntityBindingSource)).EndInit();
@@ -1466,7 +1471,8 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.memoEdit1.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1490,29 +1496,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem barButtonItem11;
         private DevExpress.XtraBars.BarButtonItem barButtonItem5;
         private DevExpress.XtraBars.BarDockControl barDockControl1;
-        private DevExpress.XtraBars.BarManager barManager1;
-        private DevExpress.XtraBars.Bar bar6;
-        private DevExpress.XtraBars.BarButtonItem newMenu;
-        private DevExpress.XtraBars.BarButtonItem saveMenu;
-        private DevExpress.XtraBars.BarButtonItem approvemenu;
-        private DevExpress.XtraBars.BarButtonItem declinemenu;
-        private DevExpress.XtraBars.BarButtonItem CancelMenu;
-        private DevExpress.XtraBars.Bar bar1;
-        private DevExpress.XtraBars.BarDockControl barDockControlTop;
-        private DevExpress.XtraBars.BarDockControl barDockControlBottom;
-        private DevExpress.XtraBars.BarDockControl barDockControlLeft;
-        private DevExpress.XtraBars.BarDockControl barDockControl2;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem9;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem12;
-        private DevExpress.XtraBars.BarHeaderItem barHeaderItem1;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem13;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem14;
-        private DevExpress.XtraBars.BarEditItem barEditItem1;
-        private DevExpress.XtraEditors.Repository.RepositoryItemSearchControl repositoryItemSearchControl1;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem15;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem16;
         private DevExpress.XtraEditors.ButtonEdit prReference;
-        private DevExpress.XtraBars.BarButtonItem browseMenu;
         private DevExpress.XtraEditors.LabelControl labelControl17;
         private DevExpress.XtraEditors.TreeListLookUpEdit branch;
         private System.Windows.Forms.BindingSource branchEntityBindingSource;
@@ -1582,5 +1566,28 @@ namespace Buzlink.Procurement.UI
         private Components.SignatoryComponent prepareComponent;
         private DevExpress.XtraEditors.MemoEdit memoEdit1;
         private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraBars.BarManager barManager1;
+        private DevExpress.XtraBars.Bar bar6;
+        private DevExpress.XtraBars.BarButtonItem newMenu;
+        private DevExpress.XtraBars.BarButtonItem saveMenu;
+        private DevExpress.XtraBars.BarButtonItem approvemenu;
+        private DevExpress.XtraBars.BarButtonItem declinemenu;
+        private DevExpress.XtraBars.BarButtonItem CancelMenu;
+        private DevExpress.XtraBars.Bar bar1;
+        private DevExpress.XtraBars.BarDockControl barDockControlTop;
+        private DevExpress.XtraBars.BarDockControl barDockControlBottom;
+        private DevExpress.XtraBars.BarDockControl barDockControlLeft;
+        private DevExpress.XtraBars.BarDockControl barDockControl2;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem6;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem7;
+        private DevExpress.XtraBars.BarHeaderItem barHeaderItem1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem8;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem9;
+        private DevExpress.XtraBars.BarEditItem barEditItem1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemSearchControl repositoryItemSearchControl1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem12;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem13;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem14;
+        private DevExpress.XtraBars.BarButtonItem browseMenu;
     }
 }

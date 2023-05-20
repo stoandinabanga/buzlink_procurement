@@ -38,6 +38,7 @@ namespace Buzlink.Procurement.UI
             Clear();
             this.type = type;
             this.model = model;
+            gridControl1.DataSource =  new BindingList<StockTransferDetailEntity>(model.Items);
             EnableControls();
             IsLock(!string.IsNullOrWhiteSpace(model.RequestId));
             requestReference.Text = model.RequestReference;
@@ -45,11 +46,9 @@ namespace Buzlink.Procurement.UI
             toBranch.EditValue = model.ToBranchId;
             fromBranch.Enabled = false;
             toBranch.Enabled = false;
-
             reference.Text = model.Reference;
             transDate.DateTime = model.TransDate;
             remarks.Text = model.Remarks;
-            gridControl1.DataSource = new BindingList<StockTransferDetailEntity>(model.Items);
 
             prepareComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
             approveComponent.setData(model.ApprovedBy, model.ApprovedPosition, model.ApprovedDate, model.ApprovedById);
@@ -66,8 +65,8 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = basePacking.UoM;
                 detail.ConversionFactor = packing.Qty;
                 detail.Converted = UnitConverter.ToBase(detail.Qty, packing.Qty);
+                detail.Price =  packing.Cost;
                 updateTotal(detail);
-
             }
             catch (Exception ex)
             {
@@ -78,9 +77,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                type = ENTRY_TYPE.CREATE;
+                EnableControls();
                 model = new StockTransferEntity();
                 gridControl1.DataSource = model.Items;
                 IsLock(false);
+                fromBranch.Enabled = true;
+                toBranch.Enabled = true;
                 gridBand4.Visible = false;
                 transDate.DateTime = DateTime.Today;
                 requestReference.Text = "";
@@ -119,6 +122,7 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
                 detail.Converted = 1;
+                detail.Price = repo.Cost;
 
                 updateTotal(detail);
             }
@@ -139,6 +143,7 @@ namespace Buzlink.Procurement.UI
                 detail.BaseUoM = repo.UoM;
                 detail.ConversionFactor = 1;
                 detail.Converted = 1;
+                detail.Price =  repo.Cost;
                 updateTotal(detail);
             }
             catch (Exception ex)
@@ -201,11 +206,9 @@ namespace Buzlink.Procurement.UI
         }
          void BrowseTransaction()
         {
-
             MRF_WINDOW = new BrowseMRF();
             MRF_WINDOW.OnFindMRF += BrowseMRF_OnFindMRF;
             DisplayForms.ViewFormDialog(MRF_WINDOW);
-
         }
 
         private void BrowseMRF_OnFindMRF(MaterialRequestEntity MRF)
@@ -383,11 +386,11 @@ namespace Buzlink.Procurement.UI
         void cancel()
         {
             if (model == null) return;
-            if (type != ENTRY_TYPE.EDIT) return;
+            if (model.Status != "Active") return;
             if (!Msg.ContinueCancelling()) return;
             using (var command = new UCommand())
             {
-                var controller = new StockTransferController(command);
+                var controller = new  StockTransferController(command);
                 controller.Cancel(model);
                 command.Commit();
             }
@@ -400,32 +403,32 @@ namespace Buzlink.Procurement.UI
             switch (type)
             {
                 case ENTRY_TYPE.CREATE:
-                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     cancelmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     break;
                 case ENTRY_TYPE.EDIT:
-                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     cancelmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     break;
                 case ENTRY_TYPE.VIEW:
-                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     cancelmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     newmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     break;
                 case ENTRY_TYPE.APPROVAL:
-                    barButtonItem10.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
-                    barButtonItem11.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    approvemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+                    declinemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                     browsemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     cancelmenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
                     savemenu.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;

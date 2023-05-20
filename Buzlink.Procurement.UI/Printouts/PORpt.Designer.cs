@@ -99,9 +99,9 @@ namespace Buzlink.Procurement.UI
             this.baseControlStyle = new DevExpress.XtraReports.UI.XRControlStyle();
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
             this.xrLabel6 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel7 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel8 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel9 = new DevExpress.XtraReports.UI.XRLabel();
+            this.approver = new DevExpress.XtraReports.UI.XRLabel();
+            this.approverposition = new DevExpress.XtraReports.UI.XRLabel();
+            this.approverdate = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel5 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel3 = new DevExpress.XtraReports.UI.XRLabel();
@@ -246,7 +246,7 @@ namespace Buzlink.Procurement.UI
             // 
             // TopMargin
             // 
-            this.TopMargin.HeightF = 80F;
+            this.TopMargin.HeightF = 73.58974F;
             this.TopMargin.Name = "TopMargin";
             this.TopMargin.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
             this.TopMargin.StylePriority.UseBackColor = false;
@@ -283,7 +283,7 @@ namespace Buzlink.Procurement.UI
             this.GroupHeader2.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
             new DevExpress.XtraReports.UI.GroupField("InvoiceNumber", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
             this.GroupHeader2.GroupUnion = DevExpress.XtraReports.UI.GroupUnion.WithFirstDetail;
-            this.GroupHeader2.HeightF = 338.2837F;
+            this.GroupHeader2.HeightF = 357.5352F;
             this.GroupHeader2.Level = 1;
             this.GroupHeader2.Name = "GroupHeader2";
             this.GroupHeader2.StyleName = "baseControlStyle";
@@ -293,9 +293,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel15.CanShrink = true;
             this.xrLabel15.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
-            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(0F, 272F);
+            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(0F, 296F);
             this.xrLabel15.Name = "xrLabel15";
-            this.xrLabel15.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel15.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
             this.xrLabel15.SizeF = new System.Drawing.SizeF(148F, 15.91663F);
             this.xrLabel15.StylePriority.UseFont = false;
             this.xrLabel15.StylePriority.UsePadding = false;
@@ -306,11 +306,12 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel12.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SpecialInstruction]")});
-            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(0.0003662109F, 292F);
+            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(0F, 316F);
             this.xrLabel12.Multiline = true;
             this.xrLabel12.Name = "xrLabel12";
-            this.xrLabel12.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel12.SizeF = new System.Drawing.SizeF(659.9999F, 36F);
+            this.xrLabel12.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
+            this.xrLabel12.SizeF = new System.Drawing.SizeF(663.9999F, 36F);
+            this.xrLabel12.StylePriority.UsePadding = false;
             // 
             // xrLabel25
             // 
@@ -318,10 +319,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel25.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryContact1]")});
             this.xrLabel25.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(328F, 268F);
+            this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(352F, 211.9999F);
             this.xrLabel25.Name = "xrLabel25";
             this.xrLabel25.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel25.SizeF = new System.Drawing.SizeF(332.0002F, 15.9166F);
+            this.xrLabel25.SizeF = new System.Drawing.SizeF(312F, 15.9166F);
             this.xrLabel25.StylePriority.UseFont = false;
             this.xrLabel25.StylePriority.UsePadding = false;
             // 
@@ -331,10 +332,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel24.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierContact]")});
             this.xrLabel24.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(0F, 252F);
+            this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(0F, 196F);
             this.xrLabel24.Name = "xrLabel24";
-            this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel24.SizeF = new System.Drawing.SizeF(284F, 15.91664F);
+            this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
+            this.xrLabel24.SizeF = new System.Drawing.SizeF(332F, 15.91664F);
             this.xrLabel24.StylePriority.UseFont = false;
             this.xrLabel24.StylePriority.UsePadding = false;
             this.xrLabel24.StylePriority.UseTextAlignment = false;
@@ -346,10 +347,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel20.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryName1]")});
             this.xrLabel20.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(328F, 235.9167F);
+            this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(352F, 179.9167F);
             this.xrLabel20.Name = "xrLabel20";
             this.xrLabel20.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel20.SizeF = new System.Drawing.SizeF(332.0002F, 15.91666F);
+            this.xrLabel20.SizeF = new System.Drawing.SizeF(312F, 15.91666F);
             this.xrLabel20.StylePriority.UseFont = false;
             this.xrLabel20.StylePriority.UsePadding = false;
             // 
@@ -357,21 +358,21 @@ namespace Buzlink.Procurement.UI
             // 
             this.branchLabel.CanShrink = true;
             this.branchLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.branchLabel.LocationFloat = new DevExpress.Utils.PointFloat(328F, 216F);
+            this.branchLabel.LocationFloat = new DevExpress.Utils.PointFloat(352F, 160F);
             this.branchLabel.Name = "branchLabel";
             this.branchLabel.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.branchLabel.SizeF = new System.Drawing.SizeF(332.0002F, 19.91664F);
+            this.branchLabel.SizeF = new System.Drawing.SizeF(312F, 19.91664F);
             this.branchLabel.StylePriority.UseFont = false;
             this.branchLabel.StylePriority.UsePadding = false;
             // 
             // xrLabel22
             // 
             this.xrLabel22.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(328F, 192F);
+            this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(352F, 136F);
             this.xrLabel22.Multiline = true;
             this.xrLabel22.Name = "xrLabel22";
             this.xrLabel22.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel22.SizeF = new System.Drawing.SizeF(332.0002F, 24.00002F);
+            this.xrLabel22.SizeF = new System.Drawing.SizeF(312F, 24.00002F);
             this.xrLabel22.StylePriority.UseFont = false;
             this.xrLabel22.Text = "Ship To :";
             // 
@@ -381,10 +382,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel23.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryAddress1]")});
             this.xrLabel23.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.xrLabel23.LocationFloat = new DevExpress.Utils.PointFloat(328F, 252F);
+            this.xrLabel23.LocationFloat = new DevExpress.Utils.PointFloat(352F, 195.9999F);
             this.xrLabel23.Name = "xrLabel23";
             this.xrLabel23.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel23.SizeF = new System.Drawing.SizeF(332.0002F, 15.91661F);
+            this.xrLabel23.SizeF = new System.Drawing.SizeF(312F, 15.91661F);
             this.xrLabel23.StylePriority.UseFont = false;
             this.xrLabel23.StylePriority.UsePadding = false;
             // 
@@ -392,10 +393,10 @@ namespace Buzlink.Procurement.UI
             // 
             this.tin.CanShrink = true;
             this.tin.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
-            this.tin.LocationFloat = new DevExpress.Utils.PointFloat(2.002716E-05F, 112F);
+            this.tin.LocationFloat = new DevExpress.Utils.PointFloat(352F, 108F);
             this.tin.Name = "tin";
             this.tin.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.tin.SizeF = new System.Drawing.SizeF(292F, 15.91664F);
+            this.tin.SizeF = new System.Drawing.SizeF(315.9999F, 15.91664F);
             this.tin.StylePriority.UseFont = false;
             this.tin.StylePriority.UsePadding = false;
             this.tin.Text = "TIN";
@@ -405,10 +406,10 @@ namespace Buzlink.Procurement.UI
             // 
             this.email.CanShrink = true;
             this.email.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
-            this.email.LocationFloat = new DevExpress.Utils.PointFloat(2.002716E-05F, 95.99999F);
+            this.email.LocationFloat = new DevExpress.Utils.PointFloat(352F, 91.99998F);
             this.email.Name = "email";
             this.email.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.email.SizeF = new System.Drawing.SizeF(292F, 15.91664F);
+            this.email.SizeF = new System.Drawing.SizeF(315.9999F, 15.91665F);
             this.email.StylePriority.UseFont = false;
             this.email.StylePriority.UsePadding = false;
             this.email.Text = "Email";
@@ -418,10 +419,10 @@ namespace Buzlink.Procurement.UI
             // 
             this.address.CanShrink = true;
             this.address.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
-            this.address.LocationFloat = new DevExpress.Utils.PointFloat(2.002716E-05F, 60F);
+            this.address.LocationFloat = new DevExpress.Utils.PointFloat(352F, 56F);
             this.address.Name = "address";
             this.address.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.address.SizeF = new System.Drawing.SizeF(292F, 20F);
+            this.address.SizeF = new System.Drawing.SizeF(316F, 20F);
             this.address.StylePriority.UseFont = false;
             this.address.StylePriority.UsePadding = false;
             this.address.Text = "Address";
@@ -431,10 +432,10 @@ namespace Buzlink.Procurement.UI
             // 
             this.contact.CanShrink = true;
             this.contact.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
-            this.contact.LocationFloat = new DevExpress.Utils.PointFloat(2.002716E-05F, 79.99999F);
+            this.contact.LocationFloat = new DevExpress.Utils.PointFloat(352F, 76.00001F);
             this.contact.Name = "contact";
             this.contact.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.contact.SizeF = new System.Drawing.SizeF(292F, 15.91664F);
+            this.contact.SizeF = new System.Drawing.SizeF(316F, 15.91664F);
             this.contact.StylePriority.UseFont = false;
             this.contact.StylePriority.UsePadding = false;
             this.contact.Text = "Contact";
@@ -443,23 +444,24 @@ namespace Buzlink.Procurement.UI
             // xrLabel1
             // 
             this.xrLabel1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 192F);
+            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 136F);
             this.xrLabel1.Multiline = true;
             this.xrLabel1.Name = "xrLabel1";
-            this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel1.SizeF = new System.Drawing.SizeF(284F, 24.00002F);
+            this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
+            this.xrLabel1.SizeF = new System.Drawing.SizeF(332F, 24.00002F);
             this.xrLabel1.StylePriority.UseFont = false;
+            this.xrLabel1.StylePriority.UsePadding = false;
             this.xrLabel1.StylePriority.UseTextAlignment = false;
             this.xrLabel1.Text = "Supplier :";
             this.xrLabel1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
             // 
             // xrTable1
             // 
-            this.xrTable1.LocationFloat = new DevExpress.Utils.PointFloat(2.002716E-05F, 12F);
+            this.xrTable1.LocationFloat = new DevExpress.Utils.PointFloat(352F, 7.999977F);
             this.xrTable1.Name = "xrTable1";
             this.xrTable1.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRow1});
-            this.xrTable1.SizeF = new System.Drawing.SizeF(292F, 47.91663F);
+            this.xrTable1.SizeF = new System.Drawing.SizeF(316F, 47.91663F);
             // 
             // xrTableRow1
             // 
@@ -482,14 +484,14 @@ namespace Buzlink.Procurement.UI
             // 
             // invoiceInfoTable
             // 
-            this.invoiceInfoTable.LocationFloat = new DevExpress.Utils.PointFloat(332F, 12F);
+            this.invoiceInfoTable.LocationFloat = new DevExpress.Utils.PointFloat(0F, 3.999996F);
             this.invoiceInfoTable.Name = "invoiceInfoTable";
-            this.invoiceInfoTable.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
+            this.invoiceInfoTable.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 10, 0, 0, 100F);
             this.invoiceInfoTable.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.invoiceInfoTableRow1,
             this.invoiceNumberRow,
             this.xrTableRow4});
-            this.invoiceInfoTable.SizeF = new System.Drawing.SizeF(328.0001F, 116F);
+            this.invoiceInfoTable.SizeF = new System.Drawing.SizeF(331.9999F, 92F);
             this.invoiceInfoTable.StylePriority.UsePadding = false;
             // 
             // invoiceInfoTableRow1
@@ -508,7 +510,7 @@ namespace Buzlink.Procurement.UI
             this.invoiceLabel.StylePriority.UseForeColor = false;
             this.invoiceLabel.StylePriority.UseTextAlignment = false;
             this.invoiceLabel.Text = "PURCHASE ORDER";
-            this.invoiceLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.invoiceLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
             this.invoiceLabel.Weight = 1.9362311327613928D;
             // 
             // invoiceNumberRow
@@ -528,9 +530,9 @@ namespace Buzlink.Procurement.UI
             this.invoiceNumber.StylePriority.UseFont = false;
             this.invoiceNumber.StylePriority.UseForeColor = false;
             this.invoiceNumber.StylePriority.UseTextAlignment = false;
-            this.invoiceNumber.Text = "PO #";
+            this.invoiceNumber.Text = "PO No.";
             this.invoiceNumber.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            this.invoiceNumber.Weight = 0.40233424516136085D;
+            this.invoiceNumber.Weight = 0.41990564252860496D;
             // 
             // xrTableCell11
             // 
@@ -542,7 +544,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell11.StylePriority.UseTextAlignment = false;
             this.xrTableCell11.Text = ":";
             this.xrTableCell11.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell11.Weight = 0.075437407177119373D;
+            this.xrTableCell11.Weight = 0.069984446954135027D;
             // 
             // xrTableCell12
             // 
@@ -555,7 +557,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell12.StylePriority.UseForeColor = false;
             this.xrTableCell12.StylePriority.UseTextAlignment = false;
             this.xrTableCell12.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            this.xrTableCell12.Weight = 1.4584594804229125D;
+            this.xrTableCell12.Weight = 1.4463410432786528D;
             // 
             // xrTableRow4
             // 
@@ -576,7 +578,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell13.StylePriority.UseTextAlignment = false;
             this.xrTableCell13.Text = "PO Date";
             this.xrTableCell13.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            this.xrTableCell13.Weight = 0.40233424516136085D;
+            this.xrTableCell13.Weight = 0.41990564252860496D;
             // 
             // xrTableCell14
             // 
@@ -588,7 +590,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell14.StylePriority.UseTextAlignment = false;
             this.xrTableCell14.Text = ":";
             this.xrTableCell14.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell14.Weight = 0.075437359215185587D;
+            this.xrTableCell14.Weight = 0.069984449048852371D;
             // 
             // xrTableCell15
             // 
@@ -601,7 +603,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell15.StylePriority.UseForeColor = false;
             this.xrTableCell15.StylePriority.UseTextAlignment = false;
             this.xrTableCell15.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            this.xrTableCell15.Weight = 1.4584595283848463D;
+            this.xrTableCell15.Weight = 1.4463410411839355D;
             // 
             // xrLabel10
             // 
@@ -609,10 +611,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel10.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierName]")});
             this.xrLabel10.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(0F, 216F);
+            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(0F, 160F);
             this.xrLabel10.Name = "xrLabel10";
-            this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel10.SizeF = new System.Drawing.SizeF(284F, 19.91664F);
+            this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
+            this.xrLabel10.SizeF = new System.Drawing.SizeF(332F, 19.91663F);
             this.xrLabel10.StylePriority.UseFont = false;
             this.xrLabel10.StylePriority.UsePadding = false;
             this.xrLabel10.StylePriority.UseTextAlignment = false;
@@ -624,10 +626,10 @@ namespace Buzlink.Procurement.UI
             this.xrLabel11.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierAddress]")});
             this.xrLabel11.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(0F, 235.9167F);
+            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(0F, 179.9167F);
             this.xrLabel11.Name = "xrLabel11";
-            this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel11.SizeF = new System.Drawing.SizeF(284F, 15.91664F);
+            this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
+            this.xrLabel11.SizeF = new System.Drawing.SizeF(332F, 15.91664F);
             this.xrLabel11.StylePriority.UseFont = false;
             this.xrLabel11.StylePriority.UsePadding = false;
             this.xrLabel11.StylePriority.UseTextAlignment = false;
@@ -638,7 +640,7 @@ namespace Buzlink.Procurement.UI
             this.xrTable2.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
-            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 144F);
+            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 256F);
             this.xrTable2.Name = "xrTable2";
             this.xrTable2.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRow2,
@@ -661,7 +663,7 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.xrTableCell5.Multiline = true;
             this.xrTableCell5.Name = "xrTableCell5";
-            this.xrTableCell5.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrTableCell5.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
             this.xrTableCell5.StylePriority.UseFont = false;
             this.xrTableCell5.StylePriority.UsePadding = false;
             this.xrTableCell5.StylePriority.UseTextAlignment = false;
@@ -943,14 +945,14 @@ namespace Buzlink.Procurement.UI
             // 
             this.ReportFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
             this.xrLabel6,
-            this.xrLabel7,
-            this.xrLabel8,
-            this.xrLabel9,
+            this.approver,
+            this.approverposition,
+            this.approverdate,
             this.xrLabel5,
             this.xrLabel4,
             this.xrLabel3,
             this.xrLabel2});
-            this.ReportFooter.HeightF = 132.8333F;
+            this.ReportFooter.HeightF = 137.9707F;
             this.ReportFooter.Name = "ReportFooter";
             this.ReportFooter.PrintAtBottom = true;
             // 
@@ -967,49 +969,40 @@ namespace Buzlink.Procurement.UI
             this.xrLabel6.Text = "Approved by :";
             this.xrLabel6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
             // 
-            // xrLabel7
+            // approver
             // 
-            this.xrLabel7.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedBy]")});
-            this.xrLabel7.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
-            this.xrLabel7.LocationFloat = new DevExpress.Utils.PointFloat(456F, 70.33333F);
-            this.xrLabel7.Multiline = true;
-            this.xrLabel7.Name = "xrLabel7";
-            this.xrLabel7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel7.SizeF = new System.Drawing.SizeF(217.6388F, 20.83333F);
-            this.xrLabel7.StylePriority.UseFont = false;
-            this.xrLabel7.StylePriority.UseTextAlignment = false;
-            this.xrLabel7.Text = "Prepared by";
-            this.xrLabel7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.approver.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
+            this.approver.LocationFloat = new DevExpress.Utils.PointFloat(456F, 70.33333F);
+            this.approver.Multiline = true;
+            this.approver.Name = "approver";
+            this.approver.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.approver.SizeF = new System.Drawing.SizeF(217.6388F, 20.83333F);
+            this.approver.StylePriority.UseFont = false;
+            this.approver.StylePriority.UseTextAlignment = false;
+            this.approver.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.approver.AfterPrint += new System.EventHandler(this.xrLabel7_AfterPrint);
             // 
-            // xrLabel8
+            // approverposition
             // 
-            this.xrLabel8.Borders = DevExpress.XtraPrinting.BorderSide.Top;
-            this.xrLabel8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedPosition]")});
-            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(456F, 91.16667F);
-            this.xrLabel8.Multiline = true;
-            this.xrLabel8.Name = "xrLabel8";
-            this.xrLabel8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel8.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
-            this.xrLabel8.StylePriority.UseBorders = false;
-            this.xrLabel8.StylePriority.UseTextAlignment = false;
-            this.xrLabel8.Text = "Prepared by";
-            this.xrLabel8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.approverposition.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.approverposition.LocationFloat = new DevExpress.Utils.PointFloat(456F, 91.16667F);
+            this.approverposition.Multiline = true;
+            this.approverposition.Name = "approverposition";
+            this.approverposition.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.approverposition.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
+            this.approverposition.StylePriority.UseBorders = false;
+            this.approverposition.StylePriority.UseTextAlignment = false;
+            this.approverposition.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
-            // xrLabel9
+            // approverdate
             // 
-            this.xrLabel9.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ApprovedDate]")});
-            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(456F, 112F);
-            this.xrLabel9.Multiline = true;
-            this.xrLabel9.Name = "xrLabel9";
-            this.xrLabel9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel9.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
-            this.xrLabel9.StylePriority.UseTextAlignment = false;
-            this.xrLabel9.Text = "Prepared by";
-            this.xrLabel9.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
-            this.xrLabel9.TextFormatString = " {0:MMMM dd, yyyy}";
+            this.approverdate.LocationFloat = new DevExpress.Utils.PointFloat(456F, 112F);
+            this.approverdate.Multiline = true;
+            this.approverdate.Name = "approverdate";
+            this.approverdate.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.approverdate.SizeF = new System.Drawing.SizeF(217.6388F, 20.83334F);
+            this.approverdate.StylePriority.UseTextAlignment = false;
+            this.approverdate.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // xrLabel5
             // 
@@ -1093,7 +1086,7 @@ namespace Buzlink.Procurement.UI
             this.bindingSource1});
             this.DataSource = this.bindingSource1;
             this.Font = new System.Drawing.Font("Arial", 9.75F);
-            this.Margins = new System.Drawing.Printing.Margins(100, 55, 80, 80);
+            this.Margins = new System.Drawing.Printing.Margins(100, 55, 74, 80);
             this.SnapGridSize = 4F;
             this.SnapGridStepCount = 1;
             this.SnappingMode = DevExpress.XtraReports.UI.SnappingMode.SnapToGrid;
@@ -1153,9 +1146,9 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraReports.UI.XRLabel xrLabel4;
         private DevExpress.XtraReports.UI.XRLabel xrLabel3;
         private DevExpress.XtraReports.UI.XRLabel xrLabel6;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel7;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel8;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel9;
+        private DevExpress.XtraReports.UI.XRLabel approver;
+        private DevExpress.XtraReports.UI.XRLabel approverposition;
+        private DevExpress.XtraReports.UI.XRLabel approverdate;
         private DevExpress.XtraReports.UI.PageFooterBand PageFooter;
         private DevExpress.XtraReports.UI.XRTable xrTable1;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow1;

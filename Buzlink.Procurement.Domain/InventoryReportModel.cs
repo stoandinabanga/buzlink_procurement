@@ -15,7 +15,5 @@ namespace Buzlink.Procurement.Domain
         public  double ROP { get; set; }
         public  double Stocks { get; set; }
         public  string Unit  { get; set; }
-
-
     }
 }

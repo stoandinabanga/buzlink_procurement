@@ -391,6 +391,12 @@
     <Compile Include="Transactions\ItemReturn\ReturnItemMaster.Designer.cs">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\BrowseTransferRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransfer\BrowseTransferRequest.Designer.cs">
+      <DependentUpon>BrowseTransferRequest.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\TRANSFERS\StockTransfer\CreateStockTransfer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -672,6 +678,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransfer\BrowseTransferRequest.resx">
+      <DependentUpon>BrowseTransferRequest.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\TRANSFERS\StockTransfer\CreateStockTransfer.resx">
       <DependentUpon>CreateStockTransfer.cs</DependentUpon>

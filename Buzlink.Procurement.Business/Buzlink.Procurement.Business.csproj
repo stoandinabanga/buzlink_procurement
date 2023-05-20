@@ -49,6 +49,8 @@
     <Compile Include="Controllers\InventoryController.cs" />
     <Compile Include="Controllers\Item\BeginningController.cs" />
     <Compile Include="Controllers\Item\PackingController.cs" />
+    <Compile Include="Controllers\PrintableNameController.cs" />
+    <Compile Include="Controllers\StockTransferReceivingController.cs" />
     <Compile Include="Controllers\StockTransferRequestController.cs" />
     <Compile Include="Controllers\MaterialRequestController.cs" />
     <Compile Include="Controllers\StockAdjustmentController.cs" />

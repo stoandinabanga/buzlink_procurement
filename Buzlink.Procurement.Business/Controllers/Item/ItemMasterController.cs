@@ -120,7 +120,7 @@ namespace Buzlink.Procurement.Business
             if (model.Packings.Count == 0)
             {
                 model.Packings = new BindingList<PackingEntity>();
-                model.Packings.Add(new PackingEntity { CompanyId=CompanyId, UnitCode=model.Code,UnitDescription=model.ShortName, isBase = true, Qty = 1, UoM = model.UoM });
+                model.Packings.Add(new PackingEntity { CompanyId=CompanyId, UnitCode=model.Code,UnitDescription=model.ShortName, isBase = true, Qty = 1, UoM = model.UoM,IsShow=true });
             }
             else
             {

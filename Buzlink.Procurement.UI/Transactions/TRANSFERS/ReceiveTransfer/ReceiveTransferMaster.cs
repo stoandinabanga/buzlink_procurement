@@ -112,13 +112,13 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
-                var model = bandedGridView1.GetFocusedRow() as StockInEntity;
-                var frm = new CreateReceiveTransfer(model);
+                var model = bandedGridView1.GetFocusedRow() as StockTransferReceivingEntity;
+                var frm = new CreateReceiveTransfer(model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
             }
             catch (Exception ex)
             {
-            }
+            } 
         }
 
         private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
