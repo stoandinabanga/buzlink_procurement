@@ -54,10 +54,7 @@ namespace Buzlink.Procurement.UI
                 if (row.ToUpper() == "CANCELLED")
                 {
                     this.Watermark.Text = "CANCELLED";
-                }
-
-                
-
+                } 
             }
             catch (Exception ex)
             {

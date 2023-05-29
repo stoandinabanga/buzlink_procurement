@@ -45,7 +45,7 @@ namespace Buzlink.Procurement.UI.Components
             // 
             this.branch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.branch.EditValue = "";
-            this.branch.Location = new System.Drawing.Point(98, 0);
+            this.branch.Location = new System.Drawing.Point(49, 0);
             this.branch.Margin = new System.Windows.Forms.Padding(0);
             this.branch.Name = "branch";
             this.branch.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -54,7 +54,7 @@ namespace Buzlink.Procurement.UI.Components
             this.branch.Properties.NullText = "";
             this.branch.Properties.TreeList = this.treeListLookUpEdit1TreeList;
             this.branch.Properties.ValueMember = "Id";
-            this.branch.Size = new System.Drawing.Size(563, 40);
+            this.branch.Size = new System.Drawing.Size(282, 20);
             this.branch.TabIndex = 9;
             this.branch.EditValueChanged += new System.EventHandler(this.branch_EditValueChanged);
             // 
@@ -63,37 +63,29 @@ namespace Buzlink.Procurement.UI.Components
             this.treeListLookUpEdit1TreeList.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
             this.treeListColumn1,
             this.treeListColumn2});
-            this.treeListLookUpEdit1TreeList.FixedLineWidth = 4;
-            this.treeListLookUpEdit1TreeList.HorzScrollStep = 6;
             this.treeListLookUpEdit1TreeList.KeyFieldName = "Id";
             this.treeListLookUpEdit1TreeList.Location = new System.Drawing.Point(564, 3);
-            this.treeListLookUpEdit1TreeList.MinWidth = 40;
             this.treeListLookUpEdit1TreeList.Name = "treeListLookUpEdit1TreeList";
             this.treeListLookUpEdit1TreeList.OptionsView.ShowIndentAsRowStyle = true;
             this.treeListLookUpEdit1TreeList.ParentFieldName = "ParentId";
             this.treeListLookUpEdit1TreeList.Size = new System.Drawing.Size(400, 200);
             this.treeListLookUpEdit1TreeList.TabIndex = 0;
-            this.treeListLookUpEdit1TreeList.TreeLevelWidth = 36;
             // 
             // treeListColumn1
             // 
             this.treeListColumn1.Caption = "Code";
             this.treeListColumn1.FieldName = "Code";
-            this.treeListColumn1.MinWidth = 40;
             this.treeListColumn1.Name = "treeListColumn1";
             this.treeListColumn1.Visible = true;
             this.treeListColumn1.VisibleIndex = 0;
-            this.treeListColumn1.Width = 150;
             // 
             // treeListColumn2
             // 
             this.treeListColumn2.Caption = "Branch Name";
             this.treeListColumn2.FieldName = "Description";
-            this.treeListColumn2.MinWidth = 40;
             this.treeListColumn2.Name = "treeListColumn2";
             this.treeListColumn2.Visible = true;
             this.treeListColumn2.VisibleIndex = 1;
-            this.treeListColumn2.Width = 150;
             // 
             // labelControl2
             // 
@@ -103,45 +95,43 @@ namespace Buzlink.Procurement.UI.Components
             this.labelControl2.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             this.labelControl2.Dock = System.Windows.Forms.DockStyle.Left;
             this.labelControl2.Location = new System.Drawing.Point(0, 0);
-            this.labelControl2.Margin = new System.Windows.Forms.Padding(4);
+            this.labelControl2.Margin = new System.Windows.Forms.Padding(2);
             this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Padding = new System.Windows.Forms.Padding(10);
-            this.labelControl2.Size = new System.Drawing.Size(98, 40);
+            this.labelControl2.Padding = new System.Windows.Forms.Padding(5, 5, 5, 8);
+            this.labelControl2.Size = new System.Drawing.Size(49, 21);
             this.labelControl2.TabIndex = 8;
             this.labelControl2.Text = "Branch";
             // 
             // checkEdit1
             // 
             this.checkEdit1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.checkEdit1.Location = new System.Drawing.Point(668, 0);
+            this.checkEdit1.Location = new System.Drawing.Point(334, 0);
             this.checkEdit1.Margin = new System.Windows.Forms.Padding(0);
             this.checkEdit1.Name = "checkEdit1";
             this.checkEdit1.Properties.Caption = "All";
-            this.checkEdit1.Size = new System.Drawing.Size(86, 40);
+            this.checkEdit1.Size = new System.Drawing.Size(43, 21);
             this.checkEdit1.TabIndex = 10;
             this.checkEdit1.CheckedChanged += new System.EventHandler(this.checkEdit1_CheckedChanged);
             // 
             // labelControl1
             // 
             this.labelControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.labelControl1.Location = new System.Drawing.Point(661, 0);
-            this.labelControl1.Margin = new System.Windows.Forms.Padding(6);
+            this.labelControl1.Location = new System.Drawing.Point(331, 0);
             this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(7, 25);
+            this.labelControl1.Size = new System.Drawing.Size(3, 13);
             this.labelControl1.TabIndex = 11;
             this.labelControl1.Text = " ";
             // 
             // BranchComponent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.branch);
             this.Controls.Add(this.labelControl1);
             this.Controls.Add(this.checkEdit1);
             this.Controls.Add(this.labelControl2);
-            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "BranchComponent";
-            this.Size = new System.Drawing.Size(754, 40);
+            this.Size = new System.Drawing.Size(377, 21);
             ((System.ComponentModel.ISupportInitialize)(this.branch.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.treeListLookUpEdit1TreeList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.checkEdit1.Properties)).EndInit();

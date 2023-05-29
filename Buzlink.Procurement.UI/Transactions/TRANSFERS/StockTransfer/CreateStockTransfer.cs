@@ -21,7 +21,7 @@ namespace Buzlink.Procurement.UI
 
         private StockTransferEntity model;
         private DynamicUoMRepoManager uomManager;
-        private BrowseMRF MRF_WINDOW;
+        private BrowseTransferRequest MRF_WINDOW;
         private ENTRY_TYPE type;
         public CreateStockTransfer()
         {
@@ -183,7 +183,6 @@ namespace Buzlink.Procurement.UI
                 model.Remarks = remarks.Text;
                 model.FromBranchId = fromBranch.EditValue.ToStringObject();
                 model.ToBranchId = toBranch.EditValue.ToStringObject();
-                
                 model.PreparedBy = globalInfo.user().FullName;
                 model.PreparedPosition = globalInfo.user().Position;
                 model.PreparedDate = prepareComponent.Date;
@@ -191,7 +190,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockTransferController(command), model);
-                    if (command.Commit()) Clear();
+                    if (command.Commit()) Close();
                 }
             }
             catch (Exception ex)
@@ -206,12 +205,12 @@ namespace Buzlink.Procurement.UI
         }
          void BrowseTransaction()
         {
-            MRF_WINDOW = new BrowseMRF();
+            MRF_WINDOW = new BrowseTransferRequest();
             MRF_WINDOW.OnFindMRF += BrowseMRF_OnFindMRF;
             DisplayForms.ViewFormDialog(MRF_WINDOW);
         }
 
-        private void BrowseMRF_OnFindMRF(MaterialRequestEntity MRF)
+        private void BrowseMRF_OnFindMRF(StockTransferRequestEntity request)
         {
             try
             {
@@ -219,20 +218,18 @@ namespace Buzlink.Procurement.UI
                 Clear();
                 IsLock(true);
                 gridBand4.Visible =  true;
-
-                fromBranch.EditValue = MRF.BranchId;
-                toBranch.EditValue = MRF.BranchId;
+                fromBranch.EditValue = request.ToBranchId;
+                toBranch.EditValue = request.BranchId;
                 fromBranch.Enabled = false;
                 toBranch.Enabled = false;
-                remarks.Text = MRF.Remarks;
-                requestReference.Text = MRF.Reference;
-                model.RequestId = MRF.Id;
-                model.RequestReference = MRF.Reference;
-                model.FromBranchId = MRF.BranchId;
-                model.ToBranchId = MRF.BranchId;
-                model.Remarks = MRF.Remarks;
-
-                foreach (var item in MRF.Items)
+                remarks.Text = request.Remarks;
+                requestReference.Text = request.Reference;
+                model.RequestId = request.Id;
+                model.RequestReference = request.Reference;
+                model.FromBranchId = request.ToBranchId;
+                model.ToBranchId = request.BranchId;
+                model.Remarks = request.Remarks;
+                foreach (var item in request.Items)
                 {
                     model.Items.Add(new  StockTransferDetailEntity
                     {
@@ -256,7 +253,6 @@ namespace Buzlink.Procurement.UI
             {
             }
         }
-
         void IsLock(bool locked)
         {
             bandedGridView1.OptionsView.NewItemRowPosition = locked ? NewItemRowPosition.None : NewItemRowPosition.Bottom;
@@ -354,6 +350,7 @@ namespace Buzlink.Procurement.UI
             }
             type = ENTRY_TYPE.VIEW;
             EnableControls();
+
         }
 
         void Decline()

@@ -31,11 +31,11 @@ namespace Buzlink.Procurement.UI
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreatePurchaseOrder));
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions4 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject13 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject14 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject15 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject16 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions2 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject5 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject6 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject7 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject8 = new DevExpress.Utils.SerializableAppearanceObject();
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barButtonItem16 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
@@ -328,7 +328,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(907, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(913, 28);
             // 
             // barDockControlBottom
             // 
@@ -336,13 +336,13 @@ namespace Buzlink.Procurement.UI
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 635);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(907, 18);
+            this.barDockControlBottom.Size = new System.Drawing.Size(913, 18);
             // 
             // barDockControl2
             // 
             this.barDockControl2.CausesValidation = false;
             this.barDockControl2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl2.Location = new System.Drawing.Point(907, 28);
+            this.barDockControl2.Location = new System.Drawing.Point(913, 28);
             this.barDockControl2.Manager = this.barManager1;
             this.barDockControl2.Size = new System.Drawing.Size(0, 607);
             // 
@@ -363,7 +363,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(907, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(913, 28);
             this.barDockControl1.Manager = null;
             this.barDockControl1.Size = new System.Drawing.Size(0, 607);
             // 
@@ -406,7 +406,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelControl2.Location = new System.Drawing.Point(0, 504);
             this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(907, 131);
+            this.panelControl2.Size = new System.Drawing.Size(913, 131);
             this.panelControl2.TabIndex = 16;
             // 
             // approveComponent
@@ -578,7 +578,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.repositoryItemButtonEdit2.AutoHeight = false;
             this.repositoryItemButtonEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions4, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject13, serializableAppearanceObject14, serializableAppearanceObject15, serializableAppearanceObject16, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Clear, "X", -1, true, true, false, editorButtonImageOptions2, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, serializableAppearanceObject6, serializableAppearanceObject7, serializableAppearanceObject8, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
             this.repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.repositoryItemButtonEdit2.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.repositoryItemButtonEdit2_ButtonClick);
@@ -591,7 +591,7 @@ namespace Buzlink.Procurement.UI
             this.PoGrid.Location = new System.Drawing.Point(0, 250);
             this.PoGrid.MainView = this.gridView1;
             this.PoGrid.Name = "PoGrid";
-            this.PoGrid.Size = new System.Drawing.Size(907, 254);
+            this.PoGrid.Size = new System.Drawing.Size(913, 254);
             this.PoGrid.TabIndex = 17;
             this.PoGrid.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -695,8 +695,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.remarks.Location = new System.Drawing.Point(98, 141);
             this.remarks.Name = "remarks";
-            this.remarks.Properties.ReadOnly = true;
-            this.remarks.Properties.UseReadOnlyAppearance = false;
             this.remarks.Size = new System.Drawing.Size(338, 31);
             this.remarks.TabIndex = 4;
             // 
@@ -748,7 +746,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(907, 222);
+            this.panelControl1.Size = new System.Drawing.Size(913, 222);
             this.panelControl1.TabIndex = 15;
             // 
             // deliveryDate
@@ -775,8 +773,6 @@ namespace Buzlink.Procurement.UI
             // 
             this.specialInstruction.Location = new System.Drawing.Point(98, 178);
             this.specialInstruction.Name = "specialInstruction";
-            this.specialInstruction.Properties.ReadOnly = true;
-            this.specialInstruction.Properties.UseReadOnlyAppearance = false;
             this.specialInstruction.Size = new System.Drawing.Size(338, 31);
             this.specialInstruction.TabIndex = 20;
             // 
@@ -974,7 +970,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(907, 653);
+            this.ClientSize = new System.Drawing.Size(913, 653);
             this.Controls.Add(this.PoGrid);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.panelControl1);

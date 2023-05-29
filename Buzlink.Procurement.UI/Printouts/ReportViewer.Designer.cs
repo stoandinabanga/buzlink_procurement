@@ -111,11 +111,10 @@ namespace Buzlink.Procurement.UI
             // documentViewer1
             // 
             this.documentViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.documentViewer1.IsMetric = true;
             this.documentViewer1.Location = new System.Drawing.Point(0, 52);
             this.documentViewer1.Name = "documentViewer1";
             this.documentViewer1.ShowPageMargins = false;
-            this.documentViewer1.Size = new System.Drawing.Size(898, 529);
+            this.documentViewer1.Size = new System.Drawing.Size(936, 370);
             this.documentViewer1.TabIndex = 0;
             // 
             // documentViewerBarManager1
@@ -525,7 +524,7 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(this.progressBarEditItem1),
             new DevExpress.XtraBars.LinkPersistInfo(this.printPreviewBarItem1),
             new DevExpress.XtraBars.LinkPersistInfo(this.printPreviewStaticItem2, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.zoomTrackBarEditItem1)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.Width, this.zoomTrackBarEditItem1, "", false, true, true, 143)});
             this.previewBar2.OptionsBar.AllowQuickCustomization = false;
             this.previewBar2.OptionsBar.DrawDragBorder = false;
             this.previewBar2.OptionsBar.UseWholeRow = true;
@@ -686,15 +685,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.documentViewerBarManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(898, 52);
+            this.barDockControlTop.Size = new System.Drawing.Size(936, 52);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 581);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 422);
             this.barDockControlBottom.Manager = this.documentViewerBarManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(898, 22);
+            this.barDockControlBottom.Size = new System.Drawing.Size(936, 22);
             // 
             // barDockControlLeft
             // 
@@ -702,15 +701,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 52);
             this.barDockControlLeft.Manager = this.documentViewerBarManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 529);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 370);
             // 
             // barDockControlRight
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(898, 52);
+            this.barDockControlRight.Location = new System.Drawing.Point(936, 52);
             this.barDockControlRight.Manager = this.documentViewerBarManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 529);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 370);
             // 
             // printPreviewBarCheckItem1
             // 
@@ -910,7 +909,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(898, 603);
+            this.ClientSize = new System.Drawing.Size(936, 444);
             this.Controls.Add(this.documentViewer1);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);

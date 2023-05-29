@@ -9,7 +9,7 @@ namespace Buzlink.Procurement.UI
 {
     public partial class BrowseTransferRequest : DevExpress.XtraEditors.XtraForm
     {
-        public delegate void FindMRFHandler(MaterialRequestEntity MRF);
+        public delegate void FindMRFHandler(StockTransferRequestEntity MRF);
         public event FindMRFHandler OnFindMRF;
         public BrowseTransferRequest()
         {
@@ -30,7 +30,7 @@ namespace Buzlink.Procurement.UI
 
         void SelectCommand()
         {
-            var data = gridView1.GetFocusedRow() as MaterialRequestEntity;
+           var data = gridView1.GetFocusedRow() as  StockTransferRequestEntity;
            if(data.Items.Count==0)
             {
                 Msg.Critical("Select item first");
@@ -72,11 +72,11 @@ namespace Buzlink.Procurement.UI
         void loadDetail()
         {
             if (gridView1.RowCount == 0) return;
-            var model = gridView1.GetFocusedRow() as MaterialRequestEntity;
+            var model = gridView1.GetFocusedRow() as   StockTransferRequestEntity;
             using (var command=new UCommand())
             {
-                var controller = new MaterialRequestController(command);
-                model.Items =    new  BindingList<MaterialRequestDetailEntity>(controller.FindForPRORStockOutDetail(model.Id));
+                var controller = new StockTransferRequestController(command);
+                model.Items =    new  BindingList<StockTransferRequestDetailEntity>(controller.FindForPRORStockOutDetail(model.Id));
             }
         }
 
@@ -93,6 +93,7 @@ namespace Buzlink.Procurement.UI
         private void BrowseMRF_Load(object sender, EventArgs e)
         {
             branchComponent1.Datasource = globalInfo.user().Branches;
+            branchComponent1.BranchId = globalInfo.user().Branch.Id;
         }
     }
 }

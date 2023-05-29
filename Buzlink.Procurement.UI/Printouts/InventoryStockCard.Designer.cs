@@ -361,7 +361,6 @@ namespace Buzlink.Procurement.UI
             this.fromDate.StylePriority.UseFont = false;
             this.fromDate.StylePriority.UsePadding = false;
             this.fromDate.StylePriority.UseTextAlignment = false;
-            this.fromDate.Text = "From";
             this.fromDate.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             this.fromDate.TextFormatString = "{0:d MMMM yyyy}";
             // 
@@ -424,11 +423,9 @@ namespace Buzlink.Procurement.UI
             // 
             // GroupHeader1
             // 
-            this.GroupHeader1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrLabel1});
             this.GroupHeader1.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
             new DevExpress.XtraReports.UI.GroupField("TransDate", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
-            this.GroupHeader1.HeightF = 34.49191F;
+            this.GroupHeader1.HeightF = 80.34477F;
             this.GroupHeader1.Level = 1;
             this.GroupHeader1.Name = "GroupHeader1";
             this.GroupHeader1.StyleName = "baseControlStyle";
@@ -441,9 +438,9 @@ namespace Buzlink.Procurement.UI
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrLabel1.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[TransDate]")});
-            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 7.408566F);
+            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 211.389F);
             this.xrLabel1.Name = "xrLabel1";
-            this.xrLabel1.SizeF = new System.Drawing.SizeF(650F, 27.08333F);
+            this.xrLabel1.SizeF = new System.Drawing.SizeF(544.7917F, 27.08333F);
             this.xrLabel1.StylePriority.UseBackColor = false;
             this.xrLabel1.StylePriority.UseBorders = false;
             this.xrLabel1.Text = "TransDate";
@@ -475,13 +472,14 @@ namespace Buzlink.Procurement.UI
             // ReportHeader
             // 
             this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLabel1,
             this.branch,
             this.invoiceLabel,
             this.fromDate,
             this.companyContact,
             this.companyAddress,
             this.companyName});
-            this.ReportHeader.HeightF = 185.3138F;
+            this.ReportHeader.HeightF = 264.3971F;
             this.ReportHeader.Name = "ReportHeader";
             // 
             // branch
@@ -495,7 +493,6 @@ namespace Buzlink.Procurement.UI
             this.branch.StylePriority.UseFont = false;
             this.branch.StylePriority.UsePadding = false;
             this.branch.StylePriority.UseTextAlignment = false;
-            this.branch.Text = "CONTACT";
             this.branch.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // PageHeader

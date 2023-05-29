@@ -52,20 +52,15 @@ namespace Buzlink.Procurement.Business
             return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.Code)}='{code.Trim().RSQ()}'", "", "").FirstOrDefault();
         }
 
-        public IList<SupplierEntity> Where(string param, string order)
-        {
-            return service.repository.Where<SupplierEntity>(param, "", order);
-        }
+        //public IList<SupplierEntity> Where(string param, string order)
+        //{
+        //    return service.repository.Where<SupplierEntity>(param, "", order);
+        //} 
 
-        public IList<SupplierEntity> FindAll()
-        {
-            return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.CompanyId)}='{CompanyId}'", "", $"{nameof(SupplierEntity.TradeName)} asc");
-        }
-
-        public IList<SupplierEntity> FindPage(string param, int skip, int take)
-        {
-            return FindAll();
-        }
+        //public IList<SupplierEntity> FindAll()
+        //{
+        //    return service.repository.Where<SupplierEntity>($"{nameof(SupplierEntity.CompanyId)}='{CompanyId}'", "", $"{nameof(SupplierEntity.TradeName)} asc");
+        //} 
 
         public SupplierEntity FindOne(string Id)
         {
@@ -80,6 +75,10 @@ namespace Buzlink.Procurement.Business
         public SupplierEntity UpdateStatus(SupplierEntity model)
         {
             return service.repository.Update(model);
+        }
+        public IList<SupplierEntity> FindPage(string param, int page, int take, string order)
+        {
+            return service.repository.Where<SupplierEntity>( page, take, param,"",order);
         }
     }
 }

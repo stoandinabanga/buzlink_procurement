@@ -60,17 +60,17 @@ namespace Buzlink.Procurement.Business
 
         public IList<StockTransferRequestDetailEntity> FindDetail(string mainId)
         {
-            return  service.repository.Where<StockTransferRequestDetailEntity>($"{nameof(StockTransferRequestDetailEntity.MainId)}='{mainId}'", "", $"{nameof(StockTransferRequestDetailEntity.sorting)} asc");
+            return service.repository.Where<StockTransferRequestDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", "");
         } 
 
         public List<StockTransferRequestEntity> FindStockForTransfer(string branchId)
         {
-            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.BranchId)}='{branchId}' and {nameof(StockTransferRequestEntity.IsOpen)}='True' and status!='Cancelled'", "", "");
+            return service.repository.Where<StockTransferRequestEntity>($"{nameof(StockTransferRequestEntity.ToBranchId)}='{branchId}' and {nameof(StockTransferRequestEntity.IsOpen)}='True' and status!='Cancelled'", "", "");
         }
 
         public List<StockTransferRequestDetailEntity> FindForPRORStockOutDetail(string mainId)
         {
-            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.MRFforPROrStockOutDetail('{mainId}')");
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.proc_browse_stock_transfer_detail('{CompanyId}','{mainId}')");
             return data.ToList<StockTransferRequestDetailEntity>();
         }
 
@@ -78,7 +78,25 @@ namespace Buzlink.Procurement.Business
         {
             return service.repository.Where<StockTransferRequestEntity>(page, take, param, "", order);
         }
-
-
+        public void Cancel(StockTransferRequestEntity model)
+        {
+            model.Status = "Cancelled";
+            service.repository.Update(model);
+        }
+        public void Declined(StockTransferRequestEntity model)
+        {
+            model.Status = "Declined";
+            service.repository.Update(model);
+        }
+        public void Lock(StockTransferRequestEntity model)
+        {
+            model.Status = "Locked";
+            service.repository.Update(model);
+        }
+        public void Approve(StockTransferRequestEntity model)
+        {
+            model.Status = "Approved";
+            service.repository.Update(model);
+        }
     }
 }

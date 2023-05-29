@@ -25,13 +25,11 @@ namespace Buzlink.Procurement.Business
             var res = new PurchaseRequestValidator().Validate(entity as PurchaseRequestEntity);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
             if ( model.Items.Count==0  || model.Items.Sum(x => x.Qty)==0) throw new System.Exception("Nothing to save", null);
-
             if (model.Id == "") model.Reference = GetReference();
             model.User = DataManager.globalInfo.user.FullName;
             model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model); 
             service.repository.Delete<PurchaseRequestDetailEntity>($"{nameof(PurchaseRequestDetailEntity.MainId)}='{model.Id}'");
-
             var counter = 0;
             foreach (var item in model.Items)
             {
@@ -47,12 +45,10 @@ namespace Buzlink.Procurement.Business
         {
             var schema = service.repository.GetSchema(new PurchaseRequestEntity());
             var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(PurchaseRequestEntity.Reference)})+1 FROM {schema} WHERE {nameof(PurchaseRequestEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
-
             var date = service.repository.GetServerDate();
             return $"PR{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
-      
-         
+
         public PurchaseRequestEntity FindOne(string Id)
         {
             return service.repository.FindOne<PurchaseRequestEntity>(Id, "");

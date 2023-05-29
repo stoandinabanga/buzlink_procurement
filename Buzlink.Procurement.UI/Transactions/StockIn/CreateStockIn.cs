@@ -20,7 +20,6 @@ namespace Buzlink.Procurement.UI
     public partial class CreateStockIn : DevExpress.XtraEditors.XtraForm
     {
         private BrowsePO POFORM;
-        private BrowseTransfer  transferForm ;
         private StockInEntity model;
         private DynamicUoMRepoManager uomManager;
         private ENTRY_TYPE type;
@@ -64,6 +63,9 @@ namespace Buzlink.Procurement.UI
             supplier.EditValue = model.SupplierId;
             remarks.Text = model.Remarks;
             preparedComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
+            bandedGridView1.OptionsView.NewItemRowPosition = !string.IsNullOrEmpty(model.typeId) | type==ENTRY_TYPE.VIEW || type==ENTRY_TYPE.APPROVAL  ? NewItemRowPosition.None :  NewItemRowPosition.Bottom;
+
+
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
@@ -121,9 +123,9 @@ namespace Buzlink.Procurement.UI
        
         void optionSelected(bool isDirect)
         {
-            model.typeId = "";
-            model.typeReference = "";
-            TransactionReference.Text = "";
+            //model.typeId = "";
+            //model.typeReference = "";
+            //TransactionReference.Text = "";
             gridBand1.Visible = !isDirect;
             gridBand1.OptionsBand.ShowInCustomizationForm=!isDirect;
             colqty.OptionsColumn.ShowInCustomizationForm = !isDirect;
@@ -172,6 +174,7 @@ namespace Buzlink.Procurement.UI
                 coluom.OptionsColumn.AllowEdit = false;
                 TransactionReference.Text = "";
                 remarks.Text = "";
+                remarks.ReadOnly = type == ENTRY_TYPE.APPROVAL ||  type== ENTRY_TYPE.VIEW;
                 var user = globalInfo.user();
                 preparedComponent.setData(user.FullName, user.Position, DateTime.Today, user.Id);
                 repoItemCode.DataSource = globalInfo.Items();
@@ -266,7 +269,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockInController(command), model);
-                    if (command.Commit()) clear();
+                    if (command.Commit()) Close();
                 }
             }
             catch (Exception ex)
@@ -292,7 +295,7 @@ namespace Buzlink.Procurement.UI
             try
             {
                 clear();
-                transferForm.Close();
+                POFORM.Close();
                 remarks.Text = transfer.Remarks;
                 TransactionReference.Text = transfer.Reference; 
                 branch.EditValue = transfer.BranchId;

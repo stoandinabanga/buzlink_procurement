@@ -226,7 +226,8 @@ namespace Buzlink.Procurement.UI
             repoItemCode.DataSource = globalInfo.Items();
             repoItemDescription.DataSource = globalInfo.Items();
             supplier.Properties.DataSource = globalInfo.Suppliers(); 
-            branch.Properties.DataSource = globalInfo.user().Branches; 
+            branch.Properties.DataSource = globalInfo.user().Branches;
+            branch.EditValue = globalInfo.user().Branch.Id;
             IsLocked(false);
             //colTotal.AppearanceCell.BackColor = Color;
         }
@@ -506,6 +507,7 @@ namespace Buzlink.Procurement.UI
 
         private void CreatePurchaseOrder_Load(object sender, EventArgs e)
         {
+
         }
 
         private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

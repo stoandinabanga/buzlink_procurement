@@ -89,13 +89,9 @@ namespace Buzlink.Procurement.Business
         }
         public IList<StockInDetailEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<StockInDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
+            return service.repository.Where<StockInDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{mainId}'", "", nameof(StockInDetailEntity.sorting));
         }
-        public StockInEntity UpdateStatus(StockInEntity model)
-        {
-            return service.repository.Update(model);
-        }
-
+   
         public IList<StockInEntity> FindPage(string param, int page, int take, string order)
         {
             return service.repository.Where<StockInEntity>(page, take, param, "", order);

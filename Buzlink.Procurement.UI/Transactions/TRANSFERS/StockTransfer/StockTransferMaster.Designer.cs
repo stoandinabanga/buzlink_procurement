@@ -430,8 +430,8 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.editMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvalMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.cancelmenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(this.barButtonItem9, true),
             new DevExpress.XtraBars.LinkPersistInfo(this.barButtonItem7),
             new DevExpress.XtraBars.LinkPersistInfo(this.barHeaderItem1),
@@ -607,7 +607,7 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.filterComponent1);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
-            this.panelControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(2);
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(944, 51);
             this.panelControl1.TabIndex = 38;
@@ -619,22 +619,24 @@ namespace Buzlink.Procurement.UI
             this.branchComponent1.Datasource = null;
             this.branchComponent1.IsAll = false;
             this.branchComponent1.Location = new System.Drawing.Point(12, 15);
-            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.branchComponent1.Name = "branchComponent1";
             this.branchComponent1.ShowAllVisible = false;
             this.branchComponent1.Size = new System.Drawing.Size(339, 20);
             this.branchComponent1.TabIndex = 9;
+            this.branchComponent1.OnBrachSelection += new Buzlink.Procurement.UI.Components.BranchComponent.OnBrachSelectionHandler(this.branchComponent1_OnBrachSelection);
             // 
             // filterComponent1
             // 
-            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 14, 12, 53, 54, 0);
+            this.filterComponent1.FilterName = "Today";
+            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
             this.filterComponent1.HideDate = true;
             this.filterComponent1.Location = new System.Drawing.Point(357, 13);
-            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.filterComponent1.Name = "filterComponent1";
-            this.filterComponent1.Size = new System.Drawing.Size(383, 22);
+            this.filterComponent1.Size = new System.Drawing.Size(115, 22);
             this.filterComponent1.TabIndex = 8;
-            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 14, 12, 54, 2, 0);
+            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
             // 
             // StockTransferMaster
             // 

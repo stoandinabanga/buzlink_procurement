@@ -33,7 +33,6 @@ namespace Buzlink.Procurement.Domain
 
         public string UserId { get; set; }
         public string User { get; set; }
-
         public string GS   { get; set; }//Goods/Service
         //for Assembly Item 
         //auto deduct from inventory if sale or stockOut

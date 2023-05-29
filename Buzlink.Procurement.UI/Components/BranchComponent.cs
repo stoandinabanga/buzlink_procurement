@@ -13,8 +13,11 @@ using System.Windows.Forms;
 
 namespace Buzlink.Procurement.UI.Components
 {
+    [DefaultEvent("OnBrachSelection")]
     public partial class BranchComponent : DevExpress.XtraEditors.XtraUserControl
     {
+        public delegate void OnBrachSelectionHandler(BranchEntity branch,bool all);
+        public event OnBrachSelectionHandler OnBrachSelection ;
         public BranchComponent()
         {
             InitializeComponent();
@@ -30,8 +33,8 @@ namespace Buzlink.Procurement.UI.Components
         }
         public string BranchName { get; set; }
         
-          private  List<BranchEntity> _ds; 
-          public List<BranchEntity> Datasource
+        private  List<BranchEntity> _ds; 
+        public List<BranchEntity> Datasource
         {
             get { return _ds; }
             set { 
@@ -48,9 +51,7 @@ namespace Buzlink.Procurement.UI.Components
                 }
             }
         }
-
-         private bool _IsAll;
-
+        private bool _IsAll;
         public bool IsAll
         {
             get { return _IsAll; }
@@ -99,6 +100,7 @@ namespace Buzlink.Procurement.UI.Components
                 if (b == null) return;
                 BranchId = b.Id;
                 BranchName = b.Description;
+                OnBrachSelection?.Invoke(b,IsAll);
             }
             catch (Exception ex)
             {
@@ -107,7 +109,15 @@ namespace Buzlink.Procurement.UI.Components
 
         private void checkEdit1_CheckedChanged(object sender, EventArgs e)
         {
-            IsAll = checkEdit1.Checked;
+            try
+            {
+                IsAll = checkEdit1.Checked;
+                var b = branch.GetSelectedDataRow() as BranchEntity;
+                OnBrachSelection?.Invoke(b,IsAll);
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 }

@@ -104,12 +104,12 @@ namespace Buzlink.Procurement.UI
             this.xrTableCell13 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell10 = new DevExpress.XtraReports.UI.XRTableCell();
             this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
-            this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
-            this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.branchLabel = new DevExpress.XtraReports.UI.XRLabel();
             this.address = new DevExpress.XtraReports.UI.XRLabel();
             this.contact = new DevExpress.XtraReports.UI.XRLabel();
             this.companyName = new DevExpress.XtraReports.UI.XRLabel();
+            this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
+            this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             ((System.ComponentModel.ISupportInitialize)(this.detailTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.totalTable)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.headerTable)).BeginInit();
@@ -476,6 +476,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel6.StylePriority.UseTextAlignment = false;
             this.xrLabel6.Text = "Approved by :";
             this.xrLabel6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            this.xrLabel6.Visible = false;
             // 
             // xrLabel7
             // 
@@ -491,6 +492,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel7.StylePriority.UseTextAlignment = false;
             this.xrLabel7.Text = "Prepared by";
             this.xrLabel7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.xrLabel7.Visible = false;
             // 
             // xrLabel8
             // 
@@ -506,6 +508,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel8.StylePriority.UseTextAlignment = false;
             this.xrLabel8.Text = "Prepared by";
             this.xrLabel8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.xrLabel8.Visible = false;
             // 
             // xrLabel9
             // 
@@ -520,6 +523,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel9.Text = "Prepared by";
             this.xrLabel9.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             this.xrLabel9.TextFormatString = " {0:MMMM dd, yyyy}";
+            this.xrLabel9.Visible = false;
             // 
             // xrLabel5
             // 
@@ -826,7 +830,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel14
             // 
-            this.xrLabel14.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xrLabel14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.xrLabel14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(0F, 48.00002F);
             this.xrLabel14.Name = "xrLabel14";
@@ -903,22 +907,6 @@ namespace Buzlink.Procurement.UI
             this.ReportHeader.HeightF = 277.5668F;
             this.ReportHeader.Name = "ReportHeader";
             // 
-            // PageHeader
-            // 
-            this.PageHeader.HeightF = 0F;
-            this.PageHeader.Name = "PageHeader";
-            // 
-            // GroupHeader1
-            // 
-            this.GroupHeader1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.headerTable});
-            this.GroupHeader1.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
-            new DevExpress.XtraReports.UI.GroupField("MRFReference", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
-            this.GroupHeader1.HeightF = 34.99997F;
-            this.GroupHeader1.Name = "GroupHeader1";
-            this.GroupHeader1.RepeatEveryPage = true;
-            this.GroupHeader1.StyleName = "baseControlStyle";
-            // 
             // branchLabel
             // 
             this.branchLabel.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -966,7 +954,7 @@ namespace Buzlink.Procurement.UI
             // 
             // companyName
             // 
-            this.companyName.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.companyName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.companyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.companyName.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.companyName.Multiline = true;
@@ -978,6 +966,22 @@ namespace Buzlink.Procurement.UI
             this.companyName.StylePriority.UseTextAlignment = false;
             this.companyName.Text = "ABC COMPANY";
             this.companyName.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
+            // PageHeader
+            // 
+            this.PageHeader.HeightF = 0F;
+            this.PageHeader.Name = "PageHeader";
+            // 
+            // GroupHeader1
+            // 
+            this.GroupHeader1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.headerTable});
+            this.GroupHeader1.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
+            new DevExpress.XtraReports.UI.GroupField("MRFReference", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
+            this.GroupHeader1.HeightF = 34.99997F;
+            this.GroupHeader1.Name = "GroupHeader1";
+            this.GroupHeader1.RepeatEveryPage = true;
+            this.GroupHeader1.StyleName = "baseControlStyle";
             // 
             // StockInRpt
             // 

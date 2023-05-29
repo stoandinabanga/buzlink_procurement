@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Buzlink.Procurement.Business
 {
-    public  class  StockTransferReceivingController   : IStockInController
+    public  class  StockTransferReceivingController   : IStockTransferReceivingController
     {
         private string CompanyId;
         private IUnitofWork service;
@@ -18,17 +18,16 @@ namespace Buzlink.Procurement.Business
 
         T IValidateAndSaveEntity.ValidateAndSaveEntity<T>(T entity)
         {
-            var model = entity as StockInEntity;
+            var model = entity as  StockTransferReceivingEntity;
             model.CompanyId = CompanyId;
-            var res = new StockInValidator().Validate(model);
+            var res = new StockTransferReceivingValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
 
             if (model.Id == "") model.Reference = GetReference();
             model.User = DataManager.globalInfo.user.FullName;
             model.UserId = DataManager.globalInfo.user.Id;
             var main = service.repository.AddOrUpdate(model); 
-             
-            service.repository.Delete<StockInDetailEntity>($"{nameof(StockInDetailEntity.MainId)}='{model.Id}'");
+            service.repository.Delete<StockTransferReceivingDetailEntity>($"{nameof(StockTransferReceivingDetailEntity.MainId)}='{model.Id}'");
             //SAVE DETAILS
             var counter = 0;
             foreach (var item in model.Items)
@@ -42,7 +41,7 @@ namespace Buzlink.Procurement.Business
             return main as T;
         } 
 
-        private void saveInventory(StockInEntity model,string status)
+        private void saveInventory(StockTransferReceivingEntity model,string status)
         {
             var invItems = model.Items.Select(x => new InventoryDetailEntity
             {
@@ -63,11 +62,11 @@ namespace Buzlink.Procurement.Business
             }).ToList();
 
             var invController = new InventoryController(service);
-            var InventoryModel =  invController.FindByTransId(model.Id, "StockIn");
+            var InventoryModel =  invController.FindByTransId(model.Id, "TransferReceiving");
             if (InventoryModel == null) InventoryModel = new InventoryEntity();
             InventoryModel.TransDate = model.TransDate;
             InventoryModel.BranchId =  model.BranchId;
-            InventoryModel.Type = "StockIn";
+            InventoryModel.Type = "TransferReceiving";
             InventoryModel.Status = status;
             InventoryModel.TransId = model.Id;
             InventoryModel.Reference = model.Reference;
@@ -80,34 +79,28 @@ namespace Buzlink.Procurement.Business
         }
         public string GetReference()
         {
-            var schema = service.repository.GetSchema(new StockInEntity());
-            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockInEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockInEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
-
-
+            var schema = service.repository.GetSchema(new StockTransferReceivingEntity());
+            var counter = service.repository.ExecuteScalar($"SELECT  COUNT(DISTINCT {nameof(StockTransferReceivingEntity.Reference)})+1 FROM {schema} WHERE {nameof(StockTransferReceivingEntity.CompanyId)}='{CompanyId}' and YEAR(TransDate)=YEAR(NOW());");
             var date = service.repository.GetServerDate();
             return $"STI{date.ToString("yy")}{date.ToString("MM")}{counter.ToString().PadLeft(6, '0')}";
         }
-        public IList<StockInDetailEntity> FindDetail(string mainId)
+        public  IList<StockTransferReceivingDetailEntity> FindDetail(string mainId)
         {
-            return service.repository.Where<StockInDetailEntity>($"{nameof(PurchaseOrderDetailEntity.MainId)}='{mainId}'", "", nameof(PurchaseOrderDetailEntity.sorting));
-        }
-        public StockInEntity UpdateStatus(StockInEntity model)
-        {
-            return service.repository.Update(model);
+            return service.repository.Where<StockTransferReceivingDetailEntity>($"{nameof(StockTransferReceivingDetailEntity.MainId)}='{mainId}'", "", nameof(StockTransferReceivingDetailEntity.sorting));
         }
 
-        public IList<StockInEntity> FindPage(string param, int page, int take, string order)
+        public IList<StockTransferReceivingEntity> FindPage(string param, int page, int take, string order)
         {
-            return service.repository.Where<StockInEntity>(page, take, param, "", order);
+            return service.repository.Where<StockTransferReceivingEntity>(page, take, param, "", order);
         }
 
-        public void Cancel(StockInEntity model)
+        public void Cancel(StockTransferReceivingEntity model)
         {
             model.Status = "Cancelled";
             service.repository.Update(model);
             saveInventory(model, "Cancelled");
         }
-        public void Lock(StockInEntity model)
+        public void Lock(StockTransferReceivingEntity model)
         {
             model.Status = "Locked";
             service.repository.Update(model); 

@@ -46,21 +46,17 @@ namespace Buzlink.Procurement.UI
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.stockInEntityBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
-            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colMRF = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colPR = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colCanvass = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.coltypeReference = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.gridBand6 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colStatus = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colReference = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colTransDate = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colSupplierName = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colRemarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colPreparedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colApprovedBy1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
-            this.colApprovedDate1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
             this.bar3 = new DevExpress.XtraBars.Bar();
@@ -92,6 +88,10 @@ namespace Buzlink.Procurement.UI
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.branchComponent1 = new Buzlink.Procurement.UI.Components.BranchComponent();
             this.filterComponent1 = new Buzlink.Procurement.UI.Components.FilterComponent();
+            this.gridBand5 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.gridBand6 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.gridBand4 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             ((System.ComponentModel.ISupportInitialize)(this.bandedGridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockInEntityBindingSource1)).BeginInit();
@@ -238,7 +238,7 @@ namespace Buzlink.Procurement.UI
             this.gridControl1.Location = new System.Drawing.Point(0, 79);
             this.gridControl1.MainView = this.bandedGridView1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(921, 418);
+            this.gridControl1.Size = new System.Drawing.Size(974, 346);
             this.gridControl1.TabIndex = 30;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1,
@@ -251,6 +251,7 @@ namespace Buzlink.Procurement.UI
             // bandedGridView1
             // 
             this.bandedGridView1.Bands.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.GridBand[] {
+            this.gridBand5,
             this.gridBand1,
             this.gridBand6,
             this.gridBand4});
@@ -265,7 +266,6 @@ namespace Buzlink.Procurement.UI
             this.colRemarks,
             this.colSupplierName,
             this.colApprovedBy1,
-            this.colApprovedDate1,
             this.colPreparedBy1});
             this.bandedGridView1.GridControl = this.gridControl1;
             this.bandedGridView1.LevelIndent = 0;
@@ -274,19 +274,8 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.OptionsBehavior.ReadOnly = true;
             this.bandedGridView1.PreviewIndent = 0;
             this.bandedGridView1.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.bandedGridView1_RowClick);
+            this.bandedGridView1.RowCellStyle += new DevExpress.XtraGrid.Views.Grid.RowCellStyleEventHandler(this.bandedGridView1_RowCellStyle);
             this.bandedGridView1.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridView2_FocusedRowChanged);
-            // 
-            // gridBand1
-            // 
-            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand1.Columns.Add(this.colMRF);
-            this.gridBand1.Columns.Add(this.colPR);
-            this.gridBand1.Columns.Add(this.colCanvass);
-            this.gridBand1.Columns.Add(this.coltypeReference);
-            this.gridBand1.Name = "gridBand1";
-            this.gridBand1.VisibleIndex = 0;
-            this.gridBand1.Width = 341;
             // 
             // colMRF
             // 
@@ -328,22 +317,10 @@ namespace Buzlink.Procurement.UI
             this.coltypeReference.Visible = true;
             this.coltypeReference.Width = 104;
             // 
-            // gridBand6
-            // 
-            this.gridBand6.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand6.Caption = "STOCK-IN";
-            this.gridBand6.Columns.Add(this.colStatus);
-            this.gridBand6.Columns.Add(this.colReference);
-            this.gridBand6.Columns.Add(this.colTransDate);
-            this.gridBand6.Columns.Add(this.colSupplierName);
-            this.gridBand6.Columns.Add(this.colRemarks);
-            this.gridBand6.Name = "gridBand6";
-            this.gridBand6.VisibleIndex = 1;
-            this.gridBand6.Width = 523;
-            // 
             // colStatus
             // 
+            this.colStatus.AppearanceHeader.Options.UseTextOptions = true;
+            this.colStatus.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colStatus.FieldName = "Status";
             this.colStatus.Name = "colStatus";
             this.colStatus.Visible = true;
@@ -388,18 +365,6 @@ namespace Buzlink.Procurement.UI
             this.colRemarks.Visible = true;
             this.colRemarks.Width = 143;
             // 
-            // gridBand4
-            // 
-            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand4.Caption = "SIGNATORIES";
-            this.gridBand4.Columns.Add(this.colPreparedBy1);
-            this.gridBand4.Columns.Add(this.colApprovedBy1);
-            this.gridBand4.Columns.Add(this.colApprovedDate1);
-            this.gridBand4.Name = "gridBand4";
-            this.gridBand4.VisibleIndex = 2;
-            this.gridBand4.Width = 275;
-            // 
             // colPreparedBy1
             // 
             this.colPreparedBy1.AppearanceHeader.Options.UseTextOptions = true;
@@ -408,7 +373,7 @@ namespace Buzlink.Procurement.UI
             this.colPreparedBy1.FieldName = "PreparedBy";
             this.colPreparedBy1.Name = "colPreparedBy1";
             this.colPreparedBy1.Visible = true;
-            this.colPreparedBy1.Width = 99;
+            this.colPreparedBy1.Width = 103;
             // 
             // colApprovedBy1
             // 
@@ -418,16 +383,7 @@ namespace Buzlink.Procurement.UI
             this.colApprovedBy1.FieldName = "ApprovedBy";
             this.colApprovedBy1.Name = "colApprovedBy1";
             this.colApprovedBy1.Visible = true;
-            // 
-            // colApprovedDate1
-            // 
-            this.colApprovedDate1.AppearanceHeader.Options.UseTextOptions = true;
-            this.colApprovedDate1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colApprovedDate1.Caption = "Date";
-            this.colApprovedDate1.FieldName = "ApprovedDate";
-            this.colApprovedDate1.Name = "colApprovedDate1";
-            this.colApprovedDate1.Visible = true;
-            this.colApprovedDate1.Width = 101;
+            this.colApprovedBy1.Width = 96;
             // 
             // barButtonItem10
             // 
@@ -439,9 +395,9 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(921, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(974, 28);
             this.barDockControlRight.Manager = null;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 469);
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 397);
             // 
             // bar3
             // 
@@ -555,6 +511,7 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem11.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem11.ImageOptions.Image")));
             this.barButtonItem11.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem11.ImageOptions.LargeImage")));
             this.barButtonItem11.Name = "barButtonItem11";
+            this.barButtonItem11.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem11_ItemClick);
             // 
             // barButtonItem5
             // 
@@ -597,15 +554,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(921, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(974, 28);
             // 
             // barDockControlBottom
             // 
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 497);
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 425);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(921, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(974, 0);
             // 
             // barDockControlLeft
             // 
@@ -613,15 +570,15 @@ namespace Buzlink.Procurement.UI
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 28);
             this.barDockControlLeft.Manager = this.barManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(0, 469);
+            this.barDockControlLeft.Size = new System.Drawing.Size(0, 397);
             // 
             // barDockControl1
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(921, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(974, 28);
             this.barDockControl1.Manager = this.barManager1;
-            this.barDockControl1.Size = new System.Drawing.Size(0, 469);
+            this.barDockControl1.Size = new System.Drawing.Size(0, 397);
             // 
             // barEditItem1
             // 
@@ -682,9 +639,9 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.filterComponent1);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
-            this.panelControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(2);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(921, 51);
+            this.panelControl1.Size = new System.Drawing.Size(974, 51);
             this.panelControl1.TabIndex = 36;
             // 
             // branchComponent1
@@ -694,7 +651,7 @@ namespace Buzlink.Procurement.UI
             this.branchComponent1.Datasource = null;
             this.branchComponent1.IsAll = false;
             this.branchComponent1.Location = new System.Drawing.Point(12, 15);
-            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.branchComponent1.Name = "branchComponent1";
             this.branchComponent1.ShowAllVisible = false;
             this.branchComponent1.Size = new System.Drawing.Size(339, 20);
@@ -702,20 +659,64 @@ namespace Buzlink.Procurement.UI
             // 
             // filterComponent1
             // 
-            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 14, 12, 53, 54, 0);
+            this.filterComponent1.FilterName = "Today";
+            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
             this.filterComponent1.HideDate = true;
             this.filterComponent1.Location = new System.Drawing.Point(357, 13);
-            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.filterComponent1.Name = "filterComponent1";
-            this.filterComponent1.Size = new System.Drawing.Size(383, 22);
+            this.filterComponent1.Size = new System.Drawing.Size(115, 22);
             this.filterComponent1.TabIndex = 8;
-            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 14, 12, 54, 2, 0);
+            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
+            // 
+            // gridBand5
+            // 
+            this.gridBand5.Columns.Add(this.colStatus);
+            this.gridBand5.Name = "gridBand5";
+            this.gridBand5.VisibleIndex = 0;
+            this.gridBand5.Width = 92;
+            // 
+            // gridBand1
+            // 
+            this.gridBand1.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand1.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand1.Columns.Add(this.colMRF);
+            this.gridBand1.Columns.Add(this.colPR);
+            this.gridBand1.Columns.Add(this.colCanvass);
+            this.gridBand1.Columns.Add(this.coltypeReference);
+            this.gridBand1.Name = "gridBand1";
+            this.gridBand1.VisibleIndex = 1;
+            this.gridBand1.Width = 341;
+            // 
+            // gridBand6
+            // 
+            this.gridBand6.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand6.Caption = "STOCK-IN";
+            this.gridBand6.Columns.Add(this.colReference);
+            this.gridBand6.Columns.Add(this.colTransDate);
+            this.gridBand6.Columns.Add(this.colSupplierName);
+            this.gridBand6.Columns.Add(this.colRemarks);
+            this.gridBand6.Name = "gridBand6";
+            this.gridBand6.VisibleIndex = 2;
+            this.gridBand6.Width = 431;
+            // 
+            // gridBand4
+            // 
+            this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand4.Caption = "SIGNATORIES";
+            this.gridBand4.Columns.Add(this.colPreparedBy1);
+            this.gridBand4.Columns.Add(this.colApprovedBy1);
+            this.gridBand4.Name = "gridBand4";
+            this.gridBand4.VisibleIndex = 3;
+            this.gridBand4.Width = 199;
             // 
             // StockInMaster
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(921, 497);
+            this.ClientSize = new System.Drawing.Size(974, 425);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlRight);
@@ -782,11 +783,7 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colRemarks;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colPreparedBy1;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colApprovedBy1;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colApprovedDate1;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colStatus;
-        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
-        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand6;
-        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridView bandedGridView2;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colItemCode;
@@ -802,5 +799,9 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private Components.BranchComponent branchComponent1;
         private Components.FilterComponent filterComponent1;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand5;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand6;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
     }
 }

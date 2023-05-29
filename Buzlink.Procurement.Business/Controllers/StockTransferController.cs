@@ -94,7 +94,7 @@ namespace Buzlink.Procurement.Business
         }
         public List<StockTransferDetailEntity> FindForStockTransferReceivingDetail (string mainId)
         {
-            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.po_stock_transfer_receiving_detail('{CompanyId}','{mainId}')");
+            var data = service.repository.Datasource($"call {SCHEMA.PROCUREMENT_SCHEMA}.proc_stock_transfer_receiving_detail('{CompanyId}','{mainId}')");
             return data.ToList<StockTransferDetailEntity>();
         }
         public void Cancel(StockTransferEntity model)

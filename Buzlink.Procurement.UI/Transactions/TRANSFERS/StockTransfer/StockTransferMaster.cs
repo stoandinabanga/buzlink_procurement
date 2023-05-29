@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreateStockTransfer();
             DisplayForms.ViewFormFloat(frm);
+            loadData();
         }
         void FindDetail(StockTransferEntity model)
         {
@@ -148,6 +149,7 @@ namespace Buzlink.Procurement.UI
         private void StockOutMaster_Load(object sender, EventArgs e)
         {
             branchComponent1.Datasource = globalInfo.user().Branches;
+            loadData();
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -155,8 +157,13 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+                if (model == null) return;
+                loadItems(model);
+                int handler = bandedGridView1.FocusedRowHandle;
                 var frm = new CreateStockTransfer(model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception ex)
             {
@@ -172,7 +179,9 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
-                var rpt = new StockoutRpt();
+                if (model == null) return;
+                loadItems(model);
+                var rpt = new StockTransferRpt();
                 rpt.DataSource = new List<StockTransferEntity>() { model };
                 Printer.PrintReport(rpt);
             }
@@ -191,6 +200,8 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockTransferEntity;
+                if (model == null) return;
+                int handler = bandedGridView1.FocusedRowHandle;
                 var canApproved = CommonFunctions.CanSigned(SignatoryTypes.StockTransfer, model.FromBranchId);
                 if (!canApproved)
                 {
@@ -200,6 +211,8 @@ namespace Buzlink.Procurement.UI
                 loadItems(model);
                 var frm = new CreateStockTransfer(model, ENTRY_TYPE.APPROVAL);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle=handler;
             }
             catch (Exception)
             {
@@ -237,6 +250,11 @@ namespace Buzlink.Procurement.UI
                 page -= take;
             }
             barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void branchComponent1_OnBrachSelection(BranchEntity branch, bool all)
+        {
+
         }
     }
 }

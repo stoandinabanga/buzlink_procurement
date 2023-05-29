@@ -89,6 +89,26 @@ namespace Buzlink.Procurement.Business
         public IList<MaterialRequestEntity> FindPage(string param, int page, int take, string order)
         {
             return service.repository.Where<MaterialRequestEntity>(page, take, param, "", order);
+        }  
+        public void Cancel(MaterialRequestEntity model)
+        {
+            model.Status = "Cancelled";
+            service.repository.Update(model); 
+        }
+        public void Declined(MaterialRequestEntity model)
+        {
+            model.Status = "Declined";
+            service.repository.Update(model); 
+        }
+        public void Lock(MaterialRequestEntity model)
+        {
+            model.Status = "Locked";
+            service.repository.Update(model); 
+        }
+        public void Approve(MaterialRequestEntity model)
+        {
+            model.Status = "Approved";
+            service.repository.Update(model); 
         }
     }
 }

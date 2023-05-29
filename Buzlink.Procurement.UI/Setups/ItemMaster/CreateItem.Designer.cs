@@ -549,7 +549,7 @@ namespace Buzlink.Procurement.UI
             // statusToggle
             // 
             this.statusToggle.EditValue = true;
-            this.statusToggle.Location = new System.Drawing.Point(157, 288);
+            this.statusToggle.Location = new System.Drawing.Point(157, 295);
             this.statusToggle.MenuManager = this.barManager1;
             this.statusToggle.Name = "statusToggle";
             this.statusToggle.Properties.OffText = "Deactivated";
@@ -673,7 +673,7 @@ namespace Buzlink.Procurement.UI
             // 
             // labelControl11
             // 
-            this.labelControl11.Location = new System.Drawing.Point(64, 291);
+            this.labelControl11.Location = new System.Drawing.Point(64, 298);
             this.labelControl11.Name = "labelControl11";
             this.labelControl11.Size = new System.Drawing.Size(31, 13);
             this.labelControl11.TabIndex = 5;

@@ -1,0 +1,10 @@
+﻿//TODO
+1. Auto Close Transaction once total Qty is already process
+2. Create manual Close per Transaction
+3. Browse only request with Open=false
+4. Add Status tracking for every request
+5. Auto List Reaching Quantity of packing
+	 * add link to PR/MRF/PO
+6. Movable Products (KPI)
+7. Slow moving Items(KPI)
+8. 

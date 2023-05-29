@@ -133,7 +133,9 @@ namespace Buzlink.Procurement.UI
         }
         private void StockOutMaster_Load(object sender, EventArgs e)
         {
-
+            branchComponent1.Datasource = globalInfo.user().Branches;
+            branchComponent1.BranchId = globalInfo.user().Branch.Id;
+            loadData();
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -141,8 +143,12 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (model == null) return;
+                int handler = bandedGridView1.FocusedRowHandle;
                 var frm = new CreateStockOut(type, model, model.Status == "For Approval" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle=handler;
             }
             catch (Exception ex)
             {
@@ -159,9 +165,12 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (model == null) return;
+                loadItems(model);
                 var rpt = new StockoutRpt();
                 rpt.DataSource = new List<StockOutEntity>() { model };
                 Printer.PrintReport(rpt);
+
             }
             catch (Exception ex)
             {
@@ -225,6 +234,8 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var pr = bandedGridView1.GetFocusedRow() as StockOutEntity;
+                if (pr == null) return;
+                int handler = bandedGridView1.FocusedRowHandle;
                 var canApproved = CommonFunctions.CanSigned(SignatoryTypes.StockOut, pr.BranchId);
                 if (!canApproved)
                 {
@@ -234,6 +245,8 @@ namespace Buzlink.Procurement.UI
                 loadItems(pr);
                 var frm = new CreateStockOut(type, pr, ENTRY_TYPE.APPROVAL);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle = handler;
             }
             catch (Exception)
             {

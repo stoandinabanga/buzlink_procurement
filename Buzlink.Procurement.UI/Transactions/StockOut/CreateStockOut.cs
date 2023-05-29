@@ -202,7 +202,7 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new StockOutController(command), model);
-                    if (command.Commit()) Clear();
+                    if (command.Commit()) Close();
                 }
             }
             catch (Exception ex)
@@ -444,6 +444,11 @@ namespace Buzlink.Procurement.UI
         private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             Decline();
+        }
+
+        private void CreateStockOut_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

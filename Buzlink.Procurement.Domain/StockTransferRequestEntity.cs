@@ -15,6 +15,7 @@ namespace Buzlink.Procurement.Domain
         public string Reference { get; set; }
         public DateTime TransDate { get; set; }
         public string BranchId { get; set; }
+        public string ToBranchId { get; set; }
         public string Remarks { get; set; }
         public bool IsOpen   { get; set; } = true;
         public string UserId { get; set; }

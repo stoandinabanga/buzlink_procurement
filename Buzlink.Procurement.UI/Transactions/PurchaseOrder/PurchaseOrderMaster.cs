@@ -44,6 +44,7 @@ namespace Buzlink.Procurement.UI
         void LoadItems()
         {
             var model = bandedGridView1.GetFocusedRow() as PurchaseOrderEntity;
+            enableControls(model);
             using (var command = new UCommand())
             {
                 var Controller = new PurchaseOrderController(command);
@@ -217,7 +218,6 @@ namespace Buzlink.Procurement.UI
             var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "PO");
             if (app) Approve();
             else Lock();
-            loadData();
            bandedGridView1.FocusedRowHandle = handler;
 
         }
@@ -237,6 +237,7 @@ namespace Buzlink.Procurement.UI
                 LoadItems();
                 var frm = new CreatePurchaseOrder(pr, ENTRY_TYPE.APPROVAL);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
                 enableControls(pr);
                 bandedGridView1.FocusedRowHandle = handler;
             }

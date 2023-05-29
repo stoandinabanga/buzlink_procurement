@@ -38,12 +38,19 @@ namespace Buzlink.Procurement.UI
 
         void LoadInventory()
         {
-            using (var command=new UCommand())
+            try
             {
-                var controller = new InventoryController(command);
-                var branchId = branchComponent1.IsAll ?    "%" : branchComponent1.BranchId ;
-                gridControl1.DataSource = controller.FindByBranch(branchId);
+                using (var command = new UCommand())
+                {
+                    var controller = new InventoryController(command);
+                    var branchId = branchComponent1.IsAll ? "%" : branchComponent1.BranchId;
+                    gridControl1.DataSource = controller.FindByBranch(branchId);
+                }
             }
+            catch (Exception)
+            {
+            }
+
         }
         void LoadInitialData()
         {
@@ -133,6 +140,7 @@ namespace Buzlink.Procurement.UI
         void print()
         {
             var br = branchComponent1.IsAll ? branchComponent1.getCommaSeparatedList() : branchComponent1.BranchName.ToUpper();
+            
             var report = new InventoryReportRpt(DateTime.Today, br);
             report.DataSource = gridControl1.DataSource;
             Printer.PrintReport(report);
@@ -152,7 +160,7 @@ namespace Buzlink.Procurement.UI
                 var status = e.CellValue;
                 switch (status)
                 {
-                    case "Temp":
+                    case "For Approval":
                         e.Appearance.BackColor = Color.Red;
                         e.Appearance.ForeColor = Color.White;
                         break; 
@@ -185,10 +193,15 @@ namespace Buzlink.Procurement.UI
                 if (string.IsNullOrWhiteSpace(item.Id)) return;
                 var frm = new AddPacking(item);
                 DisplayForms.ViewFormDialog( frm);
-                LoadInventory();
-
+                LoadInventory(); 
             }
            
+        }
+
+      
+        private void branchComponent1_OnBrachSelection(Buzlink.Common.Domain.BranchEntity branch, bool all)
+        {
+            LoadInventory();
         }
     }
 }

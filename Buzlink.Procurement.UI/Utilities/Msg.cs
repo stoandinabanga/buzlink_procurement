@@ -86,8 +86,7 @@ namespace Buzlink.Procurement.UI
             //args.DefaultButtonIndex = 1;
             //args.AutoCloseOptions.ShowTimerOnDefaultButton = true;
             DialogResult dialogResult = XtraMessageBox.Show(args);
-            if (dialogResult == DialogResult.Yes)
-                return true;
+            if (dialogResult == DialogResult.Yes)  return true;
             return false;
 
             //DialogResult dialogResult = XtraMessageBox.Show(msg, "Permission", XtraMessageBoxButtons.YesNo);

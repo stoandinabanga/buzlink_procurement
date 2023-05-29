@@ -29,6 +29,7 @@ namespace Buzlink.Procurement.UI
         {
             var frm = new CreateStockIn( );
             DisplayForms.ViewFormFloat(frm);
+            loadData();
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -56,6 +57,7 @@ namespace Buzlink.Procurement.UI
         {
             try
             {
+                if (model == null) return;
                 enableControls(model);
                 using (var command=new UCommand())
                 {
@@ -122,9 +124,13 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var pr = bandedGridView1.GetFocusedRow() as StockInEntity;
+                if (pr == null) return;
+                int handler = bandedGridView1.FocusedRowHandle;
                 FindDetail(pr);
                 var frm = new CreateStockIn(pr, pr.Status == "Active" ? ENTRY_TYPE.EDIT : ENTRY_TYPE.VIEW);
                 DisplayForms.ViewFormFloat(frm);
+                loadData();
+                bandedGridView1.FocusedRowHandle= handler;
             }
             catch (Exception ex)
             {
@@ -140,6 +146,8 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var model = bandedGridView1.GetFocusedRow() as StockInEntity;
+                if (model == null) return;
+                FindDetail(model);
                 var rpt = new StockInRpt();
                 rpt.DataSource = new List<StockInEntity>() { model };
                 Printer.PrintReport(rpt);
@@ -177,6 +185,7 @@ namespace Buzlink.Procurement.UI
         private void StockInMaster_Load(object sender, EventArgs e)
         {
             branchComponent1.Datasource = globalInfo.user().Branches;
+            loadData();
         }
 
         private void barButtonItem7_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -197,6 +206,43 @@ namespace Buzlink.Procurement.UI
                 page -= take;
             }
             barHeaderItem1.Caption = (page + 1).ToString();
+        }
+
+        private void barButtonItem11_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            ExcelExporter.Export(gridControl1, "stockin");
+        }
+
+        private void bandedGridView1_RowCellStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (e.Column.FieldName != "Status" || e.RowHandle < 0) return;
+                var status = e.CellValue;
+                switch (status)
+                {
+                    case "Active":
+                        e.Appearance.ForeColor = Color.Orange;
+                        break;
+                    case "Locked":
+                        e.Appearance.ForeColor = Color.Green;
+                        break;
+                    case "Approved":
+                        e.Appearance.ForeColor = Color.Green;
+                        break;
+                    case "Cancelled":
+                        e.Appearance.ForeColor = Color.IndianRed;
+                        break;
+                    case "Declined":
+                        e.Appearance.ForeColor = Color.Red;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            catch (Exception)
+            {
+            } 
         }
     }
 }

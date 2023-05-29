@@ -17,5 +17,10 @@ namespace Buzlink.Procurement.UI
         {
             InitializeComponent();
         }
+
+        private void ItemForReorder_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

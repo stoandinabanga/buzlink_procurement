@@ -40,8 +40,9 @@ namespace Buzlink.Procurement.UI
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.purchaseRequestEntityBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.bandedGridView1 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
-            this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
+            this.gridBand3 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.bandedGridColumn3 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
+            this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colReference = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colTransDate = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colRemarks = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
@@ -182,6 +183,7 @@ namespace Buzlink.Procurement.UI
             // bandedGridView1
             // 
             this.bandedGridView1.Bands.AddRange(new DevExpress.XtraGrid.Views.BandedGrid.GridBand[] {
+            this.gridBand3,
             this.gridBand2,
             this.gridBand4,
             this.gridBand1});
@@ -204,18 +206,12 @@ namespace Buzlink.Procurement.UI
             this.bandedGridView1.RowStyle += new DevExpress.XtraGrid.Views.Grid.RowStyleEventHandler(this.bandedGridView1_RowStyle);
             this.bandedGridView1.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.bandedGridView1_FocusedRowChanged);
             // 
-            // gridBand2
+            // gridBand3
             // 
-            this.gridBand2.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridBand2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridBand2.Caption = "MATERIAL REQUEST";
-            this.gridBand2.Columns.Add(this.bandedGridColumn3);
-            this.gridBand2.Columns.Add(this.colReference);
-            this.gridBand2.Columns.Add(this.colTransDate);
-            this.gridBand2.Columns.Add(this.colRemarks);
-            this.gridBand2.Name = "gridBand2";
-            this.gridBand2.VisibleIndex = 0;
-            this.gridBand2.Width = 677;
+            this.gridBand3.Columns.Add(this.bandedGridColumn3);
+            this.gridBand3.Name = "gridBand3";
+            this.gridBand3.VisibleIndex = 0;
+            this.gridBand3.Width = 107;
             // 
             // bandedGridColumn3
             // 
@@ -226,6 +222,18 @@ namespace Buzlink.Procurement.UI
             this.bandedGridColumn3.Name = "bandedGridColumn3";
             this.bandedGridColumn3.Visible = true;
             this.bandedGridColumn3.Width = 107;
+            // 
+            // gridBand2
+            // 
+            this.gridBand2.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridBand2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridBand2.Caption = "MATERIAL REQUEST";
+            this.gridBand2.Columns.Add(this.colReference);
+            this.gridBand2.Columns.Add(this.colTransDate);
+            this.gridBand2.Columns.Add(this.colRemarks);
+            this.gridBand2.Name = "gridBand2";
+            this.gridBand2.VisibleIndex = 1;
+            this.gridBand2.Width = 570;
             // 
             // colReference
             // 
@@ -265,7 +273,7 @@ namespace Buzlink.Procurement.UI
             this.gridBand4.Columns.Add(this.bandedGridColumn1);
             this.gridBand4.Columns.Add(this.colApprovedBy);
             this.gridBand4.Name = "gridBand4";
-            this.gridBand4.VisibleIndex = 1;
+            this.gridBand4.VisibleIndex = 2;
             this.gridBand4.Width = 315;
             // 
             // bandedGridColumn1
@@ -291,7 +299,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.gridBand1.Columns.Add(this.bandedGridColumn2);
             this.gridBand1.Name = "gridBand1";
-            this.gridBand1.VisibleIndex = 2;
+            this.gridBand1.VisibleIndex = 3;
             this.gridBand1.Width = 125;
             // 
             // bandedGridColumn2
@@ -591,18 +599,20 @@ namespace Buzlink.Procurement.UI
             this.branchComponent1.ShowAllVisible = false;
             this.branchComponent1.Size = new System.Drawing.Size(339, 20);
             this.branchComponent1.TabIndex = 9;
+            this.branchComponent1.OnBrachSelection += new Buzlink.Procurement.UI.Components.BranchComponent.OnBrachSelectionHandler(this.branchComponent1_OnBrachSelection);
             // 
             // filterComponent1
             // 
             this.filterComponent1.FilterName = "Today";
-            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 20, 0, 0, 0, 0);
+            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
             this.filterComponent1.HideDate = true;
             this.filterComponent1.Location = new System.Drawing.Point(357, 13);
             this.filterComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.filterComponent1.Name = "filterComponent1";
             this.filterComponent1.Size = new System.Drawing.Size(115, 22);
             this.filterComponent1.TabIndex = 8;
-            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 20, 0, 0, 0, 0);
+            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 21, 0, 0, 0, 0);
+            this.filterComponent1.OnFilterChange += new Buzlink.Procurement.UI.Components.FilterComponent.OnFilterChangeHandler(this.filterComponent1_OnFilterChange);
             // 
             // treeListColumn1
             // 
@@ -700,9 +710,10 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTreeList.Columns.TreeListColumn treeListColumn2;
         private Components.FilterComponent filterComponent1;
         private Components.BranchComponent branchComponent1;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn bandedGridColumn2;
+        private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn bandedGridColumn2;
     }
 }

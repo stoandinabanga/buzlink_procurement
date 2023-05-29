@@ -156,6 +156,12 @@
     <Compile Include="Printouts\InventoryReportRpt.Designer.cs">
       <DependentUpon>InventoryReportRpt.cs</DependentUpon>
     </Compile>
+    <Compile Include="Printouts\StockRequestRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\StockRequestRpt.Designer.cs">
+      <DependentUpon>StockRequestRpt.cs</DependentUpon>
+    </Compile>
     <Compile Include="Printouts\ReportViewer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -191,6 +197,18 @@
     </Compile>
     <Compile Include="Printouts\PORpt.Designer.cs">
       <DependentUpon>PORpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\StockTransferRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\StockTransferRpt.Designer.cs">
+      <DependentUpon>StockTransferRpt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printouts\StockTransferRRRpt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printouts\StockTransferRRRpt.Designer.cs">
+      <DependentUpon>StockTransferRRRpt.cs</DependentUpon>
     </Compile>
     <Compile Include="Printouts\StockoutRpt.cs">
       <SubType>Component</SubType>
@@ -391,6 +409,18 @@
     <Compile Include="Transactions\ItemReturn\ReturnItemMaster.Designer.cs">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateTransferReceving.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateTransferReceving.Designer.cs">
+      <DependentUpon>CreateTransferReceving.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\CreateStockTransferRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\CreateStockTransferRequest.Designer.cs">
+      <DependentUpon>CreateStockTransferRequest.cs</DependentUpon>
+    </Compile>
     <Compile Include="Transactions\TRANSFERS\StockTransfer\BrowseTransferRequest.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -415,23 +445,11 @@
     <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\BrowseTransfer.Designer.cs">
       <DependentUpon>BrowseTransfer.cs</DependentUpon>
     </Compile>
-    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.Designer.cs">
-      <DependentUpon>CreateReceiveTransfer.cs</DependentUpon>
-    </Compile>
     <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.Designer.cs">
       <DependentUpon>ReceiveTransferMaster.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.Designer.cs">
-      <DependentUpon>StockTransferRequest.cs</DependentUpon>
     </Compile>
     <Compile Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequestMaster.cs">
       <SubType>Form</SubType>
@@ -552,6 +570,9 @@
     <EmbeddedResource Include="Printouts\InventoryReportRpt.resx">
       <DependentUpon>InventoryReportRpt.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\StockRequestRpt.resx">
+      <DependentUpon>StockRequestRpt.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Printouts\ReportViewer.resx">
       <DependentUpon>ReportViewer.cs</DependentUpon>
     </EmbeddedResource>
@@ -569,6 +590,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\PORpt.resx">
       <DependentUpon>PORpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\StockTransferRpt.resx">
+      <DependentUpon>StockTransferRpt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printouts\StockTransferRRRpt.resx">
+      <DependentUpon>StockTransferRRRpt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Printouts\StockoutRpt.resx">
       <DependentUpon>StockoutRpt.cs</DependentUpon>
@@ -679,6 +706,12 @@
     <EmbeddedResource Include="Transactions\ItemReturn\ReturnItemMaster.resx">
       <DependentUpon>ReturnItemMaster.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\CreateTransferReceving.resx">
+      <DependentUpon>CreateTransferReceving.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransferRequest\CreateStockTransferRequest.resx">
+      <DependentUpon>CreateStockTransferRequest.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\TRANSFERS\StockTransfer\BrowseTransferRequest.resx">
       <DependentUpon>BrowseTransferRequest.cs</DependentUpon>
     </EmbeddedResource>
@@ -691,14 +724,8 @@
     <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\BrowseTransfer.resx">
       <DependentUpon>BrowseTransfer.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\CreateReceiveTransfer.resx">
-      <DependentUpon>CreateReceiveTransfer.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Transactions\TRANSFERS\ReceiveTransfer\ReceiveTransferMaster.resx">
       <DependentUpon>ReceiveTransferMaster.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequest.resx">
-      <DependentUpon>StockTransferRequest.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Transactions\TRANSFERS\StockTransferRequest\StockTransferRequestMaster.resx">
       <DependentUpon>StockTransferRequestMaster.cs</DependentUpon>

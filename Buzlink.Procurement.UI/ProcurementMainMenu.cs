@@ -322,12 +322,7 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(frm);
         }
 
-        private void barButtonItem40_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            var frm = new StockTransferMaster();
-            DisplayForms.ViewForm(frm);
-        }
-
+     
         private void barButtonItem30_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new StockOutMaster(STOCKOUTTYPE.WASTAGE);
@@ -340,12 +335,6 @@ namespace Buzlink.Procurement.UI
             DisplayForms.ViewForm(frm);
         }
 
-        private void barButtonItem41_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            var frm = new StockTransferMaster( );
-            DisplayForms.ViewForm(frm);
-        }
-
         private void barButtonItem42_ItemClick(object sender, ItemClickEventArgs e)
         {
             var frm = new ReturnItemMaster( );
@@ -355,6 +344,16 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem44_ItemClick(object sender, ItemClickEventArgs e)
         {
             DisplayForms.ViewForm(new SignatoryMaster());
+        }
+
+        private void barButtonItem45_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new StockTransferMaster());
+        }
+
+        private void barButtonItem46_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new StockTransferMaster());
         }
     }
 }

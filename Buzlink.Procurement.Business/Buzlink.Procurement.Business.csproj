@@ -75,6 +75,7 @@
     <Compile Include="Helpers\UoW.cs" />
     <Compile Include="Interfaces\IBeginningController.cs" />
     <Compile Include="Interfaces\IInventoryController.cs" />
+    <Compile Include="Interfaces\IStockTransferReceivingController.cs" />
     <Compile Include="Interfaces\ISupplierController.cs" />
     <Compile Include="Interfaces\IStockTransferRequestController.cs" />
     <Compile Include="Interfaces\IProjectController.cs" />
@@ -91,10 +92,11 @@
     <Compile Include="Interfaces\IStockInController.cs" />
     <Compile Include="Interfaces\IStockOutController.cs" />
     <Compile Include="ObjectValidators\InventoryValidator.cs" />
-    <Compile Include="ObjectValidators\StockTransferRequestValidator.cs" />
+    <Compile Include="ObjectValidators\StockTransfer\StockTransferRequestValidator.cs" />
     <Compile Include="ObjectValidators\MaterialRequestValidator.cs" />
     <Compile Include="ObjectValidators\StockAdjustmentValidator.cs" />
-    <Compile Include="ObjectValidators\StockTransferValidator.cs" />
+    <Compile Include="ObjectValidators\StockTransfer\StockTransferReceivingValidator.cs" />
+    <Compile Include="ObjectValidators\StockTransfer\StockTransferValidator.cs" />
     <Compile Include="ObjectValidators\StockOutValidator.cs" />
     <Compile Include="ObjectValidators\StockInValidator.cs" />
     <Compile Include="ObjectValidators\PurchaseOrderValidator.cs" />
@@ -109,7 +111,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Helpers\UnitConverter.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Notes.txt" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\buzlink_common\Auth.Domain\Auth.Domain.csproj">
       <Project>{78ee14b1-c894-470c-932c-5149d4536b1b}</Project>

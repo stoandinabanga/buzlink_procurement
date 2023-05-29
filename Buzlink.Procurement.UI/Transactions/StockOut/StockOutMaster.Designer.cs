@@ -30,7 +30,7 @@ namespace Buzlink.Procurement.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StockOutMaster));
             this.bandedGridView2 = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridView();
             this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
@@ -224,14 +224,14 @@ namespace Buzlink.Procurement.UI
             // 
             this.gridControl1.DataSource = this.stockOutEntityBindingSource;
             this.gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode1.LevelTemplate = this.bandedGridView2;
-            gridLevelNode1.RelationName = "Items";
+            gridLevelNode2.LevelTemplate = this.bandedGridView2;
+            gridLevelNode2.RelationName = "Items";
             this.gridControl1.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode1});
+            gridLevelNode2});
             this.gridControl1.Location = new System.Drawing.Point(0, 79);
             this.gridControl1.MainView = this.bandedGridView1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(930, 363);
+            this.gridControl1.Size = new System.Drawing.Size(1036, 363);
             this.gridControl1.TabIndex = 31;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.bandedGridView1,
@@ -274,7 +274,6 @@ namespace Buzlink.Procurement.UI
             // gridBand7
             // 
             this.gridBand7.Columns.Add(this.colStatus);
-            this.gridBand7.MinWidth = 5;
             this.gridBand7.Name = "gridBand7";
             this.gridBand7.VisibleIndex = 0;
             this.gridBand7.Width = 108;
@@ -390,7 +389,6 @@ namespace Buzlink.Procurement.UI
             // gridBand5
             // 
             this.gridBand5.Columns.Add(this.bandedGridColumn1);
-            this.gridBand5.MinWidth = 5;
             this.gridBand5.Name = "gridBand5";
             this.gridBand5.VisibleIndex = 4;
             this.gridBand5.Width = 75;
@@ -414,7 +412,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(930, 28);
+            this.barDockControlRight.Location = new System.Drawing.Point(1036, 28);
             this.barDockControlRight.Manager = null;
             this.barDockControlRight.Size = new System.Drawing.Size(0, 414);
             // 
@@ -472,10 +470,10 @@ namespace Buzlink.Procurement.UI
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.refreshCommand, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem2, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.editMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvalMenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.cancelmenu, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.approvalMenu, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem11, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem5, "", true, true, true, 0, null, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
             new DevExpress.XtraBars.LinkPersistInfo(this.barButtonItem9, true),
             new DevExpress.XtraBars.LinkPersistInfo(this.barButtonItem7),
             new DevExpress.XtraBars.LinkPersistInfo(this.barHeaderItem1),
@@ -573,7 +571,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
             this.barDockControlTop.Manager = this.barManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(930, 28);
+            this.barDockControlTop.Size = new System.Drawing.Size(1036, 28);
             // 
             // barDockControlBottom
             // 
@@ -581,7 +579,7 @@ namespace Buzlink.Procurement.UI
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 442);
             this.barDockControlBottom.Manager = this.barManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(930, 0);
+            this.barDockControlBottom.Size = new System.Drawing.Size(1036, 0);
             // 
             // barDockControlLeft
             // 
@@ -595,7 +593,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.barDockControl1.CausesValidation = false;
             this.barDockControl1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControl1.Location = new System.Drawing.Point(930, 28);
+            this.barDockControl1.Location = new System.Drawing.Point(1036, 28);
             this.barDockControl1.Manager = this.barManager1;
             this.barDockControl1.Size = new System.Drawing.Size(0, 414);
             // 
@@ -645,9 +643,9 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Controls.Add(this.filterComponent1);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 28);
-            this.panelControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(2);
             this.panelControl1.Name = "panelControl1";
-            this.panelControl1.Size = new System.Drawing.Size(930, 51);
+            this.panelControl1.Size = new System.Drawing.Size(1036, 51);
             this.panelControl1.TabIndex = 37;
             // 
             // branchComponent1
@@ -657,7 +655,7 @@ namespace Buzlink.Procurement.UI
             this.branchComponent1.Datasource = null;
             this.branchComponent1.IsAll = false;
             this.branchComponent1.Location = new System.Drawing.Point(12, 15);
-            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.branchComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.branchComponent1.Name = "branchComponent1";
             this.branchComponent1.ShowAllVisible = false;
             this.branchComponent1.Size = new System.Drawing.Size(339, 20);
@@ -665,20 +663,21 @@ namespace Buzlink.Procurement.UI
             // 
             // filterComponent1
             // 
-            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 14, 12, 53, 54, 0);
+            this.filterComponent1.FilterName = "Today";
+            this.filterComponent1.FromDate = new System.DateTime(2023, 5, 20, 0, 0, 0, 0);
             this.filterComponent1.HideDate = true;
             this.filterComponent1.Location = new System.Drawing.Point(357, 13);
-            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.filterComponent1.Margin = new System.Windows.Forms.Padding(6);
             this.filterComponent1.Name = "filterComponent1";
-            this.filterComponent1.Size = new System.Drawing.Size(383, 22);
+            this.filterComponent1.Size = new System.Drawing.Size(115, 22);
             this.filterComponent1.TabIndex = 8;
-            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 14, 12, 54, 2, 0);
+            this.filterComponent1.ToDate = new System.DateTime(2023, 5, 20, 0, 0, 0, 0);
             // 
             // StockOutMaster
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(930, 442);
+            this.ClientSize = new System.Drawing.Size(1036, 442);
             this.Controls.Add(this.gridControl1);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.barDockControlRight);

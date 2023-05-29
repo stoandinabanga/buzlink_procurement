@@ -1,6 +1,7 @@
 ﻿using Buzlink.Common.Domain;
 using Buzlink.Procurement.Business;
 using Buzlink.Procurement.Domain;
+using DataManager;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
 using System;
@@ -74,6 +75,11 @@ namespace Buzlink.Procurement.UI
             {
                 if (!Msg.ContinueSaving ()) return;
                 var isnew = model.Id == "";
+                if (string.IsNullOrWhiteSpace(model.Id))
+                {
+                    var app = AppSettingsManager.GetAppSettingsValue(AppSettingRole.APPROVAL_SUPPLIER.GROUP, AppSettingRole.APPROVAL_SUPPLIER.DESCRIPTION);
+                    if (app) model.Status = "For Approval";
+                }
                 model.AutoDeductComponents = autoDeduct.Checked;
                 model.GS = string.IsNullOrWhiteSpace(gs.Text) ? "Goods" : gs.Text.Trim();
                 model.Code = code.Text;

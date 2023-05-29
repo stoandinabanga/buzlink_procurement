@@ -87,7 +87,7 @@ namespace Buzlink.Procurement.UI
 
         void enableControls(MaterialRequestEntity model)
         {
-            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL", "MRF");
+            var app = AppSettingsManager.GetAppSettingsValue(AppSettingRole.APPROVAL_MRF.GROUP , AppSettingRole.APPROVAL_MRF.DESCRIPTION);
             if (model == null) return;
             //approvalMenu.Visibility =  app   ? DevExpress.XtraBars.BarItemVisibility.Always : DevExpress.XtraBars.BarItemVisibility.Never;
             approvalMenu.Enabled = model.Status == "For Approval";
@@ -109,7 +109,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem14_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            var app = AppSettingsManager.GetAppSettingsValue("APPROVAL","MRF");
+            var app = AppSettingsManager.GetAppSettingsValue(AppSettingRole.APPROVAL_MRF.GROUP, AppSettingRole.APPROVAL_MRF.DESCRIPTION);
             if (app) Approve();
             else Lock();
             loadData();
@@ -248,6 +248,16 @@ namespace Buzlink.Procurement.UI
             }
             barHeaderItem1.Caption = (page + 1).ToString();
         }
+
+        private void filterComponent1_OnFilterChange(DateRange range)
+        {
+            loadData();
+        }
          
+
+        private void branchComponent1_OnBrachSelection(BranchEntity branch, bool all)
+        {
+            loadData();
+        }
     }
 }

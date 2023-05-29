@@ -36,7 +36,6 @@ namespace Buzlink.Procurement.Domain
         public StockTransferReceivingEntity()
         {
             Items = new BindingList<StockTransferReceivingDetailEntity>();
-            Status = "For Approval";
         } 
     }
 
