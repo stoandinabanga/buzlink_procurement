@@ -47,7 +47,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem34 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem38 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem45 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem40 = new DevExpress.XtraBars.BarButtonItem();
             this.barSubItem7 = new DevExpress.XtraBars.BarSubItem();
             this.barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem35 = new DevExpress.XtraBars.BarButtonItem();
@@ -104,7 +103,9 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem29 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem40 = new DevExpress.XtraBars.BarButtonItem();
             this.xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(this.components);
+            this.barButtonItem47 = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemProgressBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabbedMdiManager1)).BeginInit();
@@ -203,9 +204,10 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem43,
             this.barButtonItem44,
             this.barButtonItem45,
-            this.barButtonItem46});
+            this.barButtonItem46,
+            this.barButtonItem47});
             this.barManager1.MainMenu = this.bar2;
-            this.barManager1.MaxItemId = 75;
+            this.barManager1.MaxItemId = 76;
             this.barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemProgressBar1});
             this.barManager1.StatusBar = this.bar5;
@@ -324,7 +326,7 @@ namespace Buzlink.Procurement.UI
             // 
             // barButtonItem38
             // 
-            this.barButtonItem38.Caption = "Stock Return";
+            this.barButtonItem38.Caption = "Supplier Stock Return";
             this.barButtonItem38.Id = 59;
             this.barButtonItem38.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem38.ImageOptions.Image")));
             this.barButtonItem38.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem38.ImageOptions.LargeImage")));
@@ -339,14 +341,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem45.Name = "barButtonItem45";
             this.barButtonItem45.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem45_ItemClick);
             // 
-            // barButtonItem40
-            // 
-            this.barButtonItem40.Caption = "Branch Transfer";
-            this.barButtonItem40.Id = 67;
-            this.barButtonItem40.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem40.ImageOptions.Image")));
-            this.barButtonItem40.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem40.ImageOptions.LargeImage")));
-            this.barButtonItem40.Name = "barButtonItem40";
-            // 
             // barSubItem7
             // 
             this.barSubItem7.Caption = "Receiving";
@@ -355,7 +349,8 @@ namespace Buzlink.Procurement.UI
             this.barSubItem7.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barSubItem7.ImageOptions.LargeImage")));
             this.barSubItem7.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
             new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem4, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
-            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem35, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem35, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph),
+            new DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.PaintStyle, this.barButtonItem47, DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph)});
             this.barSubItem7.Name = "barSubItem7";
             // 
             // barButtonItem4
@@ -844,6 +839,14 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem29.Name = "barButtonItem29";
             this.barButtonItem29.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             // 
+            // barButtonItem40
+            // 
+            this.barButtonItem40.Caption = "Branch Transfer";
+            this.barButtonItem40.Id = 67;
+            this.barButtonItem40.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem40.ImageOptions.Image")));
+            this.barButtonItem40.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem40.ImageOptions.LargeImage")));
+            this.barButtonItem40.Name = "barButtonItem40";
+            // 
             // xtraTabbedMdiManager1
             // 
             this.xtraTabbedMdiManager1.BorderStylePage = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -854,6 +857,14 @@ namespace Buzlink.Procurement.UI
             this.xtraTabbedMdiManager1.PinPageButtonShowMode = DevExpress.XtraTab.PinPageButtonShowMode.InAllTabPageHeaders;
             this.xtraTabbedMdiManager1.PageAdded += new DevExpress.XtraTabbedMdi.MdiTabPageEventHandler(this.xtraTabbedMdiManager1_PageAdded);
             this.xtraTabbedMdiManager1.BeginFloating += new DevExpress.XtraTabbedMdi.FloatingCancelEventHandler(this.xtraTabbedMdiManager1_BeginFloating);
+            // 
+            // barButtonItem47
+            // 
+            this.barButtonItem47.Caption = "Customer Returns";
+            this.barButtonItem47.Id = 75;
+            this.barButtonItem47.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem47.ImageOptions.SvgImage")));
+            this.barButtonItem47.Name = "barButtonItem47";
+            this.barButtonItem47.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem47_ItemClick);
             // 
             // ProcurementMainMenu
             // 
@@ -957,5 +968,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraBars.BarButtonItem barButtonItem44;
         private DevExpress.XtraBars.BarButtonItem barButtonItem45;
         private DevExpress.XtraBars.BarButtonItem barButtonItem46;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem47;
     }
 }

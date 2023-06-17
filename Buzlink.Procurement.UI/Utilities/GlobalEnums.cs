@@ -33,7 +33,9 @@ namespace Buzlink.Procurement.UI
     {
         PO,
         DIRECT,
+        CUSTOMER_RETURN
     }
+
 
     public enum STOCKOUTTYPE
     {
