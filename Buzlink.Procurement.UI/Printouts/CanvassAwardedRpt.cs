@@ -41,7 +41,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrLabel23_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrLabel23_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier2Name").ToString();
             if (string.IsNullOrWhiteSpace(row))
@@ -52,7 +52,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrLabel17_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrLabel17_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier2Name").ToString();
             if (string.IsNullOrWhiteSpace(row))
@@ -63,7 +63,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrTableCell1_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrTableCell1_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier2Name").ToString();
             if (string.IsNullOrWhiteSpace(row))
@@ -72,7 +72,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrLabel15_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrLabel15_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier3Name").ToString();
             if (string.IsNullOrWhiteSpace(row))
@@ -83,7 +83,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrLabel1_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrLabel1_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier3Name").ToString();
             if (string.IsNullOrWhiteSpace(row))
@@ -94,7 +94,7 @@ namespace Buzlink.Procurement.UI
             }
         }
 
-        private void xrTableCell6_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void xrTableCell6_BeforePrint(object sender, CancelEventArgs e)
         {
             var row = GetCurrentColumnValue("Supplier3Name").ToString();
             if (string.IsNullOrWhiteSpace(row))

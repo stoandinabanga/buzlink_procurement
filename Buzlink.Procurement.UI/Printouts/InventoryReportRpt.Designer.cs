@@ -161,7 +161,7 @@ namespace Buzlink.Procurement.UI
             this.xrTable1.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
-            this.xrTable1.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.xrTable1.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
             this.xrTable1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(86)))), ((int)(((byte)(85)))));
             this.xrTable1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.xrTable1.Name = "xrTable1";
@@ -294,7 +294,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.headerTable.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(201)))), ((int)(((byte)(194)))));
             this.headerTable.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
-            this.headerTable.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.headerTable.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
             this.headerTable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(86)))), ((int)(((byte)(85)))));
             this.headerTable.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.headerTable.Name = "headerTable";
@@ -340,7 +340,7 @@ namespace Buzlink.Procurement.UI
             // 
             // invoiceLabel
             // 
-            this.invoiceLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.invoiceLabel.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F, DevExpress.Drawing.DXFontStyle.Bold);
             this.invoiceLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.invoiceLabel.LocationFloat = new DevExpress.Utils.PointFloat(0F, 97.02194F);
             this.invoiceLabel.Name = "invoiceLabel";
@@ -355,7 +355,7 @@ namespace Buzlink.Procurement.UI
             // fromDate
             // 
             this.fromDate.CanShrink = true;
-            this.fromDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.fromDate.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             this.fromDate.LocationFloat = new DevExpress.Utils.PointFloat(0F, 152.2303F);
             this.fromDate.Name = "fromDate";
             this.fromDate.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -370,7 +370,7 @@ namespace Buzlink.Procurement.UI
             // companyName
             // 
             this.companyName.CanShrink = true;
-            this.companyName.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.companyName.Font = new DevExpress.Drawing.DXFont("Segoe UI", 15F, DevExpress.Drawing.DXFontStyle.Bold);
             this.companyName.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.companyName.Name = "companyName";
             this.companyName.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -384,7 +384,7 @@ namespace Buzlink.Procurement.UI
             // companyAddress
             // 
             this.companyAddress.CanShrink = true;
-            this.companyAddress.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.companyAddress.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.companyAddress.LocationFloat = new DevExpress.Utils.PointFloat(0F, 25.00003F);
             this.companyAddress.Name = "companyAddress";
             this.companyAddress.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -398,7 +398,7 @@ namespace Buzlink.Procurement.UI
             // companyContact
             // 
             this.companyContact.CanShrink = true;
-            this.companyContact.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.companyContact.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.companyContact.LocationFloat = new DevExpress.Utils.PointFloat(0F, 50.00002F);
             this.companyContact.Name = "companyContact";
             this.companyContact.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -452,7 +452,7 @@ namespace Buzlink.Procurement.UI
             // 
             // baseControlStyle
             // 
-            this.baseControlStyle.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.baseControlStyle.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.baseControlStyle.Name = "baseControlStyle";
             this.baseControlStyle.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             // 
@@ -488,7 +488,7 @@ namespace Buzlink.Procurement.UI
             // branch
             // 
             this.branch.CanShrink = true;
-            this.branch.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.branch.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.branch.LocationFloat = new DevExpress.Utils.PointFloat(0F, 127.2303F);
             this.branch.Name = "branch";
             this.branch.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -517,8 +517,8 @@ namespace Buzlink.Procurement.UI
             this.PageFooter,
             this.ReportHeader,
             this.PageHeader});
-            this.Font = new System.Drawing.Font("Arial", 9.75F);
-            this.Margins = new System.Drawing.Printing.Margins(100, 100, 73, 72);
+            this.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F);
+            this.Margins = new DevExpress.Drawing.DXMargins(100, 100, 73, 72);
             this.StyleSheet.AddRange(new DevExpress.XtraReports.UI.XRControlStyle[] {
             this.baseControlStyle});
             this.Version = "20.1";

@@ -231,7 +231,7 @@ namespace Buzlink.Procurement.UI
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.lineTotal.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Items].[Total]")});
-            this.lineTotal.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lineTotal.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.lineTotal.Name = "lineTotal";
             this.lineTotal.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 5, 0, 100F);
             this.lineTotal.StylePriority.UseBorders = false;
@@ -292,7 +292,7 @@ namespace Buzlink.Procurement.UI
             // xrLabel15
             // 
             this.xrLabel15.CanShrink = true;
-            this.xrLabel15.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
+            this.xrLabel15.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Italic);
             this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(0F, 296F);
             this.xrLabel15.Name = "xrLabel15";
             this.xrLabel15.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
@@ -318,7 +318,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel25.CanShrink = true;
             this.xrLabel25.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryContact1]")});
-            this.xrLabel25.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel25.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(352F, 211.9999F);
             this.xrLabel25.Name = "xrLabel25";
             this.xrLabel25.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -331,7 +331,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel24.CanShrink = true;
             this.xrLabel24.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierContact]")});
-            this.xrLabel24.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel24.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(0F, 196F);
             this.xrLabel24.Name = "xrLabel24";
             this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
@@ -346,7 +346,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel20.CanShrink = true;
             this.xrLabel20.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryName1]")});
-            this.xrLabel20.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel20.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(352F, 179.9167F);
             this.xrLabel20.Name = "xrLabel20";
             this.xrLabel20.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -357,7 +357,7 @@ namespace Buzlink.Procurement.UI
             // branchLabel
             // 
             this.branchLabel.CanShrink = true;
-            this.branchLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.branchLabel.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             this.branchLabel.LocationFloat = new DevExpress.Utils.PointFloat(352F, 160F);
             this.branchLabel.Name = "branchLabel";
             this.branchLabel.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -367,7 +367,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel22
             // 
-            this.xrLabel22.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrLabel22.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(352F, 136F);
             this.xrLabel22.Multiline = true;
             this.xrLabel22.Name = "xrLabel22";
@@ -381,7 +381,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel23.CanShrink = true;
             this.xrLabel23.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryAddress1]")});
-            this.xrLabel23.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel23.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel23.LocationFloat = new DevExpress.Utils.PointFloat(352F, 195.9999F);
             this.xrLabel23.Name = "xrLabel23";
             this.xrLabel23.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -392,7 +392,7 @@ namespace Buzlink.Procurement.UI
             // tin
             // 
             this.tin.CanShrink = true;
-            this.tin.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
+            this.tin.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Italic);
             this.tin.LocationFloat = new DevExpress.Utils.PointFloat(352F, 108F);
             this.tin.Name = "tin";
             this.tin.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -405,7 +405,7 @@ namespace Buzlink.Procurement.UI
             // email
             // 
             this.email.CanShrink = true;
-            this.email.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
+            this.email.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Italic);
             this.email.LocationFloat = new DevExpress.Utils.PointFloat(352F, 91.99998F);
             this.email.Name = "email";
             this.email.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -418,7 +418,7 @@ namespace Buzlink.Procurement.UI
             // address
             // 
             this.address.CanShrink = true;
-            this.address.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
+            this.address.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Italic);
             this.address.LocationFloat = new DevExpress.Utils.PointFloat(352F, 56F);
             this.address.Name = "address";
             this.address.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -431,7 +431,7 @@ namespace Buzlink.Procurement.UI
             // contact
             // 
             this.contact.CanShrink = true;
-            this.contact.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic);
+            this.contact.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Italic);
             this.contact.LocationFloat = new DevExpress.Utils.PointFloat(352F, 76.00001F);
             this.contact.Name = "contact";
             this.contact.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -443,7 +443,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel1
             // 
-            this.xrLabel1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrLabel1.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 136F);
             this.xrLabel1.Multiline = true;
             this.xrLabel1.Name = "xrLabel1";
@@ -473,7 +473,7 @@ namespace Buzlink.Procurement.UI
             // companyName
             // 
             this.companyName.CanShrink = true;
-            this.companyName.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.companyName.Font = new DevExpress.Drawing.DXFont("Segoe UI", 14F, DevExpress.Drawing.DXFontStyle.Bold);
             this.companyName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(127)))), ((int)(((byte)(127)))));
             this.companyName.Name = "companyName";
             this.companyName.StylePriority.UseFont = false;
@@ -503,7 +503,7 @@ namespace Buzlink.Procurement.UI
             // 
             // invoiceLabel
             // 
-            this.invoiceLabel.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
+            this.invoiceLabel.Font = new DevExpress.Drawing.DXFont("Segoe UI", 24F, DevExpress.Drawing.DXFontStyle.Bold);
             this.invoiceLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(127)))), ((int)(((byte)(127)))));
             this.invoiceLabel.Name = "invoiceLabel";
             this.invoiceLabel.StylePriority.UseFont = false;
@@ -525,7 +525,7 @@ namespace Buzlink.Procurement.UI
             // invoiceNumber
             // 
             this.invoiceNumber.CanShrink = true;
-            this.invoiceNumber.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.invoiceNumber.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.invoiceNumber.Name = "invoiceNumber";
             this.invoiceNumber.StylePriority.UseFont = false;
             this.invoiceNumber.StylePriority.UseForeColor = false;
@@ -536,7 +536,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrTableCell11
             // 
-            this.xrTableCell11.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.xrTableCell11.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.xrTableCell11.Multiline = true;
             this.xrTableCell11.Name = "xrTableCell11";
             this.xrTableCell11.StylePriority.UseFont = false;
@@ -550,7 +550,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell12.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Reference]")});
-            this.xrTableCell12.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.xrTableCell12.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.xrTableCell12.Multiline = true;
             this.xrTableCell12.Name = "xrTableCell12";
             this.xrTableCell12.StylePriority.UseFont = false;
@@ -570,7 +570,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrTableCell13
             // 
-            this.xrTableCell13.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.xrTableCell13.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.xrTableCell13.Multiline = true;
             this.xrTableCell13.Name = "xrTableCell13";
             this.xrTableCell13.StylePriority.UseFont = false;
@@ -582,7 +582,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrTableCell14
             // 
-            this.xrTableCell14.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.xrTableCell14.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.xrTableCell14.Multiline = true;
             this.xrTableCell14.Name = "xrTableCell14";
             this.xrTableCell14.StylePriority.UseFont = false;
@@ -596,7 +596,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell15.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[TransDate]")});
-            this.xrTableCell15.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.xrTableCell15.Font = new DevExpress.Drawing.DXFont("Segoe UI", 12F);
             this.xrTableCell15.Multiline = true;
             this.xrTableCell15.Name = "xrTableCell15";
             this.xrTableCell15.StylePriority.UseFont = false;
@@ -610,7 +610,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel10.CanShrink = true;
             this.xrLabel10.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierName]")});
-            this.xrLabel10.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.xrLabel10.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(0F, 160F);
             this.xrLabel10.Name = "xrLabel10";
             this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
@@ -625,7 +625,7 @@ namespace Buzlink.Procurement.UI
             this.xrLabel11.CanShrink = true;
             this.xrLabel11.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SupplierAddress]")});
-            this.xrLabel11.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel11.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(0F, 179.9167F);
             this.xrLabel11.Name = "xrLabel11";
             this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
@@ -660,7 +660,7 @@ namespace Buzlink.Procurement.UI
             // xrTableCell5
             // 
             this.xrTableCell5.CanShrink = true;
-            this.xrTableCell5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrTableCell5.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTableCell5.Multiline = true;
             this.xrTableCell5.Name = "xrTableCell5";
             this.xrTableCell5.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 0, 0, 0, 100F);
@@ -675,7 +675,7 @@ namespace Buzlink.Procurement.UI
             // xrTableCell6
             // 
             this.xrTableCell6.CanShrink = true;
-            this.xrTableCell6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrTableCell6.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTableCell6.Multiline = true;
             this.xrTableCell6.Name = "xrTableCell6";
             this.xrTableCell6.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -690,7 +690,7 @@ namespace Buzlink.Procurement.UI
             // xrTableCell7
             // 
             this.xrTableCell7.CanShrink = true;
-            this.xrTableCell7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrTableCell7.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTableCell7.Multiline = true;
             this.xrTableCell7.Name = "xrTableCell7";
             this.xrTableCell7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -714,7 +714,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryDate]")});
-            this.xrTableCell8.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrTableCell8.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrTableCell8.Multiline = true;
             this.xrTableCell8.Name = "xrTableCell8";
             this.xrTableCell8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -726,7 +726,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell9.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[DeliveryVia]")});
-            this.xrTableCell9.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrTableCell9.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrTableCell9.Multiline = true;
             this.xrTableCell9.Name = "xrTableCell9";
             this.xrTableCell9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -738,7 +738,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell10.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[TermName] + \'/\' + [TermDays]")});
-            this.xrTableCell10.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrTableCell10.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrTableCell10.Multiline = true;
             this.xrTableCell10.Name = "xrTableCell10";
             this.xrTableCell10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -776,7 +776,7 @@ namespace Buzlink.Procurement.UI
             // 
             // totalCaption
             // 
-            this.totalCaption.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.totalCaption.Font = new DevExpress.Drawing.DXFont("Segoe UI", 16F, DevExpress.Drawing.DXFontStyle.Bold);
             this.totalCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(127)))), ((int)(((byte)(127)))));
             this.totalCaption.Name = "totalCaption";
             this.totalCaption.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 10, 0, 0, 100F);
@@ -794,7 +794,7 @@ namespace Buzlink.Procurement.UI
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.total.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Sum([Items].[Total])")});
-            this.total.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.total.Font = new DevExpress.Drawing.DXFont("Segoe UI", 16F, DevExpress.Drawing.DXFontStyle.Bold);
             this.total.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(127)))), ((int)(((byte)(127)))));
             this.total.Name = "total";
             this.total.StylePriority.UseBorders = false;
@@ -937,7 +937,7 @@ namespace Buzlink.Procurement.UI
             // 
             // baseControlStyle
             // 
-            this.baseControlStyle.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.baseControlStyle.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.baseControlStyle.Name = "baseControlStyle";
             this.baseControlStyle.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             // 
@@ -958,7 +958,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel6
             // 
-            this.xrLabel6.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel6.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel6.LocationFloat = new DevExpress.Utils.PointFloat(391.8152F, 49.5F);
             this.xrLabel6.Multiline = true;
             this.xrLabel6.Name = "xrLabel6";
@@ -971,7 +971,7 @@ namespace Buzlink.Procurement.UI
             // 
             // approver
             // 
-            this.approver.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
+            this.approver.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.approver.LocationFloat = new DevExpress.Utils.PointFloat(456F, 70.33333F);
             this.approver.Multiline = true;
             this.approver.Name = "approver";
@@ -1037,7 +1037,7 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrLabel3.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[PreparedBy]")});
-            this.xrLabel3.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
+            this.xrLabel3.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel3.LocationFloat = new DevExpress.Utils.PointFloat(85.05982F, 70.33333F);
             this.xrLabel3.Multiline = true;
             this.xrLabel3.Name = "xrLabel3";
@@ -1050,7 +1050,7 @@ namespace Buzlink.Procurement.UI
             // 
             // xrLabel2
             // 
-            this.xrLabel2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.xrLabel2.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
             this.xrLabel2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 49.5F);
             this.xrLabel2.Multiline = true;
             this.xrLabel2.Name = "xrLabel2";
@@ -1085,8 +1085,8 @@ namespace Buzlink.Procurement.UI
             this.ComponentStorage.AddRange(new System.ComponentModel.IComponent[] {
             this.bindingSource1});
             this.DataSource = this.bindingSource1;
-            this.Font = new System.Drawing.Font("Arial", 9.75F);
-            this.Margins = new System.Drawing.Printing.Margins(100, 55, 74, 80);
+            this.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F);
+            this.Margins = new DevExpress.Drawing.DXMargins(100, 55, 74, 80);
             this.SnapGridSize = 4F;
             this.SnapGridStepCount = 1;
             this.SnappingMode = DevExpress.XtraReports.UI.SnappingMode.SnapToGrid;

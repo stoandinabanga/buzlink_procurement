@@ -20,6 +20,7 @@ namespace Buzlink.Procurement.UI
     {
         private int take = 50;
         private int page = 0;
+         
         public StockInMaster( )
         {
             InitializeComponent();

@@ -355,5 +355,11 @@ namespace Buzlink.Procurement.UI
         {
             DisplayForms.ViewForm(new StockTransferMaster());
         }
+
+        private void barButtonItem47_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DisplayForms.ViewForm(new StockInMaster());
+        }
+
     }
 }
