@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -16,7 +17,10 @@ namespace Buzlink.Procurement.Domain
         public string ShortName { get; set; }
         public string Description { get; set; }
         public string Generic  { get; set; }
+        [MaxLength(50)]
         public string UoM { get; set; }
+        [MaxLength(50)]
+        public string Preparation  { get; set; }
         public string ClassId { get; set; }
         public string ClassName { get; set; }
         public string TypeId  { get; set; }

@@ -74,7 +74,8 @@ namespace Buzlink.Procurement.UI
             // 
             productNameCaption.BackColor = System.Drawing.Color.WhiteSmoke;
             productNameCaption.BorderColor = System.Drawing.Color.Black;
-            productNameCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            productNameCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Bottom)));
             productNameCaption.ForeColor = System.Drawing.Color.Black;
             productNameCaption.Name = "productNameCaption";
             productNameCaption.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 5, 5, 100F);
@@ -92,7 +93,8 @@ namespace Buzlink.Procurement.UI
             // 
             quantityCaption.BackColor = System.Drawing.Color.WhiteSmoke;
             quantityCaption.BorderColor = System.Drawing.Color.Black;
-            quantityCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            quantityCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Bottom)));
             quantityCaption.ForeColor = System.Drawing.Color.Black;
             quantityCaption.Name = "quantityCaption";
             quantityCaption.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 5, 5, 100F);
@@ -110,7 +112,8 @@ namespace Buzlink.Procurement.UI
             // 
             unitPriceCaption.BackColor = System.Drawing.Color.WhiteSmoke;
             unitPriceCaption.BorderColor = System.Drawing.Color.Black;
-            unitPriceCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right) 
+            unitPriceCaption.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             unitPriceCaption.ForeColor = System.Drawing.Color.Black;
             unitPriceCaption.Name = "unitPriceCaption";
@@ -129,7 +132,8 @@ namespace Buzlink.Procurement.UI
             // 
             xrTableCell1.BackColor = System.Drawing.Color.WhiteSmoke;
             xrTableCell1.BorderColor = System.Drawing.Color.Black;
-            xrTableCell1.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            xrTableCell1.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Bottom)));
             xrTableCell1.ForeColor = System.Drawing.Color.Black;
             xrTableCell1.Multiline = true;
             xrTableCell1.Name = "xrTableCell1";
@@ -287,6 +291,7 @@ namespace Buzlink.Procurement.UI
             this.headerTable});
             this.GroupHeader2.HeightF = 32F;
             this.GroupHeader2.Name = "GroupHeader2";
+            this.GroupHeader2.RepeatEveryPage = true;
             this.GroupHeader2.StyleName = "baseControlStyle";
             this.GroupHeader2.StylePriority.UseBackColor = false;
             // 
@@ -323,7 +328,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.xrTableCell6.BackColor = System.Drawing.Color.WhiteSmoke;
             this.xrTableCell6.BorderColor = System.Drawing.Color.Black;
-            this.xrTableCell6.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrTableCell6.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell6.ForeColor = System.Drawing.Color.Black;
             this.xrTableCell6.Multiline = true;
             this.xrTableCell6.Name = "xrTableCell6";
@@ -438,9 +444,8 @@ namespace Buzlink.Procurement.UI
             // xrLabel1
             // 
             this.xrLabel1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.xrLabel1.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
-            | DevExpress.XtraPrinting.BorderSide.Right) 
-            | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrLabel1.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Right)));
             this.xrLabel1.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Class]")});
             this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 7.408566F);
@@ -518,10 +523,10 @@ namespace Buzlink.Procurement.UI
             this.ReportHeader,
             this.PageHeader});
             this.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F);
-            this.Margins = new DevExpress.Drawing.DXMargins(100, 100, 73, 72);
+            this.Margins = new DevExpress.Drawing.DXMargins(100F, 100F, 73F, 72F);
             this.StyleSheet.AddRange(new DevExpress.XtraReports.UI.XRControlStyle[] {
             this.baseControlStyle});
-            this.Version = "20.1";
+            this.Version = "22.2";
             this.DataSourceDemanded += new System.EventHandler<System.EventArgs>(this.TopProductsQty_DataSourceDemanded);
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.headerTable)).EndInit();

@@ -46,9 +46,9 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn14 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn11 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn14 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn10 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -61,24 +61,24 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem13 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem14 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem11 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem3 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem6 = new DevExpress.XtraBars.BarButtonItem();
             this.barHeaderItem1 = new DevExpress.XtraBars.BarHeaderItem();
             this.barButtonItem7 = new DevExpress.XtraBars.BarButtonItem();
-            this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
-            this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
-            this.barButtonItem12 = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
+            this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
+            this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem10 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem12 = new DevExpress.XtraBars.BarButtonItem();
             this.bar2 = new DevExpress.XtraBars.Bar();
-            this.barButtonItem15 = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView3)).BeginInit();
@@ -186,9 +186,9 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1,
             this.gridColumn2,
             this.gridColumn3,
-            this.gridColumn14,
             this.gridColumn4,
             this.gridColumn11,
+            this.gridColumn14,
             this.gridColumn10,
             this.gridColumn5,
             this.gridColumn7,
@@ -212,8 +212,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn1.FieldName = "ClassName";
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
-            this.gridColumn1.VisibleIndex = 0;
-            this.gridColumn1.Width = 108;
+            this.gridColumn1.VisibleIndex = 1;
+            this.gridColumn1.Width = 115;
             // 
             // gridColumn2
             // 
@@ -223,8 +223,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn2.FieldName = "Type";
             this.gridColumn2.Name = "gridColumn2";
             this.gridColumn2.Visible = true;
-            this.gridColumn2.VisibleIndex = 1;
-            this.gridColumn2.Width = 122;
+            this.gridColumn2.VisibleIndex = 0;
+            this.gridColumn2.Width = 130;
             // 
             // gridColumn3
             // 
@@ -235,18 +235,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
             this.gridColumn3.VisibleIndex = 2;
-            this.gridColumn3.Width = 112;
-            // 
-            // gridColumn14
-            // 
-            this.gridColumn14.AppearanceHeader.Options.UseTextOptions = true;
-            this.gridColumn14.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.gridColumn14.Caption = "Short Name";
-            this.gridColumn14.FieldName = "ShortName";
-            this.gridColumn14.Name = "gridColumn14";
-            this.gridColumn14.Visible = true;
-            this.gridColumn14.VisibleIndex = 3;
-            this.gridColumn14.Width = 70;
+            this.gridColumn3.Width = 120;
             // 
             // gridColumn4
             // 
@@ -256,8 +245,8 @@ namespace Buzlink.Procurement.UI
             this.gridColumn4.FieldName = "Description";
             this.gridColumn4.Name = "gridColumn4";
             this.gridColumn4.Visible = true;
-            this.gridColumn4.VisibleIndex = 4;
-            this.gridColumn4.Width = 122;
+            this.gridColumn4.VisibleIndex = 3;
+            this.gridColumn4.Width = 130;
             // 
             // gridColumn11
             // 
@@ -267,8 +256,19 @@ namespace Buzlink.Procurement.UI
             this.gridColumn11.FieldName = "UoM";
             this.gridColumn11.Name = "gridColumn11";
             this.gridColumn11.Visible = true;
-            this.gridColumn11.VisibleIndex = 5;
-            this.gridColumn11.Width = 125;
+            this.gridColumn11.VisibleIndex = 4;
+            this.gridColumn11.Width = 133;
+            // 
+            // gridColumn14
+            // 
+            this.gridColumn14.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridColumn14.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gridColumn14.Caption = "Preparation";
+            this.gridColumn14.FieldName = "Preparation";
+            this.gridColumn14.Name = "gridColumn14";
+            this.gridColumn14.Visible = true;
+            this.gridColumn14.VisibleIndex = 5;
+            this.gridColumn14.Width = 133;
             // 
             // gridColumn10
             // 
@@ -279,7 +279,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn10.Name = "gridColumn10";
             this.gridColumn10.Visible = true;
             this.gridColumn10.VisibleIndex = 6;
-            this.gridColumn10.Width = 115;
+            this.gridColumn10.Width = 110;
             // 
             // gridColumn5
             // 
@@ -290,7 +290,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn5.Name = "gridColumn5";
             this.gridColumn5.Visible = true;
             this.gridColumn5.VisibleIndex = 7;
-            this.gridColumn5.Width = 99;
+            this.gridColumn5.Width = 95;
             // 
             // gridColumn7
             // 
@@ -301,7 +301,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn7.Name = "gridColumn7";
             this.gridColumn7.Visible = true;
             this.gridColumn7.VisibleIndex = 10;
-            this.gridColumn7.Width = 176;
+            this.gridColumn7.Width = 175;
             // 
             // gridColumn12
             // 
@@ -312,7 +312,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn12.Name = "gridColumn12";
             this.gridColumn12.Visible = true;
             this.gridColumn12.VisibleIndex = 8;
-            this.gridColumn12.Width = 68;
+            this.gridColumn12.Width = 64;
             // 
             // gridColumn15
             // 
@@ -325,7 +325,7 @@ namespace Buzlink.Procurement.UI
             this.gridColumn15.Name = "gridColumn15";
             this.gridColumn15.Visible = true;
             this.gridColumn15.VisibleIndex = 9;
-            this.gridColumn15.Width = 71;
+            this.gridColumn15.Width = 68;
             // 
             // barManager1
             // 
@@ -422,6 +422,20 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem14.Name = "barButtonItem14";
             this.barButtonItem14.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem14_ItemClick);
             // 
+            // barButtonItem15
+            // 
+            this.barButtonItem15.Caption = "Approve";
+            this.barButtonItem15.Id = 17;
+            this.barButtonItem15.Name = "barButtonItem15";
+            // 
+            // barButtonItem5
+            // 
+            this.barButtonItem5.Caption = "Deactivate";
+            this.barButtonItem5.Id = 4;
+            this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
+            this.barButtonItem5.Name = "barButtonItem5";
+            this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
+            // 
             // barButtonItem11
             // 
             this.barButtonItem11.Caption = "Export";
@@ -437,14 +451,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem3.Id = 2;
             this.barButtonItem3.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem3.ImageOptions.SvgImage")));
             this.barButtonItem3.Name = "barButtonItem3";
-            // 
-            // barButtonItem5
-            // 
-            this.barButtonItem5.Caption = "Deactivate";
-            this.barButtonItem5.Id = 4;
-            this.barButtonItem5.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
-            this.barButtonItem5.Name = "barButtonItem5";
-            this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
             // 
             // barButtonItem9
             // 
@@ -472,34 +478,6 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem7.Id = 7;
             this.barButtonItem7.Name = "barButtonItem7";
             this.barButtonItem7.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem7_ItemClick);
-            // 
-            // barEditItem1
-            // 
-            this.barEditItem1.Caption = "Search Employee Name";
-            this.barEditItem1.Edit = this.repositoryItemSearchControl1;
-            this.barEditItem1.EditWidth = 100;
-            this.barEditItem1.Id = 8;
-            this.barEditItem1.Name = "barEditItem1";
-            // 
-            // repositoryItemSearchControl1
-            // 
-            this.repositoryItemSearchControl1.AutoHeight = false;
-            this.repositoryItemSearchControl1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Repository.SearchButton(),
-            new DevExpress.XtraEditors.Repository.MRUButton()});
-            this.repositoryItemSearchControl1.Name = "repositoryItemSearchControl1";
-            this.repositoryItemSearchControl1.ShowClearButton = false;
-            this.repositoryItemSearchControl1.ShowMRUButton = true;
-            this.repositoryItemSearchControl1.Sorted = true;
-            // 
-            // barButtonItem12
-            // 
-            this.barButtonItem12.Caption = "Find";
-            this.barButtonItem12.Id = 14;
-            this.barButtonItem12.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.Image")));
-            this.barButtonItem12.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.LargeImage")));
-            this.barButtonItem12.Name = "barButtonItem12";
-            this.barButtonItem12.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem12_ItemClick);
             // 
             // barDockControlTop
             // 
@@ -533,6 +511,25 @@ namespace Buzlink.Procurement.UI
             this.barDockControlRight.Manager = this.barManager1;
             this.barDockControlRight.Size = new System.Drawing.Size(0, 412);
             // 
+            // barEditItem1
+            // 
+            this.barEditItem1.Caption = "Search Employee Name";
+            this.barEditItem1.Edit = this.repositoryItemSearchControl1;
+            this.barEditItem1.EditWidth = 100;
+            this.barEditItem1.Id = 8;
+            this.barEditItem1.Name = "barEditItem1";
+            // 
+            // repositoryItemSearchControl1
+            // 
+            this.repositoryItemSearchControl1.AutoHeight = false;
+            this.repositoryItemSearchControl1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Repository.SearchButton(),
+            new DevExpress.XtraEditors.Repository.MRUButton()});
+            this.repositoryItemSearchControl1.Name = "repositoryItemSearchControl1";
+            this.repositoryItemSearchControl1.ShowClearButton = false;
+            this.repositoryItemSearchControl1.ShowMRUButton = true;
+            this.repositoryItemSearchControl1.Sorted = true;
+            // 
             // barButtonItem8
             // 
             this.barButtonItem8.Caption = "barButtonItem8";
@@ -545,6 +542,15 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem10.Id = 12;
             this.barButtonItem10.Name = "barButtonItem10";
             // 
+            // barButtonItem12
+            // 
+            this.barButtonItem12.Caption = "Find";
+            this.barButtonItem12.Id = 14;
+            this.barButtonItem12.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.Image")));
+            this.barButtonItem12.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem12.ImageOptions.LargeImage")));
+            this.barButtonItem12.Name = "barButtonItem12";
+            this.barButtonItem12.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem12_ItemClick);
+            // 
             // bar2
             // 
             this.bar2.BarName = "Custom 3";
@@ -552,12 +558,6 @@ namespace Buzlink.Procurement.UI
             this.bar2.DockRow = 1;
             this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
             this.bar2.Text = "Custom 3";
-            // 
-            // barButtonItem15
-            // 
-            this.barButtonItem15.Caption = "Approve";
-            this.barButtonItem15.Id = 17;
-            this.barButtonItem15.Name = "barButtonItem15";
             // 
             // ItemMasterUI
             // 

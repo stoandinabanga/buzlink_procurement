@@ -182,23 +182,26 @@ namespace Buzlink.Procurement.UI
 
         private void setUnitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //set packing default 
-            string selected   = bandedGridView1.GetFocusedRowCellValue("ItemId").ToString();
-
-            ItemMasterEntity item;
-            using (var command=new UCommand())
+            try
             {
-                var controller = new ItemMasterController(command);
-                item = controller.FindOne(selected);
-                if (string.IsNullOrWhiteSpace(item.Id)) return;
-                var frm = new AddPacking(item);
-                DisplayForms.ViewFormDialog( frm);
-                LoadInventory(); 
-            }
-           
-        }
+                //set packing default 
+                string selected = bandedGridView1.GetFocusedRowCellValue("ItemId").ToString();
 
-      
+                ItemMasterEntity item;
+                using (var command = new UCommand())
+                {
+                    var controller = new ItemMasterController(command);
+                    item = controller.FindOne(selected);
+                    if (string.IsNullOrWhiteSpace(item.Id)) return;
+                    var frm = new AddPacking(item);
+                    DisplayForms.ViewFormDialog(frm);
+                    LoadInventory();
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
         private void branchComponent1_OnBrachSelection(Buzlink.Common.Domain.BranchEntity branch, bool all)
         {
             LoadInventory();

@@ -42,7 +42,7 @@ namespace Buzlink.Procurement.UI
             generic.Text = model.Generic;
             classTree.EditValue = model.ClassId;
             typeLookup.EditValue = model.TypeId;
-            shortName.Text = model.ShortName;
+            preparationtxt.Text = model.Preparation;
             //modeltxt.Text = model.Model;
             //brandtxt.Text = model.Brand;
             //serrialOption.Checked = model.Serialized;
@@ -86,6 +86,7 @@ namespace Buzlink.Procurement.UI
                 model.Description = description.Text;
                 model.Generic = generic.Text;
                 model.UoM = (string)UoM.EditValue;
+                model.Preparation = preparationtxt.Text;
                 model.ClassId = (string)classTree.EditValue;
                 model.ClassName = classTree.Text;
                 model.TypeId = (string)typeLookup.EditValue;
@@ -94,7 +95,7 @@ namespace Buzlink.Procurement.UI
                 model.WithExpiry = withexpr.Checked;
                 model.ReorderPoint =(double) reorderPoint.Value;
                 model.Status = statusToggle.IsOn ? "Active" : "Deactivated";
-                model.ShortName = string.IsNullOrWhiteSpace(shortName.Text) ? model.Description : shortName.Text;
+                model.ShortName = model.Description ;
                 model.Cost = cost.Value;
                 //model.Brand = brandtxt.Text;
                 //model.Model = modeltxt.Text;
@@ -120,7 +121,7 @@ namespace Buzlink.Procurement.UI
             code.Text = model.Code;
             description.Text = model.Description;
             generic.Text = model.Generic;
-            shortName.Text = model.Generic;
+            preparationtxt.Text = model.Preparation;
             storage.Text = model.Generic;
             //classTree.EditValue = model.ClassId;
             //typeLookup.EditValue = model.Type;
