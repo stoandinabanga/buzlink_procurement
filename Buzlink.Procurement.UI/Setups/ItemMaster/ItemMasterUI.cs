@@ -38,7 +38,7 @@ namespace Buzlink.Procurement.UI
         void searchTopWhere(int page )
         {
             string fn = "";
-            if (barEditItem1.EditValue != null) fn = barEditItem1.EditValue.ToString();
+            if (searchTextEdit.EditValue != null) fn = searchTextEdit.EditValue.ToString();
             var companyId = globalInfo.user().Branch.CompanyId;
             using (var command = new UCommand())
             {
@@ -219,6 +219,20 @@ namespace Buzlink.Procurement.UI
         {
             if (selectedModel == null) return;
             barButtonItem5.Caption = selectedModel.Status == "Active" ? "Deactivate" : "Activate";
+        }
+
+        private void barButtonItem16_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            page = 0;
+            barHeaderItem1.Caption = 1.ToString();
+            searchTopWhere(page);
+        }
+
+        private void searchTextEdit_ItemPress(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+        }
+        private void gridControl1_Click(object sender, EventArgs e)
+        {
         }
     }
 }
