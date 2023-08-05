@@ -21,6 +21,9 @@ namespace Buzlink.Procurement.UI
         private int page  = 0;
         private int take =50;
         private ItemMasterEntity selectedModel;
+        public delegate void OnAddOrUpdateHandler(ItemMasterEntity supplier);
+        public event OnAddOrUpdateHandler OnAddOrUpdate;
+
 
         public ItemMasterUI()
         {
@@ -31,8 +34,14 @@ namespace Buzlink.Procurement.UI
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             var frm = new CreateItem();
+            frm.OnAddOrUpdate += Frm_OnAddOrUpdate;
             DisplayForms.ViewFormDialog(frm);
             searchTopWhere(page);
+        }
+
+        private void Frm_OnAddOrUpdate(ItemMasterEntity _model)
+        {
+           OnAddOrUpdate?.Invoke(_model);
         }
 
         void searchTopWhere(int page )
@@ -233,6 +242,26 @@ namespace Buzlink.Procurement.UI
         }
         private void gridControl1_Click(object sender, EventArgs e)
         {
+        }
+
+        private void ItemMasterUI_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode==Keys.Enter)
+            {
+                page = 0;
+                barHeaderItem1.Caption = 1.ToString();
+                searchTopWhere(page);
+            }
+        }
+
+        private void gridControl1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode==Keys.Enter)
+            {
+                page = 0;
+                barHeaderItem1.Caption = 1.ToString();
+                searchTopWhere(page);
+            }
         }
     }
 }

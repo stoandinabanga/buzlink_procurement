@@ -21,6 +21,8 @@ namespace Buzlink.Procurement.UI
         private DynamicUoMRepoManager uomManager;
         private BindingList<BeginningEntity> items;
 
+        
+
         public CreateBeginning()
         {
             InitializeComponent();
@@ -86,7 +88,10 @@ namespace Buzlink.Procurement.UI
             {
                 var controller = new BeginningController(command);
                 Transaction.ValidateAndSaveEntities(controller, items.ToList());
-                command.Commit();
+                if (command.Commit())
+                {
+                   
+                }  
             }
         }
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

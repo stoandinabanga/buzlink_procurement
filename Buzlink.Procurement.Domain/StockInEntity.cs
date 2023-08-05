@@ -48,6 +48,7 @@ namespace Buzlink.Procurement.Domain
         public StockInEntity()
         {
             Items = new BindingList<StockInDetailEntity>();
+            Status = "Approved";
         } 
     }
 

@@ -20,6 +20,9 @@ namespace Buzlink.Procurement.UI
     {
         private int take = 50;
         private int page = 0;
+        public delegate void OnAddOrUpdateHandler(SupplierEntity supplier);
+        public event OnAddOrUpdateHandler OnAddOrUpdate;
+
         public SuppliersMaster()
         {
             InitializeComponent();
@@ -34,11 +37,17 @@ namespace Buzlink.Procurement.UI
             try
             {
                 var frm = new CreateSupplier();
+                frm.OnAddOrUpdate += Frm_OnAddOrUpdate;
                 DisplayForms.ViewFormFloat(frm); 
             }
             catch (Exception ex)
             {
             }
+        }
+
+        private void Frm_OnAddOrUpdate(SupplierEntity supplier)
+        {
+            OnAddOrUpdate?.Invoke(supplier);
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -51,6 +60,7 @@ namespace Buzlink.Procurement.UI
             {
                var model = bandedGridView1.GetFocusedRow() as SupplierEntity;
                 var frm = new CreateSupplier(model, ENTRY_TYPE.EDIT);
+                frm.OnAddOrUpdate += Frm_OnAddOrUpdate;
                 DisplayForms.ViewFormFloat(frm);
                 enableControls(model);
             }

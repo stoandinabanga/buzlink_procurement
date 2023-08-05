@@ -15,6 +15,10 @@ namespace Buzlink.Procurement.UI
     {
         private ItemMasterEntity model;
         private DynamicUoMRepoManager uomManager;
+
+        public delegate void OnAddOrUpdateHandler(ItemMasterEntity _model);
+        public event OnAddOrUpdateHandler OnAddOrUpdate;
+
         public CreateItem()
         {
             InitializeComponent();
@@ -104,7 +108,12 @@ namespace Buzlink.Procurement.UI
                 {
                     var controller=new   ItemMasterController(command);
                     Transaction.ValidateAndSaveEntity(controller, model);
-                    if (command.Commit()) clear(); 
+                    if (command.Commit())
+                    {
+                        new ProcurementDataManager().LoadItemMaster(command.context);
+                        OnAddOrUpdate?.Invoke(model);
+                        Close();
+                    }
                 }
             }
             catch (Exception err)

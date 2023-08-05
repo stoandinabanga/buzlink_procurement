@@ -141,6 +141,7 @@ namespace Buzlink.Procurement.UI
             this.gridView1,
             this.gridView2});
             this.gridControl1.Click += new System.EventHandler(this.gridControl1_Click);
+            this.gridControl1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.gridControl1_KeyDown);
             // 
             // gridView3
             // 
@@ -604,6 +605,7 @@ namespace Buzlink.Procurement.UI
             this.Name = "ItemMasterUI";
             this.Text = "Item Master";
             this.Load += new System.EventHandler(this.ItemMasterUI_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ItemMasterUI_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.gridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView3)).EndInit();

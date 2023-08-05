@@ -65,7 +65,6 @@ namespace Buzlink.Procurement.UI
             preparedComponent.setData(model.PreparedBy, model.PreparedPosition, model.PreparedDate, model.PreparedById);
             bandedGridView1.OptionsView.NewItemRowPosition = !string.IsNullOrEmpty(model.typeId) | type==ENTRY_TYPE.VIEW || type==ENTRY_TYPE.APPROVAL  ? NewItemRowPosition.None :  NewItemRowPosition.Bottom;
 
-
         }
 
         private void UomManager_UoMSelectedItemChangedEvent(Domain.PackingEntity packing, Domain.PackingEntity basePacking, Repository.IEntity row)
@@ -551,6 +550,75 @@ namespace Buzlink.Procurement.UI
         private void declinemenu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
 
+        }
+
+        private void supplier_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            if (e.Button.Caption=="+")
+            {
+                var frm = new SuppliersMaster();
+                frm.OnAddOrUpdate += Frm_OnAddOrUpdate;
+                DisplayForms.ViewFormDialog(frm);
+            }
+            else if (e.Button.Caption=="R")
+            {
+                supplier.Properties.DataSource = globalInfo.Suppliers();
+            }
+        }
+
+        private void Frm_OnAddOrUpdate(SupplierEntity _model)
+        {
+            supplier.Properties.DataSource = globalInfo.Suppliers();
+        }
+
+        private void barButtonItem2_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var frm = new SuppliersMaster();
+                frm.OnAddOrUpdate += Frm_OnAddOrUpdate;
+                DisplayForms.ViewFormDialog(frm);
+
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void barButtonItem3_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                var frm = new ItemMasterUI();
+                frm.OnAddOrUpdate += Frm_OnAddOrUpdate1;
+                DisplayForms.ViewFormDialog(frm);
+
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        private void Frm_OnAddOrUpdate1(ItemMasterEntity supplier)
+        {
+            repoItemCode.DataSource = globalInfo.Items();
+            repoItemDescription.DataSource = globalInfo.Items();
+        }
+
+        private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            refreshMaster();
+        }
+         
+        void refreshMaster()
+        {
+            using (var command=new UCommand())
+            {
+                new ProcurementDataManager().InitializedAll(command.context);
+                repoItemCode.DataSource = globalInfo.Items();
+                repoItemDescription.DataSource = globalInfo.Items();
+                supplier.Properties.DataSource = globalInfo.Suppliers();
+            }
         }
     }
 }

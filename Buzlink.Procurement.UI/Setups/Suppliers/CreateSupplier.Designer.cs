@@ -36,6 +36,7 @@ namespace Buzlink.Procurement.UI
             this.bar6 = new DevExpress.XtraBars.Bar();
             this.newcommand = new DevExpress.XtraBars.BarButtonItem();
             this.savecommand = new DevExpress.XtraBars.BarButtonItem();
+            this.approvecommand = new DevExpress.XtraBars.BarButtonItem();
             this.cancelcommand = new DevExpress.XtraBars.BarButtonItem();
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
@@ -50,11 +51,12 @@ namespace Buzlink.Procurement.UI
             this.repositoryItemSearchControl1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchControl();
             this.barButtonItem8 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem9 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem11 = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.label1 = new DevExpress.XtraEditors.LabelControl();
+            this.statusToggle = new DevExpress.XtraEditors.ToggleSwitch();
+            this.statuslabel = new DevExpress.XtraEditors.LabelControl();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.businessName = new DevExpress.XtraEditors.TextEdit();
             this.code = new DevExpress.XtraEditors.TextEdit();
             this.tradename = new DevExpress.XtraEditors.TextEdit();
             this.vatType = new DevExpress.XtraEditors.ComboBoxEdit();
@@ -88,15 +90,11 @@ namespace Buzlink.Procurement.UI
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.xtraTabPage5 = new DevExpress.XtraTab.XtraTabPage();
             this.xtraTabPage6 = new DevExpress.XtraTab.XtraTabPage();
-            this.approvecommand = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem11 = new DevExpress.XtraBars.BarButtonItem();
-            this.statusToggle = new DevExpress.XtraEditors.ToggleSwitch();
-            this.statuslabel = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSearchControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.statusToggle.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tradename.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vatType.Properties)).BeginInit();
@@ -119,7 +117,6 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage4.SuspendLayout();
             this.xtraTabPage5.SuspendLayout();
             this.xtraTabPage6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.statusToggle.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // barManager1
@@ -166,8 +163,8 @@ namespace Buzlink.Procurement.UI
             // 
             this.newcommand.Caption = "New";
             this.newcommand.Id = 3;
-            this.newcommand.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem4.ImageOptions.Image")));
-            this.newcommand.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem4.ImageOptions.LargeImage")));
+            this.newcommand.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("newcommand.ImageOptions.Image")));
+            this.newcommand.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("newcommand.ImageOptions.LargeImage")));
             this.newcommand.Name = "newcommand";
             this.newcommand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem4_ItemClick);
             // 
@@ -175,16 +172,24 @@ namespace Buzlink.Procurement.UI
             // 
             this.savecommand.Caption = "Save";
             this.savecommand.Id = 0;
-            this.savecommand.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.Image")));
-            this.savecommand.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem1.ImageOptions.LargeImage")));
+            this.savecommand.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("savecommand.ImageOptions.Image")));
+            this.savecommand.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("savecommand.ImageOptions.LargeImage")));
             this.savecommand.Name = "savecommand";
             this.savecommand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
+            // 
+            // approvecommand
+            // 
+            this.approvecommand.Caption = "Approve";
+            this.approvecommand.Id = 12;
+            this.approvecommand.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("approvecommand.ImageOptions.SvgImage")));
+            this.approvecommand.Name = "approvecommand";
+            this.approvecommand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.approvecommand_ItemClick);
             // 
             // cancelcommand
             // 
             this.cancelcommand.Caption = "Cancel";
             this.cancelcommand.Id = 4;
-            this.cancelcommand.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem5.ImageOptions.SvgImage")));
+            this.cancelcommand.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("cancelcommand.ImageOptions.SvgImage")));
             this.cancelcommand.Name = "cancelcommand";
             this.cancelcommand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
             // 
@@ -284,6 +289,12 @@ namespace Buzlink.Procurement.UI
             this.barButtonItem9.Id = 11;
             this.barButtonItem9.Name = "barButtonItem9";
             // 
+            // barButtonItem11
+            // 
+            this.barButtonItem11.Caption = "Decline";
+            this.barButtonItem11.Id = 13;
+            this.barButtonItem11.Name = "barButtonItem11";
+            // 
             // panelControl1
             // 
             this.panelControl1.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -298,14 +309,24 @@ namespace Buzlink.Procurement.UI
             this.panelControl1.Size = new System.Drawing.Size(480, 113);
             this.panelControl1.TabIndex = 12;
             // 
-            // label1
+            // statusToggle
             // 
-            this.label1.Location = new System.Drawing.Point(81, 45);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(71, 13);
-            this.label1.TabIndex = 5;
-            this.label1.Text = "Business Name";
-            this.label1.Visible = false;
+            this.statusToggle.EditValue = true;
+            this.statusToggle.Location = new System.Drawing.Point(133, 77);
+            this.statusToggle.MenuManager = this.barManager1;
+            this.statusToggle.Name = "statusToggle";
+            this.statusToggle.Properties.OffText = "Deactivated";
+            this.statusToggle.Properties.OnText = "Active";
+            this.statusToggle.Size = new System.Drawing.Size(118, 20);
+            this.statusToggle.TabIndex = 12;
+            // 
+            // statuslabel
+            // 
+            this.statuslabel.Location = new System.Drawing.Point(34, 80);
+            this.statuslabel.Name = "statuslabel";
+            this.statuslabel.Size = new System.Drawing.Size(31, 13);
+            this.statuslabel.TabIndex = 11;
+            this.statuslabel.Text = "Status";
             // 
             // labelControl2
             // 
@@ -322,14 +343,6 @@ namespace Buzlink.Procurement.UI
             this.labelControl3.Size = new System.Drawing.Size(58, 13);
             this.labelControl3.TabIndex = 5;
             this.labelControl3.Text = "Trade Name";
-            // 
-            // businessName
-            // 
-            this.businessName.Location = new System.Drawing.Point(81, 42);
-            this.businessName.Name = "businessName";
-            this.businessName.Size = new System.Drawing.Size(91, 20);
-            this.businessName.TabIndex = 2;
-            this.businessName.Visible = false;
             // 
             // code
             // 
@@ -649,48 +662,13 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage6.Size = new System.Drawing.Size(478, 145);
             this.xtraTabPage6.Text = "Government Setup";
             // 
-            // approvecommand
-            // 
-            this.approvecommand.Caption = "Approve";
-            this.approvecommand.Id = 12;
-            this.approvecommand.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("barButtonItem10.ImageOptions.SvgImage")));
-            this.approvecommand.Name = "approvecommand";
-            this.approvecommand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.approvecommand_ItemClick);
-            // 
-            // barButtonItem11
-            // 
-            this.barButtonItem11.Caption = "Decline";
-            this.barButtonItem11.Id = 13;
-            this.barButtonItem11.Name = "barButtonItem11";
-            // 
-            // statusToggle
-            // 
-            this.statusToggle.EditValue = true;
-            this.statusToggle.Location = new System.Drawing.Point(133, 77);
-            this.statusToggle.MenuManager = this.barManager1;
-            this.statusToggle.Name = "statusToggle";
-            this.statusToggle.Properties.OffText = "Deactivated";
-            this.statusToggle.Properties.OnText = "Active";
-            this.statusToggle.Size = new System.Drawing.Size(118, 20);
-            this.statusToggle.TabIndex = 12;
-            // 
-            // statuslabel
-            // 
-            this.statuslabel.Location = new System.Drawing.Point(34, 80);
-            this.statuslabel.Name = "statuslabel";
-            this.statuslabel.Size = new System.Drawing.Size(31, 13);
-            this.statuslabel.TabIndex = 11;
-            this.statuslabel.Text = "Status";
-            // 
             // CreateSupplier
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(617, 456);
-            this.Controls.Add(this.label1);
             this.Controls.Add(this.xtraTabControl1);
             this.Controls.Add(this.panelControl1);
-            this.Controls.Add(this.businessName);
             this.Controls.Add(this.barDockControlLeft);
             this.Controls.Add(this.barDockControlRight);
             this.Controls.Add(this.barDockControlBottom);
@@ -703,7 +681,7 @@ namespace Buzlink.Procurement.UI
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.businessName.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.statusToggle.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.code.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tradename.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vatType.Properties)).EndInit();
@@ -730,7 +708,6 @@ namespace Buzlink.Procurement.UI
             this.xtraTabPage5.PerformLayout();
             this.xtraTabPage6.ResumeLayout(false);
             this.xtraTabPage6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.statusToggle.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -787,8 +764,6 @@ namespace Buzlink.Procurement.UI
         private DevExpress.XtraTab.XtraTabControl xtraTabControl1;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage1;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage4;
-        private DevExpress.XtraEditors.LabelControl label1;
-        private DevExpress.XtraEditors.TextEdit businessName;
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage5;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage6;

@@ -17,6 +17,9 @@ namespace Buzlink.Procurement.UI
 {
     public partial class CreateSupplier : DevExpress.XtraEditors.XtraForm
     {
+        public delegate void OnAddOrUpdateHandler(SupplierEntity supplier);
+        public event OnAddOrUpdateHandler OnAddOrUpdate;
+
         private SupplierEntity model;
         private ENTRY_TYPE type;
         public CreateSupplier()
@@ -34,7 +37,7 @@ namespace Buzlink.Procurement.UI
             this.model = model;
             code.Text = model.Code;
             tradename.Text = model.TradeName;
-            businessName.Text = model.BusinessName;
+           
             contactName.Text = model.ContactName;
             contactNo.Text = model.ContactNo;
             email.Text = model.Email;
@@ -98,7 +101,7 @@ namespace Buzlink.Procurement.UI
             type = ENTRY_TYPE.CREATE;
             EnableControls();
             tradename.Text = "";
-            businessName.Text = "";
+         
             contactName.Text = "";
             contactNo.Text = "";
             email.Text = "";
@@ -133,7 +136,8 @@ namespace Buzlink.Procurement.UI
                 }
                 model.Code = code.Text;
                 model.TradeName = tradename.Text;
-                model.BusinessName =  businessName.Text== "" ? model.TradeName : businessName.Text;
+                model.BusinessName = model.TradeName;
+              
                 model.ContactName = contactName.Text;
                 model.ContactNo = contactNo.Text;
                 model.Email = email.Text;
@@ -151,7 +155,12 @@ namespace Buzlink.Procurement.UI
                 using (var command = new UCommand())
                 {
                     Transaction.ValidateAndSaveEntity(new SupplierController(command), model);
-                    if (command.Commit()) Close();
+                    if (command.Commit())
+                    {
+                        OnAddOrUpdate?.Invoke(model);
+                        new ProcurementDataManager().LoadSupplier(command.context);
+                        Close();
+                    }
                 }
             }
             catch (Exception ex)

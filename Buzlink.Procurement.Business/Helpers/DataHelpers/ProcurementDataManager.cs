@@ -13,5 +13,21 @@ namespace Buzlink.Procurement.Business
                new SupplierManager(command).Load();
             }
         }
+
+        public void LoadSupplier(MysqlContext context)
+        {
+            using (var command = new UoW(context))
+            {
+                new SupplierManager(command).Load();
+            }
+        }
+        public void LoadItemMaster(MysqlContext context)
+        {
+            using (var command = new UoW(context))
+            {
+                new ItemMasterManager(command).Load();
+            }
+        } 
+
     }
 }
