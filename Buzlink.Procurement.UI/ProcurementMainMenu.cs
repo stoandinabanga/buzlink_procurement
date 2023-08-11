@@ -272,7 +272,7 @@ namespace Buzlink.Procurement.UI
 
         private void barButtonItem19_ItemClick(object sender, ItemClickEventArgs e)
         {
-            DisplayForms.ViewFormDialog(new Connection("proc"));
+            DisplayForms.ViewFormDialog(new Connection());
         }
 
         private void barButtonItem32_ItemClick(object sender, ItemClickEventArgs e)

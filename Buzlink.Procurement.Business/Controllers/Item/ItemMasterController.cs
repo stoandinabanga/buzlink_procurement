@@ -96,15 +96,13 @@ namespace Buzlink.Procurement.Business
 
             var res = new ItemMasterValidator().Validate(model);
             if (res.Errors.Count > 0) throw new System.Exception(res.Errors[0].ErrorMessage, null);
+
             var findName = FindByName(model.Description);
             if (findName != null && model.Id != findName.Id) throw new System.Exception($"{nameof(ItemMasterEntity.Description)} is already exist.", null);
-            var dbpackings   = packingController.FindUnitCode(model.Code);
-            foreach (var findCode in dbpackings)
-            {
-                if (model.Id != findCode.ItemId) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
-                else if (model.UoM!=findCode.UoM)//same item but not same Unit
-                    throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
-            }
+            
+            var dbpackings= packingController.FindUnitPerItem(model.Id,model.Code);
+            var findNotBase = dbpackings.Where(x =>  x.isBase==false)?.FirstOrDefault();
+            if (findNotBase!=null) throw new System.Exception($"{nameof(PackingEntity.UnitCode)} is already exist.", null);
 
             //remove
             service.repository.Delete<ItemMasterComponentEntity>($"{nameof(ItemMasterComponentEntity.MainItemId)}='{model.Id}'");
@@ -124,7 +122,7 @@ namespace Buzlink.Procurement.Business
             }
             else
             {
-                var baseUnit = model.Packings.FirstOrDefault(x => x.isBase);
+                var baseUnit = model.Packings.Where(x => x.isBase)?.FirstOrDefault();
                 if (baseUnit != null)
                 {
                     baseUnit.CompanyId = CompanyId;
